@@ -6,7 +6,7 @@
 #!category=去广告
 #!arguments=domain_policy:REJECT-DROP,clean_home_hub:true,clean_personal_hub:true,clean_order_render:true
 #!arguments-desc=domain_policy: 广告域建连前拦截策略，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。 clean_home_hub: 精简首页模块与底栏标签，true 开 / false 关。 clean_personal_hub: 净化个人中心与搜索扩展，true 开 / false 关。 clean_order_render: 净化商详悬浮提示与订单推广，true 开 / false 关。
-# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。 另补充弹窗层接口与 Titan 私有长连接拦截（来源 Hey-sayiwanna/Surge-Modules 的 PDDPure v10）：hungary 弹窗窗、vlayer 弹窗页返回空数据，裸 IP /ngrtt/ 通道与 titan-mt/longlink/xg 长连接域名直接拒绝，强制回退可解密的 HTTPS，否则弹窗绕过 MITM 净化。
 
 [Rule]
 DOMAIN,sdk.1rtb.net,{{{domain_policy}}},pre-matching
@@ -16,12 +16,19 @@ DOMAIN,th-a.pinduoduo.com,{{{domain_policy}}},pre-matching
 DOMAIN,th-b.pinduoduo.com,{{{domain_policy}}},pre-matching
 DOMAIN,th.pinduoduo.com,{{{domain_policy}}},pre-matching
 DOMAIN,titan.pinduoduo.com,{{{domain_policy}}},pre-matching
+DOMAIN,titan-mt.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,longlink.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,xg.pinduoduo.com,REJECT-NO-DROP,extended-matching
+URL-REGEX,^http://(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?/ngrtt/,REJECT-NO-DROP
+URL-REGEX,^http://\[[0-9a-fA-F:]+\](?::[0-9]+)?/ngrtt/,REJECT-NO-DROP
 
 [Map Local]
 ^https://api\.(?:pinduoduo|yangkeduo)\.com/api/cappuccino/splash\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.pinduoduo\.com/(?:search_hotquery\?|api/(?:aristotle/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|aquarius/hungary/global/homepage|zaire_biz/chat/resource/get_list_data|alexa/goods/back_up|brand-olay/goods_detail/bybt_guide)\?) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.pinduoduo\.com/api/(?:engels/(?:reviews/require/append|wait/receive/review)\?|phantom/gbdbpdv/extra\?|manufacturer/cross/shortcut/list\?|dunkirk/liveactivity/push/create/url/report\?|growth/nagato/app/index/gather\?|buffon/nasus/recommend\?) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.pinduoduo\.com/api/(?:caterham/(?:v3/query/|v2/query/goods_detail_with_tags\?)|xrec/goods_rec/pay_after_use_v2\?|social/mall/follow/hot/recommend\?|leporis/notification/clear_tab_red_dot\?) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.(?:pinduoduo|yangkeduo)\.com/api/(?:aquarius|flow)/hungary/(?:window/)?global/ data-type=text data="{\"result\":{\"list\":[]},\"list\":[]}" status-code=200 header="Content-Type: application/json"
+^https://m\.pinduoduo\.net/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Body Rewrite]
 http-response-jq ^https://api\.pinduoduo\.com/api/alexa/homepage/hub\? '["index.html","chat_list.html","personal.html"] as $keep_tab | ["irregular_banner","ad_module","timeline"] as $drop_mod | if ({{{clean_home_hub}}} and type == "object" and (.result | type) == "object") then .result |= (del(.icon_set, .search_bar_hot_query, .top_skin) | .all_top_opts = [] | (if (.dy_module | type) == "object" then .dy_module |= del(.irregular_banner_dy) else . end) | (if (.bottom_tabs | type) == "array" then .bottom_tabs |= map(select(type == "object" and ((.link? // "") as $l | ($keep_tab | index($l)) != null))) else . end) | (if (.buffer_bottom_tabs | type) == "array" then .buffer_bottom_tabs |= map(select(type == "object" and ((.link? // "") as $l | ($keep_tab | index($l)) != null))) else . end) | (if (.module_order | type) == "array" then .module_order |= map(select(type != "object" or ((.module_name? // "") as $m | ($drop_mod | index($m)) == null))) else . end)) else . end'
