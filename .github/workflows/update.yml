@@ -23,7 +23,7 @@ jobs:
         run: pip install pyyaml && python3 convert.py --discover
       - name: Commit if changed
         run: |
-          git add modules/ scripts/ sources.json README.md
+          git add modules/ scripts/ sources.json README.md exclude.json
           if git diff --cached --quiet; then
             echo "No upstream changes."
             exit 0
