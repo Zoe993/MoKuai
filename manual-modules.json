@@ -2,5 +2,7 @@
   "modules/JD-Cookie-Capture.sgmodule",
   "modules/Netease-Cookie.sgmodule",
   "modules/Wool-Cookies.sgmodule",
-  "modules/MemoryTraffic.sgmodule"
+  "modules/MemoryTraffic.sgmodule",
+  "modules/PluginHub.sgmodule",
+  "modules/Network-Info.sgmodule"
 ]
