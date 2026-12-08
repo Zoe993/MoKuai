@@ -1,0 +1,9 @@
+#!name=Exclude Reserved IP
+#!desc=保留 IP 段不走 Surge VIF（Sukka，198.18.0.0/15 已移除）
+#!author=Sukka
+#!category=网络隐私
+
+# 来源：https://ruleset.skk.moe/Modules/sukka_exclude_reservered_ip.sgmodule
+# 经 ScriptHub 修改版：增加 %APPEND%，去除 198.18.0.0/15（Surge VIF Fake IP 段）
+[General]
+tun-excluded-routes = %APPEND% 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 255.255.255.255/32
