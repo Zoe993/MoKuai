@@ -21,9 +21,23 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pip install pyyaml && python3 convert.py --discover
+      - name: Restore hand-maintained modules
+        run: |
+          # manual-modules.json lists files auto-conversion must never
+          # modify or delete; restore them from HEAD before committing
+          python3 - <<'PY'
+          import json, subprocess
+          try:
+              data = json.load(open("manual-modules.json", encoding="utf-8"))
+          except (OSError, ValueError):
+              data = []
+          paths = data.get("modules", []) if isinstance(data, dict) else data
+          for path in paths + ["manual-modules.json"]:
+              subprocess.run(["git", "checkout", "HEAD", "--", path], check=False)
+          PY
       - name: Commit if changed
         run: |
-          git add modules/ scripts/ sources.json README.md exclude.json
+          git add modules/ scripts/ sources.json README.md exclude.json manual-modules.json
           if git diff --cached --quiet; then
             echo "No upstream changes."
             exit 0
