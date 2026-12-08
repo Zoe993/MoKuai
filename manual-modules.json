@@ -6,5 +6,6 @@
   "modules/PluginHub.sgmodule",
   "modules/Network-Info.sgmodule",
   "modules/Loopback.sgmodule",
-  "modules/Sub-Store.sgmodule"
+  "modules/Sub-Store.sgmodule",
+  "modules/Sukka-Exclude-Reserved-IP.sgmodule"
 ]
