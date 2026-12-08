@@ -205,16 +205,6 @@
   "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/DjDuoDuo.stoverride"
  },
  {
-  "name": "DNSLeakGuard",
-  "output": "modules/DNSLeakGuard.sgmodule",
-  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/DNSLeakGuard.stoverride"
- },
- {
-  "name": "DNSLeakGuard_Custom",
-  "output": "modules/DNSLeakGuard_Custom.sgmodule",
-  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/DNSLeakGuard_Custom.stoverride"
- },
- {
   "name": "DouBan",
   "output": "modules/DouBan.sgmodule",
   "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/DouBan.stoverride"
