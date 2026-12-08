@@ -4,12 +4,12 @@
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/V2ex.png
 #!category=去广告
-#!arguments=Cookie_V2EX:true,Task_V2EX:true,Cron_V2EX:0 0 9 * * *
-#!arguments-desc=Cookie_V2EX: [V2EX]每日签到Cookie，true 开 / false 关。 Task_V2EX: [V2EX]每日签到Task，true 开 / false 关。 Cron_V2EX: [V2EX]定时参数Cron，默认 0 0 9 * * *。
-# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+#!arguments=Cookie_V2EX:true,Task_V2EX:true,Cron_V2EX:0 0 9 * * *,policy:Proxy
+#!arguments-desc=Cookie_V2EX: [V2EX]每日签到Cookie，true 开 / false 关。 Task_V2EX: [V2EX]每日签到Task，true 开 / false 关。 Cron_V2EX: [V2EX]定时参数Cron，默认 0 0 9 * * *。 policy: 代理策略组（改成你配置里的代理策略组名），默认 Proxy。
+# 转换说明：原版规则使用 Surge 不认识的策略 PROXY（Stash 内置/自定义组名），已改为模块参数 policy，默认 Proxy，导入后可在模块参数里改成你配置的代理策略组名。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
 
 [Rule]
-DOMAIN-SUFFIX,v2ex.com,PROXY
+DOMAIN-SUFFIX,v2ex.com,{{{policy}}}
 
 [URL Rewrite]
 ^https?://pagead.*googlesyndication\.com/pagead - reject-200

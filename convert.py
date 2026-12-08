@@ -254,6 +254,60 @@ def fmt_default(value):
     return str(value)
 
 
+def fmt_argument_value(value):
+    """Value for a #!arguments=name:value pair.
+
+    Surge rejects a bare empty value ("模块头部的参数声明格式错误：ProxyHKG:")
+    and splits unquoted values on commas, so empty defaults and values
+    containing a comma/# or edge whitespace must be double-quoted
+    (name:"" / name:"a,b"), matching hand-written modules like Sub-Store.
+    """
+    text = fmt_default(value)
+    if text == "" or any(c in text for c in ',#"') or text != text.strip():
+        return '"%s"' % text.replace('"', '\\"')
+    return text
+
+
+# Policies Surge knows natively. Anything else in a rule's policy slot
+# (Stash/mihomo builtins like PROXY/GLOBAL, or an upstream custom group
+# name) is unknown to Surge and makes it warn "使用了未知策略的规则" for
+# every such rule, so it is mapped to a {{{policy}}} module argument
+# defaulting to Proxy (the usual Surge proxy group name).
+SURGE_BUILTIN_POLICIES = {"DIRECT", "REJECT", "REJECT-DROP", "REJECT-TINYGIF"}
+STASH_PROXY_POLICIES = {"PROXY", "GLOBAL"}
+
+
+def rule_policy_span(line):
+    """(policy, start, end) of a rule line's policy token, or None."""
+    if re.match(r"(AND|OR|NOT),", line):
+        start = line.find("(")
+        if start < 0:
+            return None
+        depth = 0
+        for i in range(start, len(line)):
+            if line[i] == "(":
+                depth += 1
+            elif line[i] == ")":
+                depth -= 1
+                if depth == 0:
+                    rest = line[i + 1:]
+                    if not rest.startswith(","):
+                        return None
+                    token = rest[1:].split(",", 1)[0]
+                    return token.strip(), i + 2, i + 2 + len(token)
+        return None
+    parts = line.split(",")
+    if parts[0].strip() == "FINAL":
+        if len(parts) < 2:
+            return None
+        start = len(parts[0]) + 1
+        return parts[1].strip(), start, start + len(parts[1])
+    if len(parts) < 3:
+        return None
+    start = len(parts[0]) + 1 + len(parts[1]) + 1
+    return parts[2].strip(), start, start + len(parts[2])
+
+
 def convert(data, source_name=""):
     notes = []
     out = []
@@ -272,12 +326,49 @@ def convert(data, source_name=""):
             out.append("#!%s=%s" % (field, data[field]))
 
     arguments = data.get("arguments") or {}
-    if isinstance(arguments, dict) and arguments:
+    if not isinstance(arguments, dict):
+        arguments = {}
+    # fix argument defaults/options that name a Stash builtin policy
+    # (e.g. proxy_policy default PROXY) -- Surge has no such policy
+    for key, spec in list(arguments.items()):
+        if not isinstance(spec, dict):
+            continue
+        spec = dict(spec)
+        if str(spec.get("default", "")) in STASH_PROXY_POLICIES:
+            notes.append("参数 %s 默认值 %s 是 Stash 内置策略（Surge 无此策略），"
+                         "已改为 Proxy，导入后可在模块参数里改成你配置的代理策略组名。"
+                         % (key, spec["default"]))
+            spec["default"] = "Proxy"
+        if spec.get("options"):
+            options = []
+            for opt in spec["options"]:
+                if isinstance(opt, dict) and str(opt.get("value", "")) in STASH_PROXY_POLICIES:
+                    opt = dict(opt, value="Proxy")
+                elif str(opt) in STASH_PROXY_POLICIES:
+                    opt = "Proxy"
+                options.append(opt)
+            spec["options"] = options
+        arguments[key] = spec
+    # pre-scan rules for bare policies Surge does not know
+    unknown_policies = set()
+    for item in data.get("rules") or []:
+        if isinstance(item, dict):
+            continue
+        span = rule_policy_span(subst(item).replace(",no-track", ""))
+        if span and span[0] not in SURGE_BUILTIN_POLICIES \
+                and not span[0].startswith("{{{"):
+            unknown_policies.add(span[0])
+    if unknown_policies and "policy" not in arguments:
+        arguments["policy"] = {
+            "default": "Proxy",
+            "title": "代理策略组（改成你配置里的代理策略组名）",
+        }
+    if arguments:
         pairs = []
         descs = []
         for key, spec in arguments.items():
             spec = spec if isinstance(spec, dict) else {}
-            pairs.append("%s:%s" % (key, fmt_default(spec.get("default", ""))))
+            pairs.append("%s:%s" % (key, fmt_argument_value(spec.get("default", ""))))
             title = spec.get("title") or key
             options = spec.get("options") or []
             if options:
@@ -289,12 +380,12 @@ def convert(data, source_name=""):
                     else:
                         vals.append(str(opt))
                 descs.append("%s: %s，可选 %s，默认 %s。填错值会报错。" % (
-                    key, title, " / ".join(vals), fmt_default(spec.get("default", ""))))
+                    key, title, " / ".join(vals), (fmt_default(spec.get("default", "")) or "（空）")))
             elif spec.get("type") == "switch":
                 descs.append("%s: %s，true 开 / false 关。" % (key, title))
             else:
                 descs.append("%s: %s，默认 %s。" % (
-                    key, title, fmt_default(spec.get("default", ""))))
+                    key, title, (fmt_default(spec.get("default", "")) or "（空）")))
         out.append("#!arguments=%s" % ",".join(pairs))
         out.append("#!arguments-desc=%s" % " ".join(descs))
 
@@ -314,7 +405,15 @@ def convert(data, source_name=""):
         if ",no-track" in line:
             no_track += line.count(",no-track")
             line = line.replace(",no-track", "")
+        span = rule_policy_span(line)
+        if span and span[0] in unknown_policies:
+            line = line[:span[1]] + "{{{policy}}}" + line[span[2]:]
         rule_lines.append(line)
+    if unknown_policies:
+        notes.append("原版规则使用 Surge 不认识的策略 %s（Stash 内置/自定义组名），"
+                     "已改为模块参数 policy，默认 Proxy，导入后可在模块参数里"
+                     "改成你配置的代理策略组名。"
+                     % "/".join(sorted(unknown_policies)))
     if no_track:
         notes.append("原版 %d 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），"
                      "Surge 无此选项，已移除该标记，拦截行为不变。" % no_track)
@@ -351,8 +450,17 @@ def convert(data, source_name=""):
                      "（同样返回 200 空 JSON），响应头细节可能略有不同。")
 
     # ---- header rewrite
-    header_lines = [subst(i) for i in (http.get("header-rewrite") or [])
-                    if not isinstance(i, dict)]
+    # Stash:  pattern request-add|request-del|request-replace|request-replace-regex field [value]
+    # Surge:  http-request pattern header-add|header-del|header-replace|header-replace-regex field [value]
+    header_lines = []
+    for item in http.get("header-rewrite") or []:
+        if isinstance(item, dict):
+            continue
+        line = subst(item)
+        m = re.match(r"^(\S+)\s+(request|response)-(add|del|replace-regex|replace)\s+(.*)$", line)
+        if m:
+            line = "http-%s %s header-%s %s" % (m.group(2), m.group(1), m.group(3), m.group(4))
+        header_lines.append(line)
 
     # ---- body rewrite
     body_map = {
@@ -464,7 +572,9 @@ def convert(data, source_name=""):
         hosts = [h for h in mitm if isinstance(h, str)]
     if hosts:
         out.append("[MITM]")
-        out.append("hostname = %%APPEND%% %s" % ", ".join(subst(h) for h in hosts))
+        # Surge host list: ":0" means all ports; Stash ":*" is not valid there
+        hosts = [re.sub(r":\*$", ":0", subst(h).strip()) for h in hosts]
+        out.append("hostname = %%APPEND%% %s" % ", ".join(hosts))
         out.append("")
 
     return "\n".join(out).rstrip() + "\n", extras

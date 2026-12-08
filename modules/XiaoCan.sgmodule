@@ -15,7 +15,7 @@ DOMAIN,sdk.1rtb.net,REJECT,pre-matching
 ^https://gw\.xiaocantech\.com/g/pa - reject-dict
 
 [Header Rewrite]
-^https://gw\.xiaocantech\.com/rpc request-replace-regex methodname ^.*(?:GetBannerList|IsShowOrderAwardPopup|UserLifeShopList|BrandBannerList|GetPromotionGlobalCfg).*$ null
+http-request ^https://gw\.xiaocantech\.com/rpc header-replace-regex methodname ^.*(?:GetBannerList|IsShowOrderAwardPopup|UserLifeShopList|BrandBannerList|GetPromotionGlobalCfg).*$ null
 
 [MITM]
 hostname = %APPEND% gw.xiaocantech.com, web2.realtech-inc.com, web.xinyifm.cn

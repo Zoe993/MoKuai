@@ -24,7 +24,7 @@ AND,((IP-CIDR,113.108.28.233/32,no-resolve),(NETWORK,UDP)),REJECT
 ^http://119\.29\.29\.98/d\?(?:.*&)?id=8296(?:&|$) - reject
 
 [Header Rewrite]
-^https?://(?:i\.video|iacc|config\.ab|rdelivery)\.qq\.com/ response-del Alt-Svc
+http-response ^https?://(?:i\.video|iacc|config\.ab|rdelivery)\.qq\.com/ header-del Alt-Svc
 
 [Body Rewrite]
 ^https?://disp-qryapi\.3g\.qq\.com/v1/dispatch http-response-jq if (.unitResults | type) == "object" then .unitResults |= with_entries(if (.value | type) == "object" then .value |= (.endpoints = [] | .v6Endpoints = [] | .guarantees = [] | .v6Guarantees = []) else . end) else . end

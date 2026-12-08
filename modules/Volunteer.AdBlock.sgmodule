@@ -4,7 +4,7 @@
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/Volunteer.png
 #!category=去广告
-#!arguments=block_mode:REJECT,pre-matching,stats_mode:REJECT,pre-matching
+#!arguments=block_mode:"REJECT,pre-matching",stats_mode:"REJECT,pre-matching"
 #!arguments-desc=block_mode: 广告拦截方式，可选 REJECT,pre-matching（pre-matching（默认，最省资源）） / REJECT（REJECT（常规分流）） / REJECT-DROP（REJECT-DROP（静默丢弃）），默认 REJECT,pre-matching。填错值会报错。 stats_mode: 统计与埋点怎么处理，可选 REJECT,pre-matching（拦掉（默认）） / REJECT（拦掉（常规分流）） / DIRECT（放行统计上报），默认 REJECT,pre-matching。填错值会报错。
 
 [Rule]

@@ -4,7 +4,9 @@
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Alook.png
 #!category=去广告
-# 转换说明：mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+#!arguments=policy:Proxy
+#!arguments-desc=policy: 代理策略组（改成你配置里的代理策略组名），默认 Proxy。
+# 转换说明：原版规则使用 Surge 不认识的策略 PROXY（Stash 内置/自定义组名），已改为模块参数 policy，默认 Proxy，导入后可在模块参数里改成你配置的代理策略组名。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
 
 [Rule]
 DOMAIN-SUFFIX,creative.myavlive.com,REJECT
@@ -13,9 +15,9 @@ DOMAIN-SUFFIX,tsyndicate.com,REJECT
 DOMAIN-SUFFIX,jads.co,REJECT
 DOMAIN-SUFFIX,juicyads.com,REJECT
 DOMAIN-SUFFIX,mnaspm.com,REJECT
-DOMAIN,18hlw.com,PROXY
-DOMAIN,8olbt.imsatcmn.cc,PROXY
-DOMAIN,yhg007.com,PROXY
+DOMAIN,18hlw.com,{{{policy}}}
+DOMAIN,8olbt.imsatcmn.cc,{{{policy}}}
+DOMAIN,yhg007.com,{{{policy}}}
 
 [URL Rewrite]
 ^https://cn\.pornhub\.com/interstitial\?[^#]*\bviewkey=([A-Za-z0-9]+).* https://cn.pornhub.com/view_video.php?viewkey=$1 302

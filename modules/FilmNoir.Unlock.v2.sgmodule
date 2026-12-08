@@ -3,7 +3,7 @@
 #!author=your98k
 #!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/FilmNoir.png
 #!category=内购解锁
-#!arguments=enable:true,bundle:app.filmnoir.appstore,ua:FilmNoir/,entitlements:plus,premier,mode:both,product_annual:app.filmnoir.appstore.plus.annual,product_lifetime:app.filmnoir.appstore.lifetime,expiry:2099,verbose:false
+#!arguments=enable:true,bundle:app.filmnoir.appstore,ua:FilmNoir/,entitlements:"plus,premier",mode:both,product_annual:app.filmnoir.appstore.plus.annual,product_lifetime:app.filmnoir.appstore.lifetime,expiry:2099,verbose:false
 #!arguments-desc=enable: 启用注入，true 开 / false 关。 bundle: 目标 App 包名，默认 app.filmnoir.appstore。 ua: UA 兜底前缀，默认 FilmNoir/。 entitlements: 权益名，默认 plus,premier。 mode: 权益挂载方式，可选 both（both(年订阅 + 永久)） / annual（annual(只有年订阅)） / lifetime（lifetime(只有永久)），默认 both。填错值会报错。 product_annual: 年订阅商品 ID，默认 app.filmnoir.appstore.plus.annual。 product_lifetime: 永久购买商品 ID，默认 app.filmnoir.appstore.lifetime。 expiry: 到期时间，可选 2099（2099-12-31） / nil（null(永久)），默认 2099。填错值会报错。 verbose: 输出脚本日志，true 开 / false 关。
 # 转换说明：脚本 filmnoir-req 原为内嵌 payload，已抽取托管到本仓库 scripts/FilmNoir.Unlock.v2.filmnoir-req.js 并引用。 脚本 filmnoir-entitlement 原为内嵌 payload，已抽取托管到本仓库 scripts/FilmNoir.Unlock.v2.filmnoir-entitlement.js 并引用。
 

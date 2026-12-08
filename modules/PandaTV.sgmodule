@@ -5,7 +5,7 @@
 #!category=功能增强
 
 [Header Rewrite]
-^https?://[^/:?#]*\.live-video\.net[^/:?#]*(?=[:/?#]|$) request-add Origin https://www.pandalive.co.kr
+http-request ^https?://[^/:?#]*\.live-video\.net[^/:?#]*(?=[:/?#]|$) header-add Origin https://www.pandalive.co.kr
 
 [MITM]
 hostname = %APPEND% live-video.net, *.live-video.net
