@@ -6,7 +6,7 @@
 # 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Body Rewrite]
-http-response ^https://appraven\.net/appraven/graphql "premium":false "premium":true "hasInAppPurchases":false "hasInAppPurchases":true "youOwn":false "youOwn":true "arcade":false "arcade":true "preorder":false "preorder":true
+http-response ^https://appraven\.net/appraven/graphql '"premium":false' '"premium":true' '"hasInAppPurchases":false' '"hasInAppPurchases":true' '"youOwn":false' '"youOwn":true' '"arcade":false' '"arcade":true' '"preorder":false' '"preorder":true'
 
 [MITM]
 hostname = %APPEND% appraven.net
