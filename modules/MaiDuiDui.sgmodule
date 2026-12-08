@@ -1,0 +1,24 @@
+#!name=买单侠 去广告
+#!desc=买单侠弹窗与广告接口拦截，及运营配置、模块列表与入口导航纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/MaiDuiDui.png
+#!category=去广告
+#!arguments=clean_layout_ads:true
+#!arguments-desc=clean_layout_ads: 净化运营配置、模块与搜索热词，true 开 / false 关。
+# 转换说明：mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+
+[Rule]
+DOMAIN,ubixioe.com,REJECT,pre-matching
+
+[URL Rewrite]
+^https?://(?:maiduidui.*sensorsdata\.cn/api/v\d/sfo/(?:user_)?popup_displays|mob\.mddcloud\.com\.cn/adApi) - reject-200
+
+[Body Rewrite]
+^https?://mob\.mddcloud\.com\.cn/api/app/getConfigList396\.action http-response-jq if ({{{clean_layout_ads}}} and type == "object" and (.data | type) == "object") then .data.appOprConfigs = [] else . end
+^https?://mob\.mddcloud\.com\.cn/api/module/listTabModules\.action http-response-jq if ({{{clean_layout_ads}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or .moduleType? != 16) | if (type == "object" and .moduleType? == 21 and (.moduleData | type) == "array") then .moduleData |= map(select(type == "object" and .redirectType? == 2)) else . end) else . end
+^https?://mob\.mddcloud\.com\.cn/api/layout/info http-response-jq if ({{{clean_layout_ads}}} and type == "object" and (.data | type) == "object" and (.data.layoutInfo | type) == "object" and (.data.layoutInfo.entranceList | type) == "array") then .data.layoutInfo.entranceList |= map(select(type == "object" and (.name? == "首页" or .name? == "会员"))) else . end
+^https?://mob\.mddcloud\.com\.cn/api/search/hotKeyword\.action http-response-jq if ({{{clean_layout_ads}}} and type == "object") then .data = [{"isAppointRedirect":0,"iconImg":"","category":11,"keyword":"搜索","uuid":"","seq":1}] else . end
+
+[MITM]
+hostname = %APPEND% mob.mddcloud.com.cn, maiduidui.*.saas.sensorsdata.cn

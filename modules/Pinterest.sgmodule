@@ -1,0 +1,16 @@
+#!name=Pinterest 去广告
+#!desc=移除 Pinterest 首页瀑布流与相关推荐中的推广条目，支持分区域开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-03）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/Pinterest.png
+#!category=去广告
+#!arguments=filter_home_feed:true,filter_related_pins:true
+#!arguments-desc=filter_home_feed: 过滤首页瀑布流推广，true 开 / false 关。 filter_related_pins: 过滤相关推荐推广，true 开 / false 关。
+# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+
+[Body Rewrite]
+(?i)^https://api\.pinterest\.com/v\d/feeds/home/\? http-response-jq if ({{{filter_home_feed}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or (.is_promoted | tostring) != "true")) else . end
+(?i)^https://api\.pinterest\.com/v\d/pins/\d+/related/modules/\? http-response-jq if ({{{filter_related_pins}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or (.is_promoted | tostring) != "true")) else . end
+
+[MITM]
+hostname = %APPEND% api.pinterest.com

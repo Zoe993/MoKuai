@@ -1,0 +1,21 @@
+#!name=米游社 去广告
+#!desc=米游社开屏广告、热搜关键词、搜索预置词与青少年模式弹窗纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/miHoYoBBS.png
+#!category=去广告
+#!arguments=clean_teenager_popup:true
+#!arguments-desc=clean_teenager_popup: 移除青少年模式弹窗与入口按钮，true 开 / false 关。
+# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+
+[URL Rewrite]
+^https://bbs-api(?:-ab)?\.miyoushe\.com/apihub/api/get(?:AppSplash|HotKeywordAndEvent)$ - reject-dict
+^https://bbs-api-static\.miyoushe\.com/search/api/search/pre_keyword\? - reject-dict
+
+[Body Rewrite]
+^https://bbs-api(?:-ab)?\.miyoushe\.com/apihub/api/getAppStartupData$ http-response-jq if ({{{clean_teenager_popup}}} and type == "object" and (.data | type) == "object" and (.data.resp_map | type) == "object") then .data.resp_map |= (del(.["/teenager/api/info"]) | if (.["/apihub/api/getAppConfig"]?.data?.get_app_config_response?.config? | type) == "object" then .["/apihub/api/getAppConfig"].data.get_app_config_response.config |= del(.is_show_teenager_mode_btn, .teenager_popup_freq_type) else . end) else . end
+^https://bbs-api(?:-ab)?\.miyoushe\.com/apihub/api/getAppConfig$ http-response-jq if ({{{clean_teenager_popup}}} and type == "object" and (.data | type) == "object" and (.data.config | type) == "object") then .data.config |= (.teenager_popup_freq_type = 0 | .is_show_teenager_mode_btn = 0) else . end
+^https://bbs-api-ab\.miyoushe\.com/teenager/api/info$ http-response-jq if ({{{clean_teenager_popup}}} and type == "object" and (.data? | type) == "object") then .data |= (.is_enabled = false | .is_teenager = false | .is_force = false) else . end
+
+[MITM]
+hostname = %APPEND% bbs-api.miyoushe.com, bbs-api-ab.miyoushe.com, bbs-api-static.miyoushe.com

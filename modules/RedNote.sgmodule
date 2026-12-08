@@ -1,0 +1,36 @@
+#!name=小红书
+#!desc=小红书广告域拦截、水印图屏蔽、搜索热词净化、信息流时间显示与去水印保存增强，支持开关，需 MitM。（由 Stash 覆写转换）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/xiaohongshu.png
+#!category=去广告
+#!arguments=rednote_feedtime:false,clean_search_ads:true,domain_policy:REJECT-DROP
+#!arguments-desc=rednote_feedtime: 首页笔记标题前显示时间，true 开 / false 关。 clean_search_ads: 清空搜索页横幅与热搜提示，true 开 / false 关。 domain_policy: 广告域建连前拦截策略，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。
+# 转换说明：mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+
+[Rule]
+DOMAIN,ads-img-al.xhscdn.com,{{{domain_policy}}},pre-matching
+DOMAIN,ads-img-qc.xhscdn.com,{{{domain_policy}}},pre-matching
+DOMAIN,ads-video-al.xhscdn.com,{{{domain_policy}}},pre-matching
+DOMAIN,ads-video-qc.xhscdn.com,{{{domain_policy}}},pre-matching
+DOMAIN,t-ads.xiaohongshu.com,{{{domain_policy}}},pre-matching
+
+[URL Rewrite]
+^https?://ci\.(?:xiaohongshu|rnote)\.com/system_config/watermark - reject-200
+^https://edith\.(?:xiaohongshu|rnote)\.com/api/sns/(?:v1/surprisebox/(?:get_style|open|submit_action)|v\d+/(?:guide/user_banner|note/guide)) - reject-dict
+^https://www\.(?:xiaohongshu|rnote)\.com/api/(?:marketing/box/trigger\?|sns/v\d+/(?:ads/resource|hey/\w+/hey_gallery)) - reject-dict
+
+[Body Rewrite]
+^https://edith\.(?:xiaohongshu|rnote)\.com/api/sns/v1/search/banner_list$ http-response-jq if ({{{clean_search_ads}}} and type == "object") then .data = {} else . end
+^https://edith\.(?:xiaohongshu|rnote)\.com/api/sns/v1/search/hot_list$ http-response-jq if ({{{clean_search_ads}}} and type == "object" and (.data? | type) == "object") then .data.items = [] else . end
+^https://edith\.(?:xiaohongshu|rnote)\.com/api/sns/v4/search/hint http-response-jq if ({{{clean_search_ads}}} and type == "object" and (.data? | type) == "object") then .data.hint_words = [] else . end
+
+[Script]
+xiaohongshu = type=http-response, pattern=^https://edith\.(?:xiaohongshu|rnote)\.com/api/sns/(?:v1/system(?:_service|/service/ui)/config\?|v2/(?:system_service/splash_config|note/widgets|user/followings/followfeed)|v5/recommend/user/follow_recommend\?), requires-body=1, max-size=5242880, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xiaohongshu-raw.js, script-update-interval=86400
+RedNote_feedtime = type=http-response, pattern=^https://(?:edith|rec|www)\.(?:xiaohongshu|rnote)\.com/api/sns/v6/homefeed\?, requires-body=1, max-size=5242880, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/RedNote.feedtime.js, script-update-interval=86400, argument={"rednote_feedtime":{{{rednote_feedtime}}}}
+xiaohongshu = type=http-response, pattern=^https://(?:edith|rec|www)\.(?:xiaohongshu|rnote)\.com/api/sns/(?:v4/followfeed\?|v6/homefeed\?|v1/note/(?:imagefeed|live_photo/save)|v2/note/feed|v[34]/note/videofeed|v10/note/video/save), requires-body=1, max-size=5242880, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xiaohongshu-raw.js, script-update-interval=86400
+xiaohongshu = type=http-response, pattern=^https://(?:edith|so)\.(?:xiaohongshu|rnote)\.com/api/sns/v10/search/notes\?, requires-body=1, max-size=5242880, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xiaohongshu-raw.js, script-update-interval=86400
+xiaohongshu = type=http-response, pattern=^https://edith\.(?:xiaohongshu|rnote)\.com/api/sns/(?:v1/interaction/comment/video/download|v5/note/comment/list|v3/note/comment/sub_comments), requires-body=1, max-size=5242880, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xiaohongshu-raw.js, script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.com, www.xiaohongshu.com, so.xiaohongshu.com, ci.rnote.com, edith.rnote.com, rec.rnote.com, www.rnote.com, so.rnote.com

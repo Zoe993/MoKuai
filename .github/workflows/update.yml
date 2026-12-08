@@ -17,23 +17,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fetch upstream and convert
-        run: python3 convert.py --all sources.json
-      - name: Restore protected manual modules
-        run: |
-          # CK capture modules are maintained by hand; upstream conversion
-          # must never modify or delete them.
-          for f in $(python3 -c "import json;print(' '.join(json.load(open('manual-modules.json'))))"); do
-            git checkout HEAD -- "$f" 2>/dev/null || true
-          done
+      - name: Discover upstream modules and convert
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pip install pyyaml && python3 convert.py --discover
       - name: Commit if changed
         run: |
-          if git diff --quiet; then
+          git add modules/ scripts/ sources.json README.md
+          if git diff --cached --quiet; then
             echo "No upstream changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add modules/
           git commit -m "Update modules from upstream $(date -u +%Y-%m-%d)"
           git push

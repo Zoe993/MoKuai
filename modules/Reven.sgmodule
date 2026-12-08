@@ -1,0 +1,14 @@
+#!name=Reven
+#!desc=解锁 RevenueCat / Superwall / Adapty 三个订阅框架的内购。（由 Stash 覆写转换，源版本 1.0.0，2026-11-14）
+#!author=your98k
+#!icon=https://raw.githubusercontent.com/fishdown/Icon/refs/heads/master/app/RevenueCat.png
+#!category=内购解锁
+#!arguments=bypass:-,strategy:auto
+#!arguments-desc=bypass: 跳过指定 App，默认 -。 strategy: 注入策略，可选 auto（auto（官方规范）） / lifetime_sub（lifetime_sub（兼容老 App 的 lifetime）） / year（year（跳过 lifetime）） / month（month（跳过 lifetime）） / all（all（注入所有 PID）），默认 auto。填错值会报错。
+# 转换说明：脚本 reven-unlock 原为内嵌 payload，已抽取托管到本仓库 scripts/Reven.reven-unlock.js 并引用。
+
+[Script]
+reven-unlock = type=http-request, pattern=^https://(api\.revenuecat\.com|api\.rc-backup\.com|rc\.visionarytech\.ltd|revenue\.cuto\.app|proxy\.linearity\.io|subscriptions-api\.superwall\.com|api\.adapty\.io)/, requires-body=1, max-size=4194304, timeout=15, script-path=https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/scripts/Reven.reven-unlock.js, argument="{'bypass':{{{bypass}}},'strategy':{{{strategy}}}}"
+
+[MITM]
+hostname = %APPEND% api.revenuecat.com, api.rc-backup.com, rc.visionarytech.ltd, revenue.cuto.app, proxy.linearity.io, subscriptions-api.superwall.com, api.adapty.io

@@ -1,0 +1,15 @@
+#!name=虎扑去广告
+#!desc=虎扑去广告，用 Stash 原生 mock 实现。（由 Stash 覆写转换，源版本 0.1.1，2026-11-01）
+#!author=your98k
+#!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/HuPu.png
+#!category=去广告
+# 转换说明：mock 返回内容非空 JSON（{"ad_code":-41,"show_type":0,"ads":[]}），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
+
+[Rule]
+DOMAIN-SUFFIX,goblin.hupu.com,DIRECT
+
+[URL Rewrite]
+(?i)^https?://goblin\.hupu\.com/\d+/\d+(?:\.\d+)*/interfaceAd/getOther(?:/|\?|$) - reject-200
+
+[MITM]
+hostname = %APPEND% goblin.hupu.com

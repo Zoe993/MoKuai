@@ -1,0 +1,22 @@
+#!name=百度文库 去广告
+#!desc=百度文库热搜词、会员弹窗、任务列表、首页横幅与信息流纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/BaiduWenku.png
+#!category=去广告
+#!arguments=clean_home_banner:true,clean_feed_tab:true
+#!arguments-desc=clean_home_banner: 移除首页横幅与召回推荐，true 开 / false 关。 clean_feed_tab: 清空标签栏与广场推荐流，true 开 / false 关。
+# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+
+[URL Rewrite]
+^https://appwk\.baidu\.com/(?:xpage/interface/wknaad|activity/interface/wkapppopup|appapi/(?:task/viptasklist|abg/index))\? - reject-dict
+^https://appwk\.baidu\.com/(?:appapi/search/hot|naapi/(?:search/wkhotwords|recommend/(?:recommenddoc|vipdoccard)))\? - reject-dict
+
+[Body Rewrite]
+^https://appwk\.baidu\.com/appapi/index/home\? http-response-jq if ({{{clean_home_banner}}} and type == "object" and (.data? | type) == "object") then .data |= del(.bannerInfo, .bannerList, .bannerListV2) else . end
+^https://(?:appwk|tanbi)\.baidu\.com/gsula/sula/syncmrecall$ http-response-jq if ({{{clean_home_banner}}} and type == "object" and (.data? | type) == "object") then .data |= del(.items) else . end
+^https://appwk\.baidu\.com/appapi/index/tab\? http-response-jq if ({{{clean_feed_tab}}} and type == "object") then del(.data) else . end
+^https://appwk\.baidu\.com/appapi/forum/feed\?reqMode=wenkuapp_main_feed http-response-jq if ({{{clean_feed_tab}}} and type == "object") then del(.data) else . end
+
+[MITM]
+hostname = %APPEND% appwk.baidu.com, tanbi.baidu.com

@@ -1,0 +1,20 @@
+#!name=京东外卖 去广告
+#!desc=京东外卖搜索热词、首页运营楼层、推荐榜与频道横幅纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/jingdong.png
+#!category=去广告
+#!arguments=clean_home_floors:true,clean_search_tabs:true
+#!arguments-desc=clean_home_floors: 净化外卖首页运营楼层与弹窗卡片，true 开 / false 关。 clean_search_tabs: 精简外卖频道标签与搜索词，true 开 / false 关。
+# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+
+[URL Rewrite]
+^https://color\.jddj\.com/client\.action\?functionId=(?:uniformRecommend|search_recommendRanking$) - reject-dict
+
+[Body Rewrite]
+^https://color\.jddj\.com/client\.action\?functionId=hours_home$ http-response-jq if ({{{clean_home_floors}}} and type == "object" and (.result? | type) == "object") then .result |= ((if (.config?.searchFloor?.data? | type) == "array" then .config.searchFloor.data |= map(if type == "object" then del(.searchWords) else . end) else . end) | (if (.data? | type) == "array" then .data |= map(select(type != "object" or .tnConfigVO?.businessCode? != "nearby_HourlyGo_Operation_Tags")) else . end)) else . end
+^https://color\.jddj\.com/client\.action\?functionId=wmHome$ http-response-jq if ({{{clean_home_floors}}} and type == "object" and (.floors? | type) == "array") then ["newWalletIdFloor","recommendfloor"] as $drop_floors | .floors |= map(select(type != "object" or ((.mId? // "") as $m | ($drop_floors | index($m)) == null)) | if type == "object" and (.data?.tnData? | type) == "object" then .data.tnData |= del(.newsInfo, .cardList, .cardListStatic, .walletList) else . end) else . end
+^https://api\.m\.jd\.com/client\.action$ http-response-jq if ({{{clean_search_tabs}}} and type == "object" and (.data? | type) == "object") then .data |= ((if (.searchDTO? | type) == "object" then .searchDTO |= del(.searchWords) else . end) | (if (.wishlistDTO? | type) == "object" then .wishlistDTO |= del(.bubbleTip) else . end) | (if (.tabList? | type) == "array" then .tabList |= map(select(type == "object" and (.code? == "recommendation" or .code? == "find_food")) | if (.code? == "recommendation" and (.dpHomeFeedTabResultDTOList? | type) == "array") then .dpHomeFeedTabResultDTOList |= .[0:2] else . end | .dpHomeBannerResultDTOList = []) else . end)) else . end
+
+[MITM]
+hostname = %APPEND% color.jddj.com, api.m.jd.com

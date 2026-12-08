@@ -1,0 +1,14 @@
+#!name=腾讯文档 去广告
+#!desc=腾讯文档开屏与天枢广告推广接口纯声明式拦截，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TencentDocs.png
+#!category=去广告
+# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
+
+[URL Rewrite]
+^https://tianshu\.qq\.com/open/ts_access/GetAds\? - reject-dict
+^https://h5\.qzone\.qq\.com/p/adboss/api/json/ts_access/GetAds$ - reject-dict
+
+[MITM]
+hostname = %APPEND% tianshu.qq.com, h5.qzone.qq.com

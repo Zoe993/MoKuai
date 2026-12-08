@@ -1,0 +1,21 @@
+#!name=财新 去广告
+#!desc=财新广告域建连前拦截，及文章广告、弹窗推荐与热点推荐接口纯声明式模拟返回，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/CaiXin.png
+#!category=去广告
+#!arguments=domain_policy:REJECT-DROP
+#!arguments-desc=domain_policy: 广告域建连前拦截策略，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。
+# 转换说明：mock 返回内容非空 JSON（{"msg":"SUCESS","code":0}），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
+
+[Rule]
+DOMAIN,dolphin.caixin.com,{{{domain_policy}}},pre-matching
+DOMAIN,gg.caixin.com,{{{domain_policy}}},pre-matching
+
+[URL Rewrite]
+^https?://(?:msgapi|mappsv5|gateway|entities)\.caixin\.com/(?:api/(?:app-api/(?:cxAdInfo/selectIndexAdInfo|search/getkeyword|caixinminiapp/appinfo)|public/(?:recommendNews|push/appIndex))) - reject-200
+^https?://(?:msgapi|mappsv5|gateway|entities)\.caixin\.com/(?:msg_api/annmsg/annlist|channelv5/article_ad_ios_info\.json) - reject-dict
+^https://(?:cxdata\.caixin\.com/api/dataplus/stkData/list|gateway\.caixin\.com/api/app-api/articlesHotRecommend/getHotRecommendArticles|www\.caixin\.com/ai/question.+) - reject-dict
+
+[MITM]
+hostname = %APPEND% cxdata.caixin.com, entities.caixin.com, gateway.caixin.com, www.caixin.com, msgapi.caixin.com, mappsv5.caixin.com

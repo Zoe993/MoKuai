@@ -1,0 +1,20 @@
+#!name=中国移动云盘 去广告
+#!desc=开屏、首页与存储盘 banner、搜索推荐位、营销弹窗去广告；按广告位精准置空，不破坏文件选择与知识库导入。（由 Stash 覆写转换，源版本 1.0.0，2026-12-05）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/chinamobilemcloud.png
+#!category=去广告
+#!arguments=AIRecommend:false,MessageCenter:false
+#!arguments-desc=AIRecommend: [AI] 隐藏推荐位，true 开 / false 关。 MessageCenter: [消息] 隐藏营销信件，true 开 / false 关。
+# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+
+[URL Rewrite]
+^https?://dc\.cmicapm\.com:7080/gmp/ - reject-dict
+
+[Body Rewrite]
+^https://ad\.mcloud\.139\.com/advertapi/ http-response-jq .body |= (if type=="object" then with_entries(.key as $k | if ([188,2206,2904,2906,9810,66550,66714]|index(($k|tonumber?)//-1)) then .value=[] else . end) elif type=="array" then map(((.adpostid // .adPosId) // -1) as $p | if ([188,2206,2904,2906,9810,66550,66714]|index($p)) then (if has("adverts") then .adverts=[] else empty end) else . end) else . end)
+^https://ad\.mcloud\.139\.com/advertapi/ http-response-jq if "{{{AIRecommend}}}"=="true" then (.body |= (if type=="object" then with_entries(.key as $k | if ([66165,66168,66172,66572,66718,66730]|index(($k|tonumber?)//-1)) then .value=[] else . end) elif type=="array" then map(((.adpostid // .adPosId) // -1) as $p | if ([66165,66168,66172,66572,66718,66730]|index($p)) then (if has("adverts") then .adverts=[] else empty end) else . end) else . end)) else . end
+^https://mrp\.mcloud\.139\.com/mc/mc-client-service/openapi/letter/query http-response-jq if "{{{MessageCenter}}}"=="true" then (.data = []) else . end
+
+[MITM]
+hostname = %APPEND% ad.mcloud.139.com, mrp.mcloud.139.com, dc.cmicapm.com:7080

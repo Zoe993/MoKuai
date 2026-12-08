@@ -1,0 +1,27 @@
+#!name=超星学习通去广告
+#!desc=超星学习通去开屏广告、首页推荐与友盟推送广告，支持可选屏蔽第三方埋点。（由 Stash 覆写转换，源版本 1.0.0，2026-11-23 17:36）
+#!author=your98k
+#!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/ChaoXingStudy.png
+#!category=去广告
+#!arguments=track_action:DIRECT,umeng_log_action:DIRECT
+#!arguments-desc=track_action: 埋点与APM上报，可选 DIRECT（直连（不拦）） / REJECT-DROP（静默丢弃） / REJECT（拒绝），默认 DIRECT。填错值会报错。 umeng_log_action: 友盟统计日志，可选 DIRECT（直连（不拦）） / REJECT-DROP（静默丢弃），默认 DIRECT。填错值会报错。
+# 转换说明：原版 7 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 脚本 chaoxing-appconfig-ad-strip 原为内嵌 payload，已抽取托管到本仓库 scripts/ChaoXingStudy.AdBlock.chaoxing-appconfig-ad-strip.js 并引用。
+
+[Rule]
+DOMAIN-SUFFIX,ads.umeng.com,REJECT-DROP
+DOMAIN-SUFFIX,tingyun.com,{{{track_action}}}
+DOMAIN-SUFFIX,networkbench.com,{{{track_action}}}
+DOMAIN,api.growingio.com,{{{track_action}}}
+DOMAIN,sentry.chaoxing.com,{{{track_action}}}
+DOMAIN-SUFFIX,umengcloud.com,{{{umeng_log_action}}}
+DOMAIN,utoken.umeng.com,{{{umeng_log_action}}}
+
+[URL Rewrite]
+^https?://home-yd\.chaoxing\.com/apis/data/getAdsRecommend - reject-dict
+^https?://(?:cnlogs|ulogs|msg)\.umeng(?:cloud)?\.com/admsg/ - reject-dict
+
+[Script]
+chaoxing-appconfig-ad-strip = type=http-response, pattern=^https://learn\.chaoxing\.com/apis/service/appConfig, requires-body=1, max-size=262144, timeout=8, script-path=https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/scripts/ChaoXingStudy.AdBlock.chaoxing-appconfig-ad-strip.js
+
+[MITM]
+hostname = %APPEND% learn.chaoxing.com, home-yd.chaoxing.com, cnlogs.umeng.com, ulogs.umeng.com, msg.umengcloud.com, cnlogs.umengcloud.com

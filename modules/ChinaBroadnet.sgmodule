@@ -1,0 +1,19 @@
+#!name=中国广电 去广告
+#!desc=中国广电开屏页拦截，以及海报展位与导航「视听」推广子菜单纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/ChinaBroadcastNetwork.png
+#!category=去广告
+#!arguments=clean_nav_banners:true
+#!arguments-desc=clean_nav_banners: 精简海报展位与导航「视听」入口，true 开 / false 关。
+# 转换说明：mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+
+[URL Rewrite]
+^https?://app\.10099\.com\.cn/contact-web/api/version/getFlashScreenPage - reject-200
+
+[Body Rewrite]
+^https?://app\.10099\.com\.cn/contact-web/api/content/qryPosterStand http-response-jq if ({{{clean_nav_banners}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type == "object" and ((.posterStandName? // "") | tostring | test("中部业务菜单|导航栏|我的-特色|个人中心|客服")))) else . end
+^https?://app\.10099\.com\.cn/contact-web/api/content/qryNavigationMenuList http-response-jq if ({{{clean_nav_banners}}} and type == "object" and (.data | type) == "array") then .data |= map(if (type == "object" and (.children | type) == "array") then .children |= map(select(type != "object" or .catalogName? != "视听")) else . end) else . end
+
+[MITM]
+hostname = %APPEND% app.10099.com.cn

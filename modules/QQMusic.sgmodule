@@ -1,0 +1,20 @@
+#!name=QQ音乐 去广告
+#!desc=QQ音乐广告下发、点击统计、效果监测与开屏 QUIC 域名建连前拦截，零 MitM，支持切换拒绝策略。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!author=your98k
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/QQMusic.png
+#!category=去广告
+#!arguments=domain_policy:REJECT-DROP
+#!arguments-desc=domain_policy: 广告域建连前拦截策略，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。
+
+[Rule]
+DOMAIN,adstats.tencentmusic.com,{{{domain_policy}}},pre-matching
+DOMAIN,ad.tencentmusic.com,{{{domain_policy}}},pre-matching
+DOMAIN,adcdn.tencentmusic.com,{{{domain_policy}}},pre-matching
+DOMAIN,adcdn6.tencentmusic.com,{{{domain_policy}}},pre-matching
+DOMAIN,adexpo.tencentmusic.com,{{{domain_policy}}},pre-matching
+DOMAIN,adclick.tencentmusic.com,{{{domain_policy}}},pre-matching
+DOMAIN,mc.tencentmusic.com,{{{domain_policy}}},pre-matching
+DOMAIN,monitor.music.qq.com,{{{domain_policy}}},pre-matching
+DOMAIN,tmead.y.qq.com,{{{domain_policy}}},pre-matching
+DOMAIN,tmeadbak.y.qq.com,{{{domain_policy}}},pre-matching
+DOMAIN,tmeadquic.y.qq.com,{{{domain_policy}}},pre-matching

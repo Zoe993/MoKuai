@@ -1,0 +1,23 @@
+#!name=Uki 界面净化
+#!desc=Uki 开屏、弹窗、横幅、娱乐浮窗与搜索推荐纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 1.0.0，2026-12-04）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/UkiPure.png
+#!category=去广告
+#!arguments=clean_match_card:true,clean_close_friend:true,clean_party_module:true,clean_search_suggest:true
+#!arguments-desc=clean_match_card: 净化匹配卡顶部横幅，true 开 / false 关。 clean_close_friend: 隐藏密友主页横幅，true 开 / false 关。 clean_party_module: 精简娱乐页横幅与浮窗，true 开 / false 关。 clean_search_suggest: 清空广场搜索推荐词，true 开 / false 关。
+# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+
+[URL Rewrite]
+^https://api\.chenlongtech\.cn/(?i:v\d+/friends/(?:startInfo|advConf))(?:\?|$) - reject-dict
+^https://api\.chenlongtech\.cn/(?i:v\d+/friends/(?:(?:indexBanner|allPopUpConfig)(?:\?|$)|getPopup)) - reject-dict
+^https://api\.chenlongtech\.cn/(?i:v\d+/user/checkQTSheInsurance)(?:\?|$) - reject-dict
+
+[Body Rewrite]
+^https://api\.chenlongtech\.cn/(?i:v\d+/lover/productList) http-response-jq if ({{{clean_match_card}}} and type == "object" and (.data? | type) == "object") then .data |= del(.topBannerImg, .topBannerIndex, .topBannerLink) else . end
+^https://api\.chenlongtech\.cn/(?i:v\d+/friends/closeFriend/home) http-response-jq if ({{{clean_close_friend}}} and type == "object" and (.data? | type) == "object") then .data |= del(.banner) else . end
+^https://api\.chenlongtech\.cn/(?i:v\d+/party/config)(?:\?|$) http-response-jq if ({{{clean_party_module}}} and type == "object" and (.data? | type) == "object") then .data |= del(.newUserTaskConfig, .partyActivityList, .partyBannerIndex, .partyListBanner, .partyTopBanner) else . end
+^https://api\.chenlongtech\.cn/(?i:v\d+/post/fetchSearchRecommend)(?:\?|$) http-response-jq if ({{{clean_search_suggest}}} and type == "object" and (.data? | type) == "object" and (.data.list? | type) == "array") then .data.list = [] else . end
+
+[MITM]
+hostname = %APPEND% api.chenlongtech.cn

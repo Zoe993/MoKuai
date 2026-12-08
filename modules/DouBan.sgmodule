@@ -1,0 +1,23 @@
+#!name=豆瓣 去广告
+#!desc=豆瓣开屏广告：拦广告池接口、掐断素材，需 MitM；装后请清一次豆瓣缓存（由 Stash 覆写转换，源版本 2.1.0，2026-12-05）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/DouBan.png
+#!category=去广告
+# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
+
+[Rule]
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT,pre-matching
+DOMAIN-SUFFIX,adkwai.com,REJECT,pre-matching
+
+[URL Rewrite]
+^https://img[0-9]+\.doubanio\.com/view/dale-online/ - reject-img
+^https://[^/]+\.adkwai\.com/ - reject-img
+^https://img[0-9]+\.360buyimg\.com/pop/ - reject-img
+^https://storage\.360buyimg\.com/material-video/ - reject-img
+^https://api\.douban\.com/v2/app_ads - reject-dict
+
+[MITM]
+hostname = %APPEND% api.douban.com, img*.doubanio.com, *.adkwai.com, *.360buyimg.com

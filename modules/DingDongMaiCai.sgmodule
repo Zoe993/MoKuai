@@ -1,0 +1,33 @@
+#!name=叮咚买菜 去广告
+#!desc=叮咚买菜追踪域名拦截、推广弹窗、搜索热词、信息流广告与底部导航纯声明式及脚本净化，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/DingDongMaiCai.png
+#!category=去广告
+#!arguments=domain_policy:REJECT-DROP,clean_home_flow:true,clean_bottom_nav:true
+#!arguments-desc=domain_policy: 追踪域名拦截策略，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。 clean_home_flow: 净化首页胶囊与商品流广告，true 开 / false 关。 clean_bottom_nav: 精简底部「吃什么」入口与角标，true 开 / false 关。
+# 转换说明：mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 mock 状态码 404 无 Surge 等价，已转为 reject。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+
+[Rule]
+DOMAIN,trackercollect.ddxq.mobi,{{{domain_policy}}},pre-matching
+DOMAIN,ddfs-public.ddimg.mobi,{{{domain_policy}}},pre-matching
+DOMAIN,rttrack.ddxq.mobi,{{{domain_policy}}},pre-matching
+
+[URL Rewrite]
+^https?://119\.29\.29\.\d+/d - reject-200
+^https?://maicai\.api\.ddxq\.mobi/(?:advert/|homeApi/getHomeAdPop) - reject
+^https?://gw\.api\.ddxq\.mobi/vip-app-service/vip/my/page/advertising - reject
+^https?://maicai\.api\.ddxq\.mobi/(?:vip/getVipAd/\?|homeApi/(?:marketingNotice\?|userLike\?|queryMyPagePopup)|search/(?:rollHotKeyword|rankingList|hotKeyword)\?|order/getRecommend$|guide-service/userLike/flowData$|cart/vipGuide) - reject-dict
+^https://user\.api\.ddxq\.mobi/userportal-service/api/v1/user/queryMyPage/\? - reject-dict
+
+[Body Rewrite]
+^https?://maicai\.api\.ddxq\.mobi/homeApi/newDetails\? http-response-jq if ({{{clean_home_flow}}} and type == "object" and (.data | type) == "object" and (.data.list | type) == "array") then .data.list |= map(select(type != "object" or (has("capsule_freedom_zone") | not))) else . end
+^https?://maicai\.api\.ddxq\.mobi/homeApi/bottomNavi http-response-jq if ({{{clean_bottom_nav}}} and type == "object" and (.data? | type) == "object") then .data |= (del(.adId) | if (.bottom_list? | type) == "array" then .bottom_list |= map(select(type != "object" or .type? != "eatwhat")) else . end) else . end
+^https?://maicai\.api\.ddxq\.mobi/homeApi/homeFlowDetail http-response-jq if ({{{clean_home_flow}}} and (type == "object" or type == "array")) then walk(if type == "object" and (.list? | type) == "array" then .list |= map(if type == "object" then del(.multi_advertise_data_list) else . end) else . end) else . end
+
+[Script]
+ddxq-clean = type=http-response, pattern=^https?://maicai\.api\.ddxq\.mobi/tool/getConfig, requires-body=1, max-size=10485760, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/DingDongMaiCai.js, script-update-interval=86400
+ddxq-clean = type=http-response, pattern=^https?://user\.api\.ddxq\.mobi/userportal-service/api/v\d/user/queryMyPage, requires-body=1, max-size=10485760, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/DingDongMaiCai.js, script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% 119.29.29.*, maicai.api.ddxq.mobi, user.api.ddxq.mobi, gw.api.ddxq.mobi

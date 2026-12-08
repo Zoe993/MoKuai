@@ -9,14 +9,12 @@
 # 转换说明：原版 116 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。
 
 [Rule]
-# ── 0. 保护性白名单（必须前置于拦截规则，否则会被误伤） ──
 AND,((DOMAIN-KEYWORD,tnc),(OR,((DOMAIN-SUFFIX,bytedance.com),(DOMAIN-SUFFIX,capcutapi.com),(DOMAIN-SUFFIX,isnssdk.com),(DOMAIN-SUFFIX,sgsnssdk.com),(DOMAIN-SUFFIX,snssdk.com),(DOMAIN-SUFFIX,toutiaoapi.com),(DOMAIN-SUFFIX,zijieapi.com)))),DIRECT
 DOMAIN,code.sms.mob.com,DIRECT
 DOMAIN,init.sms.mob.com,DIRECT
 DOMAIN,sdk.verification.jiguang.cn,DIRECT
 DOMAIN,sdkapi.sms.mob.com,DIRECT
 DOMAIN,smartop-sdkapi.jiguang.cn,DIRECT
-# ── 1. 全球程序化广告与 DSP 竞价 ──
 DOMAIN-SUFFIX,doubleclick.net,{{{ad_policy}}},pre-matching
 DOMAIN-SUFFIX,doubleclick-cn.net,{{{ad_policy}}},pre-matching
 DOMAIN-SUFFIX,googlesyndication.com,{{{ad_policy}}},pre-matching
@@ -37,7 +35,6 @@ DOMAIN-SUFFIX,smaato.net,{{{ad_policy}}},pre-matching
 DOMAIN-SUFFIX,amazon-adsystem.com,{{{ad_policy}}},pre-matching
 DOMAIN,fundingchoicesmessages.google.com,{{{ad_policy}}},pre-matching
 DOMAIN,odm.app-ads-services.com,{{{ad_policy}}},pre-matching
-# ── 2. 国内主流开屏与通用广告投放 ──
 DOMAIN-SUFFIX,ad.xiaomi.com,{{{ad_policy}}},pre-matching
 DOMAIN,afd.baidu.com,{{{ad_policy}}},pre-matching
 DOMAIN,als.baidu.com,{{{ad_policy}}},pre-matching
@@ -65,12 +62,10 @@ DOMAIN,adshows.21cn.com,{{{ad_policy}}},pre-matching
 DOMAIN,open-pixon.ads-pixiv.net,{{{ad_policy}}},pre-matching
 DOMAIN,t-dsp.pinduoduo.com,{{{ad_policy}}},pre-matching
 DOMAIN,video-dsp.pddpic.com,{{{ad_policy}}},pre-matching
-# ── 3. 国内弹窗与广告 API 域名 ──
 DOMAIN-SUFFIX,adx.yixin.im,{{{ad_policy}}},pre-matching
 DOMAIN,ads.cup.com.cn,{{{ad_policy}}},pre-matching
 DOMAIN,mercury-gateway.ixiaochuan.cn,{{{ad_policy}}},pre-matching
 DOMAIN,adapi.izuiyou.com,{{{ad_policy}}},pre-matching
-# ── 4. 广告聚合与变现平台 ──
 DOMAIN-SUFFIX,anyrtb.com,{{{ad_policy}}},pre-matching
 DOMAIN-SUFFIX,anythinktech.com,{{{ad_policy}}},pre-matching
 DOMAIN-SUFFIX,birdgesdk.com,{{{ad_policy}}},pre-matching
@@ -86,7 +81,6 @@ DOMAIN-SUFFIX,supersonicads.com,{{{ad_policy}}},pre-matching
 DOMAIN-SUFFIX,toponad.com,{{{ad_policy}}},pre-matching
 DOMAIN-SUFFIX,toponadss.com,{{{ad_policy}}},pre-matching
 DOMAIN-SUFFIX,tradplusad.com,{{{ad_policy}}},pre-matching
-# ── 5. 国内头部广告联盟 ──
 DOMAIN,dig.bdurl.net,{{{ad_policy}}},pre-matching
 DOMAIN,extlog.snssdk.com,{{{ad_policy}}},pre-matching
 DOMAIN,lf-ad-ies.bytecdn.cn,{{{ad_policy}}},pre-matching
@@ -163,7 +157,6 @@ DOMAIN,babel-statistics-android.d.meituan.net,{{{ad_policy}}},pre-matching
 DOMAIN,maplocatesdksnapshot.d.meituan.net,{{{ad_policy}}},pre-matching
 DOMAIN,metrics-picture.d.meituan.net,{{{ad_policy}}},pre-matching
 DOMAIN,route-stats.d.meituan.net,{{{ad_policy}}},pre-matching
-# ── 6. 国内中小移动广告联盟 ──
 DOMAIN,ad-evods.tianya.tv,{{{ad_policy}}},pre-matching
 DOMAIN,ad.aggrxinc.com,{{{ad_policy}}},pre-matching
 DOMAIN,ad.shunchangzhixing.com,{{{ad_policy}}},pre-matching
@@ -262,7 +255,6 @@ DOMAIN-SUFFIX,xdplt.com,{{{ad_policy}}},pre-matching
 DOMAIN-SUFFIX,xinduoad.com,{{{ad_policy}}},pre-matching
 DOMAIN-SUFFIX,yiweiads.com,{{{ad_policy}}},pre-matching
 DOMAIN-SUFFIX,yfanads.com,{{{ad_policy}}},pre-matching
-# ── 7. 国内联盟关键词与组合规则（正常阶段匹配，让白名单优先） ──
 AND,((DOMAIN-KEYWORD,-ad-),(DOMAIN-SUFFIX,byteimg.com)),{{{ad_policy}}}
 AND,((DOMAIN-KEYWORD,ads),(DOMAIN-KEYWORD,-normal.zijieapi.com)),{{{ad_policy}}}
 DOMAIN-KEYWORD,-ad-sign.byteimg.com,{{{ad_policy}}}
@@ -272,7 +264,6 @@ DOMAIN-KEYWORD,pangolin,{{{ad_policy}}}
 DOMAIN-KEYWORD,panplayable-toutiao,{{{ad_policy}}}
 DOMAIN-KEYWORD,pglstatp,{{{ad_policy}}}
 AND,((DOMAIN-KEYWORD,adash),(DOMAIN-SUFFIX,ut.taobao.com)),{{{ad_policy}}}
-# ── 8. 海外广告联盟与归因 SDK ──
 DOMAIN,ep7.facebook.com,{{{global_policy}}}
 DOMAIN-SUFFIX,adsappier.com,{{{global_policy}}}
 DOMAIN-SUFFIX,adsmoloco.com,{{{global_policy}}}
@@ -293,7 +284,6 @@ DOMAIN-SUFFIX,tapjoy.com,{{{global_policy}}}
 DOMAIN-SUFFIX,unityads.unity3d.com,{{{global_policy}}}
 DOMAIN-SUFFIX,unityads.unitychina.cn,{{{global_policy}}}
 DOMAIN-SUFFIX,vungle.com,{{{global_policy}}}
-# ── 9. 应用埋点、遥测与归因追踪 ──
 DOMAIN,data.mistat.xiaomi.com,{{{telemetry_policy}}}
 DOMAIN,tracking.intl.miui.com,{{{telemetry_policy}}}
 DOMAIN-SUFFIX,umeng.com,{{{telemetry_policy}}}
@@ -312,7 +302,6 @@ DOMAIN-SUFFIX,appsflyersdk.com,{{{telemetry_policy}}}
 DOMAIN-SUFFIX,adjust.com,{{{telemetry_policy}}}
 DOMAIN-SUFFIX,adjust.io,{{{telemetry_policy}}}
 DOMAIN-SUFFIX,adjust.net.in,{{{telemetry_policy}}}
-# ── 10. 推送、崩溃与安装统计 SDK ──
 DOMAIN,h.trace.qq.com,{{{push_policy}}}
 DOMAIN,huatuocode.huatuo.qq.com,{{{push_policy}}}
 DOMAIN,ios.bugly.qq.com,{{{push_policy}}}
@@ -376,7 +365,6 @@ DOMAIN-SUFFIX,whalecloud.com,{{{push_policy}}}
 DOMAIN-SUFFIX,wrating.com,{{{push_policy}}}
 DOMAIN-SUFFIX,xixikf.com,{{{push_policy}}}
 DOMAIN-SUFFIX,yksdks.com,{{{push_policy}}}
-# ── 11. 第三方弹窗与广告素材 CDN ──
 DOMAIN,business.msstatic.com,{{{media_policy}}}
 DOMAIN-SUFFIX,v1d.szbdyd.com,{{{media_policy}}}
 DOMAIN,mall-dsp2.qinlinkeji.com,{{{media_policy}}}

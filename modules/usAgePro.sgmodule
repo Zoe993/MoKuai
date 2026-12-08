@@ -1,0 +1,11 @@
+#!name=usAge Pro
+#!desc=解锁 usAge Pro 的账号权益字段。（由 Stash 覆写转换，源版本 1.0.1，2026-11-14）
+#!author=your98k
+#!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/usAgePro.svg
+#!category=解锁会员
+
+[Script]
+usage-pro = type=http-response, pattern=^https:\/\/usage\.o-c\.do\/api\/v1\/(me(\/entitlements)?|auth\/apple)($|\?), requires-body=1, max-size=2097152, script-path=https://api.pastes.dev/4Q0mPDXj39, script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% usage.o-c.do

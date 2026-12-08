@@ -1,0 +1,11 @@
+#!name=Forward 订阅转发
+#!desc=Forward 订阅转发，共 1 条规则。（由 Stash 覆写转换，源版本 1.0.0，2026-11-15）
+#!author=your98k
+#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/forward.png
+#!category=功能增强
+
+[Script]
+forward-rewrite = type=http-request, pattern=^https://fluxapi\.vvebo\.vip/v1/, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/Forward.js, script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% fluxapi.vvebo.vip

@@ -1,0 +1,19 @@
+#!name=TestFlight Monitor
+#!desc=TestFlight 名额监控与自动加入，有名额即通知。（由 Stash 覆写转换）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/testflight.png
+#!category=功能增强, 定时任务
+#!arguments=CaptureAccountToken:false,RunJoin:false,RunMonitor:false,JoinCron:0 0/3 * * * ?,MonitorCron:0 * * * * ?
+#!arguments-desc=CaptureAccountToken: 捕获账号令牌，true 开 / false 关。 RunJoin: TestFlight自动加入，true 开 / false 关。 RunMonitor: TestFlight自动监控，true 开 / false 关。 JoinCron: 加入TestFlight定时参数，默认 0 0/3 * * * ?。 MonitorCron: 监控TestFlight定时参数，默认 0 * * * * ?。
+
+[Rule]
+DOMAIN,testflight.apple.com,PROXY
+
+[Script]
+AutoJoinTFKeys = type=http-request, pattern=^https?://testflight\.apple\.com/v3/accounts/.*/apps$, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/AutoJoinTFKeys.js, script-update-interval=86400
+AutoJoinTF = type=cron, cronexp="{{{JoinCron}}}", timeout=60, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/AutoJoinTF.js, script-update-interval=86400
+AutoMonitorTF = type=cron, cronexp="{{{MonitorCron}}}", timeout=60, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/AutoMonitorTF.js, script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% testflight.apple.com

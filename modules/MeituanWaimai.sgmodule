@@ -1,0 +1,174 @@
+#!name=美团外卖 去广告
+#!desc=v1.2.0 实测无开屏；启用前请关闭个性化广告并清一次 App 缓存，否则会白屏 3 秒。需 MitM。（由 Stash 覆写转换，源版本 1.2.0，2026-12-05）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/MeituanWaimai.png
+#!category=去广告
+#!arguments=kill_api_ipv6:REJECT,clean_home_buoy:true,clean_home_popups:true,clean_search_ads:true,telemetry_action:REJECT-DROP
+#!arguments-desc=kill_api_ipv6: 掐断 API 的 IPv6 通道，可选 REJECT（封禁（推荐）） / DIRECT（放行），默认 REJECT。填错值会报错。 clean_home_buoy: 隐藏首页顶部浮窗与底部横幅，true 开 / false 关。 clean_home_popups: 屏蔽首页与频道营销弹窗，true 开 / false 关。 clean_search_ads: 清空搜索推荐词与热搜榜，true 开 / false 关。 telemetry_action: 灵犀与性能埋点上报处理，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝） / DIRECT（直连放行），默认 REJECT-DROP。填错值会报错。
+# 转换说明：原版 10 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 mock 返回内容非空 JSON（{"code":0,"msg":"成功","data":{"startpictu），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"code":0,"msg":"成功","data":{}}），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"code":0,"msg":"成功","data":{}}），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"code":0,"msg":"成功","data":{}}），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。 http.force-http-engine 无 Surge 等价转换，已跳过。
+
+[Rule]
+DOMAIN,shark-wm.meituan.com,REJECT,pre-matching
+DOMAIN,shark-wm.sankuai.com,REJECT,pre-matching
+AND,((DOMAIN-SUFFIX,meituan.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,sankuai.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,meituan.com),(NETWORK,UDP),(DST-PORT,443)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR,101.236.69.51/32,no-resolve)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR,103.37.152.79/32,no-resolve)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR,101.236.69.67/32,no-resolve)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR,103.37.152.52/32,no-resolve)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR6,2405:1480:2000:3::18/128,no-resolve)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR6,2405:1480:2000:3::13/128,no-resolve)),REJECT
+DOMAIN,shark-default.meituan.com,REJECT,pre-matching
+DOMAIN,shark-mt.meituan.com,REJECT,pre-matching
+DOMAIN,shark-dp.meituan.com,REJECT,pre-matching
+DOMAIN,shark-ps.meituan.com,REJECT,pre-matching
+DOMAIN,shark.dianping.com,REJECT,pre-matching
+DOMAIN-WILDCARD,shark-*.meituan.com,REJECT,pre-matching
+DOMAIN-WILDCARD,shark-*.sankuai.com,REJECT,pre-matching
+DOMAIN-WILDCARD,shark-*.dianping.com,REJECT,pre-matching
+DOMAIN-WILDCARD,mquic-*.meituan.com,REJECT,pre-matching
+DOMAIN-WILDCARD,mquic-*.sankuai.com,REJECT,pre-matching
+DOMAIN-WILDCARD,mquic-*.dianping.com,REJECT,pre-matching
+IP-CIDR6,2405:1480::/32,{{{kill_api_ipv6}}},no-resolve
+IP-CIDR,101.50.8.64/32,REJECT,no-resolve
+IP-CIDR,103.63.160.64/32,REJECT,no-resolve
+IP-CIDR,203.76.217.241/32,REJECT,no-resolve
+IP-CIDR,203.76.217.243/32,REJECT,no-resolve
+IP-CIDR,119.29.48.215/32,REJECT,no-resolve
+IP-CIDR6,2405:1480:3000:303b::303b/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:1000:3::1e/128,REJECT,no-resolve
+IP-CIDR,101.50.8.62/32,REJECT,no-resolve
+IP-CIDR,103.63.160.61/32,REJECT,no-resolve
+IP-CIDR,113.45.175.45/32,REJECT,no-resolve
+IP-CIDR,119.29.126.181/32,REJECT,no-resolve
+IP-CIDR,202.90.108.60/32,REJECT,no-resolve
+IP-CIDR,202.90.110.47/32,REJECT,no-resolve
+IP-CIDR,2405:1480:3000:303c::303c/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:1000:3::1f/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:3000:303f::303f/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:1000:3::20/128,REJECT,no-resolve
+IP-CIDR,101.50.8.60/32,REJECT,no-resolve
+IP-CIDR,103.63.160.60/32,REJECT,no-resolve
+IP-CIDR,111.230.0.200/32,REJECT,no-resolve
+IP-CIDR,119.29.126.219/32,REJECT,no-resolve
+IP-CIDR,121.37.4.167/32,REJECT,no-resolve
+IP-CIDR,139.9.47.231/32,REJECT,no-resolve
+IP-CIDR,202.90.108.13/32,REJECT,no-resolve
+IP-CIDR,202.90.110.46/32,REJECT,no-resolve
+IP-CIDR,43.135.65.253/32,REJECT,no-resolve
+IP-CIDR,43.135.66.58/32,REJECT,no-resolve
+IP-CIDR,101.33.192.156/32,REJECT,no-resolve
+IP-CIDR,103.63.160.63/32,REJECT,no-resolve
+IP-CIDR,113.45.9.109/32,REJECT,no-resolve
+IP-CIDR,119.29.126.137/32,REJECT,no-resolve
+IP-CIDR,121.37.4.252/32,REJECT,no-resolve
+IP-CIDR,146.103.86.12/32,REJECT,no-resolve
+IP-CIDR,202.90.108.68/32,REJECT,no-resolve
+IP-CIDR,202.90.110.48/32,REJECT,no-resolve
+IP-CIDR,43.174.220.19/32,REJECT,no-resolve
+IP-CIDR,101.50.8.63/32,REJECT,no-resolve
+IP-CIDR,103.63.160.62/32,REJECT,no-resolve
+IP-CIDR,113.45.165.140/32,REJECT,no-resolve
+IP-CIDR,119.29.126.218/32,REJECT,no-resolve
+IP-CIDR,202.90.108.67/32,REJECT,no-resolve
+IP-CIDR,202.90.110.36/32,REJECT,no-resolve
+IP-CIDR6,2405:1480:3000:303e::303e/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:1000:3::21/128,REJECT,no-resolve
+IP-CIDR,101.50.8.36/32,REJECT,no-resolve
+IP-CIDR,103.63.160.27/32,REJECT,no-resolve
+IP-CIDR6,2405:1480:3000:300f::300f/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:3000:400c::400c/128,REJECT,no-resolve
+IP-CIDR,103.37.155.77/32,REJECT,no-resolve
+IP-CIDR,103.63.160.69/32,REJECT,no-resolve
+IP-CIDR,103.202.146.30/32,REJECT,no-resolve
+IP-CIDR,203.76.217.51/32,REJECT,no-resolve
+IP-CIDR,42.193.128.160/32,REJECT,no-resolve
+IP-CIDR,139.9.76.176/32,REJECT,no-resolve
+IP-CIDR,101.50.8.65/32,REJECT,no-resolve
+IP-CIDR,103.63.160.65/32,REJECT,no-resolve
+IP-CIDR,106.53.131.20/32,REJECT,no-resolve
+IP-CIDR,106.55.74.220/32,REJECT,no-resolve
+IP-CIDR,113.45.18.29/32,REJECT,no-resolve
+IP-CIDR,113.46.193.249/32,REJECT,no-resolve
+IP-CIDR,202.90.108.54/32,REJECT,no-resolve
+IP-CIDR,202.90.108.55/32,REJECT,no-resolve
+IP-CIDR,101.32.70.231/32,REJECT,no-resolve
+IP-CIDR,103.37.155.120/32,REJECT,no-resolve
+IP-CIDR,103.63.160.70/32,REJECT,no-resolve
+IP-CIDR,103.202.146.49/32,REJECT,no-resolve
+IP-CIDR,113.45.35.183/32,REJECT,no-resolve
+IP-CIDR,113.46.198.30/32,REJECT,no-resolve
+IP-CIDR,203.76.217.53/32,REJECT,no-resolve
+IP-CIDR,42.193.128.37/32,REJECT,no-resolve
+IP-CIDR,42.193.128.87/32,REJECT,no-resolve
+IP-CIDR,43.132.242.39/32,REJECT,no-resolve
+IP-CIDR6,2405:1480:2000:3::31/128,REJECT,no-resolve
+IP-CIDR,101.236.9.151/32,REJECT,no-resolve
+IP-CIDR,103.63.160.68/32,REJECT,no-resolve
+IP-CIDR,103.202.146.51/32,REJECT,no-resolve
+IP-CIDR,113.45.158.92/32,REJECT,no-resolve
+IP-CIDR,113.45.236.63/32,REJECT,no-resolve
+IP-CIDR,203.76.217.7/32,REJECT,no-resolve
+IP-CIDR,42.193.128.49/32,REJECT,no-resolve
+IP-CIDR,42.193.128.197/32,REJECT,no-resolve
+IP-CIDR,202.90.108.62/32,REJECT,no-resolve
+IP-CIDR,202.90.108.69/32,REJECT,no-resolve
+IP-CIDR,202.90.110.45/32,REJECT,no-resolve
+IP-CIDR,203.76.217.49/32,REJECT,no-resolve
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR,101.236.69.51/32,no-resolve)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR,103.37.152.79/32,no-resolve)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR,202.90.108.34/32,no-resolve)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR,202.90.110.23/32,no-resolve)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR,101.236.69.67/32,no-resolve)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR,103.37.152.52/32,no-resolve)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR,103.37.152.92/32,no-resolve)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR,101.236.69.43/32,no-resolve)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR6,2405:1480:1000:3::a/128,no-resolve)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR6,2405:1480:2000:3::13/128,no-resolve)),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR6,2405:1480:2000:3::18/128,no-resolve)),REJECT
+DOMAIN,httpdns.meituan.com,REJECT,pre-matching
+DOMAIN,httpdnsvip.meituan.com,REJECT,pre-matching
+DOMAIN,httpdnsmultiapi.meituan.com,REJECT,pre-matching
+DOMAIN,httpdnsmultiapivip.meituan.com,REJECT,pre-matching
+DOMAIN,dnspod.meituan.httpdns.qcloud.com,REJECT,pre-matching
+DOMAIN,dnspod.meituan.httpdns.start.qcloud.com,REJECT,pre-matching
+IP-CIDR,103.37.152.224/32,REJECT,no-resolve
+IP-CIDR,103.37.152.97/32,REJECT,no-resolve
+IP-CIDR,103.37.152.92/32,REJECT,no-resolve
+IP-CIDR,101.236.69.43/32,REJECT,no-resolve
+IP-CIDR,103.37.155.60/32,REJECT,no-resolve
+IP-CIDR,106.55.217.56/32,REJECT,no-resolve
+IP-CIDR,203.76.217.49/32,REJECT,no-resolve
+DOMAIN,mads.meituan.com,REJECT,pre-matching
+DOMAIN,lx0.meituan.com,{{{telemetry_action}}}
+DOMAIN,hlx.meituan.com,{{{telemetry_action}}}
+DOMAIN,plx.meituan.com,{{{telemetry_action}}}
+DOMAIN-SUFFIX,d.meituan.net,{{{telemetry_action}}}
+DOMAIN-SUFFIX,dreport.meituan.net,{{{telemetry_action}}}
+DOMAIN,catdot.dianping.com,{{{telemetry_action}}}
+DOMAIN,catfront.dianping.com,{{{telemetry_action}}}
+DOMAIN,mlog.meituan.com,{{{telemetry_action}}}
+DOMAIN,mlog.dianping.com,{{{telemetry_action}}}
+DOMAIN,report.meituan.com,{{{telemetry_action}}}
+
+[URL Rewrite]
+^https?://(p0|p1|p2|img)\.meituan\.net/.*@1284w_1l http://null.invalid/blank.png 302
+^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?v7/(?:openscreen|startpicture)(?:\?|$) - reject-200
+^https?://promote\.waimai\.meituan\.com/api/launch/renderinfo(?:\?|$) - reject-200
+^https?://adapi\.waimai\.meituan\.com/(?:adhub/lite/(?:landingPage/)?getAds|api/(?:adx/ads|franchise/(?:category/)?ads?/get))(?:\?|$) - reject-200
+^https?://(?:mgm|creditcard-fin)\.meituan\.com/marketing/unLoginapi/pgy_sdk/ad/(?:getSdkAd|container/getSdkMaterial)(?:\?|$) - reject-200
+
+[Body Rewrite]
+^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?v7/loadInfo(?:\?|$) http-response-jq if (type == "object" and (.data? | type) == "object") then .data |= ((if has("startpicture") then .startpicture = [] else . end) | (if (.start_picture? | type) == "string" then .start_picture = "{\"ad\":[],\"mk\":[],\"birthdaymk\":[]}" elif (.start_picture? | type) == "object" then .start_picture |= (.ad = [] | .mk = [] | .birthdaymk = []) else . end)) else . end
+^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?v6/home/topbuoy(?:\?|$) http-response-jq if ({{{clean_home_buoy}}} and type == "object" and (.data? | type) == "object") then .data.positions = [] else . end
+^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?(?:v6/home/bottom/resources|dsp/push_auth_layers)(?:\?|$) http-response-jq if ({{{clean_home_buoy}}} and type == "object") then .data = {} else . end
+^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?(?:dsp/getwindows|v6/home/feeds/listwindows)(?:\?|$) http-response-jq if ({{{clean_home_popups}}} and type == "object") then .data = {} else . end
+^https?://(scapi|hcapi)\.waimai\.meituan\.com/(?:api|mtapi|sgapi|dp)/v1/activity/(?:dialog|banner)(?:\?|$) http-response-jq if ({{{clean_home_popups}}} and type == "object") then .data = {} else . end
+^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?search/home/rcmd/word(?:\?|$) http-response-jq if ({{{clean_search_ads}}} and type == "object" and (.data? | type) == "object") then .data.roll_keywords = [] else . end
+^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?(?:v1[123]/search/promotionwords|search/guide/ranks)(?:\?|$) http-response-jq if ({{{clean_search_ads}}} and type == "object") then .data = {} else . end
+^https?://adapi\.waimai\.meituan\.com/api/search/hotword(?:\?|$) http-response-jq if ({{{clean_search_ads}}} and type == "object") then .data = {} else . end
+
+[MITM]
+hostname = %APPEND% wmapi.meituan.com, wmapi-mt.meituan.com, wmapi-sg.meituan.com, dpapi.waimai.meituan.com, mt.waimai.meituan.com, i.waimai.meituan.com, adapi.waimai.meituan.com, promote.waimai.meituan.com, scapi.waimai.meituan.com, hcapi.waimai.meituan.com, mgm.meituan.com, creditcard-fin.meituan.com, p0.meituan.net, p1.meituan.net, p2.meituan.net, img.meituan.net

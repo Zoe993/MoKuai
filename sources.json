@@ -1,1 +1,692 @@
-[{"name":"AdBlock.Unified","output":"modules/AdBlock.Unified.sgmodule","url":"https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/AdBlock.Unified.stoverride"},{"name":"PinDuoDuo","output":"modules/PinDuoDuo.sgmodule","url":"https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/PinDuoDuo.stoverride"}]
+[
+ {
+  "name": "123Pan",
+  "output": "modules/123Pan.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/123Pan.stoverride"
+ },
+ {
+  "name": "AdBlock.Unified",
+  "output": "modules/AdBlock.Unified.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/AdBlock.Unified.stoverride"
+ },
+ {
+  "name": "AiHuiShou",
+  "output": "modules/AiHuiShou.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/AiHuiShou.stoverride"
+ },
+ {
+  "name": "Alipan",
+  "output": "modules/Alipan.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Alipan.stoverride"
+ },
+ {
+  "name": "Amap",
+  "output": "modules/Amap.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Amap.stoverride"
+ },
+ {
+  "name": "AppleOSMonitor",
+  "output": "modules/AppleOSMonitor.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/AppleOSMonitor.stoverride"
+ },
+ {
+  "name": "AppRaven",
+  "output": "modules/AppRaven.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/AppRaven.stoverride"
+ },
+ {
+  "name": "AppStoreMonitor",
+  "output": "modules/AppStoreMonitor.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/AppStoreMonitor.stoverride"
+ },
+ {
+  "name": "ArchimedesFM",
+  "output": "modules/ArchimedesFM.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/ArchimedesFM.stoverride"
+ },
+ {
+  "name": "BaiduMap",
+  "output": "modules/BaiduMap.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/BaiduMap.stoverride"
+ },
+ {
+  "name": "BaiduNetDisk",
+  "output": "modules/BaiduNetDisk.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/BaiduNetDisk.stoverride"
+ },
+ {
+  "name": "BaiduTieba",
+  "output": "modules/BaiduTieba.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/BaiduTieba.stoverride"
+ },
+ {
+  "name": "BaiduWenku",
+  "output": "modules/BaiduWenku.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/BaiduWenku.stoverride"
+ },
+ {
+  "name": "Bank",
+  "output": "modules/Bank.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Bank.stoverride"
+ },
+ {
+  "name": "Bilibili.ADBlock",
+  "output": "modules/Bilibili.ADBlock.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Bilibili.ADBlock.stoverride"
+ },
+ {
+  "name": "BiliBili.Global.Native",
+  "output": "modules/BiliBili.Global.Native.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/BiliBili.Global.Native.stoverride"
+ },
+ {
+  "name": "Biliverse.Enhanced.Native",
+  "output": "modules/Biliverse.Enhanced.Native.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Biliverse.Enhanced.Native.stoverride"
+ },
+ {
+  "name": "Biliverse.Redirect.Native",
+  "output": "modules/Biliverse.Redirect.Native.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Biliverse.Redirect.Native.stoverride"
+ },
+ {
+  "name": "BodianMusic",
+  "output": "modules/BodianMusic.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/BodianMusic.stoverride"
+ },
+ {
+  "name": "CaiNiao",
+  "output": "modules/CaiNiao.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/CaiNiao.stoverride"
+ },
+ {
+  "name": "CaiXin",
+  "output": "modules/CaiXin.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/CaiXin.stoverride"
+ },
+ {
+  "name": "CamScanner",
+  "output": "modules/CamScanner.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/CamScanner.stoverride"
+ },
+ {
+  "name": "CamScanner.VIP",
+  "output": "modules/CamScanner.VIP.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/CamScanner.VIP.stoverride"
+ },
+ {
+  "name": "ChaoGeJiaoYu",
+  "output": "modules/ChaoGeJiaoYu.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/ChaoGeJiaoYu.stoverride"
+ },
+ {
+  "name": "ChaoXingStudy.AdBlock",
+  "output": "modules/ChaoXingStudy.AdBlock.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/ChaoXingStudy.AdBlock.stoverride"
+ },
+ {
+  "name": "CheLaiLe",
+  "output": "modules/CheLaiLe.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/CheLaiLe.stoverride"
+ },
+ {
+  "name": "ChinaBroadnet",
+  "output": "modules/ChinaBroadnet.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/ChinaBroadnet.stoverride"
+ },
+ {
+  "name": "ChinaMobile",
+  "output": "modules/ChinaMobile.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/ChinaMobile.stoverride"
+ },
+ {
+  "name": "ChinaUnicom",
+  "output": "modules/ChinaUnicom.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/ChinaUnicom.stoverride"
+ },
+ {
+  "name": "CMS_Adblock",
+  "output": "modules/CMS_Adblock.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/CMS_Adblock.stoverride"
+ },
+ {
+  "name": "ColorfulCloudsWeatherPro",
+  "output": "modules/ColorfulCloudsWeatherPro.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/ColorfulCloudsWeatherPro.stoverride"
+ },
+ {
+  "name": "CookieTask",
+  "output": "modules/CookieTask.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/CookieTask.stoverride"
+ },
+ {
+  "name": "CoolApk.AdBlock",
+  "output": "modules/CoolApk.AdBlock.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/CoolApk.AdBlock.stoverride"
+ },
+ {
+  "name": "CoolApk",
+  "output": "modules/CoolApk.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/CoolApk.stoverride"
+ },
+ {
+  "name": "CosmosFM",
+  "output": "modules/CosmosFM.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/CosmosFM.stoverride"
+ },
+ {
+  "name": "Ctrip.fmz200",
+  "output": "modules/Ctrip.fmz200.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Ctrip.fmz200.stoverride"
+ },
+ {
+  "name": "DaMai",
+  "output": "modules/DaMai.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/DaMai.stoverride"
+ },
+ {
+  "name": "DeWu",
+  "output": "modules/DeWu.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/DeWu.stoverride"
+ },
+ {
+  "name": "DiDi",
+  "output": "modules/DiDi.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/DiDi.stoverride"
+ },
+ {
+  "name": "DingDongMaiCai",
+  "output": "modules/DingDongMaiCai.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/DingDongMaiCai.stoverride"
+ },
+ {
+  "name": "DjDuoDuo",
+  "output": "modules/DjDuoDuo.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/DjDuoDuo.stoverride"
+ },
+ {
+  "name": "DNSLeakGuard",
+  "output": "modules/DNSLeakGuard.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/DNSLeakGuard.stoverride"
+ },
+ {
+  "name": "DNSLeakGuard_Custom",
+  "output": "modules/DNSLeakGuard_Custom.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/DNSLeakGuard_Custom.stoverride"
+ },
+ {
+  "name": "DouBan",
+  "output": "modules/DouBan.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/DouBan.stoverride"
+ },
+ {
+  "name": "Douyin_HK",
+  "output": "modules/Douyin_HK.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Douyin_HK.stoverride"
+ },
+ {
+  "name": "DragonRead",
+  "output": "modules/DragonRead.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/DragonRead.stoverride"
+ },
+ {
+  "name": "Duolingo",
+  "output": "modules/Duolingo.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Duolingo.stoverride"
+ },
+ {
+  "name": "Ezviz",
+  "output": "modules/Ezviz.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Ezviz.stoverride"
+ },
+ {
+  "name": "FanShu",
+  "output": "modules/FanShu.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/FanShu.stoverride"
+ },
+ {
+  "name": "FenBi",
+  "output": "modules/FenBi.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/FenBi.stoverride"
+ },
+ {
+  "name": "Filmix",
+  "output": "modules/Filmix.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Filmix.stoverride"
+ },
+ {
+  "name": "FilmNoir.Unlock.v2",
+  "output": "modules/FilmNoir.Unlock.v2.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/FilmNoir.Unlock.v2.stoverride"
+ },
+ {
+  "name": "Floaty",
+  "output": "modules/Floaty.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Floaty.stoverride"
+ },
+ {
+  "name": "Forward",
+  "output": "modules/Forward.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Forward.stoverride"
+ },
+ {
+  "name": "Freshippo",
+  "output": "modules/Freshippo.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Freshippo.stoverride"
+ },
+ {
+  "name": "GitHub",
+  "output": "modules/GitHub.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/GitHub.stoverride"
+ },
+ {
+  "name": "GLaDOS",
+  "output": "modules/GLaDOS.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/GLaDOS.stoverride"
+ },
+ {
+  "name": "Goofish",
+  "output": "modules/Goofish.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Goofish.stoverride"
+ },
+ {
+  "name": "Google",
+  "output": "modules/Google.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Google.stoverride"
+ },
+ {
+  "name": "HimalayaFM",
+  "output": "modules/HimalayaFM.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/HimalayaFM.stoverride"
+ },
+ {
+  "name": "HOK_GameHelper",
+  "output": "modules/HOK_GameHelper.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/HOK_GameHelper.stoverride"
+ },
+ {
+  "name": "HongGuo",
+  "output": "modules/HongGuo.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/HongGuo.stoverride"
+ },
+ {
+  "name": "HTTPDNSGuard",
+  "output": "modules/HTTPDNSGuard.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/HTTPDNSGuard.stoverride"
+ },
+ {
+  "name": "HuPu",
+  "output": "modules/HuPu.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/HuPu.stoverride"
+ },
+ {
+  "name": "IPAManager",
+  "output": "modules/IPAManager.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/IPAManager.stoverride"
+ },
+ {
+  "name": "IQIYI",
+  "output": "modules/IQIYI.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/IQIYI.stoverride"
+ },
+ {
+  "name": "IQIYI_Ssports",
+  "output": "modules/IQIYI_Ssports.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/IQIYI_Ssports.stoverride"
+ },
+ {
+  "name": "iRingo.Location.Native",
+  "output": "modules/iRingo.Location.Native.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/iRingo.Location.Native.stoverride"
+ },
+ {
+  "name": "iRingo_WeatherKit",
+  "output": "modules/iRingo_WeatherKit.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/iRingo_WeatherKit.stoverride"
+ },
+ {
+  "name": "iTunes",
+  "output": "modules/iTunes.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/iTunes.stoverride"
+ },
+ {
+  "name": "JingDong",
+  "output": "modules/JingDong.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/JingDong.stoverride"
+ },
+ {
+  "name": "JingdongWaimai",
+  "output": "modules/JingdongWaimai.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/JingdongWaimai.stoverride"
+ },
+ {
+  "name": "KDocs",
+  "output": "modules/KDocs.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/KDocs.stoverride"
+ },
+ {
+  "name": "Keep",
+  "output": "modules/Keep.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Keep.stoverride"
+ },
+ {
+  "name": "KuwoMusic",
+  "output": "modules/KuwoMusic.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/KuwoMusic.stoverride"
+ },
+ {
+  "name": "Kwai",
+  "output": "modules/Kwai.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Kwai.stoverride"
+ },
+ {
+  "name": "Listenify",
+  "output": "modules/Listenify.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Listenify.stoverride"
+ },
+ {
+  "name": "LuckinCoffee",
+  "output": "modules/LuckinCoffee.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/LuckinCoffee.stoverride"
+ },
+ {
+  "name": "MaFengWo",
+  "output": "modules/MaFengWo.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/MaFengWo.stoverride"
+ },
+ {
+  "name": "MaiDuiDui",
+  "output": "modules/MaiDuiDui.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/MaiDuiDui.stoverride"
+ },
+ {
+  "name": "MangoTV",
+  "output": "modules/MangoTV.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/MangoTV.stoverride"
+ },
+ {
+  "name": "MCloud",
+  "output": "modules/MCloud.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/MCloud.stoverride"
+ },
+ {
+  "name": "MeetYou",
+  "output": "modules/MeetYou.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/MeetYou.stoverride"
+ },
+ {
+  "name": "MeiTuan",
+  "output": "modules/MeiTuan.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/MeiTuan.stoverride"
+ },
+ {
+  "name": "MeituanWaimai",
+  "output": "modules/MeituanWaimai.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/MeituanWaimai.stoverride"
+ },
+ {
+  "name": "MiguVideo",
+  "output": "modules/MiguVideo.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/MiguVideo.stoverride"
+ },
+ {
+  "name": "miHoYoBBS",
+  "output": "modules/miHoYoBBS.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/miHoYoBBS.stoverride"
+ },
+ {
+  "name": "MyBlockAds",
+  "output": "modules/MyBlockAds.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/MyBlockAds.stoverride"
+ },
+ {
+  "name": "NeteaseMusic",
+  "output": "modules/NeteaseMusic.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/NeteaseMusic.stoverride"
+ },
+ {
+  "name": "NodeSeek",
+  "output": "modules/NodeSeek.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/NodeSeek.stoverride"
+ },
+ {
+  "name": "PandaTV",
+  "output": "modules/PandaTV.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/PandaTV.stoverride"
+ },
+ {
+  "name": "PinDuoDuo",
+  "output": "modules/PinDuoDuo.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/PinDuoDuo.stoverride"
+ },
+ {
+  "name": "Pinterest",
+  "output": "modules/Pinterest.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Pinterest.stoverride"
+ },
+ {
+  "name": "Porntube",
+  "output": "modules/Porntube.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Porntube.stoverride"
+ },
+ {
+  "name": "QQ",
+  "output": "modules/QQ.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/QQ.stoverride"
+ },
+ {
+  "name": "QQMusic",
+  "output": "modules/QQMusic.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/QQMusic.stoverride"
+ },
+ {
+  "name": "QuarkBrowser",
+  "output": "modules/QuarkBrowser.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/QuarkBrowser.stoverride"
+ },
+ {
+  "name": "QuarkScanKing",
+  "output": "modules/QuarkScanKing.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/QuarkScanKing.stoverride"
+ },
+ {
+  "name": "QuShangWang",
+  "output": "modules/QuShangWang.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/QuShangWang.stoverride"
+ },
+ {
+  "name": "QWeather",
+  "output": "modules/QWeather.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/QWeather.stoverride"
+ },
+ {
+  "name": "Railway12306",
+  "output": "modules/Railway12306.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Railway12306.stoverride"
+ },
+ {
+  "name": "Redirect",
+  "output": "modules/Redirect.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Redirect.stoverride"
+ },
+ {
+  "name": "RedNote",
+  "output": "modules/RedNote.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/RedNote.stoverride"
+ },
+ {
+  "name": "Reven",
+  "output": "modules/Reven.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Reven.stoverride"
+ },
+ {
+  "name": "RevenueCat",
+  "output": "modules/RevenueCat.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/RevenueCat.stoverride"
+ },
+ {
+  "name": "RevenueCat_baby",
+  "output": "modules/RevenueCat_baby.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/RevenueCat_baby.stoverride"
+ },
+ {
+  "name": "SF-Express",
+  "output": "modules/SF-Express.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/SF-Express.stoverride"
+ },
+ {
+  "name": "ShuiYinMao",
+  "output": "modules/ShuiYinMao.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/ShuiYinMao.stoverride"
+ },
+ {
+  "name": "Soul",
+  "output": "modules/Soul.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Soul.stoverride"
+ },
+ {
+  "name": "SplashAdGuard",
+  "output": "modules/SplashAdGuard.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/SplashAdGuard.stoverride"
+ },
+ {
+  "name": "Spotify",
+  "output": "modules/Spotify.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Spotify.stoverride"
+ },
+ {
+  "name": "TaoBao",
+  "output": "modules/TaoBao.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/TaoBao.stoverride"
+ },
+ {
+  "name": "TaobaoTravel",
+  "output": "modules/TaobaoTravel.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/TaobaoTravel.stoverride"
+ },
+ {
+  "name": "TaoPiaoPiao",
+  "output": "modules/TaoPiaoPiao.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/TaoPiaoPiao.stoverride"
+ },
+ {
+  "name": "Telegram",
+  "output": "modules/Telegram.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Telegram.stoverride"
+ },
+ {
+  "name": "TencentDocs",
+  "output": "modules/TencentDocs.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/TencentDocs.stoverride"
+ },
+ {
+  "name": "TestFlightMonitor",
+  "output": "modules/TestFlightMonitor.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/TestFlightMonitor.stoverride"
+ },
+ {
+  "name": "ThunderCloudDisk",
+  "output": "modules/ThunderCloudDisk.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/ThunderCloudDisk.stoverride"
+ },
+ {
+  "name": "Trakt",
+  "output": "modules/Trakt.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Trakt.stoverride"
+ },
+ {
+  "name": "TxvideoAD",
+  "output": "modules/TxvideoAD.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/TxvideoAD.stoverride"
+ },
+ {
+  "name": "UAPI_HotBoard",
+  "output": "modules/UAPI_HotBoard.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/UAPI_HotBoard.stoverride"
+ },
+ {
+  "name": "UkiPure",
+  "output": "modules/UkiPure.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/UkiPure.stoverride"
+ },
+ {
+  "name": "Umetrip",
+  "output": "modules/Umetrip.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Umetrip.stoverride"
+ },
+ {
+  "name": "usAgePro",
+  "output": "modules/usAgePro.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/usAgePro.stoverride"
+ },
+ {
+  "name": "V2EX",
+  "output": "modules/V2EX.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/V2EX.stoverride"
+ },
+ {
+  "name": "Vistopia",
+  "output": "modules/Vistopia.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Vistopia.stoverride"
+ },
+ {
+  "name": "Volunteer.AdBlock",
+  "output": "modules/Volunteer.AdBlock.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Volunteer.AdBlock.stoverride"
+ },
+ {
+  "name": "VVebo",
+  "output": "modules/VVebo.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/VVebo.stoverride"
+ },
+ {
+  "name": "WebPage",
+  "output": "modules/WebPage.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/WebPage.stoverride"
+ },
+ {
+  "name": "WeiBo",
+  "output": "modules/WeiBo.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/WeiBo.stoverride"
+ },
+ {
+  "name": "XiaoCan",
+  "output": "modules/XiaoCan.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/XiaoCan.stoverride"
+ },
+ {
+  "name": "XiaoHeiHe",
+  "output": "modules/XiaoHeiHe.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/XiaoHeiHe.stoverride"
+ },
+ {
+  "name": "XPTV",
+  "output": "modules/XPTV.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/XPTV.stoverride"
+ },
+ {
+  "name": "XueQiu",
+  "output": "modules/XueQiu.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/XueQiu.stoverride"
+ },
+ {
+  "name": "YoukuVideo",
+  "output": "modules/YoukuVideo.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/YoukuVideo.stoverride"
+ },
+ {
+  "name": "YouTube-ADBlock-Enhanced",
+  "output": "modules/YouTube-ADBlock-Enhanced.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/YouTube-ADBlock-Enhanced.stoverride"
+ },
+ {
+  "name": "ZhiHu",
+  "output": "modules/ZhiHu.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/ZhiHu.stoverride"
+ },
+ {
+  "name": "ZhuanZhuan",
+  "output": "modules/ZhuanZhuan.sgmodule",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/ZhuanZhuan.stoverride"
+ }
+]

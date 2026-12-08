@@ -1,0 +1,13 @@
+#!name=王者营地 去广告
+#!desc=王者营地开屏闪屏、热搜词缓存与资讯排行榜接口纯声明式拦截，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/HOK_GameHelper.png
+#!category=去广告
+# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
+
+[URL Rewrite]
+^https://app\.mval\.qq\.com/go/(?:recommend/platflashbox|mlol_news/search/varcache_hotV\d|customize_search/article_rank)\? - reject-dict
+
+[MITM]
+hostname = %APPEND% app.mval.qq.com

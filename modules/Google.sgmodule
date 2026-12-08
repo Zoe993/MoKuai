@@ -1,0 +1,16 @@
+#!name=Google CN 域名跳转
+#!desc=将 Google 中国区域名（主站、地图与翻译）重定向至国际版对应服务，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/google.png
+#!category=功能增强
+# 转换说明：http.force-http-engine 无 Surge 等价转换，已跳过。
+
+[URL Rewrite]
+^https?://(?:www\.)?google\.cn(?=/|\?|$) https://www.google.com 307
+^https?://(?:www\.)?g\.cn(?=/|\?|$) https://www.google.com 307
+^https?://(?:ditu|maps)\.google\.cn(?=/|\?|$) https://maps.google.com 307
+^https?://translate\.google\.cn(?=/|\?|$) https://translate.google.com 307
+
+[MITM]
+hostname = %APPEND% *.google.cn, *.g.cn

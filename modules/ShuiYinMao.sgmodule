@@ -1,0 +1,12 @@
+#!name=水印猫会员信息解锁（Stash）
+#!desc=水印猫会员字段解锁（脚本改写响应）。（由 Stash 覆写转换，源版本 1.0.3，2026-11-15）
+#!author=your98k
+#!homepage=https://github.com/89996462/Quantumult-X
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1045.png
+#!category=脚本改写
+
+[Script]
+shuiyinmao-user-info = type=http-response, pattern=^https:\/\/(?:watersymaoa\.zijiemofang\.cn|watersymaoa\.yunxiaoguo\.cn)\/, requires-body=1, max-size=1048576, timeout=10, script-path=https://cdn.jsdelivr.net/gh/your98k/Rule-Hub@main/Stash/ShuiYinMao.stash.js, script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% watersymaoa.zijiemofang.cn, watersymaoa.yunxiaoguo.cn

@@ -1,0 +1,21 @@
+#!name=NodeSeek & DeepFlood
+#!desc=NodeSeek、DeepFlood 每日签到，可设奖励模式。（由 Stash 覆写转换）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/nodeseek.png
+#!category=定时任务
+#!arguments=Cookie_NodeSeek:true,Task_NodeSeek:true,Cron_NodeSeek:0 0 1 * * *,Mode_NodeSeek:default,Cookie_DeepFlood:true,Task_DeepFlood:true,Cron_DeepFlood:0 0 1 * * *,Mode_DeepFlood:default
+#!arguments-desc=Cookie_NodeSeek: [NodeSeek]每日签到Cookie，true 开 / false 关。 Task_NodeSeek: [NodeSeek]每日签到Task，true 开 / false 关。 Cron_NodeSeek: [NodeSeek]定时参数Cron，默认 0 0 1 * * *。 Mode_NodeSeek: [NodeSeek]奖励模式Mode，可选 default / random，默认 default。填错值会报错。 Cookie_DeepFlood: [DeepFlood]每日签到Cookie，true 开 / false 关。 Task_DeepFlood: [DeepFlood]每日签到Task，true 开 / false 关。 Cron_DeepFlood: [DeepFlood]定时参数Cron，默认 0 0 1 * * *。 Mode_DeepFlood: [DeepFlood]奖励模式Mode，可选 default / random，默认 default。填错值会报错。
+
+[Rule]
+DOMAIN-SUFFIX,nodeseek.com,PROXY
+DOMAIN-SUFFIX,deepflood.com,PROXY
+
+[Script]
+NodeSeek_checkin = type=http-request, pattern=^https://www\.nodeseek\.com/api/account/getInfo/\d+\?readme=1$, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/NodeSeek.checkin.js, script-update-interval=86400
+DeepFlood_checkin = type=http-request, pattern=^https://www\.deepflood\.com/api/account/getInfo/\d+\?readme=1$, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/DeepFlood.checkin.js, script-update-interval=86400
+NodeSeek_checkin = type=cron, cronexp="0 9 * * *", timeout=60, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/NodeSeek.checkin.js, script-update-interval=86400
+DeepFlood_checkin = type=cron, cronexp="0 9 * * *", timeout=60, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/DeepFlood.checkin.js, script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% www.nodeseek.com, www.deepflood.com

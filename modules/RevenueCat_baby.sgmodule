@@ -1,0 +1,13 @@
+#!name=RevenueCat 解锁
+#!desc=RevenueCat 解锁，经由中转重放订阅响应，支持跳过指定 App。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）
+#!author=your98k
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/RevenueCat.png
+#!category=解锁会员
+#!arguments=Bypass:-,Strategy:auto
+#!arguments-desc=Bypass: 跳过指定 App，默认 -。 Strategy: 解锁策略，可选 auto（auto（推荐）） / lifetime_sub（lifetime_sub（兼容旧版）） / year（仅年订阅） / month（仅月订阅） / all（注入全部 PID），默认 auto。填错值会报错。
+
+[Script]
+revenuecat-relay = type=http-request, pattern=^https://(api\.revenuecat\.com|api\.rc-backup\.com|rc\.visionarytech\.ltd|revenue\.cuto\.app|proxy\.linearity\.io|subscriptions-api\.superwall\.com|api\.adapty\.io)/, requires-body=1, timeout=15, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/revenuecat-relay.js, script-update-interval=86400, argument=Bypass={{{Bypass}}}&Strategy={{{Strategy}}}
+
+[MITM]
+hostname = %APPEND% api.revenuecat.com, api.rc-backup.com, rc.visionarytech.ltd, revenue.cuto.app, proxy.linearity.io, subscriptions-api.superwall.com, api.adapty.io

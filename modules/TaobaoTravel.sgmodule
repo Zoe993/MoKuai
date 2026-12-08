@@ -1,0 +1,13 @@
+#!name=飞猪 去广告
+#!desc=飞猪旅行开屏、弹屏营销、领券弹窗、我的页推荐卡片与猜你喜欢信息流纯声明式拦截，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TaobaoTravel.png
+#!category=去广告
+# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
+
+[URL Rewrite]
+^https://acs\.m\.taobao\.com/gw/mtop\.(?:fliggy\.(?:crm\.screen\.(?:allresource|predict)|tripzoo\.new\.couponlist|recommend\.common\.guess\.tab\.feeds)|trip\.my\.recommendcard)/ - reject-dict
+
+[MITM]
+hostname = %APPEND% acs.m.taobao.com

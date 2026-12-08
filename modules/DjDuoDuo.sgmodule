@@ -1,0 +1,14 @@
+#!name=DJ多多去广告
+#!desc=DJ多多配置响应净化，移除开屏与歌单广告配置，纯原生 JS 实现（无 WASM），需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-03）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/DJmusic.png
+#!category=去广告
+#!arguments=strip_config_ad:true,strip_extra_ad:true
+#!arguments-desc=strip_config_ad: 移除 ConfigList 内广告配置，true 开 / false 关。 strip_extra_ad: 移除 Extra 内广告配置，true 开 / false 关。
+
+[Script]
+djduoduo-clean = type=http-response, pattern=^https://api\.dianyinduoduo\.com/v4/config\.php\?, requires-body=1, max-size=4194304, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/DjDuoDuo.js, script-update-interval=86400, argument="{'stripConfig':{{{strip_config_ad}}},'stripExtra':{{{strip_extra_ad}}}}"
+
+[MITM]
+hostname = %APPEND% api.dianyinduoduo.com

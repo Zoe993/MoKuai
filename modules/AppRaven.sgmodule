@@ -1,0 +1,12 @@
+#!name=AppRaven 会员解锁
+#!desc=AppRaven 会员相关字段置为已购，纯声明式改写响应。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）
+#!author=your98k
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/AppRaven.png
+#!category=会员解锁
+# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+
+[Body Rewrite]
+^https://appraven\.net/appraven/graphql http-response-replace-regex "premium":false "premium":true "hasInAppPurchases":false "hasInAppPurchases":true "youOwn":false "youOwn":true "arcade":false "arcade":true "preorder":false "preorder":true
+
+[MITM]
+hostname = %APPEND% appraven.net

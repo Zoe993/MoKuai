@@ -1,0 +1,37 @@
+#!name=Soul 去广告
+#!desc=Soul 广告域拦截、弹窗与运营入口屏蔽、星球/聊天室声明式净化及脚本处理，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/soul.png
+#!category=去广告
+#!arguments=clean_planet_tabs:true,clean_live_chatroom:true
+#!arguments-desc=clean_planet_tabs: 净化星球配置与广场标签页，true 开 / false 关。 clean_live_chatroom: 净化直播关注流与语音聊天室推广，true 开 / false 关。
+# 转换说明：mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 mock 状态码 404 无 Surge 等价，已转为 reject。 mock 状态码 404 无 Surge 等价，已转为 reject。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+
+[Rule]
+DOMAIN,ssp.soulapp.cn,REJECT,pre-matching
+
+[URL Rewrite]
+^https://chat-live\.soulapp\.cn/live/planet/recListV2 - reject-200
+^https://chat-live\.soulapp\.cn/(?:live/(?:config/rec-feedback|queryRelevantList)|official/scene/module) - reject-dict
+^https://api-chat\.soulapp\.cn/(?:addressBook/showBubblingEnter|chat/(?:interact/getEmojiList|guide/defaultWord|emoji/recommend|quick/menu)|similar/post/intersect/trigger) - reject
+^https://api-chat\.soulapp\.cn/(?:chat/session/quickButtonCheck|chatList/(?:limitAvatar/entrance|top/recommendList)) - reject-dict
+^https://increase-openapi\.soulapp\.cn/increase/fission/getHomePageRedIcon - reject
+^https://increase-openapi\.soulapp\.cn/increase/dusting/getAddressBookDustings - reject-dict
+^https://api-a\.soulapp\.cn/shara/app/url - reject
+^https://post\.soulapp\.cn/(?:v\d/post/homepage/(?:guide/card|ai/assistant/guide)|post/relationUser/chatRooms) - reject-dict
+^https://(?:api-user\.soulapp\.cn/(?:furion/position/content|user/desc/getUserPersonalDesc)|api-account\.soulapp\.cn/teenager/config|api-a\.soulapp\.cn/official/scene/module|activity\.soulapp\.cn/commercial/room/resources|47\.110\.187\.87/winterfell/(?:v2/)?getIpByDomain) - reject-dict
+
+[Body Rewrite]
+^https://chat-live\.soulapp\.cn/live/queryFollowRoomList http-response-jq if ({{{clean_live_chatroom}}} and type == "object" and (.data? | type) == "object") then .data.recUserFeedList = [] else . end
+^https://chat-live\.soulapp\.cn/square/relation/guideUserList http-response-jq if ({{{clean_live_chatroom}}} and type == "object" and (.data? | type) == "object") then .data.userDTOList = [] else . end
+^https://chat-live\.soulapp\.cn/chatroom/chatClassifyRoomList http-response-jq if ({{{clean_live_chatroom}}} and type == "object" and (.data? | type) == "object") then .data.positionContentRespList = [] else . end
+^https://chat-live\.soulapp\.cn/chatroom/getRoomTagInfo http-response-jq if ({{{clean_live_chatroom}}} and type == "object" and (.data | type) == "object" and (.data.res | type) == "array") then .data.res |= map(if type == "object" then .iconConfig = null else . end) else . end
+^https://api-user\.soulapp\.cn/v6/planet/config http-response-jq if ({{{clean_planet_tabs}}} and type == "object" and (.data? | type) == "object") then .data |= (.showRedMind = false | .showLuckyBag = false | if (.coreCards? | type) == "array" then .coreCards |= map(select(type != "object" or .type? != 27)) else . end) else . end
+^https://post\.soulapp\.cn/homepage/tabs/v2 http-response-jq if ({{{clean_planet_tabs}}} and type == "object" and (.data? | type) == "object") then .data |= (.selectedTagPool = {} | if (.headTabDTOList? | type) == "array" then .headTabDTOList |= map(select(type != "object" or .tabCode? != "STAR_TRAILS")) else . end) else . end
+
+[Script]
+soul-clean = type=http-response, pattern=^https://(?:api-user\.soulapp\.cn/user/homepage/metrics|api-chat\.soulapp\.cn/(?:chat/limitInfo|snapchat/url)), requires-body=1, max-size=8388608, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/Soul.js, script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% increase-openapi.soulapp.cn, post.soulapp.cn, api-account.soulapp.cn, api-a.soulapp.cn, gateway-mobile-gray.soulapp.cn, api-user.soulapp.cn, chat-live.soulapp.cn, api-chat.soulapp.cn, activity.soulapp.cn, 47.110.187.87, 47.75.72.47, 47.96.7.91, 47.96.11.46, 47.96.20.45, 47.97.215.55, 47.98.54.106, 47.98.137.249, 47.99.42.29, 114.215.255.94, 116.62.28.7, 116.62.47.28, 118.31.7.235, 118.31.112.221, 120.27.235.201, 120.55.55.115, 120.55.62.124, 121.196.197.147, 121.196.203.183

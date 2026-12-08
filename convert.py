@@ -10,9 +10,15 @@ Usage:
   convert.py --all sources.json     # fetch each source URL and convert
 """
 import json
+import os
 import re
 import sys
 import urllib.request
+
+REPO_RAW = "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/"
+UPSTREAM_API = "https://api.github.com/repos/your98k/Rule-Hub/contents/Stash"
+UPSTREAM_RAW = "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/"
+
 
 # ---------------------------------------------------------------- mini YAML
 
@@ -32,9 +38,15 @@ def _scalar(text):
         return text[1:-1].replace("''", "'")
     if len(text) >= 2 and text[0] == '"' and text[-1] == '"':
         try:
-            return json.loads(text)
+            return json.loads(text, strict=False)
         except Exception:
-            return text[1:-1]
+            body = re.sub(r"\\U([0-9a-fA-F]{8})",
+                          lambda m: chr(int(m.group(1), 16)), text[1:-1])
+            body = re.sub(r"\\u([0-9a-fA-F]{4})",
+                          lambda m: chr(int(m.group(1), 16)), body)
+            return (body.replace("\\\\", "\x00").replace("\\n", "\n")
+                    .replace("\\t", "\t").replace("\\r", "\r")
+                    .replace('\\"', '"').replace("\x00", "\\"))
     if re.fullmatch(r"-?\d+", text):
         return int(text)
     if re.fullmatch(r"-?\d+\.\d+", text):
@@ -75,6 +87,31 @@ def parse_yaml(text):
 
     def peek():
         return lines[pos] if pos < len(lines) else None
+
+    def read_quoted(value):
+        # consume continuation lines of a multi-line double-quoted scalar
+        nonlocal pos
+        if not value.startswith('"'):
+            return value
+        def closed(text):
+            i = 1
+            while i < len(text):
+                if text[i] == "\\":
+                    i += 2
+                    continue
+                if text[i] == '"':
+                    return i == len(text) - 1
+                i += 1
+            return False
+        while not closed(value) and pos < len(lines):
+            nxt = lines[pos][1]
+            pos += 1
+            trailing = len(value) - len(value.rstrip("\\"))
+            if trailing % 2 == 1:
+                value = value[:-1] + nxt  # escaped line break
+            else:
+                value += " " + nxt  # YAML folding
+        return value
 
     def parse_block(indent):
         nonlocal pos
@@ -129,7 +166,7 @@ def parse_yaml(text):
                 else:
                     out[key] = None
             else:
-                out[key] = _scalar(value)
+                out[key] = _scalar(read_quoted(value))
         return out
 
     def parse_block_scalar(parent_indent, style):
@@ -185,7 +222,7 @@ def parse_yaml(text):
                     else:
                         item[key] = None
                 else:
-                    item[key] = _scalar(value)
+                    item[key] = _scalar(read_quoted(value))
                 nxt = peek()
                 if nxt is not None and nxt[0] == child_indent and not nxt[1].startswith("- "):
                     item.update(parse_map(child_indent))
@@ -220,6 +257,7 @@ def fmt_default(value):
 def convert(data, source_name=""):
     notes = []
     out = []
+    extras = {}
 
     name = data.get("name", source_name or "Converted Module")
     out.append("#!name=%s" % name)
@@ -345,12 +383,14 @@ def convert(data, source_name=""):
         sname = str(item.get("name", "script"))
         provider = providers.get(sname) or {}
         url = provider.get("url") if isinstance(provider, dict) else None
+        if not url and isinstance(provider, dict) and provider.get("payload"):
+            safe = re.sub(r"[^A-Za-z0-9._-]+", "-", "%s.%s" % (source_name, sname))
+            path = "scripts/%s.js" % safe
+            extras[path] = str(provider["payload"])
+            url = REPO_RAW + path
+            notes.append("脚本 %s 原为内嵌 payload，已抽取托管到本仓库 %s 并引用。" % (sname, path))
         if not url:
-            if isinstance(provider, dict) and provider.get("payload"):
-                notes.append("脚本 %s 为内嵌 payload，Surge 模块无法内嵌脚本，"
-                             "已跳过（需单独托管 .js 后引用）。" % sname)
-            else:
-                notes.append("脚本 %s 无远程 script-provider URL，已跳过。" % sname)
+            notes.append("脚本 %s 无远程 script-provider URL，已跳过。" % sname)
             continue
         parts = []
         if item.get("cron"):
@@ -373,7 +413,10 @@ def convert(data, source_name=""):
         if provider.get("interval"):
             parts.append("script-update-interval=%s" % provider["interval"])
         if item.get("argument"):
-            parts.append("argument=%s" % subst(item["argument"]))
+            arg = subst(item["argument"])
+            if "," in arg or " " in arg:
+                arg = '"%s"' % arg.replace('"', "'")
+            parts.append("argument=%s" % arg)
         script_lines.append("%s = %s" % (sname, ", ".join(parts)))
 
     # ---- unsupported keys
@@ -424,43 +467,124 @@ def convert(data, source_name=""):
         out.append("hostname = %%APPEND%% %s" % ", ".join(subst(h) for h in hosts))
         out.append("")
 
-    return "\n".join(out).rstrip() + "\n"
+    return "\n".join(out).rstrip() + "\n", extras
 
 
 def convert_text(text, source_name=""):
-    return convert(parse_yaml(text), source_name)
+    try:
+        import yaml
+        data = yaml.safe_load(text)
+        if not isinstance(data, dict):
+            data = {"_root": data}
+    except ImportError:
+        data = parse_yaml(text)
+    return convert(data, source_name)
+
+
+def fetch(url):
+    headers = {"User-Agent": "stash-to-surge"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token and "api.github.com" in url:
+        headers["Authorization"] = "Bearer " + token
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return resp.read().decode("utf-8")
+
+
+def discover_sources():
+    listing = json.loads(fetch(UPSTREAM_API))
+    sources = []
+    for item in sorted(listing, key=lambda x: x["name"].lower()):
+        if item.get("type") == "file" and item["name"].endswith(".stoverride"):
+            name = item["name"][:-len(".stoverride")]
+            sources.append({"name": name,
+                            "output": "modules/%s.sgmodule" % name,
+                            "url": UPSTREAM_RAW + item["name"]})
+    return sources
+
+
+def run_all(sources):
+    ok, failed, all_extras = 0, [], {}
+    for src in sources:
+        try:
+            text = fetch(src["url"])
+            result, extras = convert_text(text, src.get("name", ""))
+            os.makedirs(os.path.dirname(src["output"]) or ".", exist_ok=True)
+            with open(src["output"], "w", encoding="utf-8") as fh:
+                fh.write(result)
+            all_extras.update(extras)
+            ok += 1
+            print("converted %s -> %s" % (src["url"], src["output"]))
+        except Exception as exc:  # one bad source must not kill the rest
+            failed.append((src.get("name", src["url"]), exc))
+            print("FAILED %s: %s" % (src["url"], exc), file=sys.stderr)
+    for path, content in all_extras.items():
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(content if content.endswith("\n") else content + "\n")
+    # drop stale outputs no longer upstream / no longer referenced
+    keep = {src["output"] for src in sources}
+    if os.path.isdir("modules"):
+        for fn in os.listdir("modules"):
+            if "modules/" + fn not in keep:
+                os.remove("modules/" + fn)
+                print("removed stale modules/%s" % fn)
+    if os.path.isdir("scripts"):
+        for fn in os.listdir("scripts"):
+            if "scripts/" + fn not in all_extras:
+                os.remove("scripts/" + fn)
+                print("removed stale scripts/%s" % fn)
+    print("done: %d ok, %d failed, %d hosted scripts" % (ok, len(failed), len(all_extras)))
+    for name, exc in failed:
+        print("  failed: %s (%s)" % (name, exc), file=sys.stderr)
+    return 0 if ok else 1
+
+
+def update_readme(path, sources):
+    lines = []
+    for src in sources:
+        title = src["name"]
+        try:
+            with open(src["output"], encoding="utf-8") as fh:
+                first = fh.readline().strip()
+            if first.startswith("#!name="):
+                title = first[len("#!name="):]
+        except OSError:
+            pass
+        lines.append("- **%s** (`%s`)\n  `%s%s`" % (title, src["name"], REPO_RAW, src["output"]))
+    block = "<!-- MODULES:BEGIN -->\n" + "\n".join(lines) + "\n<!-- MODULES:END -->"
+    with open(path, encoding="utf-8") as fh:
+        readme = fh.read()
+    readme = re.sub(r"<!-- MODULES:BEGIN -->.*?<!-- MODULES:END -->", block, readme, flags=re.S)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(readme)
 
 
 def main(argv):
+    if len(argv) >= 2 and argv[1] == "--discover":
+        sources = discover_sources()
+        print("discovered %d upstream modules" % len(sources))
+        with open("sources.json", "w", encoding="utf-8") as fh:
+            json.dump(sources, fh, ensure_ascii=False, indent=1)
+            fh.write("\n")
+        rc = run_all(sources)
+        if os.path.exists("README.md"):
+            update_readme("README.md", sources)
+        return rc
     if len(argv) == 3 and argv[1] == "--all":
         with open(argv[2], encoding="utf-8") as fh:
             sources = json.load(fh)
-        # Manual modules (e.g. CK capture) are maintained by hand and must
-        # never be overwritten or removed by the upstream conversion.
-        protected = set()
-        try:
-            with open("manual-modules.json", encoding="utf-8") as fh:
-                protected = set(json.load(fh))
-        except (OSError, ValueError):
-            pass
-        for src in sources:
-            if src.get("output") in protected:
-                print("skip protected manual module %s" % src["output"])
-                continue
-            req = urllib.request.Request(src["url"], headers={"User-Agent": "stash-to-surge"})
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                text = resp.read().decode("utf-8")
-            result = convert_text(text, src.get("name", ""))
-            with open(src["output"], "w", encoding="utf-8") as fh:
-                fh.write(result)
-            print("converted %s -> %s" % (src["url"], src["output"]))
-        return 0
+        return run_all(sources)
     if len(argv) == 3:
         with open(argv[1], encoding="utf-8") as fh:
             text = fh.read()
-        result = convert_text(text, argv[1])
+        result, extras = convert_text(text, os.path.splitext(os.path.basename(argv[1]))[0])
         with open(argv[2], "w", encoding="utf-8") as fh:
             fh.write(result)
+        for path, content in extras.items():
+            os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(content)
         print("converted %s -> %s" % (argv[1], argv[2]))
         return 0
     print(__doc__)

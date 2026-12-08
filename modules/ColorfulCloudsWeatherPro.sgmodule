@@ -1,0 +1,27 @@
+#!name=彩云天气Pro
+#!desc=彩云天气广告域名拦截、营销入口屏蔽与 SVIP 权益解锁（适配 7.20.2 以下版本），支持策略开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.1，2026-12-06）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/ColorfulCloudsWeatherPro.png
+#!category=去广告, 解锁会员
+#!arguments=domain_policy:REJECT-DROP
+#!arguments-desc=domain_policy: 广告域建连前拦截策略，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。
+# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
+
+[Rule]
+DOMAIN,abyss.cyapi.cn,{{{domain_policy}}},pre-matching
+DOMAIN,ad.cyapi.cn,{{{domain_policy}}},pre-matching
+DOMAIN,gather.colorfulclouds.net,{{{domain_policy}}},pre-matching
+
+[URL Rewrite]
+^https://biz\.cyapi\.cn/(?:p/v1/(?:entries|trial_card/info)|v2/product) - reject-dict
+^https://starplucker\.cyapi\.cn/v3/(?:config/cypage/\w+/conditions|notification/message_center|operation/homefeatures) - reject-dict
+
+[Script]
+ColorfulCloudsWeatherPro = type=http-request, pattern=^https://wrapper\.cyapi\.cn/v1/(?:nafp/origin_images|satellite)\?, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ColorfulCloudsWeatherPro.js, script-update-interval=86400
+ColorfulCloudsWeatherPro = type=http-response, pattern=^https://api\.caiyunapp\.com/v1/activity\?, requires-body=1, max-size=5242880, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ColorfulCloudsWeatherPro.js, script-update-interval=86400
+ColorfulCloudsWeatherPro = type=http-response, pattern=^https://biz\.cyapi\.cn/(?:api/v1/user_detail|p/v1/vip_info|v2/user), requires-body=1, max-size=5242880, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ColorfulCloudsWeatherPro.js, script-update-interval=86400
+ColorfulCloudsWeatherPro = type=http-response, pattern=^https://wrapper\.cyapi\.cn/v1/activity\?, requires-body=1, max-size=5242880, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ColorfulCloudsWeatherPro.js, script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% api.caiyunapp.com, *.cyapi.cn

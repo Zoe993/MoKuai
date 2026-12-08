@@ -1,0 +1,15 @@
+#!name=FilmNoir解锁内购
+#!desc=本地响应改写解锁 FilmNoir Plus/Premier 权益（仅客户端显示，不影响 Apple 订阅，需 Stash 3.7+）。（由 Stash 覆写转换，源版本 2.0.0，2026-11-18）
+#!author=your98k
+#!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/FilmNoir.png
+#!category=内购解锁
+#!arguments=enable:true,bundle:app.filmnoir.appstore,ua:FilmNoir/,entitlements:plus,premier,mode:both,product_annual:app.filmnoir.appstore.plus.annual,product_lifetime:app.filmnoir.appstore.lifetime,expiry:2099,verbose:false
+#!arguments-desc=enable: 启用注入，true 开 / false 关。 bundle: 目标 App 包名，默认 app.filmnoir.appstore。 ua: UA 兜底前缀，默认 FilmNoir/。 entitlements: 权益名，默认 plus,premier。 mode: 权益挂载方式，可选 both（both(年订阅 + 永久)） / annual（annual(只有年订阅)） / lifetime（lifetime(只有永久)），默认 both。填错值会报错。 product_annual: 年订阅商品 ID，默认 app.filmnoir.appstore.plus.annual。 product_lifetime: 永久购买商品 ID，默认 app.filmnoir.appstore.lifetime。 expiry: 到期时间，可选 2099（2099-12-31） / nil（null(永久)），默认 2099。填错值会报错。 verbose: 输出脚本日志，true 开 / false 关。
+# 转换说明：脚本 filmnoir-req 原为内嵌 payload，已抽取托管到本仓库 scripts/FilmNoir.Unlock.v2.filmnoir-req.js 并引用。 脚本 filmnoir-entitlement 原为内嵌 payload，已抽取托管到本仓库 scripts/FilmNoir.Unlock.v2.filmnoir-entitlement.js 并引用。
+
+[Script]
+filmnoir-req = type=http-request, pattern=^https://api\.revenuecat\.com/v1/(subscribers|receipts|customercenter), script-path=https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/scripts/FilmNoir.Unlock.v2.filmnoir-req.js, argument="{'enable':{{{enable}}},'bundle':{{{bundle}}},'ua':{{{ua}}},'entitlements':{{{entitlements}}},'product_annual':{{{product_annual}}},'product_lifetime':{{{product_lifetime}}},'mode':{{{mode}}},'expiry':{{{expiry}}},'verbose':{{{verbose}}}"
+filmnoir-entitlement = type=http-response, pattern=^https://api\.revenuecat\.com/v1/(subscribers|receipts|customercenter), requires-body=1, max-size=4194304, timeout=10, script-path=https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/scripts/FilmNoir.Unlock.v2.filmnoir-entitlement.js, argument="{'enable':{{{enable}}},'bundle':{{{bundle}}},'ua':{{{ua}}},'entitlements':{{{entitlements}}},'product_annual':{{{product_annual}}},'product_lifetime':{{{product_lifetime}}},'mode':{{{mode}}},'expiry':{{{expiry}}},'verbose':{{{verbose}}}"
+
+[MITM]
+hostname = %APPEND% api.revenuecat.com

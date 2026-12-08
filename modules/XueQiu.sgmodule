@@ -1,0 +1,25 @@
+#!name=雪球 去广告
+#!desc=雪球开屏策略、弹窗推广、交易引流、直播热门卡片与 AI 推荐搜索纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/XueQiu.png
+#!category=去广告
+#!arguments=clean_config_promo:true,clean_search_rec:true
+#!arguments-desc=clean_config_promo: 移除动态配置中的推广与开户引导，true 开 / false 关。 clean_search_rec: 清空 AI 搜索联想推荐列表，true 开 / false 关。
+# 转换说明：mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+
+[URL Rewrite]
+^https://api\.xueqiu\.com/promotion/display_ad_batch\.json - reject
+^https://api\.xueqiu\.com/(?:snowpard/(?:launch_strategy/query|bomb_box/show)\.json|ucprofile/api/user/batchGetUserBasicInfo\.json|lightsnow/(?:launch/plan/bee/query|optional/banner/query)\.json) - reject-dict
+^https://api\.xueqiu\.com/(?:snowflake-theme/query/v\d/hot_event/rich_tag_new\.json\?|query/v\d/hot_event/tag\.json\?|recommend-proxy/card/(?:zj_card|portfolio_tab_symbol)\.json|livestream/structure/live/hotCard\.json|analysis/status/v\d/underlying_product\.json|rainbow/ai/question/generate/status_question\.json\?) - reject-dict
+^https://open\.xueqiu\.com/mpaas/config/content\?.+(?:home_visitor_relation_config|cube_detail_bottom_operation_trade_button) - reject-dict
+^https://stock\.xueqiu\.com/v5/stock/group/recommend/default/list\.json - reject-dict
+^https://fund\.xueqiu\.com/fundx/activity/x/web/(?:c/index/dataByCode\?|djUser/getBeeMaterial) - reject-dict
+^https://qmas\.xueqiu\.com/domains\.json - reject-dict
+
+[Body Rewrite]
+^https://open\.xueqiu\.com/mpaas/config/content\?.*timeline_tab_name http-response-jq def promo_keys: "im_notice_show request_notice_show timeline_tab_name profileMenuConfig_anonymous_V12 trade_open_account_promotion_url trade_unify_open_account_list community_ad_download_msg home_tab_dynamic home_tab_dynamic_before home_tab_dynamic_after isitor_page_login_config open_wechat_mini_app_config user_guide_contact_config brokers_router_config my_page_right_items" | split(" ") | map([.]); if ({{{clean_config_promo}}} and type == "object" and (.data? | type) == "object") then .data |= delpaths(promo_keys) else . end
+^https?://api\.xueqiu\.com/query/search/ai/v\d/recommend_search\.json http-response-jq if ({{{clean_search_rec}}} and type == "object" and (.data? | type) == "object") then .data.list = [] else . end
+
+[MITM]
+hostname = %APPEND% qmas.xueqiu.com, api.xueqiu.com, open.xueqiu.com, stock.xueqiu.com, fund.xueqiu.com, 39.103.79.14, 39.106.97.84, 47.95.49.75, 101.201.62.20, 101.201.62.26, 101.201.175.228, 124.250.48.3, 182.92.145.50, 182.92.251.113, 47.75.231.220
