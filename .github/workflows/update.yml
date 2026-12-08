@@ -35,9 +35,11 @@ jobs:
           for path in paths + ["manual-modules.json"]:
               subprocess.run(["git", "checkout", "HEAD", "--", path], check=False)
           PY
+      - name: Regenerate modules.json index
+        run: python3 convert.py --index
       - name: Commit if changed
         run: |
-          git add modules/ scripts/ sources.json README.md exclude.json manual-modules.json
+          git add modules/ scripts/ sources.json README.md exclude.json manual-modules.json modules.json
           if git diff --cached --quiet; then
             echo "No upstream changes."
             exit 0
