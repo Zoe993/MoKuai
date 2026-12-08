@@ -21,7 +21,7 @@ AND,((DOMAIN,iacc.rec.qq.com),(PROTOCOL,QUIC)),REJECT
 AND,((IP-CIDR,113.108.28.233/32,no-resolve),(NETWORK,UDP)),REJECT
 
 [URL Rewrite]
-^http://119\.29\.29\.98/d\?(?:.*&)?id=8296(?:&|$) - reject
+^http://119\.29\.29\.98/d\?(?:.*&)?id=8296(?:&|$) _ reject
 
 [Header Rewrite]
 http-response ^https?://(?:i\.video|iacc|config\.ab|rdelivery)\.qq\.com/ header-del Alt-Svc
