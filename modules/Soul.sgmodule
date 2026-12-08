@@ -6,21 +6,21 @@
 #!category=去广告
 #!arguments=clean_planet_tabs:true,clean_live_chatroom:true
 #!arguments-desc=clean_planet_tabs: 净化星球配置与广场标签页，true 开 / false 关。 clean_live_chatroom: 净化直播关注流与语音聊天室推广，true 开 / false 关。
-# 转换说明：mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 mock 状态码 404 无 Surge 等价，已转为 reject。 mock 状态码 404 无 Surge 等价，已转为 reject。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Rule]
 DOMAIN,ssp.soulapp.cn,REJECT,pre-matching
 
-[URL Rewrite]
-^https://chat-live\.soulapp\.cn/live/planet/recListV2 _ reject-200
-^https://chat-live\.soulapp\.cn/(?:live/(?:config/rec-feedback|queryRelevantList)|official/scene/module) _ reject-dict
-^https://api-chat\.soulapp\.cn/(?:addressBook/showBubblingEnter|chat/(?:interact/getEmojiList|guide/defaultWord|emoji/recommend|quick/menu)|similar/post/intersect/trigger) _ reject
-^https://api-chat\.soulapp\.cn/(?:chat/session/quickButtonCheck|chatList/(?:limitAvatar/entrance|top/recommendList)) _ reject-dict
-^https://increase-openapi\.soulapp\.cn/increase/fission/getHomePageRedIcon _ reject
-^https://increase-openapi\.soulapp\.cn/increase/dusting/getAddressBookDustings _ reject-dict
-^https://api-a\.soulapp\.cn/shara/app/url _ reject
-^https://post\.soulapp\.cn/(?:v\d/post/homepage/(?:guide/card|ai/assistant/guide)|post/relationUser/chatRooms) _ reject-dict
-^https://(?:api-user\.soulapp\.cn/(?:furion/position/content|user/desc/getUserPersonalDesc)|api-account\.soulapp\.cn/teenager/config|api-a\.soulapp\.cn/official/scene/module|activity\.soulapp\.cn/commercial/room/resources|47\.110\.187\.87/winterfell/(?:v2/)?getIpByDomain) _ reject-dict
+[Map Local]
+^https://chat-live\.soulapp\.cn/live/planet/recListV2 data-type=text data="" status-code=200
+^https://chat-live\.soulapp\.cn/(?:live/(?:config/rec-feedback|queryRelevantList)|official/scene/module) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api-chat\.soulapp\.cn/(?:addressBook/showBubblingEnter|chat/(?:interact/getEmojiList|guide/defaultWord|emoji/recommend|quick/menu)|similar/post/intersect/trigger) data-type=text data="" status-code=404
+^https://api-chat\.soulapp\.cn/(?:chat/session/quickButtonCheck|chatList/(?:limitAvatar/entrance|top/recommendList)) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://increase-openapi\.soulapp\.cn/increase/fission/getHomePageRedIcon data-type=text data="" status-code=404
+^https://increase-openapi\.soulapp\.cn/increase/dusting/getAddressBookDustings data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api-a\.soulapp\.cn/shara/app/url data-type=text data="" status-code=404
+^https://post\.soulapp\.cn/(?:v\d/post/homepage/(?:guide/card|ai/assistant/guide)|post/relationUser/chatRooms) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(?:api-user\.soulapp\.cn/(?:furion/position/content|user/desc/getUserPersonalDesc)|api-account\.soulapp\.cn/teenager/config|api-a\.soulapp\.cn/official/scene/module|activity\.soulapp\.cn/commercial/room/resources|47\.110\.187\.87/winterfell/(?:v2/)?getIpByDomain) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Body Rewrite]
 http-response-jq ^https://chat-live\.soulapp\.cn/live/queryFollowRoomList 'if ({{{clean_live_chatroom}}} and type == "object" and (.data? | type) == "object") then .data.recUserFeedList = [] else . end'

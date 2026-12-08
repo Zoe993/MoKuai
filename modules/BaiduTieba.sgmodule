@@ -6,17 +6,17 @@
 #!category=去广告
 #!arguments=filter_video_thread:false,simplify_tabs:true,simplify_profile:true
 #!arguments-desc=filter_video_thread: 推荐页屏蔽视频帖，true 开 / false 关。 simplify_tabs: 精简首页顶部与底部导航，true 开 / false 关。 simplify_profile: 精简个人页与侧边栏入口，true 开 / false 关。
-# 转换说明：mock 返回内容非空 JSON（{"no":0,"error":"success"}），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Rule]
 DOMAIN,httpdns.baidu.com,REJECT,pre-matching
 IP-CIDR,180.76.76.200/32,REJECT,no-resolve,pre-matching
 
-[URL Rewrite]
-^https?://tiebac\.baidu\.com/c/f/(?:forum/getInterestClassList|search/discover)$ _ reject-dict
-^https?://tieba\.baidu\.com/c/f/(?:search/discover|forum/getForumAlbum)$ _ reject-dict
-^https?://c\.tieba\.baidu\.com/c/f/forum/hotforum$ _ reject-dict
-^https?://tieba\.baidu\.com/mo/q/search/startPage\? _ reject-200
+[Map Local]
+^https?://tiebac\.baidu\.com/c/f/(?:forum/getInterestClassList|search/discover)$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?://tieba\.baidu\.com/c/f/(?:search/discover|forum/getForumAlbum)$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?://c\.tieba\.baidu\.com/c/f/forum/hotforum$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?://tieba\.baidu\.com/mo/q/search/startPage\? data-type=text data="{'no':0,'error':'success'}" status-code=200 header="Content-Type: application/json"
 
 [Body Rewrite]
 http-response-jq ^https?://tiebac\.baidu\.com/c/s/sync$ 'def sync_paths: ("activity_switch video_report_config advertisement_config next_start push_strategy_new live_activity_guide h5_pop_ups duxiaoman_url is_need_remind_live_rooms floating_icon ad_stlog_switch first_time_motivate windowStrategyList ad_adsense ad_config videoup_guide_pop ad_origin_config_switch needNewUserLead h5_pop_ups_config alaTabColor search_guide ad_sdk_priority low_version_pop_config ad_num_competition_frs live_new_user_guide_day screen_fill_data_result yy_live_tab ad_num_competition_personalize complete_apk_url user_activity homepage_guide bottom_bubble_config home_screen_ad afSearch_tab recent_client_info video_activity namoaixud_url yy_live_config user_growth_task_list cloud_control_data_info scheme_whitelist" | split(" ") | map([.])) + ("pb_banner_funad_cache_strategy pb_comment_asyncafd_cache_strategy download_edge_float download_pause_retain_dialog_conf download_mobile_dialog_conf download_fake_progress_config_a download_fake_progress_config_b" | split(" ") | map(["wl_config", .])); if type == "object" then delpaths(sync_paths) | (if (.wl_config? | type) == "object" then .wl_config |= (.home_ad_num = 0 | .frs_ad_num = 0 | .pb_comment_ad_num = 0 | .index_bear_density = 0 | .frs_bear_density = 0 | .index_bear_first_floor_max = 999999999 | .index_bear_first_floor_min = 999999999) else . end) | (if {{{simplify_tabs}}} then (if (.index_tab_info? | type) == "array" then .index_tab_info |= map(select(type != "object" or .tab_name? == "推荐")) else . end) | (if (.top_level_navi? | type) == "object" then .top_level_navi |= { "推荐": .["推荐"], "侧边栏": .["侧边栏"], "关注": .["关注"] } else . end) else . end) else . end'

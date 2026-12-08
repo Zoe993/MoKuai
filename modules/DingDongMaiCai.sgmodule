@@ -6,19 +6,19 @@
 #!category=去广告
 #!arguments=domain_policy:REJECT-DROP,clean_home_flow:true,clean_bottom_nav:true
 #!arguments-desc=domain_policy: 追踪域名拦截策略，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。 clean_home_flow: 净化首页胶囊与商品流广告，true 开 / false 关。 clean_bottom_nav: 精简底部「吃什么」入口与角标，true 开 / false 关。
-# 转换说明：mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 mock 状态码 404 无 Surge 等价，已转为 reject。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Rule]
 DOMAIN,trackercollect.ddxq.mobi,{{{domain_policy}}},pre-matching
 DOMAIN,ddfs-public.ddimg.mobi,{{{domain_policy}}},pre-matching
 DOMAIN,rttrack.ddxq.mobi,{{{domain_policy}}},pre-matching
 
-[URL Rewrite]
-^https?://119\.29\.29\.\d+/d _ reject-200
-^https?://maicai\.api\.ddxq\.mobi/(?:advert/|homeApi/getHomeAdPop) _ reject
-^https?://gw\.api\.ddxq\.mobi/vip-app-service/vip/my/page/advertising _ reject
-^https?://maicai\.api\.ddxq\.mobi/(?:vip/getVipAd/\?|homeApi/(?:marketingNotice\?|userLike\?|queryMyPagePopup)|search/(?:rollHotKeyword|rankingList|hotKeyword)\?|order/getRecommend$|guide-service/userLike/flowData$|cart/vipGuide) _ reject-dict
-^https://user\.api\.ddxq\.mobi/userportal-service/api/v1/user/queryMyPage/\? _ reject-dict
+[Map Local]
+^https?://119\.29\.29\.\d+/d data-type=text data="" status-code=200
+^https?://maicai\.api\.ddxq\.mobi/(?:advert/|homeApi/getHomeAdPop) data-type=text data="" status-code=404
+^https?://gw\.api\.ddxq\.mobi/vip-app-service/vip/my/page/advertising data-type=text data="" status-code=404
+^https?://maicai\.api\.ddxq\.mobi/(?:vip/getVipAd/\?|homeApi/(?:marketingNotice\?|userLike\?|queryMyPagePopup)|search/(?:rollHotKeyword|rankingList|hotKeyword)\?|order/getRecommend$|guide-service/userLike/flowData$|cart/vipGuide) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://user\.api\.ddxq\.mobi/userportal-service/api/v1/user/queryMyPage/\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Body Rewrite]
 http-response-jq ^https?://maicai\.api\.ddxq\.mobi/homeApi/newDetails\? 'if ({{{clean_home_flow}}} and type == "object" and (.data | type) == "object" and (.data.list | type) == "array") then .data.list |= map(select(type != "object" or (has("capsule_freedom_zone") | not))) else . end'

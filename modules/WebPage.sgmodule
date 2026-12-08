@@ -6,7 +6,7 @@
 #!category=去广告
 #!arguments=policy:Proxy
 #!arguments-desc=policy: 代理策略组（改成你配置里的代理策略组名），默认 Proxy。
-# 转换说明：原版规则使用 Surge 不认识的策略 PROXY（Stash 内置/自定义组名），已改为模块参数 policy，默认 Proxy，导入后可在模块参数里改成你配置的代理策略组名。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+# 转换说明：原版规则使用 Surge 不认识的策略 PROXY（Stash 内置/自定义组名），已改为模块参数 policy，默认 Proxy，导入后可在模块参数里改成你配置的代理策略组名。 Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Rule]
 DOMAIN-SUFFIX,creative.myavlive.com,REJECT
@@ -21,8 +21,10 @@ DOMAIN,yhg007.com,{{{policy}}}
 
 [URL Rewrite]
 ^https://cn\.pornhub\.com/interstitial\?[^#]*\bviewkey=([A-Za-z0-9]+).* https://cn.pornhub.com/view_video.php?viewkey=$1 302
-^https://asserts\.avple\.tv/file/avple-images/ad\.js _ reject
-^https://cn\.pornhub\.com/_xa/ads _ reject-dict
+
+[Map Local]
+^https://asserts\.avple\.tv/file/avple-images/ad\.js data-type=text data="" status-code=404
+^https://cn\.pornhub\.com/_xa/ads data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Body Rewrite]
 http-response ^https://(?:www|m)\.baidu\.com(?:/|/\?(?:tn=&)?from=\d+\w)?$ </head> '<style>#s_wrap,#s_main,#bottom_layer,.s-hotsearch-wrapper,#s-hotsearch-wrapper,.news-wrapper,#page-copyright,.callicon-wrap,#index-card,.blank-frame,.rec-wrapper,#water-container,.c-recomm-wrap,.ecom-ad-wrapper,.ec_ad_results,[data-module="feed"],[data-module="hot"]{display:none!important}</style></head>'

@@ -6,16 +6,16 @@
 #!category=去广告, 解锁会员
 #!arguments=domain_policy:REJECT-DROP
 #!arguments-desc=domain_policy: 广告域建连前拦截策略，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。
-# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
+# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。
 
 [Rule]
 DOMAIN,abyss.cyapi.cn,{{{domain_policy}}},pre-matching
 DOMAIN,ad.cyapi.cn,{{{domain_policy}}},pre-matching
 DOMAIN,gather.colorfulclouds.net,{{{domain_policy}}},pre-matching
 
-[URL Rewrite]
-^https://biz\.cyapi\.cn/(?:p/v1/(?:entries|trial_card/info)|v2/product) _ reject-dict
-^https://starplucker\.cyapi\.cn/v3/(?:config/cypage/\w+/conditions|notification/message_center|operation/homefeatures) _ reject-dict
+[Map Local]
+^https://biz\.cyapi\.cn/(?:p/v1/(?:entries|trial_card/info)|v2/product) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://starplucker\.cyapi\.cn/v3/(?:config/cypage/\w+/conditions|notification/message_center|operation/homefeatures) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
 ColorfulCloudsWeatherPro = type=http-request,pattern=^https://wrapper\.cyapi\.cn/v1/(?:nafp/origin_images|satellite)\?,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ColorfulCloudsWeatherPro.js,script-update-interval=86400

@@ -6,15 +6,15 @@
 #!category=去广告
 #!arguments=clean_feed_tabs:true,clean_playpage:true,clean_mine_page:true
 #!arguments-desc=clean_feed_tabs: 净化发现页信息流与频道标签，true 开 / false 关。 clean_playpage: 净化播放页广告与提示资源，true 开 / false 关。 clean_mine_page: 精简我的页服务入口与免费听栏，true 开 / false 关。
-# 转换说明：mock 返回内容非空 JSON（{"data":{"cards":[{"content":{},"type":"），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
-[URL Rewrite]
-^https://(?:search|searchwsa)\.ximalaya\.com/hub/(?:guideWord|hotWord)V\d/ _ reject-dict
-^https://(?:m|mwsa)\.ximalaya\.com/x-web-activity/signIn/getHomePageSignInInfo/ _ reject-dict
-^https://(?:live|livewsa)\.ximalaya\.com/lamia/v1/subscribe/status$ _ reject-dict
-^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/(?:discovery-feed/v\d/scene/listen/refresh\?|track-feed/v\d/chase/recommend/|social-web/follow-stream/category/\d+$|subscribe/v\d/subscribe/(?:tagAlbumList$|recommend\?)) _ reject-dict
-^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/(?:mobile-playpage/playpage/recommend(?:ContentV\d|/resource/allocation)/|firework-portal/v\d+/sync\?|business-sale-promotion-guide-mobile-web/popup/|app-skin-service/skin/setting/info/|mobile-user/v\d/purchased/recommend/) _ reject-dict
-^https://(?:m|mwsa)\.ximalaya\.com/community/square/v\d/stream\? _ reject-200
+[Map Local]
+^https://(?:search|searchwsa)\.ximalaya\.com/hub/(?:guideWord|hotWord)V\d/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(?:m|mwsa)\.ximalaya\.com/x-web-activity/signIn/getHomePageSignInInfo/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(?:live|livewsa)\.ximalaya\.com/lamia/v1/subscribe/status$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/(?:discovery-feed/v\d/scene/listen/refresh\?|track-feed/v\d/chase/recommend/|social-web/follow-stream/category/\d+$|subscribe/v\d/subscribe/(?:tagAlbumList$|recommend\?)) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/(?:mobile-playpage/playpage/recommend(?:ContentV\d|/resource/allocation)/|firework-portal/v\d+/sync\?|business-sale-promotion-guide-mobile-web/popup/|app-skin-service/skin/setting/info/|mobile-user/v\d/purchased/recommend/) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(?:m|mwsa)\.ximalaya\.com/community/square/v\d/stream\? data-type=text data="{'data':{'cards':[{'content':{},'type':'RECOMMENDS'}]},'ret':0}" status-code=200 header="Content-Type: application/json"
 
 [Body Rewrite]
 http-response-jq ^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/discovery-feed/v\d/mix/ 'if ({{{clean_feed_tabs}}} and type == "object" and (.heData? | type) == "array") then .heData |= map(select(type != "object" or (((.item?.list? // []) | any(type == "object" and .bizType? == "SceneListenCard")) | not))) else . end'

@@ -6,7 +6,7 @@
 #!category=Biliverse
 #!arguments=Splash:true,Feed_AD:true,Feed_Activity:false,Feed_Vertical:false,Feed_BlockUpLiveList:0,Feed_Story:true,Feed_StoryCommercial:true,Search_AD:true,Search_Tracking:false,Search_HotSearch:true,PGC_AD:true,Xlive_AD:true,Xlive_RemoveTrackingCallbacks:false,Xlive_RemovePreloadTracking:false,Dynamic_HotTopics:true,Dynamic_MostVisited:false,Dynamic_MostVisitedLiveOnly:false,Dynamic_AdCard:true,Dynamic_PersonalAdCard:true,View_AD:true,DM_Command:false,DM_Colorful:false,DM_Airborne:true,Reply_AD:true,Reply_CommercialLinks:false,Reply_SubjectDescriptionCommercial:false,Privacy_Tracking:true,Privacy_BlockBiliCommercial:true,Privacy_BlockThirdParty:true,Privacy_Strict:false,Storage:Argument,LogLevel:WARN
 #!arguments-desc=Splash: [开屏] 去除广告，true 开 / false 关。 Feed_AD: [推荐] 去除广告，true 开 / false 关。 Feed_Activity: [推荐] 去除“活动大图”，true 开 / false 关。 Feed_Vertical: [推荐] 去除竖屏视频，true 开 / false 关。 Feed_BlockUpLiveList: [推荐] 屏蔽UP主直播推广，默认 0。 Feed_Story: [首页] 去除短视频流广告，true 开 / false 关。 Feed_StoryCommercial: [首页] 去除Story商业按钮，true 开 / false 关。 Search_AD: [搜索] 去除广告，true 开 / false 关。 Search_Tracking: [搜索] 移除响应跟踪参数，true 开 / false 关。 Search_HotSearch: [搜索] 去除“热搜”，true 开 / false 关。 PGC_AD: [番剧电影] 去除广告，true 开 / false 关。 Xlive_AD: [直播] 去除广告，true 开 / false 关。 Xlive_RemoveTrackingCallbacks: [直播] 移除推荐回调，true 开 / false 关。 Xlive_RemovePreloadTracking: [直播] 移除预载链接trackid，true 开 / false 关。 Dynamic_HotTopics: [动态] 去除“热门话题”，true 开 / false 关。 Dynamic_MostVisited: [动态] 去除“最常访问”，true 开 / false 关。 Dynamic_MostVisitedLiveOnly: [动态] “最常访问”仅显示直播，true 开 / false 关。 Dynamic_AdCard: [动态] 去除广告卡片，true 开 / false 关。 Dynamic_PersonalAdCard: [动态] 去除个人流广告卡片，true 开 / false 关。 View_AD: [视频] 去除播放页广告，true 开 / false 关。 DM_Command: [弹幕] 去除交互式弹幕，true 开 / false 关。 DM_Colorful: [弹幕] 替换彩色弹幕，true 开 / false 关。 DM_Airborne: [弹幕] 空降助手，true 开 / false 关。 Reply_AD: [评论] 去除广告，true 开 / false 关。 Reply_CommercialLinks: [评论] 禁用普通评论商业跳转，true 开 / false 关。 Reply_SubjectDescriptionCommercial: [评论] 隐藏编辑器商品能力，true 开 / false 关。 Privacy_Tracking: [隐私] 移除响应链接跟踪参数，true 开 / false 关。 Privacy_BlockBiliCommercial: [隐私] 阻止B站商业上报，true 开 / false 关。 Privacy_BlockThirdParty: [隐私] 阻止第三方广告归因，true 开 / false 关。 Privacy_Strict: [隐私] 严格模式，true 开 / false 关。 Storage: [储存] 配置来源，可选 Argument（Stash 原生参数优先） / PersistentStore（PersistentStore / BoxJS 优先），默认 Argument。填错值会报错。 LogLevel: [调试] 日志等级，可选 OFF（关闭） / ERROR（错误） / WARN（警告） / INFO（信息） / DEBUG（调试） / ALL（全部），默认 WARN。填错值会报错。
-# 转换说明：mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
+# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。
 
 [Rule]
 AND,((DOMAIN-SUFFIX,bilibili.com),(PROTOCOL,QUIC)),REJECT
@@ -18,11 +18,11 @@ AND,((DOMAIN-SUFFIX,bilivideo.cn),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,hdslb.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,b23.tv),(PROTOCOL,QUIC)),REJECT
 
-[URL Rewrite]
-^https?://(?:grpc\.biliapi\.net|app\.biliapi\.net|app\.bilibili\.com|app\.biliapi\.com)/bilibili\.app\.interface\.v1\.Search/DefaultWords$ _ reject-200
-^https?://api\.vc\.bilibili\.com/(?:search_svr/v\d/Search/recommend_words|topic_svr/v1/topic_svr|dynamic_svr/v1/dynamic_svr/mix_uplist) _ reject-dict
-^https?://manga\.bilibili\.com/twirp/comic\.v\d\.Comic/(?:List)?Flash _ reject-dict
-^https?://api\.live\.bilibili\.com/xlive/e-commerce-interface/v1/ecommerce-user/get_shopping_info\? _ reject-dict
+[Map Local]
+^https?://(?:grpc\.biliapi\.net|app\.biliapi\.net|app\.bilibili\.com|app\.biliapi\.com)/bilibili\.app\.interface\.v1\.Search/DefaultWords$ data-type=text data="" status-code=200
+^https?://api\.vc\.bilibili\.com/(?:search_svr/v\d/Search/recommend_words|topic_svr/v1/topic_svr|dynamic_svr/v1/dynamic_svr/mix_uplist) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?://manga\.bilibili\.com/twirp/comic\.v\d\.Comic/(?:List)?Flash data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?://api\.live\.bilibili\.com/xlive/e-commerce-interface/v1/ecommerce-user/get_shopping_info\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
 PreferencePanes.Config.ADBlock = type=http-request,pattern=^https:\/\/(?:biliverse\.github\.io|app\.bilibili\.com)\/api\/ADBlock(?:\?.*)?$,script-path=https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/config.bundle.js,script-update-interval=86400

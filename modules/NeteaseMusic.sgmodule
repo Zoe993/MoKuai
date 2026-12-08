@@ -6,7 +6,7 @@
 #!category=去广告, 解锁会员
 #!arguments=FX:false,MY:false,DT:false,GZ:false,PRGG:false,PRRK:false,PRDRD:false,PRSCVPT:false,PRST:false,PRRR:false,HMPR:false,PRMST:false,PRCN:false,Music163_VIP_Shared:false,Cookie:"",MConfigInfo:"",UserAgent:"",domain_policy:REJECT-DROP
 #!arguments-desc=FX: 隐藏[底部-发现]，true 开 / false 关。 MY: 隐藏[底部-漫游]，true 开 / false 关。 DT: 隐藏[底部-笔记]，true 开 / false 关。 GZ: 隐藏[底部-关注]，true 开 / false 关。 PRGG: 隐藏[首页-问候语]，true 开 / false 关。 PRRK: 隐藏[首页-排行榜]，true 开 / false 关。 PRDRD: 隐藏[首页-每日推荐]，true 开 / false 关。 PRSCVPT: 隐藏[首页-推荐歌单]，true 开 / false 关。 PRST: 隐藏[首页-最近常听]，true 开 / false 关。 PRRR: 隐藏[首页-雷达歌单]，true 开 / false 关。 HMPR: 隐藏[首页-音乐合伙人]，true 开 / false 关。 PRMST: 隐藏[首页-推荐专属歌单]，true 开 / false 关。 PRCN: 隐藏[首页-你的专属歌单]，true 开 / false 关。 Music163_VIP_Shared: 启用[共享会员]，true 开 / false 关。 Cookie: Cookie，默认 （空）。 MConfigInfo: MConfigInfo，默认 （空）。 UserAgent: UserAgent，默认 （空）。 domain_policy: 广告域建连前拦截策略，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。
-# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
+# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。
 
 [Rule]
 DOMAIN,iadmat.nosdn.127.net,{{{domain_policy}}},pre-matching
@@ -19,9 +19,9 @@ DOMAIN,iad.g.163.com,{{{domain_policy}}},pre-matching
 DOMAIN,iad.service.163.org,{{{domain_policy}}},pre-matching
 DOMAIN,bdlog.tanx.com,{{{domain_policy}}},pre-matching
 
-[URL Rewrite]
-^https?://interface\d?\.music\.163\.com/(?:x?e?api/(?:ad|sp/flow/popup|delivery/(?:batch-)?deliver)|eapi/(?:moment/tab/info/|side-bar/mini-program/music-service/account|yunbei/account/entrance/|community/friends/fans-group/artist/group/|mine/applet/redpoint|music/songshare/text/recommend/|resniche/(?:position/play/new/|tspopup/show)|resource/comments?/musiciansaid/|user/sub/artist|ios/version|mlivestream/entrance/playpage/|link/(?:position/show/strategy|scene/show/resource)|v1/content/exposure/comment/banner/)) _ reject-dict
-^https?://interface\d?\.music\.163\.com/(?:w?eapi/(?:activity/bonus/playpage/time/query|resource-exposure/|search/(?:chart/|rcmd/keyword/|specialkeyword/))|eapi/my/podcast/tab/recommend) _ reject-dict
+[Map Local]
+^https?://interface\d?\.music\.163\.com/(?:x?e?api/(?:ad|sp/flow/popup|delivery/(?:batch-)?deliver)|eapi/(?:moment/tab/info/|side-bar/mini-program/music-service/account|yunbei/account/entrance/|community/friends/fans-group/artist/group/|mine/applet/redpoint|music/songshare/text/recommend/|resniche/(?:position/play/new/|tspopup/show)|resource/comments?/musiciansaid/|user/sub/artist|ios/version|mlivestream/entrance/playpage/|link/(?:position/show/strategy|scene/show/resource)|v1/content/exposure/comment/banner/)) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?://interface\d?\.music\.163\.com/(?:w?eapi/(?:activity/bonus/playpage/time/query|resource-exposure/|search/(?:chart/|rcmd/keyword/|specialkeyword/))|eapi/my/podcast/tab/recommend) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
 CloudMusic_vip = type=http-request,pattern=^https?://(?:ipv4|interface\d?)\.music\.163\.com/eapi/(?:v1/artist/top/song|v3/(?:discovery/recommend/songs|song/detail)|song/(?:chorus|enhance/|play/|type/detail/get)|playermode/|search/(?:complex/(?:page|rec/song/get)|song/list/page)|vipnewcenter/app/resource/newaccountpage|vipauth/app/auth/(?:soundquality/)?query),timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/CloudMusic.vip.js,script-update-interval=86400,argument="{{{{Cookie}}},{{{MConfigInfo}}},{{{UserAgent}}}}"

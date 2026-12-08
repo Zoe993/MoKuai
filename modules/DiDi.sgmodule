@@ -6,22 +6,22 @@
 #!category=去广告
 #!arguments=BlockDaijiaGateway:false,LegacyInTripFix:false,clean_home_nav:true,clean_mine_wallet:true,clean_trip_cards:true,clean_daijia_extra:true
 #!arguments-desc=BlockDaijiaGateway: 强拦截代驾主网关，true 开 / false 关。 LegacyInTripFix: 按下标清理行程页组件，true 开 / false 关。 clean_home_nav: 精简首页导航与营销卡片，true 开 / false 关。 clean_mine_wallet: 净化我的页与金融钱包推广，true 开 / false 关。 clean_trip_cards: 净化行程中卡片与顺风车/城际页，true 开 / false 关。 clean_daijia_extra: 清理代驾推广配置与长连接开关，true 开 / false 关。
-# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Rule]
 DOMAIN,as.xiaojukeji.com,REJECT,pre-matching
 DOMAIN,gwp.xiaojukeji.com,REJECT,pre-matching
 DOMAIN,gwpgz.diditaxi.com.cn,REJECT,pre-matching
 DOMAIN,adtrack.xiaojukeji.com,REJECT,pre-matching
-AND,((IP-ASN,45090,no-resolve),(DST-PORT,25641),(PROTOCOL,TCP)),REJECT
-AND,((IP-ASN,55990,no-resolve),(DST-PORT,25641),(PROTOCOL,TCP)),REJECT
-AND,((IP-ASN,63646,no-resolve),(DST-PORT,25641),(PROTOCOL,TCP)),REJECT
+AND,((IP-ASN,45090,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP)),REJECT
+AND,((IP-ASN,55990,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP)),REJECT
+AND,((IP-ASN,63646,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP)),REJECT
 
-[URL Rewrite]
-^https://res\.xiaojukeji\.com/resapi/activity/(?:getMulti\?|xpget|getInsActivityV2) _ reject-dict
-^https://conf\.diditaxi\.com\.cn/(?:homepage/v\d/other/slow\?|dynamic/conf|ota/na/yuantu/infoList) _ reject-dict
-^https://(?:freight\.xiaojukeji\.com/gateway|lion\.didialift\.com/broker/\?|ct\.xiaojukeji\.com/agent/v3/feeds\?|travel-alioth\.xiaojukeji\.com/didi_travel_home/infoList\?|poi\.map\.xiaojukeji\.com/mapapi/recommend\?|api\.udache\.com/gulfstream/pandora/v1/invitation/shareAddress/pGetShareAddressPage|htwkop-st\.xiaojukeji\.com/gateway\?api=cms\.htw\.delivery\.batch) _ reject-dict
-^https://daijia\.kuaidadi\.com(?::443)?/gateway\?api=(?:prado\.cms\.(?:delivery\.batch|AggregateDeliveryRemoteService\.aggregateDelivery)|lj\.c\.p\.queryLevelAndRightsStatus|lj\.cos\.p\.popup) _ reject-dict
+[Map Local]
+^https://res\.xiaojukeji\.com/resapi/activity/(?:getMulti\?|xpget|getInsActivityV2) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://conf\.diditaxi\.com\.cn/(?:homepage/v\d/other/slow\?|dynamic/conf|ota/na/yuantu/infoList) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(?:freight\.xiaojukeji\.com/gateway|lion\.didialift\.com/broker/\?|ct\.xiaojukeji\.com/agent/v3/feeds\?|travel-alioth\.xiaojukeji\.com/didi_travel_home/infoList\?|poi\.map\.xiaojukeji\.com/mapapi/recommend\?|api\.udache\.com/gulfstream/pandora/v1/invitation/shareAddress/pGetShareAddressPage|htwkop-st\.xiaojukeji\.com/gateway\?api=cms\.htw\.delivery\.batch) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://daijia\.kuaidadi\.com(?::443)?/gateway\?api=(?:prado\.cms\.(?:delivery\.batch|AggregateDeliveryRemoteService\.aggregateDelivery)|lj\.c\.p\.queryLevelAndRightsStatus|lj\.cos\.p\.popup) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Body Rewrite]
 http-response-jq ^https://conf\.diditaxi\.com\.cn/homepage/v\d/core\? '["home_page","user_center","message_center","itinerary"] as $keep_btm | ["dache_anycar","carmate","driverservice","bike","nav_more_v3"] as $keep_nav | if ({{{clean_home_nav}}} and type == "object" and (.data | type) == "object") then .data |= ((if (.disorder_cards | type) == "object" and (.disorder_cards.bottom_nav_list | type) == "object" and (.disorder_cards.bottom_nav_list.data | type) == "array" then .disorder_cards.bottom_nav_list.data |= map(select(type == "object" and ((.id? // "") as $id | ($keep_btm | index($id)) != null))) else . end) | (if (.order_cards | type) == "object" and (.order_cards.nav_list_card | type) == "object" and (.order_cards.nav_list_card.data | type) == "array" then .order_cards.nav_list_card.data |= map(select(type == "object" and ((.nav_id? // "") as $n | ($keep_nav | index($n)) != null))) else . end)) else . end'

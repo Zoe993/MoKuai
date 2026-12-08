@@ -6,11 +6,11 @@
 #!category=去广告
 #!arguments=clean_teenager_popup:true
 #!arguments-desc=clean_teenager_popup: 移除青少年模式弹窗与入口按钮，true 开 / false 关。
-# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
-[URL Rewrite]
-^https://bbs-api(?:-ab)?\.miyoushe\.com/apihub/api/get(?:AppSplash|HotKeywordAndEvent)$ _ reject-dict
-^https://bbs-api-static\.miyoushe\.com/search/api/search/pre_keyword\? _ reject-dict
+[Map Local]
+^https://bbs-api(?:-ab)?\.miyoushe\.com/apihub/api/get(?:AppSplash|HotKeywordAndEvent)$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://bbs-api-static\.miyoushe\.com/search/api/search/pre_keyword\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Body Rewrite]
 http-response-jq ^https://bbs-api(?:-ab)?\.miyoushe\.com/apihub/api/getAppStartupData$ 'if ({{{clean_teenager_popup}}} and type == "object" and (.data | type) == "object" and (.data.resp_map | type) == "object") then .data.resp_map |= (del(.["/teenager/api/info"]) | if (.["/apihub/api/getAppConfig"]?.data?.get_app_config_response?.config? | type) == "object" then .["/apihub/api/getAppConfig"].data.get_app_config_response.config |= del(.is_show_teenager_mode_btn, .teenager_popup_freq_type) else . end) else . end'

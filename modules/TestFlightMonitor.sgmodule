@@ -4,9 +4,9 @@
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/testflight.png
 #!category=功能增强, 定时任务
-#!arguments=CaptureAccountToken:false,RunJoin:false,RunMonitor:false,JoinCron:0 0/3 * * * ?,MonitorCron:0 * * * * ?,policy:Proxy
-#!arguments-desc=CaptureAccountToken: 捕获账号令牌，true 开 / false 关。 RunJoin: TestFlight自动加入，true 开 / false 关。 RunMonitor: TestFlight自动监控，true 开 / false 关。 JoinCron: 加入TestFlight定时参数，默认 0 0/3 * * * ?。 MonitorCron: 监控TestFlight定时参数，默认 0 * * * * ?。 policy: 代理策略组（改成你配置里的代理策略组名），默认 Proxy。
-# 转换说明：原版规则使用 Surge 不认识的策略 PROXY（Stash 内置/自定义组名），已改为模块参数 policy，默认 Proxy，导入后可在模块参数里改成你配置的代理策略组名。
+#!arguments=CaptureAccountToken:false,RunJoin:false,RunMonitor:false,JoinCron:0 0/3 * * * *,MonitorCron:0 * * * * *,policy:Proxy
+#!arguments-desc=CaptureAccountToken: 捕获账号令牌，true 开 / false 关。 RunJoin: TestFlight自动加入，true 开 / false 关。 RunMonitor: TestFlight自动监控，true 开 / false 关。 JoinCron: 加入TestFlight定时参数，默认 0 0/3 * * * *。 MonitorCron: 监控TestFlight定时参数，默认 0 * * * * *。 policy: 代理策略组（改成你配置里的代理策略组名），默认 Proxy。
+# 转换说明：参数 JoinCron 的 cron 默认值含 Quartz 风格 '?'，已改为 Surge 的 '*'。 参数 MonitorCron 的 cron 默认值含 Quartz 风格 '?'，已改为 Surge 的 '*'。 原版规则使用 Surge 不认识的策略 PROXY（Stash 内置/自定义组名），已改为模块参数 policy，默认 Proxy，导入后可在模块参数里改成你配置的代理策略组名。
 
 [Rule]
 DOMAIN,testflight.apple.com,{{{policy}}}

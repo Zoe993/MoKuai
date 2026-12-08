@@ -6,7 +6,7 @@
 #!category=去广告
 #!arguments=splash:true,detail_extra:true,comment_related:true,interest_user:true,home_vip:true,lvzhou:true,main_tab:true,debug:false
 #!arguments-desc=splash: 开屏广告，true 开 / false 关。 detail_extra: 详情页扩展，true 开 / false 关。 comment_related: 评论区推荐位，true 开 / false 关。 interest_user: 可能感兴趣的人/超话，true 开 / false 关。 home_vip: 个人页会员卡片，true 开 / false 关。 lvzhou: 商品橱窗/绿洲卡片，true 开 / false 关。 main_tab: 顶部 Tab 过滤，true 开 / false 关。 debug: 输出调试日志，true 开 / false 关。
-# 转换说明：原版 5 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 mock 返回内容非空 JSON（{"cached_ad":{"ads":[],"delete_days":7}}），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"code":200,"background_interval":5,"las），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"code":200,"ads":[],"realtime_stop_conf），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"ads":[],"show_push_splash_ad":false,"n），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。 脚本 weibo-clean 原为内嵌 payload，已抽取托管到本仓库 scripts/WeiBo.weibo-clean.js 并引用。 脚本 weibo-clean 原为内嵌 payload，已抽取托管到本仓库 scripts/WeiBo.weibo-clean.js 并引用。 脚本 weibo-clean 原为内嵌 payload，已抽取托管到本仓库 scripts/WeiBo.weibo-clean.js 并引用。 脚本 weibo-clean 原为内嵌 payload，已抽取托管到本仓库 scripts/WeiBo.weibo-clean.js 并引用。
+# 转换说明：原版 5 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。 脚本 weibo-clean 原为内嵌 payload，已抽取托管到本仓库 scripts/WeiBo.weibo-clean.js 并引用。 脚本 weibo-clean 原为内嵌 payload，已抽取托管到本仓库 scripts/WeiBo.weibo-clean.js 并引用。 脚本 weibo-clean 原为内嵌 payload，已抽取托管到本仓库 scripts/WeiBo.weibo-clean.js 并引用。 脚本 weibo-clean 原为内嵌 payload，已抽取托管到本仓库 scripts/WeiBo.weibo-clean.js 并引用。
 
 [Rule]
 DOMAIN-SUFFIX,adstrategy.biz.weibo.com,REJECT,pre-matching
@@ -48,16 +48,16 @@ DOMAIN,bootrealtime.uve.weibo.com,DIRECT
 DOMAIN,sdkapp.uve.weibo.com,DIRECT
 DOMAIN,wbapp.uve.weibo.com,DIRECT
 
-[URL Rewrite]
-^https?://[^/]+\.uve\.weibo\.com/wbapplua/wbpullad\.lua _ reject-200
-^https?://[^/]+\.uve\.weibo\.com/v[12]/ad/preload _ reject-200
-^https?://[^/]+\.uve\.weibo\.com/(?:v\d/ad/realtime|.*preload/get_ad) _ reject-200
-^https?://[^/]+\.uve\.weibo\.com/interface/sdk/sdkad\.php _ reject-200
-^https?://(?:m?api\.weibo\.c(?:n|om)/(?:\d/(?:statuses/(?:container_positive|push_info)|push/info|!/(?:search/finder_nav_polling|sug/list/finderchange|was/finder/searchbarchange)\?)|.*media_homelist|.*finder/searchbarchange)) _ reject-200
-^https?://sdkapp\.uve\.weibo\.com/interface/sdk/(?:sdkconfig\.php|get-lbs-cell-info\.php) _ reject
-^https?://m?api\.weibo\.c(?:n|om)/(?:.*(?:account/recommend_interesttags|discovery_home_bottom_getdotinfo)|\d/(?:ad/(?:preload|weibointl\?)|profile/recommend_popuser|push/daily|hot/hours_spotlight|cardlist\?v_f=.*Weibo_intl|ug/checkin/list\?|!/live/media_homelist\?|comments/bullet_screens\?|video/(?:redpacket|tiny_video_info_show)\?)) _ reject-dict
-^https?://m?api\.weibo\.c(?:n|om)/\d/(?:!/chaohua/discovery/home_bottom/switch\?|!/huati/(?:discovery_home_bottom_getdotinfo|mobile_discovery_searchchange)|!/wbox/\w+/(?:home_bottom_modal|interest_category)|search/finder_nav_polling\?) _ reject-dict
-^https?://(?:weibointl\.api\.weibo\.c(?:n|om)/portal\.php\?a=(?:hot_search_users|treehole&auth=|get_searching_info)|card\.weibo\.com/article/m/aj/(?:reward|uvead)|weibo\.com/ttarticle/x/m/aj/(?:reward|uvead)) _ reject-dict
+[Map Local]
+^https?://[^/]+\.uve\.weibo\.com/wbapplua/wbpullad\.lua data-type=text data="{'cached_ad':{'ads':[],'delete_days':7}}" status-code=200 header="Content-Type: application/json"
+^https?://[^/]+\.uve\.weibo\.com/v[12]/ad/preload data-type=text data="{'code':200,'background_interval':5,'last_ad_show_interval':1800,'realtime_api_timeout':1000,'realtime_video_stall_time':300,'foreground_req_preload':true,'disable_show_lfid_list':[],'realtime_stop_conf':{'api_timeout':1000,'request_interval':86400},'ads':[]}" status-code=200 header="Content-Type: application/json"
+^https?://[^/]+\.uve\.weibo\.com/(?:v\d/ad/realtime|.*preload/get_ad) data-type=text data="{'code':200,'ads':[],'realtime_stop_conf':{'api_timeout':1000,'request_interval':86400}}" status-code=200 header="Content-Type: application/json"
+^https?://[^/]+\.uve\.weibo\.com/interface/sdk/sdkad\.php data-type=text data="{'ads':[],'show_push_splash_ad':false,'needlocation':false,'background_delay_display_time':31536000,'lastAdShow_delay_display_time':31536000,'realtime_ad_video_stall_time':0,'realtime_ad_timeout_duration':0}" status-code=200 header="Content-Type: application/json"
+^https?://(?:m?api\.weibo\.c(?:n|om)/(?:\d/(?:statuses/(?:container_positive|push_info)|push/info|!/(?:search/finder_nav_polling|sug/list/finderchange|was/finder/searchbarchange)\?)|.*media_homelist|.*finder/searchbarchange)) data-type=text data="" status-code=200
+^https?://sdkapp\.uve\.weibo\.com/interface/sdk/(?:sdkconfig\.php|get-lbs-cell-info\.php) data-type=text data="" status-code=404
+^https?://m?api\.weibo\.c(?:n|om)/(?:.*(?:account/recommend_interesttags|discovery_home_bottom_getdotinfo)|\d/(?:ad/(?:preload|weibointl\?)|profile/recommend_popuser|push/daily|hot/hours_spotlight|cardlist\?v_f=.*Weibo_intl|ug/checkin/list\?|!/live/media_homelist\?|comments/bullet_screens\?|video/(?:redpacket|tiny_video_info_show)\?)) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?://m?api\.weibo\.c(?:n|om)/\d/(?:!/chaohua/discovery/home_bottom/switch\?|!/huati/(?:discovery_home_bottom_getdotinfo|mobile_discovery_searchchange)|!/wbox/\w+/(?:home_bottom_modal|interest_category)|search/finder_nav_polling\?) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?://(?:weibointl\.api\.weibo\.c(?:n|om)/portal\.php\?a=(?:hot_search_users|treehole&auth=|get_searching_info)|card\.weibo\.com/article/m/aj/(?:reward|uvead)|weibo\.com/ttarticle/x/m/aj/(?:reward|uvead)) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Header Rewrite]
 http-request ^https?://m?api\.weibo\.c(?:n|om)/\d/(?:cardlist(?:\?|$)|checkin/show|client/publisher_list|comments/build_comments|container/asyn|direct_messages/user_list|flow(?:list|page)(?:\?|$)|friendships/|groups/allgroups/v2|messageflow/notice|page\?|profile/(?:container_timeline|dealatt|me(?:\?|$)|statuses/tab|userinfo)|push/active|search/(?:container_timeline|finder(?:\?|$))|searchall(?:\?|$)|shproxy/chaohua/discovery/searchactive|statuses/(?:comments_expand_child|container_detail\?|container_detail_comment|container_timeline|extend(?:\?|$)|repost_timeline|show(?:\?|$)|unread_hot_timeline)|ug/checkin/stream|video/(?:full_screen_stream|tiny_stream_mid_detail|tiny_stream_video_list)|!/huati/discovery_home_bottom_channels) header-replace Accept-Encoding gzip

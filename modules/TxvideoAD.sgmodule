@@ -18,7 +18,7 @@ DOMAIN,iacc.stgw.qq.com,REJECT
 DOMAIN,tacc.video.qq.com,REJECT
 AND,((DOMAIN,disp-qryapi.3g.qq.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,iacc.rec.qq.com),(PROTOCOL,QUIC)),REJECT
-AND,((IP-CIDR,113.108.28.233/32,no-resolve),(NETWORK,UDP)),REJECT
+AND,((IP-CIDR,113.108.28.233/32,no-resolve),(PROTOCOL,UDP)),REJECT
 
 [URL Rewrite]
 ^http://119\.29\.29\.98/d\?(?:.*&)?id=8296(?:&|$) _ reject

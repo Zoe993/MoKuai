@@ -6,16 +6,16 @@
 #!category=去广告
 #!arguments=clean_config_promo:true,clean_search_rec:true
 #!arguments-desc=clean_config_promo: 移除动态配置中的推广与开户引导，true 开 / false 关。 clean_search_rec: 清空 AI 搜索联想推荐列表，true 开 / false 关。
-# 转换说明：mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
-[URL Rewrite]
-^https://api\.xueqiu\.com/promotion/display_ad_batch\.json _ reject
-^https://api\.xueqiu\.com/(?:snowpard/(?:launch_strategy/query|bomb_box/show)\.json|ucprofile/api/user/batchGetUserBasicInfo\.json|lightsnow/(?:launch/plan/bee/query|optional/banner/query)\.json) _ reject-dict
-^https://api\.xueqiu\.com/(?:snowflake-theme/query/v\d/hot_event/rich_tag_new\.json\?|query/v\d/hot_event/tag\.json\?|recommend-proxy/card/(?:zj_card|portfolio_tab_symbol)\.json|livestream/structure/live/hotCard\.json|analysis/status/v\d/underlying_product\.json|rainbow/ai/question/generate/status_question\.json\?) _ reject-dict
-^https://open\.xueqiu\.com/mpaas/config/content\?.+(?:home_visitor_relation_config|cube_detail_bottom_operation_trade_button) _ reject-dict
-^https://stock\.xueqiu\.com/v5/stock/group/recommend/default/list\.json _ reject-dict
-^https://fund\.xueqiu\.com/fundx/activity/x/web/(?:c/index/dataByCode\?|djUser/getBeeMaterial) _ reject-dict
-^https://qmas\.xueqiu\.com/domains\.json _ reject-dict
+[Map Local]
+^https://api\.xueqiu\.com/promotion/display_ad_batch\.json data-type=text data="" status-code=404
+^https://api\.xueqiu\.com/(?:snowpard/(?:launch_strategy/query|bomb_box/show)\.json|ucprofile/api/user/batchGetUserBasicInfo\.json|lightsnow/(?:launch/plan/bee/query|optional/banner/query)\.json) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.xueqiu\.com/(?:snowflake-theme/query/v\d/hot_event/rich_tag_new\.json\?|query/v\d/hot_event/tag\.json\?|recommend-proxy/card/(?:zj_card|portfolio_tab_symbol)\.json|livestream/structure/live/hotCard\.json|analysis/status/v\d/underlying_product\.json|rainbow/ai/question/generate/status_question\.json\?) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://open\.xueqiu\.com/mpaas/config/content\?.+(?:home_visitor_relation_config|cube_detail_bottom_operation_trade_button) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://stock\.xueqiu\.com/v5/stock/group/recommend/default/list\.json data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://fund\.xueqiu\.com/fundx/activity/x/web/(?:c/index/dataByCode\?|djUser/getBeeMaterial) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://qmas\.xueqiu\.com/domains\.json data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Body Rewrite]
 http-response-jq ^https://open\.xueqiu\.com/mpaas/config/content\?.*timeline_tab_name 'def promo_keys: "im_notice_show request_notice_show timeline_tab_name profileMenuConfig_anonymous_V12 trade_open_account_promotion_url trade_unify_open_account_list community_ad_download_msg home_tab_dynamic home_tab_dynamic_before home_tab_dynamic_after isitor_page_login_config open_wechat_mini_app_config user_guide_contact_config brokers_router_config my_page_right_items" | split(" ") | map([.]); if ({{{clean_config_promo}}} and type == "object" and (.data? | type) == "object") then .data |= delpaths(promo_keys) else . end'

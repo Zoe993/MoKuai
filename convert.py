@@ -354,6 +354,14 @@ def convert(data, source_name=""):
                     opt = policy_default
                 options.append(opt)
             spec["options"] = options
+        # Quartz-style cron defaults use '?' for day fields; Surge cron
+        # (manual.nssurge.com/scripting/cron.html) uses '*'
+        default = str(spec.get("default", ""))
+        if "?" in default and re.fullmatch(
+                r"[\d*,/\-?A-Za-z]+(?: [\d*,/\-?A-Za-z]+){4,5}", default):
+            spec["default"] = default.replace("?", "*")
+            notes.append("参数 %s 的 cron 默认值含 Quartz 风格 '?'，"
+                         "已改为 Surge 的 '*'。" % key)
         arguments[key] = spec
     # pre-scan rules for bare policies Surge does not know
     unknown_policies = set()
@@ -410,6 +418,13 @@ def convert(data, source_name=""):
             rule_lines.append("# %s" % item["__comment__"])
             continue
         line = subst(item)
+        # Stash rule types with no Surge counterpart (manual.nssurge.com/
+        # rules/overview.html type index): DST-PORT is DEST-PORT, and
+        # NETWORK,TCP/UDP is PROTOCOL,TCP/UDP in Surge.
+        line = re.sub(r"\bDST-PORT(?=,)", "DEST-PORT", line)
+        line = re.sub(r"\bNETWORK(?=,(?:TCP|UDP)\b)", "PROTOCOL", line)
+        # IP-CIDR carrying an IPv6 range is IP-CIDR6 in Surge
+        line = re.sub(r"\bIP-CIDR(?=,[0-9A-Fa-f]*:)", "IP-CIDR6", line)
         if ",no-track" in line:
             no_track += line.count(",no-track")
             line = line.replace(",no-track", "")
@@ -426,11 +441,29 @@ def convert(data, source_name=""):
         notes.append("原版 %d 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），"
                      "Surge 无此选项，已移除该标记，拦截行为不变。" % no_track)
 
-    # ---- url rewrite (explicit + mock)
+    # ---- url rewrite (explicit) + mock
     # Surge (manual.nssurge.com/http/url-rewrite.html):
     #   pattern replacement header|302|307|reject   (reject: use _ placeholder)
     # Stash's "transparent" type is Surge's "header" (transparent rewrite).
+    # The reject-dict/reject-array/reject-200/reject-img actions are NOT in
+    # the official manual; their official equivalent is [Map Local]
+    # (manual.nssurge.com/http/map-local.html):
+    #   pattern data-type=text data="{}" status-code=200   (empty JSON object)
+    #   pattern data-type=text data="[]" status-code=200   (empty JSON array)
+    #   pattern data-type=text data="" status-code=200     (empty 200)
+    #   pattern data-type=tiny-gif status-code=200         (1px GIF)
+    REJECT_VARIANT_MAP = {
+        "reject-dict": 'data-type=text data="{}" status-code=200 '
+                       'header="Content-Type: application/json"',
+        "reject-array": 'data-type=text data="[]" status-code=200 '
+                        'header="Content-Type: application/json"',
+        "reject-200": 'data-type=text data="" status-code=200',
+        "reject-img": "data-type=tiny-gif status-code=200",
+        "reject-tinygif": "data-type=tiny-gif status-code=200",
+    }
     url_lines = []
+    map_local_lines = []
+    variant_count = 0
     for item in http.get("url-rewrite") or []:
         if isinstance(item, dict):
             if "__comment__" in item:
@@ -440,29 +473,45 @@ def convert(data, source_name=""):
         line = re.sub(r"\s+transparent$", " header", line)
         # Stash writes the reject placeholder as '-'; Surge wants '_'
         line = re.sub(r"\s+-\s+(reject(?:-[\w]+)?)$", r" _ \1", line)
+        m = re.match(r"^(\S+)\s+_\s+(reject-[\w]+)$", line)
+        if m and m.group(2) in REJECT_VARIANT_MAP:
+            map_local_lines.append("%s %s" % (m.group(1),
+                                              REJECT_VARIANT_MAP[m.group(2)]))
+            variant_count += 1
+            continue
         url_lines.append(line)
     mock_count = 0
     for item in http.get("mock") or []:
         if not isinstance(item, dict) or "match" not in item:
             continue
         mock_count += 1
+        pattern = subst(item["match"])
         text = str(item.get("text", "")).strip()
-        if text == "{}":
-            action = "reject-dict"
-        elif text == "[]":
-            action = "reject-array"
-        elif item.get("status-code") in (200, "200"):
-            action = "reject-200"
-            notes.append("mock 返回内容非空 JSON（%s），Surge 无完全等价 mock，"
-                         "已转为 reject-200。" % text[:40])
+        status = item.get("status-code") or 200
+        try:
+            status = int(status)
+        except (TypeError, ValueError):
+            status = 200
+        if not 200 <= status <= 999:
+            notes.append("mock 状态码 %s 超出 Surge Map Local 的 200-999，已改为 200。"
+                         % status)
+            status = 200
+        if text:
+            # Map Local data-type=text returns the literal body (official
+            # equivalent of a Stash mock, including non-empty JSON).
+            body = text.replace('"', "'")
+            line = '%s data-type=text data="%s" status-code=%d' % (
+                pattern, body, status)
+            if text[0] in "{[":
+                line += ' header="Content-Type: application/json"'
+            map_local_lines.append(line)
         else:
-            action = "reject"
-            notes.append("mock 状态码 %s 无 Surge 等价，已转为 reject。"
-                         % item.get("status-code"))
-        url_lines.append("%s _ %s" % (subst(item["match"]), action))
-    if mock_count:
-        notes.append("Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array"
-                     "（同样返回 200 空 JSON），响应头细节可能略有不同。")
+            map_local_lines.append(
+                '%s data-type=text data="" status-code=%d' % (pattern, status))
+    if mock_count or variant_count:
+        notes.append("Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 "
+                     "[Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif "
+                     "返回 1px 图），语义等价。")
 
     # ---- header rewrite
     # Stash:  pattern request-add|request-del|request-replace|request-replace-regex field [value]
@@ -607,6 +656,10 @@ def convert(data, source_name=""):
     if url_lines:
         out.append("[URL Rewrite]")
         out.extend(url_lines)
+        out.append("")
+    if map_local_lines:
+        out.append("[Map Local]")
+        out.extend(map_local_lines)
         out.append("")
     if header_lines:
         out.append("[Header Rewrite]")

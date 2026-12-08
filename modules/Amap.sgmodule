@@ -6,15 +6,15 @@
 #!category=去广告
 #!arguments=clean_mine_page:true,clean_home_feed:true,clean_car_page:true,clean_search_poi:true,clean_hotel_page:true
 #!arguments-desc=clean_mine_page: 精简我的页卡片，true 开 / false 关。 clean_home_feed: 净化首页图层与搜索热词，true 开 / false 关。 clean_car_page: 净化打车页推广与金刚位，true 开 / false 关。 clean_search_poi: 净化搜索列表与地点详情，true 开 / false 关。 clean_hotel_page: 净化酒店页推广与弹窗，true 开 / false 关。
-# 转换说明：原版 1 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+# 转换说明：原版 1 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Rule]
 AND,((URL-REGEX,"^http://.+/amdc/mobileDispatch"),(USER-AGENT,"AMapiPhone*")),REJECT
 
-[URL Rewrite]
-^https://(?:amap-aos-info-nogw\.amap\.com/ws/aos/alimama/splash_screen_rt|render\.amap\.com/ws/render/api/data|ai\.amap\.com/v1/ai_rec/(?:home_qs|nav_start)) _ reject-dict
-^https://m5-zb\.amap\.com/ws/(?:promotion-web/resource/home|fluorite/resource|boss/(?:order/car/(?:remark/satisfactionConf|feedback/get_card_questions)|pay/web/paySuccess/info/request|transportation/diversion/resource/(?:driving|bus_only_refresh))) _ reject-dict
-^https://m5\.amap\.com/ws/(?:info_bff/rankingCard|shield/(?:search_business/process/marketingOperationStructured|search_poi/tips_adv)|aos/activity/bus/sign/task|aos_public_travel/recommend_plan|faas/amap-navigation/main-page-assets) _ reject-dict
+[Map Local]
+^https://(?:amap-aos-info-nogw\.amap\.com/ws/aos/alimama/splash_screen_rt|render\.amap\.com/ws/render/api/data|ai\.amap\.com/v1/ai_rec/(?:home_qs|nav_start)) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://m5-zb\.amap\.com/ws/(?:promotion-web/resource/home|fluorite/resource|boss/(?:order/car/(?:remark/satisfactionConf|feedback/get_card_questions)|pay/web/paySuccess/info/request|transportation/diversion/resource/(?:driving|bus_only_refresh))) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://m5\.amap\.com/ws/(?:info_bff/rankingCard|shield/(?:search_business/process/marketingOperationStructured|search_poi/tips_adv)|aos/activity/bus/sign/task|aos_public_travel/recommend_plan|faas/amap-navigation/main-page-assets) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Body Rewrite]
 http-response-jq ^https://m5\.amap\.com/ws/valueadded/alimama/splash_screen 'if (type == "object" and (.data | type) == "object" and (.data.ad | type) == "array") then .data.ad |= map(if type == "object" then ((if (.set | type) == "object" and (.set.setting | type) == "object" then .set.setting.display_time = 0 else . end) | (if (.creative | type) == "array" then .creative |= map(if type == "object" then (.start_time = 3818332800 | .end_time = 3818419199) else . end) else . end)) else . end) else . end'

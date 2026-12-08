@@ -4,11 +4,11 @@
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/wps.png
 #!category=去广告
-# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
+# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。
 
-[URL Rewrite]
-^https://www\.kdocs\.cn/kdg/api/v1/cards/type/(?:3|27)\?iosVer=\d+\.\d+\.\d+&isGetList=1 _ reject-dict
-^https://f-api\.kdocs\.cn/godfather/api/thirdparty/v1/viewpager\?showLocal=mobileWebIndex _ reject-dict
+[Map Local]
+^https://www\.kdocs\.cn/kdg/api/v1/cards/type/(?:3|27)\?iosVer=\d+\.\d+\.\d+&isGetList=1 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://f-api\.kdocs\.cn/godfather/api/thirdparty/v1/viewpager\?showLocal=mobileWebIndex data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [MITM]
 hostname = %APPEND% www.kdocs.cn, f-api.kdocs.cn

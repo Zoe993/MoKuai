@@ -4,11 +4,11 @@
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/06jichang/luckin.png
 #!category=去广告
-# 转换说明：mock 状态码 404 无 Surge 等价，已转为 reject。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
+# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。
 
-[URL Rewrite]
-^https://capi\.lkcoffee\.com/resource/m/(?:growUp/calendarList|promotion/giftCard/topPage|sys/(?:base/myLittleLuck|common/modules|app/adposNew)|eorder/product/popAppTagProductList) _ reject
-^https://capi\.lkcoffee\.com/resource/core/v2/(?:menu/ordinaryUserLayeredArea|homepage/homePageCoffeeList) _ reject
+[Map Local]
+^https://capi\.lkcoffee\.com/resource/m/(?:growUp/calendarList|promotion/giftCard/topPage|sys/(?:base/myLittleLuck|common/modules|app/adposNew)|eorder/product/popAppTagProductList) data-type=text data="" status-code=404
+^https://capi\.lkcoffee\.com/resource/core/v2/(?:menu/ordinaryUserLayeredArea|homepage/homePageCoffeeList) data-type=text data="" status-code=404
 
 [MITM]
 hostname = %APPEND% capi.lkcoffee.com
