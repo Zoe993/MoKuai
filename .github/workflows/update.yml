@@ -19,6 +19,13 @@ jobs:
           python-version: "3.12"
       - name: Fetch upstream and convert
         run: python3 convert.py --all sources.json
+      - name: Restore protected manual modules
+        run: |
+          # CK capture modules are maintained by hand; upstream conversion
+          # must never modify or delete them.
+          for f in $(python3 -c "import json;print(' '.join(json.load(open('manual-modules.json'))))"); do
+            git checkout HEAD -- "$f" 2>/dev/null || true
+          done
       - name: Commit if changed
         run: |
           if git diff --quiet; then
