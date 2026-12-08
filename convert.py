@@ -334,18 +334,22 @@ def convert(data, source_name=""):
         if not isinstance(spec, dict):
             continue
         spec = dict(spec)
-        if str(spec.get("default", "")) in STASH_PROXY_POLICIES:
+        # proxy_policy defaults to the Telegram policy group (Zoe's config
+        # has one); other policy params keep the generic Proxy default
+        policy_default = "Telegram" if key == "proxy_policy" else "Proxy"
+        if str(spec.get("default", "")) in STASH_PROXY_POLICIES \
+                or (key == "proxy_policy" and str(spec.get("default", "")) == "Proxy"):
             notes.append("参数 %s 默认值 %s 是 Stash 内置策略（Surge 无此策略），"
-                         "已改为 Proxy，导入后可在模块参数里改成你配置的代理策略组名。"
-                         % (key, spec["default"]))
-            spec["default"] = "Proxy"
+                         "已改为 %s，导入后可在模块参数里改成你配置的代理策略组名。"
+                         % (key, spec["default"], policy_default))
+            spec["default"] = policy_default
         if spec.get("options"):
             options = []
             for opt in spec["options"]:
                 if isinstance(opt, dict) and str(opt.get("value", "")) in STASH_PROXY_POLICIES:
-                    opt = dict(opt, value="Proxy")
+                    opt = dict(opt, value=policy_default)
                 elif str(opt) in STASH_PROXY_POLICIES:
-                    opt = "Proxy"
+                    opt = policy_default
                 options.append(opt)
             spec["options"] = options
         arguments[key] = spec
