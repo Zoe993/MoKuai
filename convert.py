@@ -435,7 +435,18 @@ def main(argv):
     if len(argv) == 3 and argv[1] == "--all":
         with open(argv[2], encoding="utf-8") as fh:
             sources = json.load(fh)
+        # Manual modules (e.g. CK capture) are maintained by hand and must
+        # never be overwritten or removed by the upstream conversion.
+        protected = set()
+        try:
+            with open("manual-modules.json", encoding="utf-8") as fh:
+                protected = set(json.load(fh))
+        except (OSError, ValueError):
+            pass
         for src in sources:
+            if src.get("output") in protected:
+                print("skip protected manual module %s" % src["output"])
+                continue
             req = urllib.request.Request(src["url"], headers={"User-Agent": "stash-to-surge"})
             with urllib.request.urlopen(req, timeout=60) as resp:
                 text = resp.read().decode("utf-8")
