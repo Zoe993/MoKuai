@@ -281,6 +281,17 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ZhuanZhuan.sgmodule`
 <!-- MODULES:END -->
 
+## CK 获取模块（手工维护）
+
+以下模块不来自上游转换，由 `manual-modules.json` 保护，自动更新不会覆盖或删除：
+
+- **京东Cookie获取** (`JD-Cookie-Capture`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/JD-Cookie-Capture.sgmodule`
+- **网易云Cookie获取** (`Netease-Cookie`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Netease-Cookie.sgmodule`
+- **获取cookie&token合集** (`Wool-Cookies`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Wool-Cookies.sgmodule`
+
 ## 自动更新机制
 
 - GitHub Actions 每天 03:17 UTC（北京时间 11:17）运行，也可手动触发（workflow_dispatch）。
