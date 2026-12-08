@@ -297,6 +297,10 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/PluginHub.sgmodule`
 - **Network Info Panel** (`Network-Info`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Network-Info.sgmodule`
+- **回环地址直连** (`Loopback`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Loopback.sgmodule`
+- **Sub-Store(β)** (`Sub-Store`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Sub-Store.sgmodule`
 
 ## 自动更新机制
 
