@@ -1,0 +1,8 @@
+#!name=回环地址直连
+#!desc=127.0.0.0/8、::1 与 localhost 走直连，不经过代理。
+#!category=网络隐私
+
+[Rule]
+IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+IP-CIDR6,::1/128,DIRECT,no-resolve
+DOMAIN,localhost,DIRECT
