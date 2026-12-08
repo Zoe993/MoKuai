@@ -438,6 +438,8 @@ def convert(data, source_name=""):
             continue
         line = subst(item).strip()
         line = re.sub(r"\s+transparent$", " header", line)
+        # Stash writes the reject placeholder as '-'; Surge wants '_'
+        line = re.sub(r"\s+-\s+(reject(?:-[\w]+)?)$", r" _ \1", line)
         url_lines.append(line)
     mock_count = 0
     for item in http.get("mock") or []:
@@ -514,8 +516,20 @@ def convert(data, source_name=""):
                 expr = expr.replace("'", "\\u0027")
             body_lines.append("%s %s '%s'" % (surge_kw, pattern, expr))
         else:
-            # regex/replacement pairs: keep the tail verbatim (tokens are
-            # space-separated pairs in both formats)
+            # regex/replacement pairs are space-separated in both formats.
+            # Quote any token containing a quote character so Surge's
+            # tokenizer keeps the pairs aligned (manual.nssurge.com/
+            # http/body-rewrite.html: arguments may be quote-wrapped).
+            tokens = tail.split(" ")
+            if len(tokens) % 2 == 0:
+                quoted = []
+                for tok in tokens:
+                    if '"' in tok and "'" not in tok:
+                        tok = "'%s'" % tok
+                    elif "'" in tok and '"' not in tok:
+                        tok = '"%s"' % tok
+                    quoted.append(tok)
+                tail = " ".join(quoted)
             body_lines.append("%s %s %s" % (surge_kw, pattern, tail))
     if body_lines:
         notes.append("body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / "
