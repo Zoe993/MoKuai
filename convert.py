@@ -610,7 +610,55 @@ def update_readme(path, sources):
         fh.write(readme)
 
 
+def write_modules_index(path="modules.json"):
+    """Static index for the surge模块 web page: one JSON file instead of
+    GitHub API + per-module fetches (unauthenticated API rate limits and
+    140+ requests made the page fail/slow on phones). Scans modules/ so
+    hand-maintained modules are included too."""
+    import urllib.parse
+    items = []
+    if os.path.isdir("modules"):
+        for fn in sorted(os.listdir("modules"), key=str.lower):
+            if not fn.lower().endswith(".sgmodule"):
+                continue
+            name = fn[:-len(".sgmodule")]
+            desc = ""
+            category = ""
+            try:
+                with open(os.path.join("modules", fn), encoding="utf-8", errors="replace") as fh:
+                    for _ in range(15):
+                        line = fh.readline()
+                        if not line:
+                            break
+                        m = re.match(r"#!name=(.+)", line)
+                        if m:
+                            name = m.group(1).strip()
+                        m = re.match(r"#!desc=(.+)", line)
+                        if m:
+                            desc = m.group(1).strip()
+                        m = re.match(r"#!category=(.+)", line)
+                        if m:
+                            category = m.group(1).strip()
+            except OSError:
+                pass
+            items.append({
+                "file": fn,
+                "name": name,
+                "desc": desc,
+                "category": category,
+                "url": REPO_RAW + "modules/" + urllib.parse.quote(fn),
+            })
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(items, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    print("modules.json: %d modules" % len(items))
+    return len(items)
+
+
 def main(argv):
+    if len(argv) == 2 and argv[1] == "--index":
+        write_modules_index()
+        return 0
     if len(argv) >= 2 and argv[1] == "--discover":
         sources = discover_sources()
         print("discovered %d upstream modules" % len(sources))
@@ -620,13 +668,16 @@ def main(argv):
         rc = run_all(sources)
         if os.path.exists("README.md"):
             update_readme("README.md", sources)
+        write_modules_index()
         return rc
     if len(argv) == 3 and argv[1] == "--all":
         with open(argv[2], encoding="utf-8") as fh:
             sources = json.load(fh)
         excluded = load_excluded()
         sources = [s for s in sources if s.get("name") not in excluded]
-        return run_all(sources)
+        rc = run_all(sources)
+        write_modules_index()
+        return rc
     if len(argv) == 3:
         with open(argv[1], encoding="utf-8") as fh:
             text = fh.read()
