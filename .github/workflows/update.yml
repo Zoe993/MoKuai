@@ -1,0 +1,32 @@
+name: Update modules from upstream
+
+on:
+  schedule:
+    # Daily 03:17 UTC (11:17 Asia/Shanghai), off the hour to avoid congestion
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch upstream and convert
+        run: python3 convert.py --all sources.json
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then
+            echo "No upstream changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modules/
+          git commit -m "Update modules from upstream $(date -u +%Y-%m-%d)"
+          git push
