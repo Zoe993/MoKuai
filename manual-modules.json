@@ -4,5 +4,7 @@
   "modules/Wool-Cookies.sgmodule",
   "modules/MemoryTraffic.sgmodule",
   "modules/PluginHub.sgmodule",
-  "modules/Network-Info.sgmodule"
+  "modules/Network-Info.sgmodule",
+  "modules/Loopback.sgmodule",
+  "modules/Sub-Store.sgmodule"
 ]
