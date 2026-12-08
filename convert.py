@@ -19,6 +19,39 @@ REPO_RAW = "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/"
 UPSTREAM_API = "https://api.github.com/repos/your98k/Rule-Hub/contents/Stash"
 UPSTREAM_RAW = "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/"
 
+# Local supplements appended after conversion, keyed by source name, so the
+# daily upstream pull cannot overwrite them. Every line must have a source
+# (community module / observed request) and use official Surge syntax only
+# (manual.nssurge.com); validate.py checks the result like everything else.
+SUPPLEMENTS = {
+    "PinDuoDuo": {
+        # 2026-12-09: homepage subsidy popup survived purification. Upstream
+        # covers aquarius/hungary/global/homepage but not the popup-window
+        # variant, and PDD also delivers content over the Titan private
+        # long-connection (bare-IP http://<ip>/ngrtt/...) which bypasses MITM
+        # entirely -- observed live in Zoe's Surge requests
+        # (81.69.130.121/ngrtt/zqog, xg.pinduoduo.com:443 not decrypted).
+        # Rules below are from Hey-sayiwanna/Surge-Modules PDDPure v10
+        # (2026-12-08), which documents exactly this bypass.
+        "note": "另补充弹窗层接口与 Titan 私有长连接拦截（来源 "
+                "Hey-sayiwanna/Surge-Modules 的 PDDPure v10）：hungary "
+                "弹窗窗、vlayer 弹窗页返回空数据，裸 IP /ngrtt/ 通道与 "
+                "titan-mt/longlink/xg 长连接域名直接拒绝，强制回退可解密的 "
+                "HTTPS，否则弹窗绕过 MITM 净化。",
+        "rules": [
+            "DOMAIN,titan-mt.pinduoduo.com,REJECT-NO-DROP,extended-matching",
+            "DOMAIN,longlink.pinduoduo.com,REJECT-NO-DROP,extended-matching",
+            "DOMAIN,xg.pinduoduo.com,REJECT-NO-DROP,extended-matching",
+            r"URL-REGEX,^http://(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?/ngrtt/,REJECT-NO-DROP",
+            r"URL-REGEX,^http://\[[0-9a-fA-F:]+\](?::[0-9]+)?/ngrtt/,REJECT-NO-DROP",
+        ],
+        "map_local": [
+            r'^https://api\.(?:pinduoduo|yangkeduo)\.com/api/(?:aquarius|flow)/hungary/(?:window/)?global/ data-type=text data="{\"result\":{\"list\":[]},\"list\":[]}" status-code=200 header="Content-Type: application/json"',
+            r'^https://m\.pinduoduo\.net/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) data-type=text data="{}" status-code=200 header="Content-Type: application/json"',
+        ],
+    },
+}
+
 
 # ---------------------------------------------------------------- mini YAML
 
@@ -632,6 +665,18 @@ def convert(data, source_name=""):
                 arg = '"%s"' % arg.replace('"', "'")
             parts.append("argument=%s" % arg)
         script_lines.append("%s = %s" % (sname, ",".join(parts)))
+
+    # ---- local supplements (see SUPPLEMENTS; survive daily upstream pull)
+    supplement = SUPPLEMENTS.get(source_name)
+    if supplement:
+        for line in supplement.get("rules") or []:
+            if line not in rule_lines:
+                rule_lines.append(line)
+        for line in supplement.get("map_local") or []:
+            if line not in map_local_lines:
+                map_local_lines.append(line)
+        if supplement.get("note"):
+            notes.append(supplement["note"])
 
     # ---- unsupported keys
     known_http = {"mitm", "mock", "url-rewrite", "header-rewrite", "body-rewrite", "script"}
