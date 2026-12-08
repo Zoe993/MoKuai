@@ -502,8 +502,24 @@ def load_excluded(path="exclude.json"):
     return set(names)
 
 
+def load_manual(path="manual-modules.json"):
+    """Hand-maintained module paths that auto-conversion must never touch.
+
+    These live in modules/ alongside converted outputs but do not come from
+    upstream; stale cleanup and auto-discovery must leave them alone.
+    """
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return set()
+    paths = data.get("modules", []) if isinstance(data, dict) else data
+    return set(paths)
+
+
 def discover_sources():
     excluded = load_excluded()
+    manual = load_manual()
     listing = json.loads(fetch(UPSTREAM_API))
     sources = []
     for item in sorted(listing, key=lambda x: x["name"].lower()):
@@ -512,6 +528,9 @@ def discover_sources():
             if name in excluded:
                 print("excluded %s (exclude.json)" % name)
                 continue
+            if "modules/%s.sgmodule" % name in manual:
+                print("skipped %s (manual-modules.json)" % name)
+                continue
             sources.append({"name": name,
                             "output": "modules/%s.sgmodule" % name,
                             "url": UPSTREAM_RAW + item["name"]})
@@ -519,8 +538,12 @@ def discover_sources():
 
 
 def run_all(sources):
+    manual = load_manual()
     ok, failed, all_extras = 0, [], {}
     for src in sources:
+        if src["output"] in manual:
+            print("skipped %s (manual-modules.json)" % src["output"])
+            continue
         try:
             text = fetch(src["url"])
             result, extras = convert_text(text, src.get("name", ""))
@@ -534,19 +557,31 @@ def run_all(sources):
             failed.append((src.get("name", src["url"]), exc))
             print("FAILED %s: %s" % (src["url"], exc), file=sys.stderr)
     for path, content in all_extras.items():
+        if path in manual:
+            print("skipped %s (manual-modules.json)" % path)
+            continue
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(content if content.endswith("\n") else content + "\n")
-    # drop stale outputs no longer upstream / no longer referenced
-    keep = {src["output"] for src in sources}
+    # drop stale outputs no longer upstream / no longer referenced;
+    # hand-maintained modules (manual-modules.json) are never removed
+    keep = {src["output"] for src in sources} | manual
     if os.path.isdir("modules"):
         for fn in os.listdir("modules"):
             if "modules/" + fn not in keep:
                 os.remove("modules/" + fn)
                 print("removed stale modules/%s" % fn)
+    # scripts referenced by manual modules are also protected
+    manual_scripts = set()
+    for path in manual:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                manual_scripts.update(re.findall(r"scripts/[\w.\-]+", fh.read()))
+        except OSError:
+            pass
     if os.path.isdir("scripts"):
         for fn in os.listdir("scripts"):
-            if "scripts/" + fn not in all_extras:
+            if "scripts/" + fn not in all_extras and "scripts/" + fn not in manual_scripts:
                 os.remove("scripts/" + fn)
                 print("removed stale scripts/%s" % fn)
     print("done: %d ok, %d failed, %d hosted scripts" % (ok, len(failed), len(all_extras)))
