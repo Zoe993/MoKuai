@@ -1,6 +1,6 @@
 # Stash-To-Surge
 
-把 [your98k/Rule-Hub](https://github.com/your98k/Rule-Hub) `Stash/` 目录下的全部 Stash 覆写（.stoverride）自动转换成 Surge 模块（.sgmodule）。每天定时拉取上游：自动发现新增模块、重新转换全部模块，有变化才提交，不需要手工维护清单。
+把 [your98k/Rule-Hub](https://github.com/your98k/Rule-Hub) `Stash/` 目录下的全部 Stash 覆写（.stoverride）自动转换成 Surge 模块（.sgmodule）。每天定时拉取上游：自动发现新增模块、重新转换全部模块，有变化才提交，不需要手工维护清单。`exclude.json` 里的模块（如 Stash 专有 DNS 策略 DNSLeakGuard 系列，Surge 无等价功能）自动发现时跳过，不纳入。
 
 ## 远程订阅（Surge 模块链接）
 
@@ -89,10 +89,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DingDongMaiCai.sgmodule`
 - **DJ多多去广告** (`DjDuoDuo`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DjDuoDuo.sgmodule`
-- **DNS 防泄漏 · 指定代理出口** (`DNSLeakGuard`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DNSLeakGuard.sgmodule`
-- **DNS 防泄漏 · 私人 DoH 自定义版** (`DNSLeakGuard_Custom`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DNSLeakGuard_Custom.sgmodule`
 - **豆瓣 去广告** (`DouBan`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DouBan.sgmodule`
 - **抖音 去广告** (`Douyin_HK`)
