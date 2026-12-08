@@ -491,12 +491,27 @@ def fetch(url):
         return resp.read().decode("utf-8")
 
 
+def load_excluded(path="exclude.json"):
+    """Module names never to include (see exclude.json for reasons)."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return set()
+    names = data.get("excluded", []) if isinstance(data, dict) else data
+    return set(names)
+
+
 def discover_sources():
+    excluded = load_excluded()
     listing = json.loads(fetch(UPSTREAM_API))
     sources = []
     for item in sorted(listing, key=lambda x: x["name"].lower()):
         if item.get("type") == "file" and item["name"].endswith(".stoverride"):
             name = item["name"][:-len(".stoverride")]
+            if name in excluded:
+                print("excluded %s (exclude.json)" % name)
+                continue
             sources.append({"name": name,
                             "output": "modules/%s.sgmodule" % name,
                             "url": UPSTREAM_RAW + item["name"]})
@@ -574,6 +589,8 @@ def main(argv):
     if len(argv) == 3 and argv[1] == "--all":
         with open(argv[2], encoding="utf-8") as fh:
             sources = json.load(fh)
+        excluded = load_excluded()
+        sources = [s for s in sources if s.get("name") not in excluded]
         return run_all(sources)
     if len(argv) == 3:
         with open(argv[1], encoding="utf-8") as fh:
