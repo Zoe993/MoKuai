@@ -812,6 +812,13 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Sub-Store.sgmodule"
  },
  {
+  "file": "Sukka-Exclude-Reserved-IP.sgmodule",
+  "name": "Exclude Reserved IP",
+  "desc": "保留 IP 段不走 Surge VIF（Sukka，198.18.0.0/15 已移除）",
+  "category": "网络隐私",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Sukka-Exclude-Reserved-IP.sgmodule"
+ },
+ {
   "file": "TaoBao.sgmodule",
   "name": "淘宝 去广告",
   "desc": "淘宝广告与 HTTPDNS 域名建连前拦截，以及 HEIC/WebP 开屏广告图片请求纯声明式模拟返回，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
