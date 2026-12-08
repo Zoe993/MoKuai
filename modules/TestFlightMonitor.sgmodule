@@ -12,9 +12,9 @@
 DOMAIN,testflight.apple.com,{{{policy}}}
 
 [Script]
-AutoJoinTFKeys = type=http-request, pattern=^https?://testflight\.apple\.com/v3/accounts/.*/apps$, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/AutoJoinTFKeys.js, script-update-interval=86400
-AutoJoinTF = type=cron, cronexp="{{{JoinCron}}}", timeout=60, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/AutoJoinTF.js, script-update-interval=86400
-AutoMonitorTF = type=cron, cronexp="{{{MonitorCron}}}", timeout=60, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/AutoMonitorTF.js, script-update-interval=86400
+AutoJoinTFKeys = type=http-request,pattern=^https?://testflight\.apple\.com/v3/accounts/.*/apps$,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/AutoJoinTFKeys.js,script-update-interval=86400
+AutoJoinTF = type=cron,cronexp="{{{JoinCron}}}",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/AutoJoinTF.js,script-update-interval=86400
+AutoMonitorTF = type=cron,cronexp="{{{MonitorCron}}}",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/AutoMonitorTF.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% testflight.apple.com

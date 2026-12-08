@@ -6,23 +6,23 @@
 #!category=去广告
 #!arguments=clean_feed_tabs:true,clean_playpage:true,clean_mine_page:true
 #!arguments-desc=clean_feed_tabs: 净化发现页信息流与频道标签，true 开 / false 关。 clean_playpage: 净化播放页广告与提示资源，true 开 / false 关。 clean_mine_page: 精简我的页服务入口与免费听栏，true 开 / false 关。
-# 转换说明：mock 返回内容非空 JSON（{"data":{"cards":[{"content":{},"type":"），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：mock 返回内容非空 JSON（{"data":{"cards":[{"content":{},"type":"），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [URL Rewrite]
-^https://(?:search|searchwsa)\.ximalaya\.com/hub/(?:guideWord|hotWord)V\d/ - reject-dict
-^https://(?:m|mwsa)\.ximalaya\.com/x-web-activity/signIn/getHomePageSignInInfo/ - reject-dict
-^https://(?:live|livewsa)\.ximalaya\.com/lamia/v1/subscribe/status$ - reject-dict
-^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/(?:discovery-feed/v\d/scene/listen/refresh\?|track-feed/v\d/chase/recommend/|social-web/follow-stream/category/\d+$|subscribe/v\d/subscribe/(?:tagAlbumList$|recommend\?)) - reject-dict
-^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/(?:mobile-playpage/playpage/recommend(?:ContentV\d|/resource/allocation)/|firework-portal/v\d+/sync\?|business-sale-promotion-guide-mobile-web/popup/|app-skin-service/skin/setting/info/|mobile-user/v\d/purchased/recommend/) - reject-dict
-^https://(?:m|mwsa)\.ximalaya\.com/community/square/v\d/stream\? - reject-200
+^https://(?:search|searchwsa)\.ximalaya\.com/hub/(?:guideWord|hotWord)V\d/ _ reject-dict
+^https://(?:m|mwsa)\.ximalaya\.com/x-web-activity/signIn/getHomePageSignInInfo/ _ reject-dict
+^https://(?:live|livewsa)\.ximalaya\.com/lamia/v1/subscribe/status$ _ reject-dict
+^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/(?:discovery-feed/v\d/scene/listen/refresh\?|track-feed/v\d/chase/recommend/|social-web/follow-stream/category/\d+$|subscribe/v\d/subscribe/(?:tagAlbumList$|recommend\?)) _ reject-dict
+^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/(?:mobile-playpage/playpage/recommend(?:ContentV\d|/resource/allocation)/|firework-portal/v\d+/sync\?|business-sale-promotion-guide-mobile-web/popup/|app-skin-service/skin/setting/info/|mobile-user/v\d/purchased/recommend/) _ reject-dict
+^https://(?:m|mwsa)\.ximalaya\.com/community/square/v\d/stream\? _ reject-200
 
 [Body Rewrite]
-^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/discovery-feed/v\d/mix/ http-response-jq if ({{{clean_feed_tabs}}} and type == "object" and (.heData? | type) == "array") then .heData |= map(select(type != "object" or (((.item?.list? // []) | any(type == "object" and .bizType? == "SceneListenCard")) | not))) else . end
-^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/discovery-category/customCategories/ http-response-jq def valid_cat: type != "object" or (((.title? // "") | tostring | test("直播|123狂欢节|SVIP"; "i")) | not); if ({{{clean_feed_tabs}}} and type == "object") then ((if (.categoryList? | type) == "array" then .categoryList |= map(if (type == "object" and (.itemList? | type) == "array") then .itemList |= map(select(valid_cat)) else . end) else . end) | (if (.customCategoryList? | type) == "array" then .customCategoryList |= map(select(valid_cat)) else . end)) else . end
-^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/nexus-web/v\d/tabs/customTabs\? http-response-jq if ({{{clean_feed_tabs}}} and type == "object" and (.data | type) == "object" and (.data.feedTabs | type) == "array") then .data.feedTabs |= map(select(type != "object" or .name? != "大赛")) else . end
-^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/football-portal/diff2/batch\? http-response-jq if ({{{clean_playpage}}} and type == "object" and (.json? | type) == "object") then .json |= del(.ad, .toc) else . end
-^https://mobwsa\.ximalaya\.com/mobile-playpage/playpage/tabs/v2/ http-response-jq if ({{{clean_playpage}}} and type == "object" and (.data | type) == "object" and (.data.playpage | type) == "object" and (.data.playpage.resourceMap | type) == "object") then .data.playpage.resourceMap |= del(.defaultResource, .playPageTip) else . end
-^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/mobile-user/v\d/homePage/ http-response-jq if ({{{clean_mine_page}}} and type == "object" and (.data? | type) == "object") then .data |= (del(.freeListenV2) | if (.serviceModule?.entrances? | type) == "array" then .serviceModule.entrances |= map(select(type == "object" and .name? == "全部服务")) else . end) else . end
+http-response-jq ^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/discovery-feed/v\d/mix/ 'if ({{{clean_feed_tabs}}} and type == "object" and (.heData? | type) == "array") then .heData |= map(select(type != "object" or (((.item?.list? // []) | any(type == "object" and .bizType? == "SceneListenCard")) | not))) else . end'
+http-response-jq ^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/discovery-category/customCategories/ 'def valid_cat: type != "object" or (((.title? // "") | tostring | test("直播|123狂欢节|SVIP"; "i")) | not); if ({{{clean_feed_tabs}}} and type == "object") then ((if (.categoryList? | type) == "array" then .categoryList |= map(if (type == "object" and (.itemList? | type) == "array") then .itemList |= map(select(valid_cat)) else . end) else . end) | (if (.customCategoryList? | type) == "array" then .customCategoryList |= map(select(valid_cat)) else . end)) else . end'
+http-response-jq ^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/nexus-web/v\d/tabs/customTabs\? 'if ({{{clean_feed_tabs}}} and type == "object" and (.data | type) == "object" and (.data.feedTabs | type) == "array") then .data.feedTabs |= map(select(type != "object" or .name? != "大赛")) else . end'
+http-response-jq ^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/football-portal/diff2/batch\? 'if ({{{clean_playpage}}} and type == "object" and (.json? | type) == "object") then .json |= del(.ad, .toc) else . end'
+http-response-jq ^https://mobwsa\.ximalaya\.com/mobile-playpage/playpage/tabs/v2/ 'if ({{{clean_playpage}}} and type == "object" and (.data | type) == "object" and (.data.playpage | type) == "object" and (.data.playpage.resourceMap | type) == "object") then .data.playpage.resourceMap |= del(.defaultResource, .playPageTip) else . end'
+http-response-jq ^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/mobile-user/v\d/homePage/ 'if ({{{clean_mine_page}}} and type == "object" and (.data? | type) == "object") then .data |= (del(.freeListenV2) | if (.serviceModule?.entrances? | type) == "array" then .serviceModule.entrances |= map(select(type == "object" and .name? == "全部服务")) else . end) else . end'
 
 [MITM]
 hostname = %APPEND% gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, live.ximalaya.com, livewsa.ximalaya.com

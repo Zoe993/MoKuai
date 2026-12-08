@@ -6,17 +6,17 @@
 # 转换说明：mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
 
 [URL Rewrite]
-^https?://api\.vistopia\.com\.cn/api/v2/home/advertisement(\?|$) - reject-200
-^https?://api\.vistopia\.com\.cn/api/v2/other/pop-up(\?|$) - reject
+^https?://api\.vistopia\.com\.cn/api/v2/home/advertisement(\?|$) _ reject-200
+^https?://api\.vistopia\.com\.cn/api/v2/other/pop-up(\?|$) _ reject
 
 [Script]
-vistopia-no-ads = type=http-response, pattern=^https?://api\.vistopia\.com\.cn/api/v2/home/header-new(\?|$), requires-body=1, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-no-ads.js, script-update-interval=86400
-vistopia-no-ads = type=http-response, pattern=^https?://api\.vistopia\.com\.cn/api/v2/other/config(\?|$), requires-body=1, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-no-ads.js, script-update-interval=86400
-vistopia-video-compat = type=http-response, pattern=^https?://api\.vistopia\.com\.cn/api/v2/(reader/(section-detail|detail)|user/home|vip/buy-list|services/play-token(?!\?library_article_id=)), requires-body=1, max-size=8388608, timeout=15, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-video-compat.js, script-update-interval=86400
-vistopia-vip-page = type=http-response, pattern=^https?://shop\.vistopia\.com\.cn/vip_rights(?:\?|$), requires-body=1, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-vip-page.js, script-update-interval=86400
-vistopia-download-unlock = type=http-response, pattern=^https?://api\.vistopia\.com\.cn/api/v2/(services/articles-play-token(\?|$)|content/batch(\?|$)), requires-body=1, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-download-unlock.js, script-update-interval=86400
-vistopia-catalog-unlock = type=http-response, pattern=^https?://api\.vistopia\.com\.cn/api/v2/content/(content-show/\d+|article_list(\?|$)), requires-body=1, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-catalog-unlock.js, script-update-interval=86400
-vistopia-profile-clean = type=http-response, pattern=^https?://api\.vistopia\.com\.cn/api/v2/user/profile(\?|$), requires-body=1, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-profile-clean.js, script-update-interval=86400
+vistopia-no-ads = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/home/header-new(\?|$),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-no-ads.js,script-update-interval=86400
+vistopia-no-ads = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/other/config(\?|$),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-no-ads.js,script-update-interval=86400
+vistopia-video-compat = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/(reader/(section-detail|detail)|user/home|vip/buy-list|services/play-token(?!\?library_article_id=)),requires-body=true,max-size=8388608,timeout=15,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-video-compat.js,script-update-interval=86400
+vistopia-vip-page = type=http-response,pattern=^https?://shop\.vistopia\.com\.cn/vip_rights(?:\?|$),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-vip-page.js,script-update-interval=86400
+vistopia-download-unlock = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/(services/articles-play-token(\?|$)|content/batch(\?|$)),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-download-unlock.js,script-update-interval=86400
+vistopia-catalog-unlock = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/content/(content-show/\d+|article_list(\?|$)),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-catalog-unlock.js,script-update-interval=86400
+vistopia-profile-clean = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/user/profile(\?|$),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-profile-clean.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% api.vistopia.com.cn, shop.vistopia.com.cn

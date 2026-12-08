@@ -6,21 +6,21 @@
 #!category=去广告
 #!arguments=clean_search_nav:true,clean_mine_assets:true
 #!arguments-desc=clean_search_nav: 净化首页导航、浮窗与搜索词，true 开 / false 关。 clean_mine_assets: 清理我的页积分、钱包与设备推荐，true 开 / false 关。
-# 转换说明：mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Rule]
 DOMAIN,m1.ad.10010.com,REJECT,pre-matching
 
 [URL Rewrite]
-^https?://(?:m\.client\.10010\.com/(?:mobileserviceimportant/customer/querySmartServicekhd\.htm|clientIndex/api/v1/index/queryIndexExclusiveOffers)|img\.client\.10010\.com/homejingxuan12/js/(?:pubuliu|1homeView)) - reject
+^https?://(?:m\.client\.10010\.com/(?:mobileserviceimportant/customer/querySmartServicekhd\.htm|clientIndex/api/v1/index/queryIndexExclusiveOffers)|img\.client\.10010\.com/homejingxuan12/js/(?:pubuliu|1homeView)) _ reject
 
 [Body Rewrite]
-^https://m\.client\.10010\.com/search_service/tyfbSearch/searchDiscoverListExpress http-response-jq if ({{{clean_search_nav}}} and type == "object") then .data = [] else . end
-^https://m\.client\.10010\.com/search_service/search/searchScrollWord http-response-jq if ({{{clean_search_nav}}} and type == "object") then .["113000004"] = [] else . end
-^https://m\.client\.10010\.com/clientIndex/v1/api/navHome http-response-jq ["通通","vowifi","签到",""] as $drop | if ({{{clean_search_nav}}} and type == "object" and (.datas | type) == "object" and (.datas.homeTopMenuItems | type) == "array") then .datas.homeTopMenuItems |= map(select(type != "object" or ((.menuName? // "") as $m | ($drop | index($m)) == null))) else . end
-^https://m\.client\.10010\.com/clientIndex/homefusion/fuInter http-response-jq if ({{{clean_search_nav}}} and type == "object") then del(.["HomeFusion.backGroundQuery"], .["HomeFusion.fuchuangAdv_A8"], .["HomeFusion.bottomLabel"]) else . end
-^https://m\.client\.10010\.com/clientMyPage/v1/api/myWallet http-response-jq if ({{{clean_mine_assets}}} and type == "object" and (.data | type) == "object") then .data.payShowFlag = false else . end
-^https?://m\.client\.10010\.com/clientMyPage/v\d/api/(?:myWallet|myPoints|myColorfulRingtone|newUserInfo|getDeviceInfo) http-response-jq if ({{{clean_mine_assets}}} and type == "object") then .data = {} else . end
+http-response-jq ^https://m\.client\.10010\.com/search_service/tyfbSearch/searchDiscoverListExpress 'if ({{{clean_search_nav}}} and type == "object") then .data = [] else . end'
+http-response-jq ^https://m\.client\.10010\.com/search_service/search/searchScrollWord 'if ({{{clean_search_nav}}} and type == "object") then .["113000004"] = [] else . end'
+http-response-jq ^https://m\.client\.10010\.com/clientIndex/v1/api/navHome '["通通","vowifi","签到",""] as $drop | if ({{{clean_search_nav}}} and type == "object" and (.datas | type) == "object" and (.datas.homeTopMenuItems | type) == "array") then .datas.homeTopMenuItems |= map(select(type != "object" or ((.menuName? // "") as $m | ($drop | index($m)) == null))) else . end'
+http-response-jq ^https://m\.client\.10010\.com/clientIndex/homefusion/fuInter 'if ({{{clean_search_nav}}} and type == "object") then del(.["HomeFusion.backGroundQuery"], .["HomeFusion.fuchuangAdv_A8"], .["HomeFusion.bottomLabel"]) else . end'
+http-response-jq ^https://m\.client\.10010\.com/clientMyPage/v1/api/myWallet 'if ({{{clean_mine_assets}}} and type == "object" and (.data | type) == "object") then .data.payShowFlag = false else . end'
+http-response-jq ^https?://m\.client\.10010\.com/clientMyPage/v\d/api/(?:myWallet|myPoints|myColorfulRingtone|newUserInfo|getDeviceInfo) 'if ({{{clean_mine_assets}}} and type == "object") then .data = {} else . end'
 
 [MITM]
 hostname = %APPEND% m.client.10010.com, img.client.10010.com

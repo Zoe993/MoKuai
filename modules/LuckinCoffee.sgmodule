@@ -7,8 +7,8 @@
 # 转换说明：mock 状态码 404 无 Surge 等价，已转为 reject。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
 
 [URL Rewrite]
-^https://capi\.lkcoffee\.com/resource/m/(?:growUp/calendarList|promotion/giftCard/topPage|sys/(?:base/myLittleLuck|common/modules|app/adposNew)|eorder/product/popAppTagProductList) - reject
-^https://capi\.lkcoffee\.com/resource/core/v2/(?:menu/ordinaryUserLayeredArea|homepage/homePageCoffeeList) - reject
+^https://capi\.lkcoffee\.com/resource/m/(?:growUp/calendarList|promotion/giftCard/topPage|sys/(?:base/myLittleLuck|common/modules|app/adposNew)|eorder/product/popAppTagProductList) _ reject
+^https://capi\.lkcoffee\.com/resource/core/v2/(?:menu/ordinaryUserLayeredArea|homepage/homePageCoffeeList) _ reject
 
 [MITM]
 hostname = %APPEND% capi.lkcoffee.com

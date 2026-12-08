@@ -6,14 +6,14 @@
 #!category=去广告
 #!arguments=clean_home_config:true,clean_feed_banners:true
 #!arguments-desc=clean_home_config: 净化首页浮窗横幅与搜索底纹，true 开 / false 关。 clean_feed_banners: 过滤页面内横幅与猜你喜欢，true 开 / false 关。
-# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [URL Rewrite]
-^https://acs\.m\.taobao\.com/gw/mtop\.film\.(?:life\.popup\.get|mtop(?:independent|item)advertiseapi\.queryadvertise)/ - reject-dict
+^https://acs\.m\.taobao\.com/gw/mtop\.film\.(?:life\.popup\.get|mtop(?:independent|item)advertiseapi\.queryadvertise)/ _ reject-dict
 
 [Body Rewrite]
-^https://acs\.m\.taobao\.com/gw/mtop\.film\.mtopintegrationapi\.homeconfig/ http-response-jq if ({{{clean_home_config}}} and type == "object" and (.data | type) == "object" and (.data.returnValue | type) == "object") then .data.returnValue |= (del(.floatingBanner, .searchShadeList) | if (.topTab? | type) == "array" then .topTab |= map(select(type != "object" or (.activeImage | not)) | if type == "object" then del(.backgroundColor) else . end) else . end) else . end
-^https://acs\.m\.taobao\.com/gw/mtop\.film\.life\.aristotle\.get/ http-response-jq def prune_ad_nodes: if type == "array" then map(select(if (type == "object" and (.data | type) == "object" and (.data.componentId | type) == "string") then (((.data.componentId | contains("tpp_banner")) or .data.componentId == "tpp_guess_like") | not) else true end) | if (type == "object" and has("nodes")) then .nodes |= prune_ad_nodes else . end) else . end; if ({{{clean_feed_banners}}} and type == "object" and (.data | type) == "object" and (.data | has("nodes"))) then .data.nodes |= prune_ad_nodes else . end
+http-response-jq ^https://acs\.m\.taobao\.com/gw/mtop\.film\.mtopintegrationapi\.homeconfig/ 'if ({{{clean_home_config}}} and type == "object" and (.data | type) == "object" and (.data.returnValue | type) == "object") then .data.returnValue |= (del(.floatingBanner, .searchShadeList) | if (.topTab? | type) == "array" then .topTab |= map(select(type != "object" or (.activeImage | not)) | if type == "object" then del(.backgroundColor) else . end) else . end) else . end'
+http-response-jq ^https://acs\.m\.taobao\.com/gw/mtop\.film\.life\.aristotle\.get/ 'def prune_ad_nodes: if type == "array" then map(select(if (type == "object" and (.data | type) == "object" and (.data.componentId | type) == "string") then (((.data.componentId | contains("tpp_banner")) or .data.componentId == "tpp_guess_like") | not) else true end) | if (type == "object" and has("nodes")) then .nodes |= prune_ad_nodes else . end) else . end; if ({{{clean_feed_banners}}} and type == "object" and (.data | type) == "object" and (.data | has("nodes"))) then .data.nodes |= prune_ad_nodes else . end'
 
 [MITM]
 hostname = %APPEND% acs.m.taobao.com

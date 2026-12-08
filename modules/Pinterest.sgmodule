@@ -6,11 +6,11 @@
 #!category=去广告
 #!arguments=filter_home_feed:true,filter_related_pins:true
 #!arguments-desc=filter_home_feed: 过滤首页瀑布流推广，true 开 / false 关。 filter_related_pins: 过滤相关推荐推广，true 开 / false 关。
-# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Body Rewrite]
-(?i)^https://api\.pinterest\.com/v\d/feeds/home/\? http-response-jq if ({{{filter_home_feed}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or (.is_promoted | tostring) != "true")) else . end
-(?i)^https://api\.pinterest\.com/v\d/pins/\d+/related/modules/\? http-response-jq if ({{{filter_related_pins}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or (.is_promoted | tostring) != "true")) else . end
+http-response-jq (?i)^https://api\.pinterest\.com/v\d/feeds/home/\? 'if ({{{filter_home_feed}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or (.is_promoted | tostring) != "true")) else . end'
+http-response-jq (?i)^https://api\.pinterest\.com/v\d/pins/\d+/related/modules/\? 'if ({{{filter_related_pins}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or (.is_promoted | tostring) != "true")) else . end'
 
 [MITM]
 hostname = %APPEND% api.pinterest.com

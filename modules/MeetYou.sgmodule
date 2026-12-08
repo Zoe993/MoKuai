@@ -6,7 +6,7 @@
 #!category=去广告
 #!arguments=domain_policy:REJECT-DROP,clean_user_vip:true
 #!arguments-desc=domain_policy: 广告域建连前拦截策略，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。 clean_user_vip: 精简我的页圈子与会员推广，true 开 / false 关。
-# 转换说明：mock 状态码 404 无 Surge 等价，已转为 reject。 mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：mock 状态码 404 无 Surge 等价，已转为 reject。 mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Rule]
 DOMAIN,ad.seeyouyima.com,{{{domain_policy}}},pre-matching
@@ -17,12 +17,12 @@ DOMAIN,ad-logs.seeyouyima.com,{{{domain_policy}}},pre-matching
 DOMAIN,ab.seeyouyima.com,{{{domain_policy}}},pre-matching
 
 [URL Rewrite]
-^https?://(?:circle\.(?:xm)?seeyouyima\.com/v\d/article_recommend\?|common\.seeyouyima\.com/v\d/conf_list) - reject
-^https?://config-service\.seeyouyima\.com/api/configs/batch - reject-200
+^https?://(?:circle\.(?:xm)?seeyouyima\.com/v\d/article_recommend\?|common\.seeyouyima\.com/v\d/conf_list) _ reject
+^https?://config-service\.seeyouyima\.com/api/configs/batch _ reject-200
 
 [Body Rewrite]
-^https?://sub\.seeyouyima\.com/v\d/sub/my_vip http-response-jq if ({{{clean_user_vip}}} and type == "object") then .data = {} else . end
-^https?://users\.seeyouyima\.com/v\d/wo\? http-response-jq if ({{{clean_user_vip}}} and type == "object" and (.data | type) == "object") then .data |= del(.circle) else . end
+http-response-jq ^https?://sub\.seeyouyima\.com/v\d/sub/my_vip 'if ({{{clean_user_vip}}} and type == "object") then .data = {} else . end'
+http-response-jq ^https?://users\.seeyouyima\.com/v\d/wo\? 'if ({{{clean_user_vip}}} and type == "object" and (.data | type) == "object") then .data |= del(.circle) else . end'
 
 [MITM]
 hostname = %APPEND% circle.seeyouyima.com, circle.xmseeyouyima.com, common.seeyouyima.com, sub.seeyouyima.com, users.seeyouyima.com, config-service.seeyouyima.com

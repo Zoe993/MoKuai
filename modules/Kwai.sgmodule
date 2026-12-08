@@ -6,17 +6,17 @@
 #!category=去广告
 #!arguments=clean_startup_sidebar:true,clean_feed_ads:true,clean_live_im:true
 #!arguments-desc=clean_startup_sidebar: 精简启动侧栏与活动换肤，true 开 / false 关。 clean_feed_ads: 过滤精选与快速信息流广告，true 开 / false 关。 clean_live_im: 净化直播横幅与主页推荐，true 开 / false 关。
-# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [URL Rewrite]
-^https://(?:apissl|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/n/(?:nearby/widget/info\?|taskCenter/task/report\?|ad/|live/feed/info/simplelive/card\?) - reject-dict
+^https://(?:apissl|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/n/(?:nearby/widget/info\?|taskCenter/task/report\?|ad/|live/feed/info/simplelive/card\?) _ reject-dict
 
 [Body Rewrite]
-^https://(?:apissl|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/system/startup\? http-response-jq ["设置","历史记录","草稿箱","我的钱包","小程序","未成年人模式","官方客服","内容偏好","离线模式","稍后再看","举报中心","挂件"] as $keep | if ({{{clean_startup_sidebar}}} and type == "object") then (del(.reskinConfig) | if (.sidebarExSquareStyle? | type) == "object" then .sidebarExSquareStyle |= (del(.moreList, .topList) | if (.commonlyUsedList? | type) == "array" then .commonlyUsedList |= map(select(type == "object" and ((.title? // "") as $t | ($keep | index($t)) != null))) else . end) else . end) else . end
-^https://(?:apissl|az\d-live|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/n/live/feed/square/refresh\? http-response-jq if ({{{clean_live_im}}} and type == "object" and (.data? | type) == "object") then .data |= del(.banners) else . end
-^https://(?:apissl|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/n/feed/(?:selection|selectionFast)\? http-response-jq if ({{{clean_feed_ads}}} and type == "object" and (.feeds? | type) == "array") then .feeds |= map(select(type != "object" or (.ad | not))) else . end
-^https://(?:apissl|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/n/user/profile/v2\? http-response-jq if ({{{clean_live_im}}} and type == "object") then del(.postRecommends) else . end
-^https://(?:apissl|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/im/wd/top/navigation/getRecommendedSession\? http-response-jq if ({{{clean_live_im}}} and type == "object" and (.data? | type) == "object") then .data |= del(.operationRecommendationList) else . end
+http-response-jq ^https://(?:apissl|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/system/startup\? '["设置","历史记录","草稿箱","我的钱包","小程序","未成年人模式","官方客服","内容偏好","离线模式","稍后再看","举报中心","挂件"] as $keep | if ({{{clean_startup_sidebar}}} and type == "object") then (del(.reskinConfig) | if (.sidebarExSquareStyle? | type) == "object" then .sidebarExSquareStyle |= (del(.moreList, .topList) | if (.commonlyUsedList? | type) == "array" then .commonlyUsedList |= map(select(type == "object" and ((.title? // "") as $t | ($keep | index($t)) != null))) else . end) else . end) else . end'
+http-response-jq ^https://(?:apissl|az\d-live|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/n/live/feed/square/refresh\? 'if ({{{clean_live_im}}} and type == "object" and (.data? | type) == "object") then .data |= del(.banners) else . end'
+http-response-jq ^https://(?:apissl|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/n/feed/(?:selection|selectionFast)\? 'if ({{{clean_feed_ads}}} and type == "object" and (.feeds? | type) == "array") then .feeds |= map(select(type != "object" or (.ad | not))) else . end'
+http-response-jq ^https://(?:apissl|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/n/user/profile/v2\? 'if ({{{clean_live_im}}} and type == "object") then del(.postRecommends) else . end'
+http-response-jq ^https://(?:apissl|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/im/wd/top/navigation/getRecommendedSession\? 'if ({{{clean_live_im}}} and type == "object" and (.data? | type) == "object") then .data |= del(.operationRecommendationList) else . end'
 
 [MITM]
 hostname = %APPEND% az*-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az*-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az*-api-js.gifshow.com, az*-live.ksapisrv.com

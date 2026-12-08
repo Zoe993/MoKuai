@@ -6,16 +6,16 @@
 #!category=去广告
 #!arguments=clean_home_widgets:true,clean_onboard_banner:true
 #!arguments-desc=clean_home_widgets: 清理首页推广卡片与相册推荐，true 开 / false 关。 clean_onboard_banner: 清理列表顶部与公告横幅，true 开 / false 关。
-# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [URL Rewrite]
-^https://member\.alipan\.com/v2/activity/sign_in_luckyBottle - reject-dict
-^https://api\.alipan\.com/adrive/v1/file/getTopFolders - reject-dict
+^https://member\.alipan\.com/v2/activity/sign_in_luckyBottle _ reject-dict
+^https://api\.alipan\.com/adrive/v1/file/getTopFolders _ reject-dict
 
 [Body Rewrite]
-^https://(?:biz)?api\.alipan\.com/apps/v\d/users?/home/news http-response-jq if ({{{clean_home_widgets}}} and type == "object" and (.result? | type) == "array") then .result |= map(select(type != "object" or (((.code? // "") | tostring | contains("productUpdate")) | not))) else . end
-^https://(?:biz)?api\.alipan\.com/apps/v\d/users?/home/widgets http-response-jq def widget_paths: "album banners coreFeatures introduceAlipan minorBackup" | split(" ") | map([.]); if ({{{clean_home_widgets}}} and type == "object") then delpaths(widget_paths) else . end
-^https://member\.alipan\.com/v1/users/onboard_list http-response-jq ["backup_list_under_mydevice_banner","backup_top_banner","home_bulletin_board","home_top_banner","resource_top_banner","video_top_banner"] as $drop | if ({{{clean_onboard_banner}}} and type == "object" and (.result? | type) == "array") then .result |= map(select(type != "object" or ((.anchor? // "") as $a | ($drop | index($a)) == null))) else . end
+http-response-jq ^https://(?:biz)?api\.alipan\.com/apps/v\d/users?/home/news 'if ({{{clean_home_widgets}}} and type == "object" and (.result? | type) == "array") then .result |= map(select(type != "object" or (((.code? // "") | tostring | contains("productUpdate")) | not))) else . end'
+http-response-jq ^https://(?:biz)?api\.alipan\.com/apps/v\d/users?/home/widgets 'def widget_paths: "album banners coreFeatures introduceAlipan minorBackup" | split(" ") | map([.]); if ({{{clean_home_widgets}}} and type == "object") then delpaths(widget_paths) else . end'
+http-response-jq ^https://member\.alipan\.com/v1/users/onboard_list '["backup_list_under_mydevice_banner","backup_top_banner","home_bulletin_board","home_top_banner","resource_top_banner","video_top_banner"] as $drop | if ({{{clean_onboard_banner}}} and type == "object" and (.result? | type) == "array") then .result |= map(select(type != "object" or ((.anchor? // "") as $a | ($drop | index($a)) == null))) else . end'
 
 [MITM]
 hostname = %APPEND% *api.alipan.com, *api.aliyundrive.com, member.alipan.com, member.aliyundrive.com

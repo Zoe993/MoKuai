@@ -17,7 +17,7 @@ DOMAIN-SUFFIX,adkwai.com,REJECT,pre-matching
 ^https://[^/]+\.adkwai\.com/ - reject-img
 ^https://img[0-9]+\.360buyimg\.com/pop/ - reject-img
 ^https://storage\.360buyimg\.com/material-video/ - reject-img
-^https://api\.douban\.com/v2/app_ads - reject-dict
+^https://api\.douban\.com/v2/app_ads _ reject-dict
 
 [MITM]
 hostname = %APPEND% api.douban.com, img*.doubanio.com, *.adkwai.com, *.360buyimg.com

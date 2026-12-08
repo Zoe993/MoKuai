@@ -21,7 +21,7 @@ DOMAIN-SUFFIX,nicegram.cloud,{{{proxy_policy}}}
 DOMAIN-SUFFIX,intentchat.app,{{{proxy_policy}}}
 
 [Script]
-Telegram.Redirect = type=http-request, pattern=^https?://(?i:t\.me|telegram\.me|telegram\.dog)(?::(?:80|443))?(?:/|\?|$), timeout=5, script-path=https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/scripts/Telegram.Telegram.Redirect.js, argument="{'tgapp':{{{tgapp}}},'open_mode':{{{open_mode}}}}"
+Telegram.Redirect = type=http-request,pattern=^https?://(?i:t\.me|telegram\.me|telegram\.dog)(?::(?:80|443))?(?:/|\?|$),timeout=5,script-path=https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/scripts/Telegram.Telegram.Redirect.js,argument="{'tgapp':{{{tgapp}}},'open_mode':{{{open_mode}}}}"
 
 [MITM]
 hostname = %APPEND% t.me, telegram.me, telegram.dog

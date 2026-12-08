@@ -6,21 +6,21 @@
 #!category=去广告, 解锁会员
 #!arguments=clean_kingkong:true
 #!arguments-desc=clean_kingkong: 过滤金刚区小说短剧与招工推广，true 开 / false 关。
-# 转换说明：mock 状态码 404 无 Surge 等价，已转为 reject。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：mock 状态码 404 无 Surge 等价，已转为 reject。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [URL Rewrite]
-^https://pan\.baidu\.com/api/streaming\?(app_id=\d+&type=)M3U8_HQ_1080(.*)$ https://pan.baidu.com/api/streaming?$1M3U8_AUTO_1080$2 transparent
-^https://pan\.baidu\.com/(?:api/(?:getconfig|getsyscfg|taskscore/tasklist|plugin/get)|act/api/activityentry|rest/\d\.\d/pcs/adv|recommend/query/list)\? - reject-dict
-^https://pan\.baidu\.com/(?:queryintent/queryhint|coins/center/notice|recommend/shortseries/list) - reject-dict
-^https?://pan\.baidu\.com/(?:act/v\d/(?:bchannel|welfare)/list|feed/hotlist) - reject
-^https?://(?:.*baidu\.com/rest/.*/membership/proxy/guide|.*zhangyuyidong\.cn/api/zysdk) - reject
+^https://pan\.baidu\.com/api/streaming\?(app_id=\d+&type=)M3U8_HQ_1080(.*)$ https://pan.baidu.com/api/streaming?$1M3U8_AUTO_1080$2 header
+^https://pan\.baidu\.com/(?:api/(?:getconfig|getsyscfg|taskscore/tasklist|plugin/get)|act/api/activityentry|rest/\d\.\d/pcs/adv|recommend/query/list)\? _ reject-dict
+^https://pan\.baidu\.com/(?:queryintent/queryhint|coins/center/notice|recommend/shortseries/list) _ reject-dict
+^https?://pan\.baidu\.com/(?:act/v\d/(?:bchannel|welfare)/list|feed/hotlist) _ reject
+^https?://(?:.*baidu\.com/rest/.*/membership/proxy/guide|.*zhangyuyidong\.cn/api/zysdk) _ reject
 
 [Body Rewrite]
-^https://pan\.baidu\.com/feed/kingkongdistrict\? http-response-jq ["novel","shortplay","print","job_hunt"] as $drop | if ({{{clean_kingkong}}} and type == "object" and (.data | type) == "object" and (.data.data | type) == "array") then .data.data |= map(select(type != "object" or ((.type? // "") as $t | ($drop | index($t)) == null))) else . end
-^https?://afd\.baidu\.com/afd/entry http-response-jq if (type == "object" and (.res | type) == "object") then .res |= ((if has("ad") then .ad = [] else . end) | (if has("splash") then .splash = {} else . end)) else . end
+http-response-jq ^https://pan\.baidu\.com/feed/kingkongdistrict\? '["novel","shortplay","print","job_hunt"] as $drop | if ({{{clean_kingkong}}} and type == "object" and (.data | type) == "object" and (.data.data | type) == "array") then .data.data |= map(select(type != "object" or ((.type? // "") as $t | ($drop | index($t)) == null))) else . end'
+http-response-jq ^https?://afd\.baidu\.com/afd/entry 'if (type == "object" and (.res | type) == "object") then .res |= ((if has("ad") then .ad = [] else . end) | (if has("splash") then .splash = {} else . end)) else . end'
 
 [Script]
-bdcloud = type=http-response, pattern=^https?://pan\.baidu\.com/(?:act/.+/(?:activityentry|bchannel|cardwelfare|skin)|rest/.+/(?:membership/user|pcs/adv)|feed/cardinfos|api/(?:user/getinfo|quota|loginstatus|account/getprivilege)|buy/ad/conf|wap/vip|coins/taskcenter/homensr), requires-body=1, max-size=5242880, timeout=10, script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/bdcloud.js, script-update-interval=86400
+bdcloud = type=http-response,pattern=^https?://pan\.baidu\.com/(?:act/.+/(?:activityentry|bchannel|cardwelfare|skin)|rest/.+/(?:membership/user|pcs/adv)|feed/cardinfos|api/(?:user/getinfo|quota|loginstatus|account/getprivilege)|buy/ad/conf|wap/vip|coins/taskcenter/homensr),requires-body=true,max-size=5242880,timeout=10,script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/bdcloud.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% pan.baidu.com, afd.baidu.com, baidu.com, zhangyuyidong.cn

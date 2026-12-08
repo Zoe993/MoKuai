@@ -6,15 +6,15 @@
 #!category=去广告
 #!arguments=clean_banners_tabs:true
 #!arguments-desc=clean_banners_tabs: 清理推荐横幅与我的页推广模块，true 开 / false 关。
-# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [URL Rewrite]
-^https://show\.ssports\.com/s\?brand - reject-dict
+^https://show\.ssports\.com/s\?brand _ reject-dict
 
 [Body Rewrite]
-^https://json\.ssports\.com/json/recommend http-response-jq if ({{{clean_banners_tabs}}} and type == "object" and (.retData | type) == "object") then .retData |= del(.mybanner, .databanner10) | if .retData == {} then del(.retData) else . end else . end
-^https://show\.ssports\.com/x\?brand http-response-jq if ({{{clean_banners_tabs}}} and type == "object" and (.retData | type) == "object") then .retData |= del(.mybanner, .databanner10) else . end
-^https://json\.ssports\.com/json/channel/ios/v2/newMy\.json$ http-response-jq if ({{{clean_banners_tabs}}} and type == "object" and (.retData | type) == "object" and (.retData.moduleList | type) == "array") then .retData.moduleList |= map(select(type != "object" or (.isAd? != 1 and (((.moduleName? // "") | tostring | test("回放|集锦")) | not)))) else . end
+http-response-jq ^https://json\.ssports\.com/json/recommend 'if ({{{clean_banners_tabs}}} and type == "object" and (.retData | type) == "object") then .retData |= del(.mybanner, .databanner10) | if .retData == {} then del(.retData) else . end else . end'
+http-response-jq ^https://show\.ssports\.com/x\?brand 'if ({{{clean_banners_tabs}}} and type == "object" and (.retData | type) == "object") then .retData |= del(.mybanner, .databanner10) else . end'
+http-response-jq ^https://json\.ssports\.com/json/channel/ios/v2/newMy\.json$ 'if ({{{clean_banners_tabs}}} and type == "object" and (.retData | type) == "object" and (.retData.moduleList | type) == "array") then .retData.moduleList |= map(select(type != "object" or (.isAd? != 1 and (((.moduleName? // "") | tostring | test("回放|集锦")) | not)))) else . end'
 
 [MITM]
 hostname = %APPEND% json.ssports.com, show.ssports.com

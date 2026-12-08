@@ -6,20 +6,20 @@
 #!category=去广告, 解锁会员
 #!arguments=clean_rec_hotword:true,clean_nav_personal:true
 #!arguments-desc=clean_rec_hotword: 清空推荐流与搜索热词数据，true 开 / false 关。 clean_nav_personal: 精简底栏导航与个人中心推广，true 开 / false 关。
-# 转换说明：mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [URL Rewrite]
-^https://.*miguvideo\.com/(?:request/sdk|deliver/site/batchMatch/mergeSpot/miguvideo) - reject
+^https://.*miguvideo\.com/(?:request/sdk|deliver/site/batchMatch/mergeSpot/miguvideo) _ reject
 
 [Body Rewrite]
-^https://.*miguvideo\.com/recommend-dynamic/dataSource/v\d/recommend http-response-jq if ({{{clean_rec_hotword}}} and type == "object" and (.body | type) == "object") then .body.data = [] else . end
-^https://.*migu\.cn/search/hotword http-response-jq if ({{{clean_rec_hotword}}} and type == "object") then .body = {} else . end
-^https://.*miguvideo\.com/app-management/v\d/staticcache/navigation-list/miguvideo/ios http-response-jq ["首页","体育","我的"] as $keep | if ({{{clean_nav_personal}}} and type == "object" and (.body | type) == "object" and (.body.list | type) == "array") then .body.list |= map(if type == "object" then (.byVersion = 0 | if ((.bottomBar | type) == "object" and (.bottomBar.buttonConfigs | type) == "array") then .bottomBar.buttonConfigs |= map(select(type == "object" and (.defaultbar | type) == "object" and (((.defaultbar.displayText? // "") as $t | ($keep | index($t)) != null)))) else . end) else . end) else . end
-^https://.*miguvideo\.com/display/v\d/static/PERSONAL_CENTER http-response-jq if ({{{clean_nav_personal}}} and type == "object" and (.body | type) == "object" and (.body | has("data")) and .body.data != null) then .body.data = {} else . end
+http-response-jq ^https://.*miguvideo\.com/recommend-dynamic/dataSource/v\d/recommend 'if ({{{clean_rec_hotword}}} and type == "object" and (.body | type) == "object") then .body.data = [] else . end'
+http-response-jq ^https://.*migu\.cn/search/hotword 'if ({{{clean_rec_hotword}}} and type == "object") then .body = {} else . end'
+http-response-jq ^https://.*miguvideo\.com/app-management/v\d/staticcache/navigation-list/miguvideo/ios '["首页","体育","我的"] as $keep | if ({{{clean_nav_personal}}} and type == "object" and (.body | type) == "object" and (.body.list | type) == "array") then .body.list |= map(if type == "object" then (.byVersion = 0 | if ((.bottomBar | type) == "object" and (.bottomBar.buttonConfigs | type) == "array") then .bottomBar.buttonConfigs |= map(select(type == "object" and (.defaultbar | type) == "object" and (((.defaultbar.displayText? // "") as $t | ($keep | index($t)) != null)))) else . end) else . end) else . end'
+http-response-jq ^https://.*miguvideo\.com/display/v\d/static/PERSONAL_CENTER 'if ({{{clean_nav_personal}}} and type == "object" and (.body | type) == "object" and (.body | has("data")) and .body.data != null) then .body.data = {} else . end'
 
 [Script]
-migu_vip = type=http-request, pattern=^https?://(play|play-pre|v|v[0-9]?-sc|vmesh|app-sc|vms-sc|display(-sc)?|common-sc|program-sc|d[0-9]-sc|fs-sc|fsdv-sc|mp-user|recommend-dy|chat|chat-wx|public-deliver[0-9]?|public-operbiz[0-9]?|public-img)\.miguvideo\.com/.+, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/migu_vip.js, script-update-interval=86400
-migu_vip = type=http-request, pattern=^https?://(passport|uem|push|jadeite|jadeiteapp|hound|feedback|rcsdk)\.migu\.cn/.+, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/migu_vip.js, script-update-interval=86400
+migu_vip = type=http-request,pattern=^https?://(play|play-pre|v|v[0-9]?-sc|vmesh|app-sc|vms-sc|display(-sc)?|common-sc|program-sc|d[0-9]-sc|fs-sc|fsdv-sc|mp-user|recommend-dy|chat|chat-wx|public-deliver[0-9]?|public-operbiz[0-9]?|public-img)\.miguvideo\.com/.+,script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/migu_vip.js,script-update-interval=86400
+migu_vip = type=http-request,pattern=^https?://(passport|uem|push|jadeite|jadeiteapp|hound|feedback|rcsdk)\.migu\.cn/.+,script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/migu_vip.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% *.miguvideo.com, *.migu.cn, migu.cn, miguvideo.com

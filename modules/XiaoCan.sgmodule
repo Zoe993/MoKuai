@@ -10,9 +10,9 @@
 DOMAIN,sdk.1rtb.net,REJECT,pre-matching
 
 [URL Rewrite]
-^https://web2\.realtech-inc\.com/oss/xc-app-assets/configs/common/(?:theme|links)\.json - reject-dict
-^https://web\.xinyifm\.cn/oss/xc-app-assets/configs/common/index_activity\.json - reject-dict
-^https://gw\.xiaocantech\.com/g/pa - reject-dict
+^https://web2\.realtech-inc\.com/oss/xc-app-assets/configs/common/(?:theme|links)\.json _ reject-dict
+^https://web\.xinyifm\.cn/oss/xc-app-assets/configs/common/index_activity\.json _ reject-dict
+^https://gw\.xiaocantech\.com/g/pa _ reject-dict
 
 [Header Rewrite]
 http-request ^https://gw\.xiaocantech\.com/rpc header-replace-regex methodname ^.*(?:GetBannerList|IsShowOrderAwardPopup|UserLifeShopList|BrandBannerList|GetPromotionGlobalCfg).*$ null

@@ -6,15 +6,15 @@
 #!category=去广告
 #!arguments=AIRecommend:false,MessageCenter:false
 #!arguments-desc=AIRecommend: [AI] 隐藏推荐位，true 开 / false 关。 MessageCenter: [消息] 隐藏营销信件，true 开 / false 关。
-# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [URL Rewrite]
 ^https?://dc\.cmicapm\.com:7080/gmp/ - reject-dict
 
 [Body Rewrite]
-^https://ad\.mcloud\.139\.com/advertapi/ http-response-jq .body |= (if type=="object" then with_entries(.key as $k | if ([188,2206,2904,2906,9810,66550,66714]|index(($k|tonumber?)//-1)) then .value=[] else . end) elif type=="array" then map(((.adpostid // .adPosId) // -1) as $p | if ([188,2206,2904,2906,9810,66550,66714]|index($p)) then (if has("adverts") then .adverts=[] else empty end) else . end) else . end)
-^https://ad\.mcloud\.139\.com/advertapi/ http-response-jq if "{{{AIRecommend}}}"=="true" then (.body |= (if type=="object" then with_entries(.key as $k | if ([66165,66168,66172,66572,66718,66730]|index(($k|tonumber?)//-1)) then .value=[] else . end) elif type=="array" then map(((.adpostid // .adPosId) // -1) as $p | if ([66165,66168,66172,66572,66718,66730]|index($p)) then (if has("adverts") then .adverts=[] else empty end) else . end) else . end)) else . end
-^https://mrp\.mcloud\.139\.com/mc/mc-client-service/openapi/letter/query http-response-jq if "{{{MessageCenter}}}"=="true" then (.data = []) else . end
+http-response-jq ^https://ad\.mcloud\.139\.com/advertapi/ '.body |= (if type=="object" then with_entries(.key as $k | if ([188,2206,2904,2906,9810,66550,66714]|index(($k|tonumber?)//-1)) then .value=[] else . end) elif type=="array" then map(((.adpostid // .adPosId) // -1) as $p | if ([188,2206,2904,2906,9810,66550,66714]|index($p)) then (if has("adverts") then .adverts=[] else empty end) else . end) else . end)'
+http-response-jq ^https://ad\.mcloud\.139\.com/advertapi/ 'if "{{{AIRecommend}}}"=="true" then (.body |= (if type=="object" then with_entries(.key as $k | if ([66165,66168,66172,66572,66718,66730]|index(($k|tonumber?)//-1)) then .value=[] else . end) elif type=="array" then map(((.adpostid // .adPosId) // -1) as $p | if ([66165,66168,66172,66572,66718,66730]|index($p)) then (if has("adverts") then .adverts=[] else empty end) else . end) else . end)) else . end'
+http-response-jq ^https://mrp\.mcloud\.139\.com/mc/mc-client-service/openapi/letter/query 'if "{{{MessageCenter}}}"=="true" then (.data = []) else . end'
 
 [MITM]
 hostname = %APPEND% ad.mcloud.139.com, mrp.mcloud.139.com, dc.cmicapm.com:7080

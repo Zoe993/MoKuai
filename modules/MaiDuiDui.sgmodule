@@ -6,19 +6,19 @@
 #!category=去广告
 #!arguments=clean_layout_ads:true
 #!arguments-desc=clean_layout_ads: 净化运营配置、模块与搜索热词，true 开 / false 关。
-# 转换说明：mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Rule]
 DOMAIN,ubixioe.com,REJECT,pre-matching
 
 [URL Rewrite]
-^https?://(?:maiduidui.*sensorsdata\.cn/api/v\d/sfo/(?:user_)?popup_displays|mob\.mddcloud\.com\.cn/adApi) - reject-200
+^https?://(?:maiduidui.*sensorsdata\.cn/api/v\d/sfo/(?:user_)?popup_displays|mob\.mddcloud\.com\.cn/adApi) _ reject-200
 
 [Body Rewrite]
-^https?://mob\.mddcloud\.com\.cn/api/app/getConfigList396\.action http-response-jq if ({{{clean_layout_ads}}} and type == "object" and (.data | type) == "object") then .data.appOprConfigs = [] else . end
-^https?://mob\.mddcloud\.com\.cn/api/module/listTabModules\.action http-response-jq if ({{{clean_layout_ads}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or .moduleType? != 16) | if (type == "object" and .moduleType? == 21 and (.moduleData | type) == "array") then .moduleData |= map(select(type == "object" and .redirectType? == 2)) else . end) else . end
-^https?://mob\.mddcloud\.com\.cn/api/layout/info http-response-jq if ({{{clean_layout_ads}}} and type == "object" and (.data | type) == "object" and (.data.layoutInfo | type) == "object" and (.data.layoutInfo.entranceList | type) == "array") then .data.layoutInfo.entranceList |= map(select(type == "object" and (.name? == "首页" or .name? == "会员"))) else . end
-^https?://mob\.mddcloud\.com\.cn/api/search/hotKeyword\.action http-response-jq if ({{{clean_layout_ads}}} and type == "object") then .data = [{"isAppointRedirect":0,"iconImg":"","category":11,"keyword":"搜索","uuid":"","seq":1}] else . end
+http-response-jq ^https?://mob\.mddcloud\.com\.cn/api/app/getConfigList396\.action 'if ({{{clean_layout_ads}}} and type == "object" and (.data | type) == "object") then .data.appOprConfigs = [] else . end'
+http-response-jq ^https?://mob\.mddcloud\.com\.cn/api/module/listTabModules\.action 'if ({{{clean_layout_ads}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or .moduleType? != 16) | if (type == "object" and .moduleType? == 21 and (.moduleData | type) == "array") then .moduleData |= map(select(type == "object" and .redirectType? == 2)) else . end) else . end'
+http-response-jq ^https?://mob\.mddcloud\.com\.cn/api/layout/info 'if ({{{clean_layout_ads}}} and type == "object" and (.data | type) == "object" and (.data.layoutInfo | type) == "object" and (.data.layoutInfo.entranceList | type) == "array") then .data.layoutInfo.entranceList |= map(select(type == "object" and (.name? == "首页" or .name? == "会员"))) else . end'
+http-response-jq ^https?://mob\.mddcloud\.com\.cn/api/search/hotKeyword\.action 'if ({{{clean_layout_ads}}} and type == "object") then .data = [{"isAppointRedirect":0,"iconImg":"","category":11,"keyword":"搜索","uuid":"","seq":1}] else . end'
 
 [MITM]
 hostname = %APPEND% mob.mddcloud.com.cn, maiduidui.*.saas.sensorsdata.cn

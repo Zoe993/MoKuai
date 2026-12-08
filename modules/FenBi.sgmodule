@@ -6,16 +6,16 @@
 #!category=去广告
 #!arguments=clean_banner_nav:true
 #!arguments-desc=clean_banner_nav: 移除推荐轮播与底栏动态图标，true 开 / false 关。
-# 转换说明：mock 返回内容非空 JSON（{"msg":"","data":null,"code":404}），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：mock 返回内容非空 JSON（{"msg":"","data":null,"code":404}），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [URL Rewrite]
-^https://keapi\.fenbi\.com/ai/(?:iphone|ipad)/entry\? - reject-200
-^https://keapi\.fenbi\.com/(?:app/(?:iphone|ipad)/(?:position_resource/get_(?:tiku_)?banners|\w+/reddot)|ai/(?:iphone|ipad)/exercise_remark/get_questions_remark)\? - reject-dict
-^https://(?:market-api\.fenbi\.com/(?:iphone|ipad)/v1/assistant/(?:info|my)|ke\.fenbi\.com/(?:iphone|ipad)/v3/(?:timetable/today_with_public_episodes|user_member/entry|remind/instant)|hera-webapp\.fenbi\.com/(?:iphone|ipad)/(?:(?:topic|announcement)/hotquery/list|explore/consts))\? - reject-dict
+^https://keapi\.fenbi\.com/ai/(?:iphone|ipad)/entry\? _ reject-200
+^https://keapi\.fenbi\.com/(?:app/(?:iphone|ipad)/(?:position_resource/get_(?:tiku_)?banners|\w+/reddot)|ai/(?:iphone|ipad)/exercise_remark/get_questions_remark)\? _ reject-dict
+^https://(?:market-api\.fenbi\.com/(?:iphone|ipad)/v1/assistant/(?:info|my)|ke\.fenbi\.com/(?:iphone|ipad)/v3/(?:timetable/today_with_public_episodes|user_member/entry|remind/instant)|hera-webapp\.fenbi\.com/(?:iphone|ipad)/(?:(?:topic|announcement)/hotquery/list|explore/consts))\? _ reject-dict
 
 [Body Rewrite]
-^https://hera-webapp\.fenbi\.com/(?:iphone|ipad)/recommend/info\? http-response-jq if ({{{clean_banner_nav}}} and type == "object" and (.data | type) == "object") then .data |= del(.rollingBanner) else . end
-^https://ke\.fenbi\.com/(?:iphone|ipad)/v3/apps/config\? http-response-jq if ({{{clean_banner_nav}}} and type == "object" and (.data | type) == "object" and (.data.bottomIconInfos | type) == "object" and (.data.bottomIconInfos.position | type) == "object") then .data.bottomIconInfos.position |= del(.iconDefaultUrl, .iconSelectedUrl, .nightModeIconDefaultUrl, .nightModeIconSelectedUrl) else . end
+http-response-jq ^https://hera-webapp\.fenbi\.com/(?:iphone|ipad)/recommend/info\? 'if ({{{clean_banner_nav}}} and type == "object" and (.data | type) == "object") then .data |= del(.rollingBanner) else . end'
+http-response-jq ^https://ke\.fenbi\.com/(?:iphone|ipad)/v3/apps/config\? 'if ({{{clean_banner_nav}}} and type == "object" and (.data | type) == "object" and (.data.bottomIconInfos | type) == "object" and (.data.bottomIconInfos.position | type) == "object") then .data.bottomIconInfos.position |= del(.iconDefaultUrl, .iconSelectedUrl, .nightModeIconDefaultUrl, .nightModeIconSelectedUrl) else . end'
 
 [MITM]
 hostname = %APPEND% keapi.fenbi.com, market-api.fenbi.com, ke.fenbi.com, hera-webapp.fenbi.com

@@ -8,4 +8,4 @@
 #!arguments-desc=uapi_cron: 定时参数，默认 0 9 * * *。 uapi_type: 热榜平台，默认 （空）。 uapi_top: 榜单条数，默认 （空）。 uapi_api: UAPI Token，默认 （空）。
 
 [Script]
-UAPI_hotboard = type=cron, cronexp="{{{uapi_cron}}}", timeout=60, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/UAPI.hotboard.js, script-update-interval=86400
+UAPI_hotboard = type=cron,cronexp="{{{uapi_cron}}}",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/UAPI.hotboard.js,script-update-interval=86400

@@ -13,10 +13,10 @@ DOMAIN-SUFFIX,nodeseek.com,{{{policy}}}
 DOMAIN-SUFFIX,deepflood.com,{{{policy}}}
 
 [Script]
-NodeSeek_checkin = type=http-request, pattern=^https://www\.nodeseek\.com/api/account/getInfo/\d+\?readme=1$, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/NodeSeek.checkin.js, script-update-interval=86400
-DeepFlood_checkin = type=http-request, pattern=^https://www\.deepflood\.com/api/account/getInfo/\d+\?readme=1$, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/DeepFlood.checkin.js, script-update-interval=86400
-NodeSeek_checkin = type=cron, cronexp="0 9 * * *", timeout=60, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/NodeSeek.checkin.js, script-update-interval=86400
-DeepFlood_checkin = type=cron, cronexp="0 9 * * *", timeout=60, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/DeepFlood.checkin.js, script-update-interval=86400
+NodeSeek_checkin = type=http-request,pattern=^https://www\.nodeseek\.com/api/account/getInfo/\d+\?readme=1$,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/NodeSeek.checkin.js,script-update-interval=86400
+DeepFlood_checkin = type=http-request,pattern=^https://www\.deepflood\.com/api/account/getInfo/\d+\?readme=1$,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/DeepFlood.checkin.js,script-update-interval=86400
+NodeSeek_checkin = type=cron,cronexp="0 9 * * *",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/NodeSeek.checkin.js,script-update-interval=86400
+DeepFlood_checkin = type=cron,cronexp="0 9 * * *",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/DeepFlood.checkin.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% www.nodeseek.com, www.deepflood.com

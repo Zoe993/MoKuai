@@ -16,8 +16,8 @@ DOMAIN-SUFFIX,glados.space,{{{policy}}}
 DOMAIN-SUFFIX,glados.vip,{{{policy}}}
 
 [Script]
-GLaDOS_checkin = type=http-request, pattern=^https://glados\.(?:cloud|network|one|space|vip)/console/account$, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/GLaDOS.checkin.js, script-update-interval=86400
-GLaDOS_checkin = type=cron, cronexp="0 9 * * *", timeout=60, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/GLaDOS.checkin.js, script-update-interval=86400
+GLaDOS_checkin = type=http-request,pattern=^https://glados\.(?:cloud|network|one|space|vip)/console/account$,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/GLaDOS.checkin.js,script-update-interval=86400
+GLaDOS_checkin = type=cron,cronexp="0 9 * * *",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/GLaDOS.checkin.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% glados.cloud, glados.network, glados.one, glados.space, glados.vip

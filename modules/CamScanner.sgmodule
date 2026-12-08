@@ -6,7 +6,7 @@
 # 转换说明：mock 返回内容非空 JSON（{"data":{"psnl_vip_property":{"expiry":"），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
 
 [URL Rewrite]
-^https?://(?:api|api-cs)\.intsig\.net/purchase/cs/query_property\? - reject-200
+^https?://(?:api|api-cs)\.intsig\.net/purchase/cs/query_property\? _ reject-200
 
 [MITM]
 hostname = %APPEND% ap*.intsig.net

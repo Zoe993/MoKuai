@@ -6,7 +6,7 @@
 #!category=脚本改写
 
 [Script]
-shuiyinmao-user-info = type=http-response, pattern=^https:\/\/(?:watersymaoa\.zijiemofang\.cn|watersymaoa\.yunxiaoguo\.cn)\/, requires-body=1, max-size=1048576, timeout=10, script-path=https://cdn.jsdelivr.net/gh/your98k/Rule-Hub@main/Stash/ShuiYinMao.stash.js, script-update-interval=86400
+shuiyinmao-user-info = type=http-response,pattern=^https:\/\/(?:watersymaoa\.zijiemofang\.cn|watersymaoa\.yunxiaoguo\.cn)\/,requires-body=true,max-size=1048576,timeout=10,script-path=https://cdn.jsdelivr.net/gh/your98k/Rule-Hub@main/Stash/ShuiYinMao.stash.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% watersymaoa.zijiemofang.cn, watersymaoa.yunxiaoguo.cn

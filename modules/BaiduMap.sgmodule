@@ -6,22 +6,22 @@
 #!category=去广告
 #!arguments=clean_mine_page:true,clean_nearby_feed:true
 #!arguments-desc=clean_mine_page: 精简我的页服务与营销，true 开 / false 关。 clean_nearby_feed: 过滤周边页推广卡片，true 开 / false 关。
-# 转换说明：原版 1 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 mock 返回内容非空 JSON（{"errno":0,"data":{}}），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"errno":0,"data":{}}），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：原版 1 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 mock 返回内容非空 JSON（{"errno":0,"data":{}}），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"errno":0,"data":{}}），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Rule]
 DOMAIN,afd.baidu.com,REJECT,pre-matching
 AND,((DOMAIN,sofire-h3.baidu.com),(NETWORK,UDP)),REJECT-DROP,pre-matching
 
 [URL Rewrite]
-^https://yongche\.baidu\.com/(?:gomarketing/api/popup/getentrancecordovaurl$|goorder/passenger/(?:cobuild/pull\?|operationgirdle$|baseinfo$)) - reject-200
-^https://(?:ecom\.map\.baidu\.com/ad-ops/afd/popup|maphotel\.baidu\.com/hotel/goextranet/activity/detail)\? - reject-200
+^https://yongche\.baidu\.com/(?:gomarketing/api/popup/getentrancecordovaurl$|goorder/passenger/(?:cobuild/pull\?|operationgirdle$|baseinfo$)) _ reject-200
+^https://(?:ecom\.map\.baidu\.com/ad-ops/afd/popup|maphotel\.baidu\.com/hotel/goextranet/activity/detail)\? _ reject-200
 
 [Body Rewrite]
-^https://newclient\.map\.baidu\.com/feed/govui/rich_content http-response-jq if type == "object" then del(.data) else . end
-^https://newclient\.map\.baidu\.com/client/noticebar/get\? http-response-jq if (type == "object" and (.content | type) == "object") then .content |= del(.multi_data) else . end
-^https://newclient\.map\.baidu\.com/(?:client/)?usersystem/mine/page\? http-response-jq if ({{{clean_mine_page}}} and type == "object") then .data = {} else . end
-^https://newclient\.map\.baidu\.com/client/phpui2/\?qt=ads&type=user_home_new_service http-response-jq if ({{{clean_mine_page}}} and type == "object") then del(.ads) else . end
-^https://newclient\.map\.baidu\.com/living/nearby/api\? http-response-jq if ({{{clean_nearby_feed}}} and type == "object" and (.Result | type) == "object" and (.Result.cards | type) == "array") then (.Result.cards |= [to_entries[] | select(.key != 1 and .key != 4 and .key != 5 and .key != 9) | .value]) else . end
+http-response-jq ^https://newclient\.map\.baidu\.com/feed/govui/rich_content 'if type == "object" then del(.data) else . end'
+http-response-jq ^https://newclient\.map\.baidu\.com/client/noticebar/get\? 'if (type == "object" and (.content | type) == "object") then .content |= del(.multi_data) else . end'
+http-response-jq ^https://newclient\.map\.baidu\.com/(?:client/)?usersystem/mine/page\? 'if ({{{clean_mine_page}}} and type == "object") then .data = {} else . end'
+http-response-jq ^https://newclient\.map\.baidu\.com/client/phpui2/\?qt=ads&type=user_home_new_service 'if ({{{clean_mine_page}}} and type == "object") then del(.ads) else . end'
+http-response-jq ^https://newclient\.map\.baidu\.com/living/nearby/api\? 'if ({{{clean_nearby_feed}}} and type == "object" and (.Result | type) == "object" and (.Result.cards | type) == "array") then (.Result.cards |= [to_entries[] | select(.key != 1 and .key != 4 and .key != 5 and .key != 9) | .value]) else . end'
 
 [MITM]
 hostname = %APPEND% newclient.map.baidu.com, yongche.baidu.com, ecom.map.baidu.com, maphotel.baidu.com

@@ -325,6 +325,8 @@ def convert(data, source_name=""):
         if data.get(field):
             out.append("#!%s=%s" % (field, data[field]))
 
+    # Surge (manual.nssurge.com/profile/module.html):
+    #   #!arguments=name:value,name2:value2  referenced as {{{name}}}
     arguments = data.get("arguments") or {}
     if not isinstance(arguments, dict):
         arguments = {}
@@ -398,6 +400,8 @@ def convert(data, source_name=""):
         http = {}
 
     # ---- rules
+    # Surge (manual.nssurge.com/rules/overview.html): TYPE,VALUE,POLICY[,flags]
+    #   pre-matching only with REJECT-family policies (policies/reject.html).
     rules = data.get("rules") or []
     rule_lines = []
     no_track = 0
@@ -423,13 +427,18 @@ def convert(data, source_name=""):
                      "Surge 无此选项，已移除该标记，拦截行为不变。" % no_track)
 
     # ---- url rewrite (explicit + mock)
+    # Surge (manual.nssurge.com/http/url-rewrite.html):
+    #   pattern replacement header|302|307|reject   (reject: use _ placeholder)
+    # Stash's "transparent" type is Surge's "header" (transparent rewrite).
     url_lines = []
     for item in http.get("url-rewrite") or []:
         if isinstance(item, dict):
             if "__comment__" in item:
                 url_lines.append("# %s" % item["__comment__"])
             continue
-        url_lines.append(subst(item))
+        line = subst(item).strip()
+        line = re.sub(r"\s+transparent$", " header", line)
+        url_lines.append(line)
     mock_count = 0
     for item in http.get("mock") or []:
         if not isinstance(item, dict) or "match" not in item:
@@ -448,14 +457,15 @@ def convert(data, source_name=""):
             action = "reject"
             notes.append("mock 状态码 %s 无 Surge 等价，已转为 reject。"
                          % item.get("status-code"))
-        url_lines.append("%s - %s" % (subst(item["match"]), action))
+        url_lines.append("%s _ %s" % (subst(item["match"]), action))
     if mock_count:
         notes.append("Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array"
                      "（同样返回 200 空 JSON），响应头细节可能略有不同。")
 
     # ---- header rewrite
     # Stash:  pattern request-add|request-del|request-replace|request-replace-regex field [value]
-    # Surge:  http-request pattern header-add|header-del|header-replace|header-replace-regex field [value]
+    # Surge (manual.nssurge.com/http/header-rewrite.html):
+    #   http-request pattern header-add|header-del|header-replace|header-replace-regex field [value]
     header_lines = []
     for item in http.get("header-rewrite") or []:
         if isinstance(item, dict):
@@ -467,25 +477,54 @@ def convert(data, source_name=""):
         header_lines.append(line)
 
     # ---- body rewrite
+    # Stash:  pattern response-jq|request-jq <jq expr>
+    #         pattern response-replace-regex|request-replace-regex <regex> <repl> [...]
+    # Surge (manual.nssurge.com/http/body-rewrite.html): type first, then pattern
+    #         http-response-jq pattern '<jq expr>'
+    #         http-response pattern <regex> <repl> [...]
     body_map = {
         "response-jq": "http-response-jq",
         "request-jq": "http-request-jq",
-        "response-replace-regex": "http-response-replace-regex",
-        "request-replace-regex": "http-request-replace-regex",
+        "response-replace-regex": "http-response",
+        "request-replace-regex": "http-request",
     }
     body_lines = []
     for item in http.get("body-rewrite") or []:
         if isinstance(item, dict):
             continue
-        line = subst(item)
-        for stash_kw, surge_kw in body_map.items():
-            line = re.sub(r"\s%s\s" % re.escape(stash_kw), " %s " % surge_kw, line, count=1)
-        body_lines.append(line)
+        line = subst(item).strip()
+        m = re.match(r"^(\S+)\s+(response-jq|request-jq|"
+                     r"response-replace-regex|request-replace-regex)\s+(.*)$",
+                     line, re.S)
+        if not m:
+            notes.append("body-rewrite 行无法识别，已跳过：%s" % line[:60])
+            continue
+        pattern, stash_kw, tail = m.group(1), m.group(2), m.group(3).strip()
+        surge_kw = body_map[stash_kw]
+        if stash_kw.endswith("-jq"):
+            expr = tail
+            # strip one layer of surrounding quotes from the source, if any
+            if len(expr) >= 2 and expr[0] == expr[-1] and expr[0] in "'\"":
+                expr = expr[1:-1]
+            if "'" in expr:
+                # Surge tokenizes on spaces; single-quote wrap is the manual's
+                # form. Embedded single quotes: close, escaped quote, reopen
+                # is shell syntax Surge may not support, so use jq's unicode
+                # escape inside string literals instead where possible.
+                expr = expr.replace("'", "\\u0027")
+            body_lines.append("%s %s '%s'" % (surge_kw, pattern, expr))
+        else:
+            # regex/replacement pairs: keep the tail verbatim (tokens are
+            # space-separated pairs in both formats)
+            body_lines.append("%s %s %s" % (surge_kw, pattern, tail))
     if body_lines:
         notes.append("body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / "
-                     "http-response-replace-regex 等）。")
+                     "http-response 正则替换，类型在前）。")
 
     # ---- scripts
+    # Surge (manual.nssurge.com/scripting/overview.html):
+    #   name = type=http-request|http-response|cron|generic,pattern=...,script-path=...
+    #   booleans are true/false; parameters comma-separated without spaces.
     providers = data.get("script-providers") or {}
     script_lines = []
     cron_scripts = ((data.get("cron") or {}).get("script") or []) if isinstance(data.get("cron"), dict) else []
@@ -514,9 +553,9 @@ def convert(data, source_name=""):
             if item.get("match"):
                 parts.append("pattern=%s" % subst(item["match"]))
             if item.get("require-body"):
-                parts.append("requires-body=1")
+                parts.append("requires-body=true")
             if item.get("binary-mode"):
-                parts.append("binary-body-mode=1")
+                parts.append("binary-body-mode=true")
             if item.get("max-size"):
                 parts.append("max-size=%s" % item["max-size"])
         if item.get("timeout"):
@@ -529,7 +568,7 @@ def convert(data, source_name=""):
             if "," in arg or " " in arg:
                 arg = '"%s"' % arg.replace('"', "'")
             parts.append("argument=%s" % arg)
-        script_lines.append("%s = %s" % (sname, ", ".join(parts)))
+        script_lines.append("%s = %s" % (sname, ",".join(parts)))
 
     # ---- unsupported keys
     known_http = {"mitm", "mock", "url-rewrite", "header-rewrite", "body-rewrite", "script"}
@@ -576,7 +615,8 @@ def convert(data, source_name=""):
         hosts = [h for h in mitm if isinstance(h, str)]
     if hosts:
         out.append("[MITM]")
-        # Surge host list: ":0" means all ports; Stash ":*" is not valid there
+        # Surge (manual.nssurge.com/profile/host-list.html + profile/module.html):
+        #   hostname = %APPEND% host[:port]; ":0" = all ports, Stash ":*" invalid
         hosts = [re.sub(r":\*$", ":0", subst(h).strip()) for h in hosts]
         out.append("hostname = %%APPEND%% %s" % ", ".join(hosts))
         out.append("")

@@ -3,10 +3,10 @@
 #!author=your98k
 #!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/filmix.png
 #!category=会员解锁
-# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Body Rewrite]
-^https://appv3\.filmix\.com\.cn/api/v2/user/user/info http-response-jq .is_vip = true | .vip_level = 1 | .vip_start_time = "2025-01-01T00:00:00.000Z" | .vip_end_time = "2099-12-31T23:59:59.999Z" | .first_vip_start_time = "2025-01-01T00:00:00.000Z" | .user.vip_level = 1
+http-response-jq ^https://appv3\.filmix\.com\.cn/api/v2/user/user/info '.is_vip = true | .vip_level = 1 | .vip_start_time = "2025-01-01T00:00:00.000Z" | .vip_end_time = "2099-12-31T23:59:59.999Z" | .first_vip_start_time = "2025-01-01T00:00:00.000Z" | .user.vip_level = 1'
 
 [MITM]
 hostname = %APPEND% appv3.filmix.com.cn

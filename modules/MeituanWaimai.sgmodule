@@ -6,7 +6,7 @@
 #!category=去广告
 #!arguments=kill_api_ipv6:REJECT,clean_home_buoy:true,clean_home_popups:true,clean_search_ads:true,telemetry_action:REJECT-DROP
 #!arguments-desc=kill_api_ipv6: 掐断 API 的 IPv6 通道，可选 REJECT（封禁（推荐）） / DIRECT（放行），默认 REJECT。填错值会报错。 clean_home_buoy: 隐藏首页顶部浮窗与底部横幅，true 开 / false 关。 clean_home_popups: 屏蔽首页与频道营销弹窗，true 开 / false 关。 clean_search_ads: 清空搜索推荐词与热搜榜，true 开 / false 关。 telemetry_action: 灵犀与性能埋点上报处理，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝） / DIRECT（直连放行），默认 REJECT-DROP。填错值会报错。
-# 转换说明：原版 10 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 mock 返回内容非空 JSON（{"code":0,"msg":"成功","data":{"startpictu），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"code":0,"msg":"成功","data":{}}），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"code":0,"msg":"成功","data":{}}），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"code":0,"msg":"成功","data":{}}），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。 http.force-http-engine 无 Surge 等价转换，已跳过。
+# 转换说明：原版 10 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 mock 返回内容非空 JSON（{"code":0,"msg":"成功","data":{"startpictu），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"code":0,"msg":"成功","data":{}}），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"code":0,"msg":"成功","data":{}}），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"code":0,"msg":"成功","data":{}}），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。 http.force-http-engine 无 Surge 等价转换，已跳过。
 
 [Rule]
 DOMAIN,shark-wm.meituan.com,REJECT,pre-matching
@@ -155,20 +155,20 @@ DOMAIN,report.meituan.com,{{{telemetry_action}}}
 
 [URL Rewrite]
 ^https?://(p0|p1|p2|img)\.meituan\.net/.*@1284w_1l http://null.invalid/blank.png 302
-^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?v7/(?:openscreen|startpicture)(?:\?|$) - reject-200
-^https?://promote\.waimai\.meituan\.com/api/launch/renderinfo(?:\?|$) - reject-200
-^https?://adapi\.waimai\.meituan\.com/(?:adhub/lite/(?:landingPage/)?getAds|api/(?:adx/ads|franchise/(?:category/)?ads?/get))(?:\?|$) - reject-200
-^https?://(?:mgm|creditcard-fin)\.meituan\.com/marketing/unLoginapi/pgy_sdk/ad/(?:getSdkAd|container/getSdkMaterial)(?:\?|$) - reject-200
+^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?v7/(?:openscreen|startpicture)(?:\?|$) _ reject-200
+^https?://promote\.waimai\.meituan\.com/api/launch/renderinfo(?:\?|$) _ reject-200
+^https?://adapi\.waimai\.meituan\.com/(?:adhub/lite/(?:landingPage/)?getAds|api/(?:adx/ads|franchise/(?:category/)?ads?/get))(?:\?|$) _ reject-200
+^https?://(?:mgm|creditcard-fin)\.meituan\.com/marketing/unLoginapi/pgy_sdk/ad/(?:getSdkAd|container/getSdkMaterial)(?:\?|$) _ reject-200
 
 [Body Rewrite]
-^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?v7/loadInfo(?:\?|$) http-response-jq if (type == "object" and (.data? | type) == "object") then .data |= ((if has("startpicture") then .startpicture = [] else . end) | (if (.start_picture? | type) == "string" then .start_picture = "{\"ad\":[],\"mk\":[],\"birthdaymk\":[]}" elif (.start_picture? | type) == "object" then .start_picture |= (.ad = [] | .mk = [] | .birthdaymk = []) else . end)) else . end
-^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?v6/home/topbuoy(?:\?|$) http-response-jq if ({{{clean_home_buoy}}} and type == "object" and (.data? | type) == "object") then .data.positions = [] else . end
-^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?(?:v6/home/bottom/resources|dsp/push_auth_layers)(?:\?|$) http-response-jq if ({{{clean_home_buoy}}} and type == "object") then .data = {} else . end
-^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?(?:dsp/getwindows|v6/home/feeds/listwindows)(?:\?|$) http-response-jq if ({{{clean_home_popups}}} and type == "object") then .data = {} else . end
-^https?://(scapi|hcapi)\.waimai\.meituan\.com/(?:api|mtapi|sgapi|dp)/v1/activity/(?:dialog|banner)(?:\?|$) http-response-jq if ({{{clean_home_popups}}} and type == "object") then .data = {} else . end
-^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?search/home/rcmd/word(?:\?|$) http-response-jq if ({{{clean_search_ads}}} and type == "object" and (.data? | type) == "object") then .data.roll_keywords = [] else . end
-^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?(?:v1[123]/search/promotionwords|search/guide/ranks)(?:\?|$) http-response-jq if ({{{clean_search_ads}}} and type == "object") then .data = {} else . end
-^https?://adapi\.waimai\.meituan\.com/api/search/hotword(?:\?|$) http-response-jq if ({{{clean_search_ads}}} and type == "object") then .data = {} else . end
+http-response-jq ^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?v7/loadInfo(?:\?|$) 'if (type == "object" and (.data? | type) == "object") then .data |= ((if has("startpicture") then .startpicture = [] else . end) | (if (.start_picture? | type) == "string" then .start_picture = "{\"ad\":[],\"mk\":[],\"birthdaymk\":[]}" elif (.start_picture? | type) == "object" then .start_picture |= (.ad = [] | .mk = [] | .birthdaymk = []) else . end)) else . end'
+http-response-jq ^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?v6/home/topbuoy(?:\?|$) 'if ({{{clean_home_buoy}}} and type == "object" and (.data? | type) == "object") then .data.positions = [] else . end'
+http-response-jq ^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?(?:v6/home/bottom/resources|dsp/push_auth_layers)(?:\?|$) 'if ({{{clean_home_buoy}}} and type == "object") then .data = {} else . end'
+http-response-jq ^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?(?:dsp/getwindows|v6/home/feeds/listwindows)(?:\?|$) 'if ({{{clean_home_popups}}} and type == "object") then .data = {} else . end'
+http-response-jq ^https?://(scapi|hcapi)\.waimai\.meituan\.com/(?:api|mtapi|sgapi|dp)/v1/activity/(?:dialog|banner)(?:\?|$) 'if ({{{clean_home_popups}}} and type == "object") then .data = {} else . end'
+http-response-jq ^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?search/home/rcmd/word(?:\?|$) 'if ({{{clean_search_ads}}} and type == "object" and (.data? | type) == "object") then .data.roll_keywords = [] else . end'
+http-response-jq ^https?://(?:wmapi|wmapi-mt|wmapi-sg|dpapi\.waimai|mt\.waimai|i\.waimai)\.meituan\.com/(?:api|mtapi|sgapi|dp)?/?(?:v1[123]/search/promotionwords|search/guide/ranks)(?:\?|$) 'if ({{{clean_search_ads}}} and type == "object") then .data = {} else . end'
+http-response-jq ^https?://adapi\.waimai\.meituan\.com/api/search/hotword(?:\?|$) 'if ({{{clean_search_ads}}} and type == "object") then .data = {} else . end'
 
 [MITM]
 hostname = %APPEND% wmapi.meituan.com, wmapi-mt.meituan.com, wmapi-sg.meituan.com, dpapi.waimai.meituan.com, mt.waimai.meituan.com, i.waimai.meituan.com, adapi.waimai.meituan.com, promote.waimai.meituan.com, scapi.waimai.meituan.com, hcapi.waimai.meituan.com, mgm.meituan.com, creditcard-fin.meituan.com, p0.meituan.net, p1.meituan.net, p2.meituan.net, img.meituan.net

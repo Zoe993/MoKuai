@@ -6,15 +6,15 @@
 #!category=去广告
 #!arguments=clean_waterflow:true
 #!arguments-desc=clean_waterflow: 清理瀑布流推广数据，true 开 / false 关。
-# 转换说明：mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。 http.force-http-engine 无 Surge 等价转换，已跳过。
+# 转换说明：mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。 http.force-http-engine 无 Surge 等价转换，已跳过。
 
 [URL Rewrite]
-(?i)^https?://m\.ctrip\.com/restapi/soa2/(?:[0-9]{5}/json/getTimeZoneServerIpList\?__gw_os=IOS|13916/json/tripAds) - reject-200
-^https://m\.ctrip\.com/restapi/soa2/(?:13916/tripAds|12673/queryWeChatHotEvent) - reject-dict
-(?i)^https?://(?:ma-adx\.ctrip\.com/_ma\.gif|mbd\.baidu\.com/newspage/api/getmobads\?page=landingshare) - reject
+(?i)^https?://m\.ctrip\.com/restapi/soa2/(?:[0-9]{5}/json/getTimeZoneServerIpList\?__gw_os=IOS|13916/json/tripAds) _ reject-200
+^https://m\.ctrip\.com/restapi/soa2/(?:13916/tripAds|12673/queryWeChatHotEvent) _ reject-dict
+(?i)^https?://(?:ma-adx\.ctrip\.com/_ma\.gif|mbd\.baidu\.com/newspage/api/getmobads\?page=landingshare) _ reject
 
 [Body Rewrite]
-^https://m\.ctrip\.com/restapi/soa2/13012/getWaterflowInfo http-response-jq if ({{{clean_waterflow}}} and type == "object") then del(.data) else . end
+http-response-jq ^https://m\.ctrip\.com/restapi/soa2/13012/getWaterflowInfo 'if ({{{clean_waterflow}}} and type == "object") then del(.data) else . end'
 
 [MITM]
 hostname = %APPEND% m.ctrip.com, ma-adx.ctrip.com, mbd.baidu.com

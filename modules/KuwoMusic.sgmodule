@@ -7,17 +7,17 @@
 # 转换说明：mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
 
 [URL Rewrite]
-^https://(?:vip\d\.kuwo\.cn/commercia/vipconf/projectPage/getPageContent|tingshu\.kuwo\.cn/v2/api/pay/user/info|appi\.kuwo\.cn/kuwopay/personal/cells) - reject-dict
-^https?://mobilead\.kuwo\.cn/EcomResourceServer/get(?:IOSIsHideAd|Motor)\.do - reject-200
-^https?://rich\.kuwo\.cn/(?:AdService|ecom)/kaiping/ad[iI]nfo - reject-200
-^https?://(?:wapi\.kuwo\.cn/openapi/v\d+/(?:user/)?(?:(?:config|adVip|pop|freeMode(?:/h5)?)/)?(?:info|text|homePage|message|give/time)(?:[/?#]|$)|appi\.kuwo\.cn/kuwopay(?:\\|/)vip-tab/setting) - reject-200
+^https://(?:vip\d\.kuwo\.cn/commercia/vipconf/projectPage/getPageContent|tingshu\.kuwo\.cn/v2/api/pay/user/info|appi\.kuwo\.cn/kuwopay/personal/cells) _ reject-dict
+^https?://mobilead\.kuwo\.cn/EcomResourceServer/get(?:IOSIsHideAd|Motor)\.do _ reject-200
+^https?://rich\.kuwo\.cn/(?:AdService|ecom)/kaiping/ad[iI]nfo _ reject-200
+^https?://(?:wapi\.kuwo\.cn/openapi/v\d+/(?:user/)?(?:(?:config|adVip|pop|freeMode(?:/h5)?)/)?(?:info|text|homePage|message|give/time)(?:[/?#]|$)|appi\.kuwo\.cn/kuwopay(?:\\|/)vip-tab/setting) _ reject-200
 
 [Script]
-kuwo-clean = type=http-response, pattern=^https?://(?:vip1\.kuwo\.cn/(?:vip/(?:enc/user/vip|v2/user/vip)|(?:commercia/)?vip/(?:v2/theme\?op=gd|player/getStyleListByModel|hanger/wear)|commercia/vip(?:DressCenter/getTabList|/dressCenter/getTabList|Tab/myTab/base))|[^/]+\.kuwo\.cn/mobi\.s\?f=(?:kuwo|kwxs)&q=|music(?:pay)?\.kuwo\.cn/music\.pay\?newver=3|wapi\.kuwo\.cn/openapi/v1/user/freeMode/give/time|tingshu\.kuwo\.cn/(?:api/v2/pay/app/getConfigInfo|v2/api/pay/payInfo/kwplayer/payMiniBar)|audiobookpay\.kuwo\.cn/a\.p|homepages\.kuwo\.cn(?:\.eo\.dnse1\.com)?/mgxh\.s), requires-body=1, max-size=10485760, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/KuwoMusic.js, script-update-interval=86400
-kuwo-clean = type=http-response, pattern=^https?://(?:mgxhtj|nmobi|searchrecterm)\.kuwo\.cn/(?:mgxh|mobi|recterm)\.s, requires-body=1, max-size=10485760, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/KuwoMusic.js, script-update-interval=86400
-kuwo-clean = type=http-response, pattern=^https?://audiobookpay\.kuwo\.cn/a\.p, requires-body=1, max-size=10485760, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/KuwoMusic.js, script-update-interval=86400
-kuwo-clean = type=http-response, pattern=^https?://musicpay\.kuwo\.cn/music\.pay, requires-body=1, max-size=10485760, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/KuwoMusic.js, script-update-interval=86400
-kuwo-clean = type=http-response, pattern=^https?://vip1\.kuwo\.cn/vip/(?:enc/user/vip\?op=ui|v\d/(?:theme\?op=gd|user/vip\?op=ui)), requires-body=1, max-size=10485760, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/KuwoMusic.js, script-update-interval=86400
+kuwo-clean = type=http-response,pattern=^https?://(?:vip1\.kuwo\.cn/(?:vip/(?:enc/user/vip|v2/user/vip)|(?:commercia/)?vip/(?:v2/theme\?op=gd|player/getStyleListByModel|hanger/wear)|commercia/vip(?:DressCenter/getTabList|/dressCenter/getTabList|Tab/myTab/base))|[^/]+\.kuwo\.cn/mobi\.s\?f=(?:kuwo|kwxs)&q=|music(?:pay)?\.kuwo\.cn/music\.pay\?newver=3|wapi\.kuwo\.cn/openapi/v1/user/freeMode/give/time|tingshu\.kuwo\.cn/(?:api/v2/pay/app/getConfigInfo|v2/api/pay/payInfo/kwplayer/payMiniBar)|audiobookpay\.kuwo\.cn/a\.p|homepages\.kuwo\.cn(?:\.eo\.dnse1\.com)?/mgxh\.s),requires-body=true,max-size=10485760,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/KuwoMusic.js,script-update-interval=86400
+kuwo-clean = type=http-response,pattern=^https?://(?:mgxhtj|nmobi|searchrecterm)\.kuwo\.cn/(?:mgxh|mobi|recterm)\.s,requires-body=true,max-size=10485760,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/KuwoMusic.js,script-update-interval=86400
+kuwo-clean = type=http-response,pattern=^https?://audiobookpay\.kuwo\.cn/a\.p,requires-body=true,max-size=10485760,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/KuwoMusic.js,script-update-interval=86400
+kuwo-clean = type=http-response,pattern=^https?://musicpay\.kuwo\.cn/music\.pay,requires-body=true,max-size=10485760,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/KuwoMusic.js,script-update-interval=86400
+kuwo-clean = type=http-response,pattern=^https?://vip1\.kuwo\.cn/vip/(?:enc/user/vip\?op=ui|v\d/(?:theme\?op=gd|user/vip\?op=ui)),requires-body=true,max-size=10485760,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/KuwoMusic.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% *.kuwo.cn, ad.tencentmusic.com, abt-kuwo.tencentmusic.com

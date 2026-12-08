@@ -8,7 +8,7 @@
 #!arguments-desc=strip_config_ad: 移除 ConfigList 内广告配置，true 开 / false 关。 strip_extra_ad: 移除 Extra 内广告配置，true 开 / false 关。
 
 [Script]
-djduoduo-clean = type=http-response, pattern=^https://api\.dianyinduoduo\.com/v4/config\.php\?, requires-body=1, max-size=4194304, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/DjDuoDuo.js, script-update-interval=86400, argument="{'stripConfig':{{{strip_config_ad}}},'stripExtra':{{{strip_extra_ad}}}}"
+djduoduo-clean = type=http-response,pattern=^https://api\.dianyinduoduo\.com/v4/config\.php\?,requires-body=true,max-size=4194304,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/DjDuoDuo.js,script-update-interval=86400,argument="{'stripConfig':{{{strip_config_ad}}},'stripExtra':{{{strip_extra_ad}}}}"
 
 [MITM]
 hostname = %APPEND% api.dianyinduoduo.com

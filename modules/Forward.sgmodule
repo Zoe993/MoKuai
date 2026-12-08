@@ -5,7 +5,7 @@
 #!category=功能增强
 
 [Script]
-forward-rewrite = type=http-request, pattern=^https://fluxapi\.vvebo\.vip/v1/, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/Forward.js, script-update-interval=86400
+forward-rewrite = type=http-request,pattern=^https://fluxapi\.vvebo\.vip/v1/,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/Forward.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% fluxapi.vvebo.vip

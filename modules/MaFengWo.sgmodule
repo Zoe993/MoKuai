@@ -6,17 +6,17 @@
 #!category=去广告
 #!arguments=clean_discovery_feed:true,clean_sales_banner:true
 #!arguments-desc=clean_discovery_feed: 过滤发现页商业信息流广告，true 开 / false 关。 clean_sales_banner: 移除特卖首页轮播横幅，true 开 / false 关。
-# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Rule]
 DOMAIN,advert.mafengwo.cn,REJECT,pre-matching
 
 [URL Rewrite]
-^https://mapi\.mafengwo\.cn/user/growth/get_growth_tip/v1\? - reject-dict
+^https://mapi\.mafengwo\.cn/user/growth/get_growth_tip/v1\? _ reject-dict
 
 [Body Rewrite]
-^https://mapi\.mafengwo\.cn/discovery/get_index/v7\? http-response-jq if ({{{clean_discovery_feed}}} and type == "object" and (.data | type) == "object" and (.data.list | type) == "array") then .data.list |= map(select(type != "object" or .data?.business_type? != "gdcpm")) else . end
-^https://mapi\.mafengwo\.cn/sales/home/get_header/v3\? http-response-jq if ({{{clean_sales_banner}}} and type == "object" and (.data | type) == "object" and (.data.list | type) == "array") then .data.list |= map(if (type == "object" and (.data? | type) == "object") then .data |= del(.banners) else . end) else . end
+http-response-jq ^https://mapi\.mafengwo\.cn/discovery/get_index/v7\? 'if ({{{clean_discovery_feed}}} and type == "object" and (.data | type) == "object" and (.data.list | type) == "array") then .data.list |= map(select(type != "object" or .data?.business_type? != "gdcpm")) else . end'
+http-response-jq ^https://mapi\.mafengwo\.cn/sales/home/get_header/v3\? 'if ({{{clean_sales_banner}}} and type == "object" and (.data | type) == "object" and (.data.list | type) == "array") then .data.list |= map(if (type == "object" and (.data? | type) == "object") then .data |= del(.banners) else . end) else . end'
 
 [MITM]
 hostname = %APPEND% mapi.mafengwo.cn

@@ -6,16 +6,16 @@
 #!category=去广告
 #!arguments=clean_home_cards:true
 #!arguments-desc=clean_home_cards: 过滤首页推广配置卡片，true 开 / false 关。
-# 转换说明：mock 返回内容非空 JSON（{"version":"2.0","success":true,"obj":[]），Surge 无完全等价 mock，已转为 reject-200。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：mock 返回内容非空 JSON（{"version":"2.0","success":true,"obj":[]），Surge 无完全等价 mock，已转为 reject-200。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [URL Rewrite]
-^https://ucmp(?:-static)?\.sf-express\.com/proxy/ccspBase/module-config/(?:login/)?query\? - reject-200
-^https://ucmp\.sf-express\.com/proxy/esgcempcore/memberGoods/pointMallService/goodsList$ - reject-dict
-^https?://ccsp-egmas\.sf-express\.com/cx-app-(?:base/base/app/(?:ad/(?:$|queryInfoFlow)?|bms/queryRecommend)|video/video/app/video/labelClusterList) - reject-dict
-^https?://mapi\.sfbest\.com/brokerservice-server/cms/getPositionById - reject
+^https://ucmp(?:-static)?\.sf-express\.com/proxy/ccspBase/module-config/(?:login/)?query\? _ reject-200
+^https://ucmp\.sf-express\.com/proxy/esgcempcore/memberGoods/pointMallService/goodsList$ _ reject-dict
+^https?://ccsp-egmas\.sf-express\.com/cx-app-(?:base/base/app/(?:ad/(?:$|queryInfoFlow)?|bms/queryRecommend)|video/video/app/video/labelClusterList) _ reject-dict
+^https?://mapi\.sfbest\.com/brokerservice-server/cms/getPositionById _ reject
 
 [Body Rewrite]
-^https://ccsp-egmas\.sf-express\.com/cx-app-base/base/app/appHomeConfig/query$ http-response-jq if ({{{clean_home_cards}}} and type == "object" and (.obj | type) == "array") then .obj |= map(select(type != "object" or .position? != 2)) else . end
+http-response-jq ^https://ccsp-egmas\.sf-express\.com/cx-app-base/base/app/appHomeConfig/query$ 'if ({{{clean_home_cards}}} and type == "object" and (.obj | type) == "array") then .obj |= map(select(type != "object" or .position? != 2)) else . end'
 
 [MITM]
 hostname = %APPEND% ccsp-egmas.sf-express.com, ucmp.sf-express.com, ucmp-static.sf-express.com, mapi.sfbest.com

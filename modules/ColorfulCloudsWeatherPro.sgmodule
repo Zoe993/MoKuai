@@ -14,14 +14,14 @@ DOMAIN,ad.cyapi.cn,{{{domain_policy}}},pre-matching
 DOMAIN,gather.colorfulclouds.net,{{{domain_policy}}},pre-matching
 
 [URL Rewrite]
-^https://biz\.cyapi\.cn/(?:p/v1/(?:entries|trial_card/info)|v2/product) - reject-dict
-^https://starplucker\.cyapi\.cn/v3/(?:config/cypage/\w+/conditions|notification/message_center|operation/homefeatures) - reject-dict
+^https://biz\.cyapi\.cn/(?:p/v1/(?:entries|trial_card/info)|v2/product) _ reject-dict
+^https://starplucker\.cyapi\.cn/v3/(?:config/cypage/\w+/conditions|notification/message_center|operation/homefeatures) _ reject-dict
 
 [Script]
-ColorfulCloudsWeatherPro = type=http-request, pattern=^https://wrapper\.cyapi\.cn/v1/(?:nafp/origin_images|satellite)\?, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ColorfulCloudsWeatherPro.js, script-update-interval=86400
-ColorfulCloudsWeatherPro = type=http-response, pattern=^https://api\.caiyunapp\.com/v1/activity\?, requires-body=1, max-size=5242880, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ColorfulCloudsWeatherPro.js, script-update-interval=86400
-ColorfulCloudsWeatherPro = type=http-response, pattern=^https://biz\.cyapi\.cn/(?:api/v1/user_detail|p/v1/vip_info|v2/user), requires-body=1, max-size=5242880, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ColorfulCloudsWeatherPro.js, script-update-interval=86400
-ColorfulCloudsWeatherPro = type=http-response, pattern=^https://wrapper\.cyapi\.cn/v1/activity\?, requires-body=1, max-size=5242880, timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ColorfulCloudsWeatherPro.js, script-update-interval=86400
+ColorfulCloudsWeatherPro = type=http-request,pattern=^https://wrapper\.cyapi\.cn/v1/(?:nafp/origin_images|satellite)\?,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ColorfulCloudsWeatherPro.js,script-update-interval=86400
+ColorfulCloudsWeatherPro = type=http-response,pattern=^https://api\.caiyunapp\.com/v1/activity\?,requires-body=true,max-size=5242880,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ColorfulCloudsWeatherPro.js,script-update-interval=86400
+ColorfulCloudsWeatherPro = type=http-response,pattern=^https://biz\.cyapi\.cn/(?:api/v1/user_detail|p/v1/vip_info|v2/user),requires-body=true,max-size=5242880,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ColorfulCloudsWeatherPro.js,script-update-interval=86400
+ColorfulCloudsWeatherPro = type=http-response,pattern=^https://wrapper\.cyapi\.cn/v1/activity\?,requires-body=true,max-size=5242880,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ColorfulCloudsWeatherPro.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% api.caiyunapp.com, *.cyapi.cn

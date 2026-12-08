@@ -7,8 +7,8 @@
 # 转换说明：mock 状态码 404 无 Surge 等价，已转为 reject。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
 
 [URL Rewrite]
-^https?://popup\.dushu365\.com/api/v2/sfo/(?:user_)?popup_(?:config|display)s - reject
-^https?://g[a-z0-9-]+\.dushu365\.com/(?:chief-orch/config/config/v\d+/(?:shortCut|appUpdateUnite|loadingAd|appConfig)|fs-retain/trialVip/v\d+/requestTrialVipPopDoNotSendReward|resource-orchestration-system/vipLandingPage/v\d+/getVipLandingPageApp|fandeng-orch/(?:dual2211/config|bookboy/v\d+/vipPagePop)|fdtalk-orch/newcomerzone/v\d+/guide|order-orchestration/orderWeb/exchange/v100/showExchangeButton) - reject
+^https?://popup\.dushu365\.com/api/v2/sfo/(?:user_)?popup_(?:config|display)s _ reject
+^https?://g[a-z0-9-]+\.dushu365\.com/(?:chief-orch/config/config/v\d+/(?:shortCut|appUpdateUnite|loadingAd|appConfig)|fs-retain/trialVip/v\d+/requestTrialVipPopDoNotSendReward|resource-orchestration-system/vipLandingPage/v\d+/getVipLandingPageApp|fandeng-orch/(?:dual2211/config|bookboy/v\d+/vipPagePop)|fdtalk-orch/newcomerzone/v\d+/guide|order-orchestration/orderWeb/exchange/v100/showExchangeButton) _ reject
 
 [MITM]
 hostname = %APPEND% g*.dushu365.com, popup.dushu365.com

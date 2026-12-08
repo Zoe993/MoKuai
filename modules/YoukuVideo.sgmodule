@@ -6,7 +6,7 @@
 #!category=去广告
 #!arguments=domain_policy:REJECT-DROP,clean_player_ads:true
 #!arguments-desc=domain_policy: 广告域建连前拦截策略，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。 clean_player_ads: 清理播放页广告与推送弹窗字段，true 开 / false 关。
-# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Rule]
 DOMAIN,push.m.youku.com,DIRECT
@@ -33,8 +33,8 @@ DOMAIN,pre-acs.youku.com,{{{domain_policy}}},pre-matching
 DOMAIN,youku-acs.m.taobao.com,{{{domain_policy}}},pre-matching
 
 [Body Rewrite]
-^https://un-acs\.youku\.com/gw/mtop\.youku\.play\.ups\.appinfo\.get http-response-jq if ({{{clean_player_ads}}} and type == "object" and (.data | type) == "object" and (.data.data | type) == "object") then .data.data |= del(.ad, .watermark, .ykad) else . end
-^https://push\.m\.youku\.com/collect-api/get_push_interval_config_wx\? http-response-jq if ({{{clean_player_ads}}} and type == "object" and (.data? | type) == "object") then .data |= del(.tipContent, .tipContentNew) else . end
+http-response-jq ^https://un-acs\.youku\.com/gw/mtop\.youku\.play\.ups\.appinfo\.get 'if ({{{clean_player_ads}}} and type == "object" and (.data | type) == "object" and (.data.data | type) == "object") then .data.data |= del(.ad, .watermark, .ykad) else . end'
+http-response-jq ^https://push\.m\.youku\.com/collect-api/get_push_interval_config_wx\? 'if ({{{clean_player_ads}}} and type == "object" and (.data? | type) == "object") then .data |= del(.tipContent, .tipContentNew) else . end'
 
 [MITM]
 hostname = %APPEND% push.m.youku.com, un-acs.youku.com

@@ -7,8 +7,8 @@
 # 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
 
 [URL Rewrite]
-^https://tianshu\.qq\.com/open/ts_access/GetAds\? - reject-dict
-^https://h5\.qzone\.qq\.com/p/adboss/api/json/ts_access/GetAds$ - reject-dict
+^https://tianshu\.qq\.com/open/ts_access/GetAds\? _ reject-dict
+^https://h5\.qzone\.qq\.com/p/adboss/api/json/ts_access/GetAds$ _ reject-dict
 
 [MITM]
 hostname = %APPEND% tianshu.qq.com, h5.qzone.qq.com

@@ -17,11 +17,11 @@ DOMAIN-SUFFIX,umengcloud.com,{{{umeng_log_action}}}
 DOMAIN,utoken.umeng.com,{{{umeng_log_action}}}
 
 [URL Rewrite]
-^https?://home-yd\.chaoxing\.com/apis/data/getAdsRecommend - reject-dict
-^https?://(?:cnlogs|ulogs|msg)\.umeng(?:cloud)?\.com/admsg/ - reject-dict
+^https?://home-yd\.chaoxing\.com/apis/data/getAdsRecommend _ reject-dict
+^https?://(?:cnlogs|ulogs|msg)\.umeng(?:cloud)?\.com/admsg/ _ reject-dict
 
 [Script]
-chaoxing-appconfig-ad-strip = type=http-response, pattern=^https://learn\.chaoxing\.com/apis/service/appConfig, requires-body=1, max-size=262144, timeout=8, script-path=https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/scripts/ChaoXingStudy.AdBlock.chaoxing-appconfig-ad-strip.js
+chaoxing-appconfig-ad-strip = type=http-response,pattern=^https://learn\.chaoxing\.com/apis/service/appConfig,requires-body=true,max-size=262144,timeout=8,script-path=https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/scripts/ChaoXingStudy.AdBlock.chaoxing-appconfig-ad-strip.js
 
 [MITM]
 hostname = %APPEND% learn.chaoxing.com, home-yd.chaoxing.com, cnlogs.umeng.com, ulogs.umeng.com, msg.umengcloud.com, cnlogs.umengcloud.com

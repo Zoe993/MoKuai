@@ -11,7 +11,7 @@
 DOMAIN,gspe1-ssl.ls.apple.com,DIRECT
 
 [Script]
-GeoServices.Location.response = type=http-response, pattern=^https?:\/\/gspe1-ssl\.ls\.apple\.com\/pep\/gcc, requires-body=1, max-size=65536, timeout=10, script-path=https://github.com/NSRingo/MapKit/releases/download/v4.3.2/response.bundle.js, script-update-interval=86400, argument=Storage=Argument&PEP.GCC={{{gcc}}}&LogLevel={{{log_level}}}
+GeoServices.Location.response = type=http-response,pattern=^https?:\/\/gspe1-ssl\.ls\.apple\.com\/pep\/gcc,requires-body=true,max-size=65536,timeout=10,script-path=https://github.com/NSRingo/MapKit/releases/download/v4.3.2/response.bundle.js,script-update-interval=86400,argument=Storage=Argument&PEP.GCC={{{gcc}}}&LogLevel={{{log_level}}}
 
 [MITM]
 hostname = %APPEND% gspe1-ssl.ls.apple.com

@@ -86,7 +86,7 @@ DOMAIN,apmplus.volces.com,{{{stats_action}}}
 DOMAIN,mssdk.volces.com,{{{stats_action}}}
 
 [Script]
-qd-skip-splash = type=http-response, pattern=^http://qudaapi\.8quan\.com/index\.php, requires-body=1, max-size=2097152, timeout=3, script-path=https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/scripts/QuShangWang.qd-skip-splash.js, argument="{'skip':{{{skip_splash}}},'size':{{{spoof_size}}}}"
+qd-skip-splash = type=http-response,pattern=^http://qudaapi\.8quan\.com/index\.php,requires-body=true,max-size=2097152,timeout=3,script-path=https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/scripts/QuShangWang.qd-skip-splash.js,argument="{'skip':{{{skip_splash}}},'size':{{{spoof_size}}}}"
 
 [MITM]
 hostname = %APPEND% *.8quan.com, *.yedone.com

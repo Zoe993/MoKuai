@@ -7,8 +7,8 @@
 # 转换说明：mock 状态码 404 无 Surge 等价，已转为 reject。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
 
 [URL Rewrite]
-^https?://[^/]*chelaile(?:app)?\.cn/(?:adpub/|goocity/(?:advert|flowPos/home)|feserver/vip-page/images/) - reject
-^https?://(?:api-access\.pangolin-sdk-toutiao1?\.com/api/ad/union/sdk/|adx\.yg84\.com/sdk/ad/|mobads\.baidu\.com/) - reject
+^https?://[^/]*chelaile(?:app)?\.cn/(?:adpub/|goocity/(?:advert|flowPos/home)|feserver/vip-page/images/) _ reject
+^https?://(?:api-access\.pangolin-sdk-toutiao1?\.com/api/ad/union/sdk/|adx\.yg84\.com/sdk/ad/|mobads\.baidu\.com/) _ reject
 
 [MITM]
 hostname = %APPEND% ad.chelaile.net.cn, atrace.chelaile.net.cn, api.chelaile.net.cn, cdn.api.chelaile.net.cn, cdn.api.chelaileapp.cn, web.chelaile.net.cn, cdn.*.chelaileapp.cn, adx.yg84.com, mobads.baidu.com, api-access.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao1.com

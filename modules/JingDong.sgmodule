@@ -6,7 +6,7 @@
 #!category=去广告
 #!arguments=clean_jd_ads:true,jd_live_layer:true,jd_live_api:(?:),jd_splash_clean:true,jd_splash_image:(?:),manmanbuy_cookie:(?:),jdprice_title_embed:(?:),jdprice_detail_notify:(?!),jdprice_detail_table:(?:)
 #!arguments-desc=clean_jd_ads: 启用京东接口响应净化，true 开 / false 关。 jd_live_layer: [直播摘净]隐藏直播讲解，true 开 / false 关。 jd_live_api: [直播摘净]直播详情空返回，可选 (?:)（开启） / (?!)（关闭），默认 (?:)。填错值会报错。 jd_splash_clean: [开屏净化]剥离启动页素材，true 开 / false 关。 jd_splash_image: [开屏净化]全屏图兜底，可选 (?:)（开启） / (?!)（关闭），默认 (?:)。填错值会报错。 manmanbuy_cookie: [京东比价]获取慢慢买Cookie，可选 (?:)（开启） / (?!)（关闭），默认 (?:)。填错值会报错。 jdprice_title_embed: [京东比价]标题嵌入版，可选 (?:)（开启） / (?!)（关闭），默认 (?:)。填错值会报错。 jdprice_detail_notify: [京东比价]详情通知版，可选 (?:)（开启） / (?!)（关闭），默认 (?!)。填错值会报错。 jdprice_detail_table: [京东比价]详情嵌入版（表格图），可选 (?:)（开启） / (?!)（关闭），默认 (?:)。填错值会报错。
-# 转换说明：原版 1 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。 脚本 jd-price-cookie 原为内嵌 payload，已抽取托管到本仓库 scripts/JingDong.jd-price-cookie.js 并引用。
+# 转换说明：原版 1 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 mock 返回内容非空 JSON（），Surge 无完全等价 mock，已转为 reject-200。 mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。 脚本 jd-price-cookie 原为内嵌 payload，已抽取托管到本仓库 scripts/JingDong.jd-price-cookie.js 并引用。
 
 [Rule]
 DOMAIN,zt-pull-las.jdcloud.com,REJECT,pre-matching
@@ -17,23 +17,23 @@ URL-REGEX,^http://\w{32}\.jddebug\.com/diagnose\?,REJECT
 
 [URL Rewrite]
 ^{{{jd_live_api}}}https?://api\.m\.jd\.com/client\.action\?(?:[^#]*&)?functionId=(?:liveBasicDetailV12010|liveSimpleDetailV1206)(?:&|$) - reject-dict
-^{{{jd_splash_image}}}https?://m\.360buyimg\.com/mobilecms/s\d{3,4}x(?:1[5-9]\d{2}|[2-9]\d{3})_jfs - reject-200
-^https?://api\.m\.jd\.com/client\.action\?functionId=getWidgetV1052 - reject
-^https?://api\.m\.jd\.com/(?:\?loginType=11|client\.action\?functionId=(?:cartCouponRecommendGoods|intelligentRecommendSku|obtainGrowingInfo|recommendShop|searchBoxWord|stationPullService|uniformRecommend)) - reject-dict
+^{{{jd_splash_image}}}https?://m\.360buyimg\.com/mobilecms/s\d{3,4}x(?:1[5-9]\d{2}|[2-9]\d{3})_jfs _ reject-200
+^https?://api\.m\.jd\.com/client\.action\?functionId=getWidgetV1052 _ reject
+^https?://api\.m\.jd\.com/(?:\?loginType=11|client\.action\?functionId=(?:cartCouponRecommendGoods|intelligentRecommendSku|obtainGrowingInfo|recommendShop|searchBoxWord|stationPullService|uniformRecommend)) _ reject-dict
 
 [Body Rewrite]
-^https?://api\.m\.jd\.com/client\.action\?functionId=lite_advertising http-response-jq if ({{{clean_jd_ads}}} and (type == "object" or type == "array")) then walk(if type == "object" and has("jdLiteAdvertisingVO") then del(.jdLiteAdvertisingVO) else . end) else . end
-^https?://api\.m\.jd\.com/client\.action\?functionId=basicConfig http-response-jq if ({{{clean_jd_ads}}} and type == "object" and (.data? | type) == "object") then .data |= ((if (.JDMessage?.socketmonitor? | type) == "object" then .JDMessage.socketmonitor |= (.isSocketEstablishedAhead = 0 | .isSocketReport = 0) else . end) | (if (.JDHttpToolKit?.httpdns? | type) == "object" then .JDHttpToolKit.httpdns.httpdns = 0 else . end)) else . end
-^https?://api\.m\.jd\.com/client\.action\?functionId=cart http-response-jq if ({{{clean_jd_ads}}} and type == "object") then (del(.emptyCartRecommendFloor) | if (.cartLocationMap? | type) == "object" then .cartLocationMap |= del(.loc_emptyCartFloor2) else . end) else . end
-^https?://api\.m\.jd\.com/client\.action\?(?:[^#]*&)?functionId=(?:asyncWare|wareBusiness)(?:&|$) http-response-jq if {{{jd_live_layer}}} then walk(if type=="object" then (if ((.liveInfo|tostring)|index("直播讲解")) then del(.liveInfo) else . end) else . end) else . end
-^https?://api\.m\.jd\.com/client\.action\?$ http-response-jq if {{{jd_splash_clean}}} then walk(if type=="object" then (del(.images?,.imagesV2?,.splashImages?,.startImages?,.adImages?,.adList?,.splashAd?) | (if has("showTimesDaily") then .showTimesDaily=0 else . end) | (if has("fixedDisplayTime") then .fixedDisplayTime=0 else . end)) else . end) else . end
+http-response-jq ^https?://api\.m\.jd\.com/client\.action\?functionId=lite_advertising 'if ({{{clean_jd_ads}}} and (type == "object" or type == "array")) then walk(if type == "object" and has("jdLiteAdvertisingVO") then del(.jdLiteAdvertisingVO) else . end) else . end'
+http-response-jq ^https?://api\.m\.jd\.com/client\.action\?functionId=basicConfig 'if ({{{clean_jd_ads}}} and type == "object" and (.data? | type) == "object") then .data |= ((if (.JDMessage?.socketmonitor? | type) == "object" then .JDMessage.socketmonitor |= (.isSocketEstablishedAhead = 0 | .isSocketReport = 0) else . end) | (if (.JDHttpToolKit?.httpdns? | type) == "object" then .JDHttpToolKit.httpdns.httpdns = 0 else . end)) else . end'
+http-response-jq ^https?://api\.m\.jd\.com/client\.action\?functionId=cart 'if ({{{clean_jd_ads}}} and type == "object") then (del(.emptyCartRecommendFloor) | if (.cartLocationMap? | type) == "object" then .cartLocationMap |= del(.loc_emptyCartFloor2) else . end) else . end'
+http-response-jq ^https?://api\.m\.jd\.com/client\.action\?(?:[^#]*&)?functionId=(?:asyncWare|wareBusiness)(?:&|$) 'if {{{jd_live_layer}}} then walk(if type=="object" then (if ((.liveInfo|tostring)|index("直播讲解")) then del(.liveInfo) else . end) else . end) else . end'
+http-response-jq ^https?://api\.m\.jd\.com/client\.action\?$ 'if {{{jd_splash_clean}}} then walk(if type=="object" then (del(.images?,.imagesV2?,.splashImages?,.startImages?,.adImages?,.adList?,.splashAd?) | (if has("showTimesDaily") then .showTimesDaily=0 else . end) | (if has("fixedDisplayTime") then .fixedDisplayTime=0 else . end)) else . end) else . end'
 
 [Script]
-jd-remove-ads = type=http-response, pattern=^https://api\.m\.jd\.com/client\.action\?functionId=(?:deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|welcomeHome), requires-body=1, max-size=2097152, timeout=10, script-path=https://rucu6.pages.dev/Scripts/jingdong.js, script-update-interval=86400
-jd-price-cookie = type=http-request, pattern=^{{{manmanbuy_cookie}}}https?://apapia-sqk-weblogic\.manmanbuy\.com/baoliao/center/menu/?(?:\?.*)?$, requires-body=1, max-size=1048576, timeout=10, script-path=https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/scripts/JingDong.jd-price-cookie.js
-jd-price-title-embed = type=http-response, pattern=^{{{jdprice_title_embed}}}https?://api\.m\.jd\.com/client\.action\?functionId=(?:wareBusiness|serverConfig|basicConfig), requires-body=1, max-size=2097152, timeout=15, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js, script-update-interval=86400
-jd-price-detail-notify = type=http-request, pattern=^{{{jdprice_detail_notify}}}https?://in\.m\.jd\.com/product/graphext/\d+\.html, timeout=15, script-path=https://raw.githubusercontent.com/mw418/Loon/main/script/jd_price.js, script-update-interval=86400
-jd-price-detail-embed-table = type=http-response, pattern=^{{{jdprice_detail_table}}}https?://in\.m\.jd\.com/product/graphext/\d+\.html, requires-body=1, max-size=2097152, timeout=15, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js, script-update-interval=86400
+jd-remove-ads = type=http-response,pattern=^https://api\.m\.jd\.com/client\.action\?functionId=(?:deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|welcomeHome),requires-body=true,max-size=2097152,timeout=10,script-path=https://rucu6.pages.dev/Scripts/jingdong.js,script-update-interval=86400
+jd-price-cookie = type=http-request,pattern=^{{{manmanbuy_cookie}}}https?://apapia-sqk-weblogic\.manmanbuy\.com/baoliao/center/menu/?(?:\?.*)?$,requires-body=true,max-size=1048576,timeout=10,script-path=https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/scripts/JingDong.jd-price-cookie.js
+jd-price-title-embed = type=http-response,pattern=^{{{jdprice_title_embed}}}https?://api\.m\.jd\.com/client\.action\?functionId=(?:wareBusiness|serverConfig|basicConfig),requires-body=true,max-size=2097152,timeout=15,script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js,script-update-interval=86400
+jd-price-detail-notify = type=http-request,pattern=^{{{jdprice_detail_notify}}}https?://in\.m\.jd\.com/product/graphext/\d+\.html,timeout=15,script-path=https://raw.githubusercontent.com/mw418/Loon/main/script/jd_price.js,script-update-interval=86400
+jd-price-detail-embed-table = type=http-response,pattern=^{{{jdprice_detail_table}}}https?://in\.m\.jd\.com/product/graphext/\d+\.html,requires-body=true,max-size=2097152,timeout=15,script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% api.m.jd.com, in.m.jd.com, apapia-sqk-weblogic.manmanbuy.com, m.360buyimg.com

@@ -6,13 +6,13 @@
 #!category=去广告
 #!arguments=clean_feed_ads:true
 #!arguments-desc=clean_feed_ads: 清理信息流推广卡片字段，true 开 / false 关。
-# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [URL Rewrite]
-^https://api\.xiaoheihe\.cn/account/get_ads_info_v2 - reject-dict
+^https://api\.xiaoheihe\.cn/account/get_ads_info_v2 _ reject-dict
 
 [Body Rewrite]
-^https://api\.xiaoheihe\.cn/bbs/app/feeds/news http-response-jq def ad_paths: ("title ad_pm img_gif idea_id ad_report label source intranet_only ad_cm content_type PROTOCOL img ad_ratio" | split(" ") | map([.])); if ({{{clean_feed_ads}}} and type == "object" and (.result | type) == "object" and (.result.links | type) == "array") then .result.links |= map(if (type == "object" and .content_type? == 27) then delpaths(ad_paths) else . end) else . end
+http-response-jq ^https://api\.xiaoheihe\.cn/bbs/app/feeds/news 'def ad_paths: ("title ad_pm img_gif idea_id ad_report label source intranet_only ad_cm content_type PROTOCOL img ad_ratio" | split(" ") | map([.])); if ({{{clean_feed_ads}}} and type == "object" and (.result | type) == "object" and (.result.links | type) == "array") then .result.links |= map(if (type == "object" and .content_type? == 27) then delpaths(ad_paths) else . end) else . end'
 
 [MITM]
 hostname = %APPEND% api.xiaoheihe.cn

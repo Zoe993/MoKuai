@@ -7,8 +7,8 @@
 # 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
 
 [URL Rewrite]
-^https://www\.kdocs\.cn/kdg/api/v1/cards/type/(?:3|27)\?iosVer=\d+\.\d+\.\d+&isGetList=1 - reject-dict
-^https://f-api\.kdocs\.cn/godfather/api/thirdparty/v1/viewpager\?showLocal=mobileWebIndex - reject-dict
+^https://www\.kdocs\.cn/kdg/api/v1/cards/type/(?:3|27)\?iosVer=\d+\.\d+\.\d+&isGetList=1 _ reject-dict
+^https://f-api\.kdocs\.cn/godfather/api/thirdparty/v1/viewpager\?showLocal=mobileWebIndex _ reject-dict
 
 [MITM]
 hostname = %APPEND% www.kdocs.cn, f-api.kdocs.cn

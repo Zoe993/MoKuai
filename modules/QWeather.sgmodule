@@ -3,10 +3,10 @@
 #!author=your98k
 #!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/QWeather.png
 #!category=去广告
-# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Body Rewrite]
-^https?://hfapp-service\.qweather\.net/.*/app/ad/list http-response-jq .data=[]
+http-response-jq ^https?://hfapp-service\.qweather\.net/.*/app/ad/list '.data=[]'
 
 [MITM]
 hostname = %APPEND% hfapp-service.qweather.net

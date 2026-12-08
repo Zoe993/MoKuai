@@ -8,17 +8,17 @@
 #!arguments-desc=Cookie_WeChatPay: [微信支付有优惠]领金币Cookie，true 开 / false 关。 Task_WeChatPay: [微信支付有优惠]领金币Task，true 开 / false 关。 Cron_WeChatPay: [微信支付有优惠]定时参数Cron，默认 0 0 9 * * *。 Cookie_Weibo: [微博]每日签到Cookie，true 开 / false 关。 Task_Weibo: [微博]每日签到Task，true 开 / false 关。 Cron_Weibo: [微博]定时参数Cron，默认 0 0 9 * * *。 Cookie_WeiboTalk: [微博超话]每日签到Cookie，true 开 / false 关。 Task_WeiboTalk: [微博超话]每日签到Task，true 开 / false 关。 Cron_WeiboTalk: [微博超话]定时参数Cron，默认 0 0 9 * * *。 Cookie_BilibiliApp: [哔哩哔哩App]每日等级任务Cookie，true 开 / false 关。 Cookie_BilibiliQRCode: [哔哩哔哩QR Code]每日等级任务Cookie，true 开 / false 关。 Task_Bilibili: [哔哩哔哩]每日等级任务Task，true 开 / false 关。 Cron_Bilibili: [哔哩哔哩]定时参数Cron，默认 0 0 9 * * *。 Cookie_WPS: [WPS]每日签到Cookie，true 开 / false 关。 Task_WPS: [WPS]每日签到Task，true 开 / false 关。 Cron_WPS: [WPS]定时参数Cron，默认 0 0 9 * * *。
 
 [Script]
-wechat_pay_coupon = type=http-response, pattern=^https://payapp\.weixin\.qq\.com/(coupon-center-user/home/login|coupon-center-award/award/detail), requires-body=1, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/wechat_pay_coupon.js, script-update-interval=86400
-WeiboCookieTask = type=http-request, pattern=^https?://api\.weibo\.cn/\d/users/show, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/WeiboCookieTask.js, script-update-interval=86400
-weibotalk_cookie = type=http-request, pattern=^https://api\.weibo\.cn/2/(statuses/container_timeline_topicsub|page/button), requires-body=1, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/weibotalk.cookie.js, script-update-interval=86400
-BiliBiliDailyBonus = type=http-request, pattern=^https?://app\.bilibili\.com/x/resource/fingerprint\?, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/BiliBiliDailyBonus.js, script-update-interval=86400
-BiliBiliDailyBonus = type=http-response, pattern=^https?://app\.bilibili\.com/x/resource/fingerprint\?, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/BiliBiliDailyBonus.js, script-update-interval=86400
-wps_cookie = type=http-request, pattern=^https://personal-act\.wps\.cn/activity-rubik/activity/page_info, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/wps.cookie.js, script-update-interval=86400
-wechat_pay_coupon = type=cron, cronexp="0 9 * * *", timeout=60, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/wechat_pay_coupon.js, script-update-interval=86400
-WeiboCookieTask = type=cron, cronexp="0 9 * * *", timeout=60, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/WeiboCookieTask.js, script-update-interval=86400
-weibotalk = type=cron, cronexp="0 9 * * *", timeout=60, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/weibotalk.js, script-update-interval=86400
-BiliBiliDailyBonus = type=cron, cronexp="0 9 * * *", timeout=60, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/BiliBiliDailyBonus.js, script-update-interval=86400
-wps = type=cron, cronexp="0 9 * * *", timeout=60, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/wps.js, script-update-interval=86400
+wechat_pay_coupon = type=http-response,pattern=^https://payapp\.weixin\.qq\.com/(coupon-center-user/home/login|coupon-center-award/award/detail),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/wechat_pay_coupon.js,script-update-interval=86400
+WeiboCookieTask = type=http-request,pattern=^https?://api\.weibo\.cn/\d/users/show,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/WeiboCookieTask.js,script-update-interval=86400
+weibotalk_cookie = type=http-request,pattern=^https://api\.weibo\.cn/2/(statuses/container_timeline_topicsub|page/button),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/weibotalk.cookie.js,script-update-interval=86400
+BiliBiliDailyBonus = type=http-request,pattern=^https?://app\.bilibili\.com/x/resource/fingerprint\?,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/BiliBiliDailyBonus.js,script-update-interval=86400
+BiliBiliDailyBonus = type=http-response,pattern=^https?://app\.bilibili\.com/x/resource/fingerprint\?,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/BiliBiliDailyBonus.js,script-update-interval=86400
+wps_cookie = type=http-request,pattern=^https://personal-act\.wps\.cn/activity-rubik/activity/page_info,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/wps.cookie.js,script-update-interval=86400
+wechat_pay_coupon = type=cron,cronexp="0 9 * * *",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/wechat_pay_coupon.js,script-update-interval=86400
+WeiboCookieTask = type=cron,cronexp="0 9 * * *",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/WeiboCookieTask.js,script-update-interval=86400
+weibotalk = type=cron,cronexp="0 9 * * *",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/weibotalk.js,script-update-interval=86400
+BiliBiliDailyBonus = type=cron,cronexp="0 9 * * *",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/BiliBiliDailyBonus.js,script-update-interval=86400
+wps = type=cron,cronexp="0 9 * * *",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/wps.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% payapp.weixin.qq.com, api.weibo.cn, cm.bilibili.com, m.bilibili.com, personal-act.wps.cn, app.bilibili.com

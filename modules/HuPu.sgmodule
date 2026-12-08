@@ -9,7 +9,7 @@
 DOMAIN-SUFFIX,goblin.hupu.com,DIRECT
 
 [URL Rewrite]
-(?i)^https?://goblin\.hupu\.com/\d+/\d+(?:\.\d+)*/interfaceAd/getOther(?:/|\?|$) - reject-200
+(?i)^https?://goblin\.hupu\.com/\d+/\d+(?:\.\d+)*/interfaceAd/getOther(?:/|\?|$) _ reject-200
 
 [MITM]
 hostname = %APPEND% goblin.hupu.com

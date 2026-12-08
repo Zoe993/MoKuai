@@ -7,9 +7,9 @@
 # 转换说明：mock 状态码 404 无 Surge 等价，已转为 reject。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。
 
 [URL Rewrite]
-^https://api\.ys7\.com/api/ads - reject
-^https://api\.ys7\.com/v3/(?:config/service/entrance/bannerInfo|intelligent-app/apps/linkage|configurations/gray/info\?grayTypes=185|videoclips/square/video/query) - reject-dict
-^https://i\.ys7\.com/api/user/tabList - reject-dict
+^https://api\.ys7\.com/api/ads _ reject
+^https://api\.ys7\.com/v3/(?:config/service/entrance/bannerInfo|intelligent-app/apps/linkage|configurations/gray/info\?grayTypes=185|videoclips/square/video/query) _ reject-dict
+^https://i\.ys7\.com/api/user/tabList _ reject-dict
 
 [MITM]
 hostname = %APPEND% api.ys7.com, i.ys7.com

@@ -3,10 +3,10 @@
 #!author=your98k
 #!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/AppRaven.png
 #!category=会员解锁
-# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Body Rewrite]
-^https://appraven\.net/appraven/graphql http-response-replace-regex "premium":false "premium":true "hasInAppPurchases":false "hasInAppPurchases":true "youOwn":false "youOwn":true "arcade":false "arcade":true "preorder":false "preorder":true
+http-response ^https://appraven\.net/appraven/graphql "premium":false "premium":true "hasInAppPurchases":false "hasInAppPurchases":true "youOwn":false "youOwn":true "arcade":false "arcade":true "preorder":false "preorder":true
 
 [MITM]
 hostname = %APPEND% appraven.net

@@ -6,7 +6,7 @@
 #!category=功能增强
 
 [Script]
-qq-unlock = type=http-request, pattern=^https://(?:c\.pc\.qq\.com/(?:middle[mt]|index|ios)\.html|pingtas\.qq\.com/webview/pingd|cgi\.connect\.qq\.com/qqconnectopen/get_urlinfoForQQV2), timeout=10, script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/QQUnlock.js, script-update-interval=86400
+qq-unlock = type=http-request,pattern=^https://(?:c\.pc\.qq\.com/(?:middle[mt]|index|ios)\.html|pingtas\.qq\.com/webview/pingd|cgi\.connect\.qq\.com/qqconnectopen/get_urlinfoForQQV2),timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/QQUnlock.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% c.pc.qq.com, pingtas.qq.com, cgi.connect.qq.com

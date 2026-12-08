@@ -3,16 +3,16 @@
 #!author=your98k
 #!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ChaoGeJiaoYu.png
 #!category=去广告
-# 转换说明：mock 返回内容非空 JSON（{"status":0,"message":"success","data":{），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"status":0,"message":"success","data":[），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"status":0,"message":"success","data":{），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：mock 返回内容非空 JSON（{"status":0,"message":"success","data":{），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"status":0,"message":"success","data":[），Surge 无完全等价 mock，已转为 reject-200。 mock 返回内容非空 JSON（{"status":0,"message":"success","data":{），Surge 无完全等价 mock，已转为 reject-200。 Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [URL Rewrite]
-^https://mapi\.chaogejiaoyu\.com/api/ad/getPageAdList(?:\?|$) - reject-200
-^https://mapi\.chaogejiaoyu\.com/api/outline/getAppBanner\?(?:[^#]*&)?adv_flag=1(?:&|$) - reject-200
-^https://mapi\.chaogejiaoyu\.com/api/course/getOpenCourseColumnInfo(?:\?|$) - reject-200
+^https://mapi\.chaogejiaoyu\.com/api/ad/getPageAdList(?:\?|$) _ reject-200
+^https://mapi\.chaogejiaoyu\.com/api/outline/getAppBanner\?(?:[^#]*&)?adv_flag=1(?:&|$) _ reject-200
+^https://mapi\.chaogejiaoyu\.com/api/course/getOpenCourseColumnInfo(?:\?|$) _ reject-200
 
 [Body Rewrite]
-^https://mapi\.chaogejiaoyu\.com/api/outline/getAppBanner\?(?:[^#]*&)?adv_flag=2(?:&|$) http-response-jq .data = [(.data[0] | .banner_img = "https://i.im.ge/QQdilvc/CGBanner.png" | .banner_img_new = "https://i.im.ge/QQdilvc/CGBanner.png" | .title = "超格教育" | .content = "" | .source_type = "0" | .source_id = "0" | .h5_url = "")]
-^https://mapi\.chaogejiaoyu\.com/api/user/checkToken(?:\?|$) http-response-jq .data.has_ad_page_list = [] | .data.startup.show_promotion = 0 | .data.startup.promotion_url = "" | .data.startup.home_top_menu_list |= map(select(.type != "ad_btn"))
+http-response-jq ^https://mapi\.chaogejiaoyu\.com/api/outline/getAppBanner\?(?:[^#]*&)?adv_flag=2(?:&|$) '.data = [(.data[0] | .banner_img = "https://i.im.ge/QQdilvc/CGBanner.png" | .banner_img_new = "https://i.im.ge/QQdilvc/CGBanner.png" | .title = "超格教育" | .content = "" | .source_type = "0" | .source_id = "0" | .h5_url = "")]'
+http-response-jq ^https://mapi\.chaogejiaoyu\.com/api/user/checkToken(?:\?|$) '.data.has_ad_page_list = [] | .data.startup.show_promotion = 0 | .data.startup.promotion_url = "" | .data.startup.home_top_menu_list |= map(select(.type != "ad_btn"))'
 
 [MITM]
 hostname = %APPEND% mapi.chaogejiaoyu.com

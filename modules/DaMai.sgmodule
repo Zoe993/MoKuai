@@ -6,15 +6,15 @@
 #!category=去广告
 #!arguments=clean_mine_page:true,clean_search_words:true
 #!arguments-desc=clean_mine_page: 净化我的页横幅与推广卡片，true 开 / false 关。 clean_search_words: 清空搜索框默认热词，true 开 / false 关。
-# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response-replace-regex 等）。
+# 转换说明：Stash http.mock 转为 Surge URL Rewrite 的 reject-dict/reject-array（同样返回 200 空 JSON），响应头细节可能略有不同。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [URL Rewrite]
-^https://acs\.m\.taobao\.com/gw/mtop\.damai\.(?:wireless\.home\.welcome|mec\.popup\.get)/ - reject-dict
+^https://acs\.m\.taobao\.com/gw/mtop\.damai\.(?:wireless\.home\.welcome|mec\.popup\.get)/ _ reject-dict
 
 [Body Rewrite]
-^https://acs\.m\.taobao\.com/gw/mtop\.damai\.wireless\.user\.my\.content\.get/ http-response-jq if ({{{clean_mine_page}}} and type == "object" and (.data? | type) == "object") then .data |= (del(.banner) | if (.performFilmVip? | type) == "object" then .performFilmVip |= del(.userProfitList) else . end) else . end
-^https://acs\.m\.taobao\.com/gw/mtop\.damai\.wireless\.mypage\.feed/ http-response-jq if ({{{clean_mine_page}}} and type == "object" and (.data? | type) == "object") then .data |= del(.feedCard) else . end
-^https://acs\.m\.taobao\.com/gw/mtop\.damai\.mec\.aristotle\.get/ http-response-jq if ({{{clean_search_words}}} and type == "object" and (.data | type) == "object" and (.data.data | type) == "object" and (.data.data.top | type) == "object") then .data.data.top |= del(.keywords) else . end
+http-response-jq ^https://acs\.m\.taobao\.com/gw/mtop\.damai\.wireless\.user\.my\.content\.get/ 'if ({{{clean_mine_page}}} and type == "object" and (.data? | type) == "object") then .data |= (del(.banner) | if (.performFilmVip? | type) == "object" then .performFilmVip |= del(.userProfitList) else . end) else . end'
+http-response-jq ^https://acs\.m\.taobao\.com/gw/mtop\.damai\.wireless\.mypage\.feed/ 'if ({{{clean_mine_page}}} and type == "object" and (.data? | type) == "object") then .data |= del(.feedCard) else . end'
+http-response-jq ^https://acs\.m\.taobao\.com/gw/mtop\.damai\.mec\.aristotle\.get/ 'if ({{{clean_search_words}}} and type == "object" and (.data | type) == "object" and (.data.data | type) == "object" and (.data.data.top | type) == "object") then .data.data.top |= del(.keywords) else . end'
 
 [MITM]
 hostname = %APPEND% acs.m.taobao.com
