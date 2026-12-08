@@ -16,7 +16,7 @@ DOMAIN-SUFFIX,discover.300hu.com,REJECT,pre-matching
 URL-REGEX,^http://\w{32}\.jddebug\.com/diagnose\?,REJECT
 
 [URL Rewrite]
-^{{{jd_live_api}}}https?://api\.m\.jd\.com/client\.action\?(?:[^#]*&)?functionId=(?:liveBasicDetailV12010|liveSimpleDetailV1206)(?:&|$) - reject-dict
+^{{{jd_live_api}}}https?://api\.m\.jd\.com/client\.action\?(?:[^#]*&)?functionId=(?:liveBasicDetailV12010|liveSimpleDetailV1206)(?:&|$) _ reject-dict
 ^{{{jd_splash_image}}}https?://m\.360buyimg\.com/mobilecms/s\d{3,4}x(?:1[5-9]\d{2}|[2-9]\d{3})_jfs _ reject-200
 ^https?://api\.m\.jd\.com/client\.action\?functionId=getWidgetV1052 _ reject
 ^https?://api\.m\.jd\.com/(?:\?loginType=11|client\.action\?functionId=(?:cartCouponRecommendGoods|intelligentRecommendSku|obtainGrowingInfo|recommendShop|searchBoxWord|stationPullService|uniformRecommend)) _ reject-dict
