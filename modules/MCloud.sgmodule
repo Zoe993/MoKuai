@@ -9,7 +9,7 @@
 # 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [URL Rewrite]
-^https?://dc\.cmicapm\.com:7080/gmp/ - reject-dict
+^https?://dc\.cmicapm\.com:7080/gmp/ _ reject-dict
 
 [Body Rewrite]
 http-response-jq ^https://ad\.mcloud\.139\.com/advertapi/ '.body |= (if type=="object" then with_entries(.key as $k | if ([188,2206,2904,2906,9810,66550,66714]|index(($k|tonumber?)//-1)) then .value=[] else . end) elif type=="array" then map(((.adpostid // .adPosId) // -1) as $p | if ([188,2206,2904,2906,9810,66550,66714]|index($p)) then (if has("adverts") then .adverts=[] else empty end) else . end) else . end)'
