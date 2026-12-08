@@ -281,7 +281,7 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ZhuanZhuan.sgmodule`
 <!-- MODULES:END -->
 
-## CK 获取模块（手工维护）
+## 手工维护模块（CK 获取 / 面板）
 
 以下模块不来自上游转换，由 `manual-modules.json` 保护，自动更新不会覆盖或删除：
 
@@ -291,6 +291,8 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Netease-Cookie.sgmodule`
 - **获取cookie&token合集** (`Wool-Cookies`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Wool-Cookies.sgmodule`
+- **内存流量Tailscale实时监控** (`MemoryTraffic`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/MemoryTraffic.sgmodule`
 
 ## 自动更新机制
 
