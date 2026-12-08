@@ -281,6 +281,29 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ZhuanZhuan.sgmodule`
 <!-- MODULES:END -->
 
+## 手工模块（远程订阅）
+
+以下模块手工维护（`manual-modules.json` 保护，每日拉取不覆盖）：
+
+- **京东Cookie获取** (`JD-Cookie-Capture`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/JD-Cookie-Capture.sgmodule`
+- **网易云Cookie获取** (`Netease-Cookie`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Netease-Cookie.sgmodule`
+- **获取cookie&token合集** (`Wool-Cookies`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Wool-Cookies.sgmodule`
+- **内存流量Tailscale实时监控** (`MemoryTraffic`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/MemoryTraffic.sgmodule`
+- **适配可莉插件中心** (`PluginHub`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/PluginHub.sgmodule`
+- **Network Info Panel** (`Network-Info`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Network-Info.sgmodule`
+- **回环地址直连** (`Loopback`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Loopback.sgmodule`
+- **Sub-Store(β)** (`Sub-Store`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Sub-Store.sgmodule`
+- **Exclude Reserved IP** (`Sukka-Exclude-Reserved-IP`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Sukka-Exclude-Reserved-IP.sgmodule`
+
 ## 自动更新机制
 
 - GitHub Actions 每天 03:17 UTC（北京时间 11:17）运行，也可手动触发（workflow_dispatch）。
