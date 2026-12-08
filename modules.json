@@ -1,0 +1,1010 @@
+[
+ {
+  "file": "123Pan.sgmodule",
+  "name": "123云盘 去广告",
+  "desc": "123云盘应用配置拦截、分享页净化及下载请求处理，整合单脚本提供者，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/123Pan.sgmodule"
+ },
+ {
+  "file": "AdBlock.Unified.sgmodule",
+  "name": "广告拦截整合版",
+  "desc": "合并 AdFilter 与 AdSDKShield，去掉重复域名后按五档策略统一拦截，纯网络层、零 MitM。（由 Stash 覆写转换，源版本 1.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/AdBlock.Unified.sgmodule"
+ },
+ {
+  "file": "AiHuiShou.sgmodule",
+  "name": "爱回收 去广告",
+  "desc": "爱回收遥测嗅探拦截，及首页横幅、福利弹窗、导航角标、严选推广与个人页净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/AiHuiShou.sgmodule"
+ },
+ {
+  "file": "Alipan.sgmodule",
+  "name": "阿里云盘 去广告",
+  "desc": "阿里云盘开屏幸运瓶、首页组件推广、产品更新与引导横幅纯声明式净化，零脚本依赖，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.1，2026-12-06）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Alipan.sgmodule"
+ },
+ {
+  "file": "Amap.sgmodule",
+  "name": "高德地图去广告",
+  "desc": "高德地图开屏、首页推荐、打车、搜索、地点详情、酒店与我的页纯声明式净化，支持 5 项开关，需 MitM。（由 Stash 覆写转换，源版本 1.0.0，2026-09-19 11:41）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Amap.sgmodule"
+ },
+ {
+  "file": "AppleOSMonitor.sgmodule",
+  "name": "AppleOS Monitor",
+  "desc": "Apple 系统版本更新监控，可选系统与版本类型。（由 Stash 覆写转换）",
+  "category": "功能增强, 定时任务",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/AppleOSMonitor.sgmodule"
+ },
+ {
+  "file": "AppRaven.sgmodule",
+  "name": "AppRaven 会员解锁",
+  "desc": "AppRaven 会员相关字段置为已购，纯声明式改写响应。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）",
+  "category": "会员解锁",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/AppRaven.sgmodule"
+ },
+ {
+  "file": "AppStoreMonitor.sgmodule",
+  "name": "AppStore Monitor",
+  "desc": "App Store 更新监控，按 AppID 查询并推送通知。（由 Stash 覆写转换）",
+  "category": "功能增强, 定时任务",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/AppStoreMonitor.sgmodule"
+ },
+ {
+  "file": "ArchimedesFM.sgmodule",
+  "name": "阿基米德 去广告",
+  "desc": "阿基米德 去广告，共 4 条规则。（由 Stash 覆写转换，源版本 1.0.0，2026-11-15）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ArchimedesFM.sgmodule"
+ },
+ {
+  "file": "BaiduMap.sgmodule",
+  "name": "百度地图去广告",
+  "desc": "百度地图开屏、打车营销、周边推广与我的页净化，支持分模块开关（需去签名校验版本与 MitM）。（由 Stash 覆写转换，源版本 2.2.0，2026-12-05）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/BaiduMap.sgmodule"
+ },
+ {
+  "file": "BaiduNetDisk.sgmodule",
+  "name": "百度网盘",
+  "desc": "百度网盘广告接口、金刚区小说短剧推广过滤与倍速/SVIP 功能增强，支持金刚区开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.1，2026-12-06）",
+  "category": "去广告, 解锁会员",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/BaiduNetDisk.sgmodule"
+ },
+ {
+  "file": "BaiduTieba.sgmodule",
+  "name": "百度贴吧去广告",
+  "desc": "百度贴吧开屏、信息流、帖内广告与直播入口净化，支持分模块开关与推荐视频帖过滤，需 MitM。（由 Stash 覆写转换，源版本 2.1.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/BaiduTieba.sgmodule"
+ },
+ {
+  "file": "BaiduWenku.sgmodule",
+  "name": "百度文库 去广告",
+  "desc": "百度文库热搜词、会员弹窗、任务列表、首页横幅与信息流纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/BaiduWenku.sgmodule"
+ },
+ {
+  "file": "Bank.sgmodule",
+  "name": "银行类 去广告",
+  "desc": "国内主流银行 App 开屏、轮播广告、理财弹窗与推广素材纯声明式净化，支持响应体清洗开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Bank.sgmodule"
+ },
+ {
+  "file": "Bilibili.ADBlock.sgmodule",
+  "name": "📺 BiliBili: 🛡️ ADBlock (Stash 原生参数版)",
+  "desc": "哔哩哔哩去广告，32 项原生参数，内置 8 条 QUIC 拦截。（由 Stash 覆写转换，源版本 0.7.5-native.6，2026-11-05 16:28:17）",
+  "category": "Biliverse",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Bilibili.ADBlock.sgmodule"
+ },
+ {
+  "file": "BiliBili.Global.Native.sgmodule",
+  "name": "📺 BiliBili: 🌐 Global · 原生参数版",
+  "desc": "中国站自动线路及全区搜索，支持原生参数设置地区与策略（需 Stash 3.7+）。（由 Stash 覆写转换，源版本 0.9.3-native.1，2026-10-17 07:17:30）",
+  "category": "Biliverse",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/BiliBili.Global.Native.sgmodule"
+ },
+ {
+  "file": "Biliverse.Enhanced.Native.sgmodule",
+  "name": "🪐 Biliverse: ⚙️ Enhanced · 原生参数版",
+  "desc": "中国站界面与功能增强，支持原生参数及 App 内详细设置（需 Stash 3.7+）。（由 Stash 覆写转换，源版本 0.6.4-native.1，2026-11-16 01:57:49）",
+  "category": "Biliverse",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Biliverse.Enhanced.Native.sgmodule"
+ },
+ {
+  "file": "Biliverse.Redirect.Native.sgmodule",
+  "name": "📺 BiliBili: 🔀 Redirect · 原生参数版",
+  "desc": "自定义港澳台、国际版与大陆视频 CDN 主机名（需 Stash 3.7+）。（由 Stash 覆写转换，源版本 0.2.25-native.1，2026-10-16 06:17:59）",
+  "category": "Biliverse",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Biliverse.Redirect.Native.sgmodule"
+ },
+ {
+  "file": "BodianMusic.sgmodule",
+  "name": "波点音乐 去广告",
+  "desc": "波点音乐广告域建连前拦截、开屏与弹窗屏蔽、首页与歌单模块声明式过滤及脚本去广告，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/BodianMusic.sgmodule"
+ },
+ {
+  "file": "CaiNiao.sgmodule",
+  "name": "菜鸟",
+  "desc": "菜鸟首页瀑布流、搜索热词、寄件券、我的页营销与发现页纯声明式去广告，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/CaiNiao.sgmodule"
+ },
+ {
+  "file": "CaiXin.sgmodule",
+  "name": "财新 去广告",
+  "desc": "财新广告域建连前拦截，及文章广告、弹窗推荐与热点推荐接口纯声明式模拟返回，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/CaiXin.sgmodule"
+ },
+ {
+  "file": "CamScanner.sgmodule",
+  "name": "扫描全能王 解锁会员（基础版）",
+  "desc": "会员到期时间固定显示；不修改 OCR、PDF 转 Word 等配额。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）",
+  "category": "会员解锁",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/CamScanner.sgmodule"
+ },
+ {
+  "file": "CamScanner.VIP.sgmodule",
+  "name": "扫描全能王 解锁至尊会员",
+  "desc": "改写扫描全能王至尊会员属性与配额，节点缺失自动补建（需 Stash 3.7+）。（由 Stash 覆写转换，源版本 2.1.0，2026-11-19）",
+  "category": "会员解锁",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/CamScanner.VIP.sgmodule"
+ },
+ {
+  "file": "ChaoGeJiaoYu.sgmodule",
+  "name": "超格教育 去广告",
+  "desc": "超格教育 去广告，共 3 条规则。（由 Stash 覆写转换，源版本 1.0.0，2026-11-15）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ChaoGeJiaoYu.sgmodule"
+ },
+ {
+  "file": "ChaoXingStudy.AdBlock.sgmodule",
+  "name": "超星学习通去广告",
+  "desc": "超星学习通去开屏广告、首页推荐与友盟推送广告，支持可选屏蔽第三方埋点。（由 Stash 覆写转换，源版本 1.0.0，2026-11-23 17:36）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ChaoXingStudy.AdBlock.sgmodule"
+ },
+ {
+  "file": "CheLaiLe.sgmodule",
+  "name": "车来了 去广告",
+  "desc": "车来了客户端广告接口及穿山甲、百度、优告广告 SDK 请求纯声明式 404 拦截，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/CheLaiLe.sgmodule"
+ },
+ {
+  "file": "ChinaBroadnet.sgmodule",
+  "name": "中国广电 去广告",
+  "desc": "中国广电开屏页拦截，以及海报展位与导航「视听」推广子菜单纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ChinaBroadnet.sgmodule"
+ },
+ {
+  "file": "ChinaMobile.sgmodule",
+  "name": "中国移动 去广告",
+  "desc": "中国移动首页、通信、搜索与我的页模块定制化净化及签到小组件 Cookie 获取，支持多开关，需 MitM。（由 Stash 覆写转换）",
+  "category": "去广告, 功能增强",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ChinaMobile.sgmodule"
+ },
+ {
+  "file": "ChinaUnicom.sgmodule",
+  "name": "中国联通 去广告",
+  "desc": "中国联通首页导航、弹窗横幅、搜索热词与我的页推广组件纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ChinaUnicom.sgmodule"
+ },
+ {
+  "file": "CMS_Adblock.sgmodule",
+  "name": "CMS 资源站 去广告",
+  "desc": "CMS 资源站去广告，清理 m3u8 播放列表内插广告，覆盖 20 个资源站。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/CMS_Adblock.sgmodule"
+ },
+ {
+  "file": "ColorfulCloudsWeatherPro.sgmodule",
+  "name": "彩云天气Pro",
+  "desc": "彩云天气广告域名拦截、营销入口屏蔽与 SVIP 权益解锁（适配 7.20.2 以下版本），支持策略开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.1，2026-12-06）",
+  "category": "去广告, 解锁会员",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ColorfulCloudsWeatherPro.sgmodule"
+ },
+ {
+  "file": "CookieTask.sgmodule",
+  "name": "Cookie & Task",
+  "desc": "定时每日签到任务，按需开启相应功能即可。（由 Stash 覆写转换）",
+  "category": "定时任务",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/CookieTask.sgmodule"
+ },
+ {
+  "file": "CoolApk.AdBlock.sgmodule",
+  "name": "酷安去广告",
+  "desc": "清理酷安搜索热词、首页与信息流赞助卡片及评论区推广，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.1.1，2026-12-06）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/CoolApk.AdBlock.sgmodule"
+ },
+ {
+  "file": "CoolApk.sgmodule",
+  "name": "酷安 链接重定向",
+  "desc": "解析酷安 /link 中转链接并直接请求真实目标网址，绕过二次跳转提示页，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "功能增强",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/CoolApk.sgmodule"
+ },
+ {
+  "file": "CosmosFM.sgmodule",
+  "name": "小宇宙 去广告",
+  "desc": "小宇宙开屏、AI 总结、每日推荐、搜索引导及播客详情运营位纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/CosmosFM.sgmodule"
+ },
+ {
+  "file": "Ctrip.fmz200.sgmodule",
+  "name": "携程旅行去广告",
+  "desc": "携程 App 更新弹窗、开屏广告、瀑布流数据与小程序热门活动纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Ctrip.fmz200.sgmodule"
+ },
+ {
+  "file": "DaMai.sgmodule",
+  "name": "大麦 去广告",
+  "desc": "大麦开屏、弹窗、搜索热词、我的页横幅与信息流推广纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DaMai.sgmodule"
+ },
+ {
+  "file": "DeWu.sgmodule",
+  "name": "得物 去广告",
+  "desc": "得物开屏、优惠券、搜索热词、钱包入口与发现页纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DeWu.sgmodule"
+ },
+ {
+  "file": "DiDi.sgmodule",
+  "name": "滴滴出行 去广告",
+  "desc": "滴滴首页导航、个人中心、钱包资产、行程卡片、顺风车与代驾广告净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DiDi.sgmodule"
+ },
+ {
+  "file": "DingDongMaiCai.sgmodule",
+  "name": "叮咚买菜 去广告",
+  "desc": "叮咚买菜追踪域名拦截、推广弹窗、搜索热词、信息流广告与底部导航纯声明式及脚本净化，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DingDongMaiCai.sgmodule"
+ },
+ {
+  "file": "DjDuoDuo.sgmodule",
+  "name": "DJ多多去广告",
+  "desc": "DJ多多配置响应净化，移除开屏与歌单广告配置，纯原生 JS 实现（无 WASM），需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-03）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DjDuoDuo.sgmodule"
+ },
+ {
+  "file": "DouBan.sgmodule",
+  "name": "豆瓣 去广告",
+  "desc": "豆瓣开屏广告：拦广告池接口、掐断素材，需 MitM；装后请清一次豆瓣缓存（由 Stash 覆写转换，源版本 2.1.0，2026-12-05）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DouBan.sgmodule"
+ },
+ {
+  "file": "Douyin_HK.sgmodule",
+  "name": "抖音 去广告",
+  "desc": "抖音侧边栏、顶部导航标签、活动皮肤与推广接口纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Douyin_HK.sgmodule"
+ },
+ {
+  "file": "DragonRead.sgmodule",
+  "name": "番茄小说去广告",
+  "desc": "番茄小说去广告与阅读页净化。（由 Stash 覆写转换，源版本 2026-11-15）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DragonRead.sgmodule"
+ },
+ {
+  "file": "Duolingo.sgmodule",
+  "name": "多邻国解锁会员",
+  "desc": "多邻国解锁会员(需 MitM):注入 gold 订阅,可开经验加倍、限时挑战时长、解锁关卡、直接通关。（由 Stash 覆写转换，源版本 2.8.0，2026-12-01）",
+  "category": "会员解锁",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Duolingo.sgmodule"
+ },
+ {
+  "file": "Ezviz.sgmodule",
+  "name": "萤石云视频 去广告",
+  "desc": "萤石云视频推广拦截、首页横幅、智能联动与天气视频信息流纯声明式净化，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Ezviz.sgmodule"
+ },
+ {
+  "file": "FanShu.sgmodule",
+  "name": "帆书 去广告",
+  "desc": "帆书开屏、活动弹窗、新手引导、应用配置与兑换按钮纯声明式拦截，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/FanShu.sgmodule"
+ },
+ {
+  "file": "FenBi.sgmodule",
+  "name": "粉笔 去广告",
+  "desc": "粉笔网横幅、红点提醒、热搜词、会员入口与 AI 引导等纯声明式拦截与清洗，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/FenBi.sgmodule"
+ },
+ {
+  "file": "Filmix.sgmodule",
+  "name": "Filmix 会员解锁",
+  "desc": "解锁 Filmix 影视库会员标识，改写用户信息接口的 VIP 字段。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）",
+  "category": "会员解锁",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Filmix.sgmodule"
+ },
+ {
+  "file": "FilmNoir.Unlock.v2.sgmodule",
+  "name": "FilmNoir解锁内购",
+  "desc": "本地响应改写解锁 FilmNoir Plus/Premier 权益（仅客户端显示，不影响 Apple 订阅，需 Stash 3.7+）。（由 Stash 覆写转换，源版本 2.0.0，2026-11-18）",
+  "category": "内购解锁",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/FilmNoir.Unlock.v2.sgmodule"
+ },
+ {
+  "file": "Floaty.sgmodule",
+  "name": "浮现 Floaty 解锁 Pro",
+  "desc": "本地改写订阅响应解锁浮现 Floaty Pro 权益（不影响 Apple 订阅，需关闭 QUIC，支持 Stash 3.7+）。（由 Stash 覆写转换，源版本 1.0.4，2026-11-22）",
+  "category": "会员解锁",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Floaty.sgmodule"
+ },
+ {
+  "file": "Forward.sgmodule",
+  "name": "Forward 订阅转发",
+  "desc": "Forward 订阅转发，共 1 条规则。（由 Stash 覆写转换，源版本 1.0.0，2026-11-15）",
+  "category": "功能增强",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Forward.sgmodule"
+ },
+ {
+  "file": "Freshippo.sgmodule",
+  "name": "盒马 去广告",
+  "desc": "盒马首页推广、搜索提示、推荐流、我的页与底部标签栏纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Freshippo.sgmodule"
+ },
+ {
+  "file": "GitHub.sgmodule",
+  "name": "GitHub Raw 走 CDN",
+  "desc": "把 raw.githubusercontent.com 的请求自动改写到可用的 CDN 加速地址。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）",
+  "category": "功能增强",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/GitHub.sgmodule"
+ },
+ {
+  "file": "GLaDOS.sgmodule",
+  "name": "GLaDOS",
+  "desc": "GLaDOS每日签到。访问网页登录账号，进入账户页面后，手动刷新一次网页自动获取保存Cookie。Cookie存在有效期，失效后需重新获取。（由 Stash 覆写转换）",
+  "category": "定时任务",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/GLaDOS.sgmodule"
+ },
+ {
+  "file": "Goofish.sgmodule",
+  "name": "闲鱼 去广告",
+  "desc": "闲鱼开屏、首页组件、同城关注、搜索推荐、圈子与订单页原生参数化净化，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Goofish.sgmodule"
+ },
+ {
+  "file": "Google.sgmodule",
+  "name": "Google CN 域名跳转",
+  "desc": "将 Google 中国区域名（主站、地图与翻译）重定向至国际版对应服务，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "功能增强",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Google.sgmodule"
+ },
+ {
+  "file": "HimalayaFM.sgmodule",
+  "name": "喜马拉雅 去广告",
+  "desc": "喜马拉雅搜寻热词、签到推广、播单/播放页推荐与我的页模块纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/HimalayaFM.sgmodule"
+ },
+ {
+  "file": "HOK_GameHelper.sgmodule",
+  "name": "王者营地 去广告",
+  "desc": "王者营地开屏闪屏、热搜词缓存与资讯排行榜接口纯声明式拦截，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/HOK_GameHelper.sgmodule"
+ },
+ {
+  "file": "HongGuo.sgmodule",
+  "name": "红果短剧去广告",
+  "desc": "红果短剧 去广告，拦截自有 SDK 与穿山甲等广告域。（由 Stash 覆写转换，源版本 1.6.0，2026-10-20）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/HongGuo.sgmodule"
+ },
+ {
+  "file": "HTTPDNSGuard.sgmodule",
+  "name": "HTTPDNS 防绕行",
+  "desc": "纯网络层拦截常见云厂商与 App 内置 HTTPDNS 入口，防止广告请求绕过 Stash DNS 分流，零 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-03）",
+  "category": "去广告, 网络",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/HTTPDNSGuard.sgmodule"
+ },
+ {
+  "file": "HuPu.sgmodule",
+  "name": "虎扑去广告",
+  "desc": "虎扑去广告，用 Stash 原生 mock 实现。（由 Stash 覆写转换，源版本 0.1.1，2026-11-01）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/HuPu.sgmodule"
+ },
+ {
+  "file": "IPAManager.sgmodule",
+  "name": "IPA Manager",
+  "desc": "下载IPA文件实现降级应用安装、已购下架应用安装。\\n本插件依赖Scripting App且需解锁Pro权限。（由 Stash 覆写转换）",
+  "category": "功能增强",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/IPAManager.sgmodule"
+ },
+ {
+  "file": "IQIYI.sgmodule",
+  "name": "爱奇艺 去广告",
+  "desc": "爱奇艺广告域拦截、弹窗控制、焦点图、信息流瀑布与播放页广告位纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/IQIYI.sgmodule"
+ },
+ {
+  "file": "IQIYI_Ssports.sgmodule",
+  "name": "爱奇艺体育 去广告",
+  "desc": "爱奇艺体育开屏接口拦截，以及推荐横幅与我的页回放/集锦模块纯声明式过滤，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/IQIYI_Ssports.sgmodule"
+ },
+ {
+  "file": "iRingo.Location.Native.sgmodule",
+  "name": "iRingo: 📍 Location",
+  "desc": "自定义 Apple 网络定位地区检测结果（含代理规则，需 Stash 3.7+）。（由 Stash 覆写转换，源版本 4.3.2-native.1，2026-11-17 01:20）",
+  "category": "iRingo",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iRingo.Location.Native.sgmodule"
+ },
+ {
+  "file": "iRingo_WeatherKit.sgmodule",
+  "name": "iRingo: WeatherKit",
+  "desc": "解锁天气全功能，替换与补全天气、预警、降水和空气质量数据。（由 Stash 覆写转换，源版本 1.0.0（上游 3.3.2），2026-11-16）",
+  "category": "功能增强",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iRingo_WeatherKit.sgmodule"
+ },
+ {
+  "file": "iTunes.sgmodule",
+  "name": "iTunes",
+  "desc": "iTunes系列解锁合集，在设置中选择需要使用的原作者脚本以使用此插件。（由 Stash 覆写转换）",
+  "category": "解锁会员",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iTunes.sgmodule"
+ },
+ {
+  "file": "JD-Cookie-Capture.sgmodule",
+  "name": "京东Cookie获取",
+  "desc": "拦截京东请求，获取 pt_key/pt_pin，通知显示，复制发给助手。只读 Cookie，不改请求、不做签到。",
+  "category": "CK获取",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/JD-Cookie-Capture.sgmodule"
+ },
+ {
+  "file": "JingDong.sgmodule",
+  "name": "京东",
+  "desc": "京东广告拦截、去埋点、商品页直播讲解断流、启动页开屏净化、购物车净化与慢慢买历史比价，保留全部比价参数并新增去广告开关，需 MitM。（由 Stash 覆写转换，源版本 2.2.0，2026-12-07）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/JingDong.sgmodule"
+ },
+ {
+  "file": "JingdongWaimai.sgmodule",
+  "name": "京东外卖 去广告",
+  "desc": "京东外卖搜索热词、首页运营楼层、推荐榜与频道横幅纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/JingdongWaimai.sgmodule"
+ },
+ {
+  "file": "KDocs.sgmodule",
+  "name": "金山文档 去广告",
+  "desc": "金山文档推广卡片与移动端首页轮播广告接口纯声明式拦截，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/KDocs.sgmodule"
+ },
+ {
+  "file": "Keep.sgmodule",
+  "name": "Keep 去广告",
+  "desc": "Keep 开屏广告下发参数、发现页与底栏推广、AI 浮标及推荐卡片纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Keep.sgmodule"
+ },
+ {
+  "file": "KuwoMusic.sgmodule",
+  "name": "酷我音乐 去广告",
+  "desc": "酷我音乐开屏、弹窗与付费推广入口拦截，统一使用单脚本提供者解锁播放与界面净化，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/KuwoMusic.sgmodule"
+ },
+ {
+  "file": "Kwai.sgmodule",
+  "name": "快手 去广告",
+  "desc": "快手启动侧栏、信息流推广、直播广场横幅与私信运营推荐纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Kwai.sgmodule"
+ },
+ {
+  "file": "Listenify.sgmodule",
+  "name": "Listenify 增强",
+  "desc": "Listenify 增强，共 1 条规则。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Listenify.sgmodule"
+ },
+ {
+  "file": "Loopback.sgmodule",
+  "name": "回环地址直连",
+  "desc": "127.0.0.0/8、::1 与 localhost 走直连，不经过代理。",
+  "category": "网络隐私",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Loopback.sgmodule"
+ },
+ {
+  "file": "LuckinCoffee.sgmodule",
+  "name": "瑞幸咖啡 去广告",
+  "desc": "瑞幸咖啡开屏广告位、会员弹窗、成长日历与商品推广入口纯声明式拦截，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/LuckinCoffee.sgmodule"
+ },
+ {
+  "file": "MaFengWo.sgmodule",
+  "name": "马蜂窝 去广告",
+  "desc": "马蜂窝广告域建连前拦截、成长提示、发现页商业推广与特卖横幅纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/MaFengWo.sgmodule"
+ },
+ {
+  "file": "MaiDuiDui.sgmodule",
+  "name": "买单侠 去广告",
+  "desc": "买单侠弹窗与广告接口拦截，及运营配置、模块列表与入口导航纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/MaiDuiDui.sgmodule"
+ },
+ {
+  "file": "MangoTV.sgmodule",
+  "name": "芒果TV 去广告",
+  "desc": "芒果TV 广告域建连前拦截、开屏皮肤、个人页与详情页模块精简、评论过滤及片源请求净化，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/MangoTV.sgmodule"
+ },
+ {
+  "file": "MCloud.sgmodule",
+  "name": "中国移动云盘 去广告",
+  "desc": "开屏、首页与存储盘 banner、搜索推荐位、营销弹窗去广告；按广告位精准置空，不破坏文件选择与知识库导入。（由 Stash 覆写转换，源版本 1.0.0，2026-12-05）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/MCloud.sgmodule"
+ },
+ {
+  "file": "MeetYou.sgmodule",
+  "name": "美柚 去广告",
+  "desc": "美柚广告域建连前拦截，及推荐流、配置接口、会员与我的页推广纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/MeetYou.sgmodule"
+ },
+ {
+  "file": "MeiTuan.sgmodule",
+  "name": "美团",
+  "desc": "过滤美团开屏、热搜与信息流广告；若卡顿请确认已信任 MitM 证书或重装。（由 Stash 覆写转换）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/MeiTuan.sgmodule"
+ },
+ {
+  "file": "MeituanWaimai.sgmodule",
+  "name": "美团外卖 去广告",
+  "desc": "v1.2.0 实测无开屏；启用前请关闭个性化广告并清一次 App 缓存，否则会白屏 3 秒。需 MitM。（由 Stash 覆写转换，源版本 1.2.0，2026-12-05）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/MeituanWaimai.sgmodule"
+ },
+ {
+  "file": "MemoryTraffic.sgmodule",
+  "name": "内存流量Tailscale实时监控",
+  "desc": "内存 + 流量 + Tailscale 状态卡：会话状态、本机、DERP、出口、流量（TCP/UDP 连接数）、设备在线数与直连中继分布、设备列表。入站设备自动识别，参数页无需填写任何设备",
+  "category": "功能增强",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/MemoryTraffic.sgmodule"
+ },
+ {
+  "file": "MiguVideo.sgmodule",
+  "name": "咪咕视频 去广告",
+  "desc": "咪咕视频广告调度与贴片拦截，推荐、热词、底栏导航与个人中心声明式净化，并结合 VIP 脚本增强，需 MitM。（由 Stash 覆写转换，源版本 2.0.1，2026-12-06）",
+  "category": "去广告, 解锁会员",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/MiguVideo.sgmodule"
+ },
+ {
+  "file": "miHoYoBBS.sgmodule",
+  "name": "米游社 去广告",
+  "desc": "米游社开屏广告、热搜关键词、搜索预置词与青少年模式弹窗纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/miHoYoBBS.sgmodule"
+ },
+ {
+  "file": "MyBlockAds.sgmodule",
+  "name": "MyBlockAds",
+  "desc": "多应用去广告与反追踪规则合集，含广告域拦截、mock 模拟、响应清洗与脚本净化，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/MyBlockAds.sgmodule"
+ },
+ {
+  "file": "Netease-Cookie.sgmodule",
+  "name": "网易云Cookie获取",
+  "desc": "拦截网易云请求，获取含 MUSIC_U 的 Cookie，通知显示，去日志/BoxJS 复制。只读 Cookie，不改请求、不做签到。",
+  "category": "CK获取",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Netease-Cookie.sgmodule"
+ },
+ {
+  "file": "NeteaseMusic.sgmodule",
+  "name": "网易云音乐",
+  "desc": "网易云音乐广告域建连前拦截、开屏与弹窗推广接口拦截及多脚本界面/权益增强，需 MitM。（由 Stash 覆写转换）",
+  "category": "去广告, 解锁会员",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/NeteaseMusic.sgmodule"
+ },
+ {
+  "file": "Network-Info.sgmodule",
+  "name": "Network Info Panel",
+  "desc": "详细的显示你当前的网络信息",
+  "category": "功能增强",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Network-Info.sgmodule"
+ },
+ {
+  "file": "NodeSeek.sgmodule",
+  "name": "NodeSeek & DeepFlood",
+  "desc": "NodeSeek、DeepFlood 每日签到，可设奖励模式。（由 Stash 覆写转换）",
+  "category": "定时任务",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/NodeSeek.sgmodule"
+ },
+ {
+  "file": "PandaTV.sgmodule",
+  "name": "PandaTV 解除区域限制",
+  "desc": "PandaTV 补 Origin 头绕过区域校验；路由规则需填入实际策略组后启用。（由 Stash 覆写转换，源版本 1.0.0，2026-11-15）",
+  "category": "功能增强",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/PandaTV.sgmodule"
+ },
+ {
+  "file": "PinDuoDuo.sgmodule",
+  "name": "拼多多 去广告",
+  "desc": "拼多多开屏、首页、搜索、个人页、商详、订单及评价/取件 H5 页纯原生声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.1，2026-12-06）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/PinDuoDuo.sgmodule"
+ },
+ {
+  "file": "Pinterest.sgmodule",
+  "name": "Pinterest 去广告",
+  "desc": "移除 Pinterest 首页瀑布流与相关推荐中的推广条目，支持分区域开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-03）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Pinterest.sgmodule"
+ },
+ {
+  "file": "PluginHub.sgmodule",
+  "name": "适配可莉插件中心",
+  "desc": "支持可莉插件中心的插件给Surge使用; 非Loon用户切勿反馈插件任何问题，尊重原创; 使用前请先添加ScriptHub模块. 插件中心网址 https://pluginhub.kelee.one",
+  "category": "功能增强",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/PluginHub.sgmodule"
+ },
+ {
+  "file": "Porntube.sgmodule",
+  "name": "Porntube VIP 解锁（Stash 参数版）",
+  "desc": "Porntube VIP 解锁与去广告，四脚本版。（由 Stash 覆写转换，源版本 2.0.0，2026-11-14）",
+  "category": "影音",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Porntube.sgmodule"
+ },
+ {
+  "file": "QQ.sgmodule",
+  "name": "QQ 链接解锁",
+  "desc": "通过请求重定向解析 QQ 内置浏览器中转链接中的真实目标地址，直连访问免除跳转提示，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "功能增强",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/QQ.sgmodule"
+ },
+ {
+  "file": "QQMusic.sgmodule",
+  "name": "QQ音乐 去广告",
+  "desc": "QQ音乐广告下发、点击统计、效果监测与开屏 QUIC 域名建连前拦截，零 MitM，支持切换拒绝策略。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/QQMusic.sgmodule"
+ },
+ {
+  "file": "QuarkBrowser.sgmodule",
+  "name": "夸克浏览器 去广告",
+  "desc": "夸克浏览器开屏广告、首页弹窗、会员促销与小说阅读杂项配置纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.1.0，2026-12-07）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/QuarkBrowser.sgmodule"
+ },
+ {
+  "file": "QuarkScanKing.sgmodule",
+  "name": "夸克扫描王 去广告",
+  "desc": "夸克扫描王会员中心入口、首页横幅、促销弹窗与多余运营配置纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/QuarkScanKing.sgmodule"
+ },
+ {
+  "file": "QuShangWang.sgmodule",
+  "name": "去上网 去广告",
+  "desc": "去上网 去广告，拦截广告联盟并跳过开屏广告。（由 Stash 覆写转换，源版本 4.0，2026-11-16 20:32）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/QuShangWang.sgmodule"
+ },
+ {
+  "file": "QWeather.sgmodule",
+  "name": "和风天气 去广告",
+  "desc": "和风天气 去广告，共 1 条规则。（由 Stash 覆写转换，源版本 1.0.0，2026-11-15）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/QWeather.sgmodule"
+ },
+ {
+  "file": "Railway12306.sgmodule",
+  "name": "铁路12306 去广告",
+  "desc": "铁路12306 去广告，共 3 条规则。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Railway12306.sgmodule"
+ },
+ {
+  "file": "Redirect.sgmodule",
+  "name": "链接重定向合集",
+  "desc": "链接重定向合集，共 61 条规则。（由 Stash 覆写转换，源版本 1.0.0，2026-11-15）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Redirect.sgmodule"
+ },
+ {
+  "file": "RedNote.sgmodule",
+  "name": "小红书",
+  "desc": "小红书广告域拦截、水印图屏蔽、搜索热词净化、信息流时间显示与去水印保存增强，支持开关，需 MitM。（由 Stash 覆写转换）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/RedNote.sgmodule"
+ },
+ {
+  "file": "Reven.sgmodule",
+  "name": "Reven",
+  "desc": "解锁 RevenueCat / Superwall / Adapty 三个订阅框架的内购。（由 Stash 覆写转换，源版本 1.0.0，2026-11-14）",
+  "category": "内购解锁",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Reven.sgmodule"
+ },
+ {
+  "file": "RevenueCat.sgmodule",
+  "name": "RevenueCat",
+  "desc": "RevenueCat 系列会员订阅解锁合集，支持按作者脚本分流开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "解锁会员",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/RevenueCat.sgmodule"
+ },
+ {
+  "file": "RevenueCat_baby.sgmodule",
+  "name": "RevenueCat 解锁",
+  "desc": "RevenueCat 解锁，经由中转重放订阅响应，支持跳过指定 App。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）",
+  "category": "解锁会员",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/RevenueCat_baby.sgmodule"
+ },
+ {
+  "file": "SF-Express.sgmodule",
+  "name": "顺丰速运 去广告",
+  "desc": "顺丰速运首页推广卡片、积分商城、推荐流与模块化配置纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/SF-Express.sgmodule"
+ },
+ {
+  "file": "ShuiYinMao.sgmodule",
+  "name": "水印猫会员信息解锁（Stash）",
+  "desc": "水印猫会员字段解锁（脚本改写响应）。（由 Stash 覆写转换，源版本 1.0.3，2026-11-15）",
+  "category": "脚本改写",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ShuiYinMao.sgmodule"
+ },
+ {
+  "file": "Soul.sgmodule",
+  "name": "Soul 去广告",
+  "desc": "Soul 广告域拦截、弹窗与运营入口屏蔽、星球/聊天室声明式净化及脚本处理，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Soul.sgmodule"
+ },
+ {
+  "file": "SplashAdGuard.sgmodule",
+  "name": "开屏广告净化",
+  "desc": "屏蔽常见应用开屏广告与启动推广，纯声明式 mock 与响应清洗，支持参数开关，需 MitM。（由 Stash 覆写转换，源版本 2.1.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/SplashAdGuard.sgmodule"
+ },
+ {
+  "file": "Spotify.sgmodule",
+  "name": "Spotify 去广告",
+  "desc": "Spotify 广告域名与 QUIC 拦截、请求缓存头清理、推广接口屏蔽及 Protobuf/Gabo 脚本去广告，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Spotify.sgmodule"
+ },
+ {
+  "file": "Sub-Store.sgmodule",
+  "name": "Sub-Store(β)",
+  "desc": "支持 Surge 正式版的参数设置功能. 测落地功能 ability: http-client-policy, 同步配置的定时 cronexp: 55 23 * * *",
+  "category": "功能增强",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Sub-Store.sgmodule"
+ },
+ {
+  "file": "TaoBao.sgmodule",
+  "name": "淘宝 去广告",
+  "desc": "淘宝广告与 HTTPDNS 域名建连前拦截，以及 HEIC/WebP 开屏广告图片请求纯声明式模拟返回，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/TaoBao.sgmodule"
+ },
+ {
+  "file": "TaobaoTravel.sgmodule",
+  "name": "飞猪 去广告",
+  "desc": "飞猪旅行开屏、弹屏营销、领券弹窗、我的页推荐卡片与猜你喜欢信息流纯声明式拦截，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/TaobaoTravel.sgmodule"
+ },
+ {
+  "file": "TaoPiaoPiao.sgmodule",
+  "name": "淘票票 去广告",
+  "desc": "淘票票弹窗推广、独立广告位、首页浮窗横幅与猜你喜欢模块纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/TaoPiaoPiao.sgmodule"
+ },
+ {
+  "file": "Telegram.sgmodule",
+  "name": "Telegram 链接跳转",
+  "desc": "把 t.me 等网页链接交给指定的 Telegram 客户端。（由 Stash 覆写转换，源版本 1.1.0，2026-11-02）",
+  "category": "功能增强",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Telegram.sgmodule"
+ },
+ {
+  "file": "TencentDocs.sgmodule",
+  "name": "腾讯文档 去广告",
+  "desc": "腾讯文档开屏与天枢广告推广接口纯声明式拦截，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/TencentDocs.sgmodule"
+ },
+ {
+  "file": "TestFlightMonitor.sgmodule",
+  "name": "TestFlight Monitor",
+  "desc": "TestFlight 名额监控与自动加入，有名额即通知。（由 Stash 覆写转换）",
+  "category": "功能增强, 定时任务",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/TestFlightMonitor.sgmodule"
+ },
+ {
+  "file": "ThunderCloudDisk.sgmodule",
+  "name": "迅雷 去广告",
+  "desc": "迅雷我的页推广卡片纯声明式白名单过滤，并结合脚本解锁会员显示与相关权益，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ThunderCloudDisk.sgmodule"
+ },
+ {
+  "file": "Trakt.sgmodule",
+  "name": "Trakt 增强",
+  "desc": "Trakt 去广告。（由 Stash 覆写转换，源版本 2026-11-15）",
+  "category": "功能增强",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Trakt.sgmodule"
+ },
+ {
+  "file": "TxvideoAD.sgmodule",
+  "name": "腾讯视频净化",
+  "desc": "腾讯视频广告净化：开屏、前贴中插暂停、首页焦点与信息流、详情页横幅、个人中心；并清掉顶部频道栏被强推的专题标签。（由 Stash 覆写转换，源版本 2.1.0，2026-12-07）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/TxvideoAD.sgmodule"
+ },
+ {
+  "file": "UAPI_HotBoard.sgmodule",
+  "name": "UAPI热榜聚合",
+  "desc": "多平台热榜定时推送，可选平台与榜单条数。（由 Stash 覆写转换）",
+  "category": "定时任务",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/UAPI_HotBoard.sgmodule"
+ },
+ {
+  "file": "UkiPure.sgmodule",
+  "name": "Uki 界面净化",
+  "desc": "Uki 开屏、弹窗、横幅、娱乐浮窗与搜索推荐纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 1.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/UkiPure.sgmodule"
+ },
+ {
+  "file": "Umetrip.sgmodule",
+  "name": "航旅纵横 去广告",
+  "desc": "航旅纵横开屏与礼遇广告请求拦截，并配合二进制响应脚本净化首页推广，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Umetrip.sgmodule"
+ },
+ {
+  "file": "usAgePro.sgmodule",
+  "name": "usAge Pro",
+  "desc": "解锁 usAge Pro 的账号权益字段。（由 Stash 覆写转换，源版本 1.0.1，2026-11-14）",
+  "category": "解锁会员",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/usAgePro.sgmodule"
+ },
+ {
+  "file": "V2EX.sgmodule",
+  "name": "V2EX",
+  "desc": "过滤 V2EX 网页广告；每日签到，访问 V2EX 个人主页自动获取并保存 Cookie，需 MitM。（由 Stash 覆写转换）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/V2EX.sgmodule"
+ },
+ {
+  "file": "Vistopia.sgmodule",
+  "name": "看理想 去广告",
+  "desc": "看理想 去广告，清理开屏、弹窗与会员页购买区，修正音频下载与播放链路。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Vistopia.sgmodule"
+ },
+ {
+  "file": "Volunteer.AdBlock.sgmodule",
+  "name": "志愿汇去广告",
+  "desc": "拦截志愿汇内置的广告聚合 SDK 与统计埋点，纯域名层不开 MitM。自定义参数仅支持 Stash 3.7 及以上版本。（由 Stash 覆写转换，源版本 1.0.0，2026-11-25）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Volunteer.AdBlock.sgmodule"
+ },
+ {
+  "file": "VVebo.sgmodule",
+  "name": "VVebo 修复",
+  "desc": "VVebo 修复，修正用户主页时间线与我的页面加载异常。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）",
+  "category": "功能修复",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/VVebo.sgmodule"
+ },
+ {
+  "file": "WebPage.sgmodule",
+  "name": "WebPage",
+  "desc": "常用网页弹窗、插屏广告与第三方广告统计拦截，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/WebPage.sgmodule"
+ },
+ {
+  "file": "WeiBo.sgmodule",
+  "name": "微博去广告",
+  "desc": "微博与微博国际版原生净化，覆盖开屏、信息流、评论、热搜、超话与个人页（需 Stash 3.7+）。（由 Stash 覆写转换，源版本 2.2.1，2026-12-05）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/WeiBo.sgmodule"
+ },
+ {
+  "file": "Wool-Cookies.sgmodule",
+  "name": "获取cookie&token合集",
+  "desc": "整合大部分获取cookie和token的配置Loon版，获取后禁用该配置",
+  "category": "CK获取",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Wool-Cookies.sgmodule"
+ },
+ {
+  "file": "XiaoCan.sgmodule",
+  "name": "小蚕惠生活 去广告",
+  "desc": "小蚕惠生活 1RTB 广告域拦截、皮肤活动、推广接口与 RPC 广告头纯声明式净化，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/XiaoCan.sgmodule"
+ },
+ {
+  "file": "XiaoHeiHe.sgmodule",
+  "name": "小黑盒 去广告",
+  "desc": "小黑盒广告信息接口与资讯信息流推广卡片（content_type 27）纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/XiaoHeiHe.sgmodule"
+ },
+ {
+  "file": "XPTV.sgmodule",
+  "name": "XPTV 伪 CMS 源",
+  "desc": "XPTV 伪 CMS 源，配合订阅地址使用，修正美剧星球等源的播放链路。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）",
+  "category": "功能增强",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/XPTV.sgmodule"
+ },
+ {
+  "file": "XueQiu.sgmodule",
+  "name": "雪球 去广告",
+  "desc": "雪球开屏策略、弹窗推广、交易引流、直播热门卡片与 AI 推荐搜索纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/XueQiu.sgmodule"
+ },
+ {
+  "file": "YoukuVideo.sgmodule",
+  "name": "优酷视频 去广告",
+  "desc": "优酷广告域建连前分层拦截与播放页广告、水印及推送弹窗配置纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/YoukuVideo.sgmodule"
+ },
+ {
+  "file": "YouTube-ADBlock-Enhanced.sgmodule",
+  "name": "YouTube 去广告增强版",
+  "desc": "YouTube 去广告与增强，12 项原生参数。（由 Stash 覆写转换，源版本 1.3.4，2026-11-01）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/YouTube-ADBlock-Enhanced.sgmodule"
+ },
+ {
+  "file": "ZhiHu.sgmodule",
+  "name": "知乎 去广告",
+  "desc": "知乎开屏、推荐流、回答页、热搜、弹窗与会员推广纯原生声明式净化（mock + response-jq），支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.1，2026-12-06）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ZhiHu.sgmodule"
+ },
+ {
+  "file": "ZhuanZhuan.sgmodule",
+  "name": "转转 去广告",
+  "desc": "转转遥测上报拦截，及开屏、首页、搜索、信息流与个人中心广告纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ZhuanZhuan.sgmodule"
+ }
+]
