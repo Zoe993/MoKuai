@@ -1,0 +1,23 @@
+name: Daily module syntax check
+
+on:
+  schedule:
+    # Daily 03:47 UTC (11:47 Asia/Shanghai), after the 11:17 conversion
+    - cron: "47 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate all modules (strict, Surge official grammar)
+        # Read-only check of what is actually published. A hard syntax
+        # error fails this workflow (red run in Actions); warnings pass.
+        run: python3 validate.py
