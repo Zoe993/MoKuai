@@ -37,9 +37,13 @@ jobs:
           PY
       - name: Regenerate modules.json index
         run: python3 convert.py --index
+      - name: Validate module syntax (strict, Surge official grammar)
+        # Hard errors fail the job here, before commit, so a broken
+        # module is never published. Warnings do not fail.
+        run: python3 validate.py
       - name: Commit if changed
         run: |
-          git add modules/ scripts/ sources.json README.md exclude.json manual-modules.json modules.json
+          git add modules/ scripts/ sources.json README.md exclude.json manual-modules.json modules.json convert.py validate.py
           if git diff --cached --quiet; then
             echo "No upstream changes."
             exit 0
