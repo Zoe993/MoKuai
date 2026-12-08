@@ -1,5 +1,6 @@
 [
   "modules/JD-Cookie-Capture.sgmodule",
   "modules/Netease-Cookie.sgmodule",
-  "modules/Wool-Cookies.sgmodule"
+  "modules/Wool-Cookies.sgmodule",
+  "modules/MemoryTraffic.sgmodule"
 ]
