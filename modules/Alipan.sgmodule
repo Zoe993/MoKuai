@@ -1,21 +1,19 @@
-#!name=阿里云盘去广告
-#!desc=移除首页广告横幅、弹窗和顶部奖励。
-#!category=去广告
-#!author=RuCu6[https://github.com/RuCu6]
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/AliYunDrive.png
-#!date=2026-10-02 13:57:49
-
-[Rule]
-IP-CIDR,203.107.1.1/24, REJECT, no-resolve
+#!name=阿里云盘
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/AlibabaCloudDrive.png
+#!date=2026-11-11 21:17:23
+#!arguments=alyp_enable:true
 
 [Map Local]
-^https://member\.alipan\.com/v2/activity/sign_in_luckyBottle data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://api\.alipan\.com/adrive/v1/file/getTopFolders data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-AliYunDrive_remove_ads = type=http-response, pattern=^https://(biz)?api\.alipan\.com/apps/v\d/users?/home/(news|widgets), script-path=https://kelee.one/Resource/JavaScript/AliYunDrive/AliYunDrive_remove_ads.js, requires-body=true
-AliYunDrive_remove_ads_2 = type=http-response, pattern=^https://member\.alipan\.com/v1/users/onboard_list, script-path=https://kelee.one/Resource/JavaScript/AliYunDrive/AliYunDrive_remove_ads.js, requires-body=true
+阿里云盘 = type=http-response, pattern=^https:\/\/api\.alipan\.com\/apps\/v2\/users\/home\/(news|widgets), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/adrive/adrive.js, requires-body=true, timeout=60,enable={{{alyp_enable}}}
+阿里云盘_2 = type=http-response, pattern=^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/adrive/adrive.js, requires-body=true, timeout=60,enable={{{alyp_enable}}}
 
 [MITM]
-hostname = %APPEND% api.alipan.com, member.alipan.com, bizapi.alipan.com
+hostname = %APPEND% api.alipan.com, member.alipan.com
