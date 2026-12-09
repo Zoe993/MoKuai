@@ -133,7 +133,7 @@ SCRIPT_KEYS = {
     "type", "script-path", "script-update-interval", "timeout",
     "argument", "engine", "debug", "pattern", "requires-body",
     "max-size", "binary-body-mode", "event-name", "cronexp",
-    "wake-system", "enable", "allow-other-hosts",
+    "wake-system", "enable", "allow-other-hosts", "ability",
 }
 EVENT_NAMES = {"network-changed", "notification",
                "engine-started", "profile-reloaded"}
@@ -148,34 +148,49 @@ PANEL_STYLES = {"good", "info", "alert", "error"}
 MITM_MODULE_KEYS = {"hostname", "client-source-address",
                     "skip-server-cert-verify", "tcp-connection", "h2"}
 
-PLACEHOLDER_RE = re.compile(r"\{\{\{([A-Za-z0-9_]+)\}\}\}")
+PLACEHOLDER_RE = re.compile(r"\{\{\{([^{}]+)\}\}\}")
 HOSTNAME_RE = re.compile(
     r"(\*\.)?[A-Za-z0-9_]([A-Za-z0-9_-]*[A-Za-z0-9_])?"
     r"(\.[A-Za-z0-9_]([A-Za-z0-9_-]*[A-Za-z0-9_])?)*\.?")
 
 
 def split_top(text, sep=","):
-    """Split on sep outside quotes and parentheses."""
-    parts, buf, depth, quote = [], [], 0, None
-    for ch in text:
+    """Split on sep outside quotes/parens/char-classes; backslash escapes
+    the next char (so \\( and \\, do not count), and a quote only opens
+    a quoted region at the start of a value (after sep, '=' or '('), so an
+    apostrophe inside a USER-AGENT value cannot swallow later separators."""
+    parts, buf, depth, quote, in_class = [], [], 0, None, False
+    i = 0
+    while i < len(text):
+        ch = text[i]
         if quote:
             buf.append(ch)
+            if ch == "\\" and quote == '"' and i + 1 < len(text):
+                buf.append(text[i + 1]); i += 2; continue
             if ch == quote:
                 quote = None
-        elif ch in "\"'":
-            quote = ch
+            i += 1; continue
+        if ch == "\\" and i + 1 < len(text):
+            buf.append(ch); buf.append(text[i + 1]); i += 2; continue
+        if in_class:
             buf.append(ch)
-        elif ch == "(":
+            if ch == "]":
+                in_class = False
+            i += 1; continue
+        if ch == "[":
+            in_class = True; buf.append(ch); i += 1; continue
+        if ch in "\"'":
+            prev = "".join(buf).rstrip()
+            if not prev or prev[-1] in (sep, "=", "(", ":"):
+                quote = ch
+            buf.append(ch); i += 1; continue
+        if ch == "(":
             depth += 1
-            buf.append(ch)
         elif ch == ")":
             depth -= 1
-            buf.append(ch)
         elif ch == sep and depth == 0:
-            parts.append("".join(buf))
-            buf = []
-        else:
-            buf.append(ch)
+            parts.append("".join(buf)); buf = []; i += 1; continue
+        buf.append(ch); i += 1
     parts.append("".join(buf))
     return parts
 
@@ -187,21 +202,87 @@ def unquote(value):
     return value
 
 
+_ICU_ESCAPES = set("dDwWsSbBAzZfnrtv0123456789pPQExuU")
+
+
+def _icu_to_python(pattern):
+    """Translate ICU-only constructs so Python re can compile-check the
+    pattern Surge (ICU) will actually run. Placeholders become a dummy."""
+    p = PLACEHOLDER_RE.sub("X", pattern)
+    # \Q...\E literal quoting
+    p = re.sub(r"\\Q(.*?)\\E",
+               lambda m: re.escape(m.group(1)), p, flags=re.S)
+    p = re.sub(r"\\[pP]\{[^}]*\}", ".", p)
+    p = p.replace("(?|", "(?:")
+    p = re.sub(r"\(\?<([A-Za-z][A-Za-z0-9_]*)>", r"(?P<\1>", p)
+    p = re.sub(r"\(\?'([A-Za-z][A-Za-z0-9_]*)'", r"(?P<\1>", p)
+    # possessive quantifiers -> greedy (compile check only)
+    p = re.sub(r"([*+?]|\{\d+,?\d*\})\+", r"\1", p)
+    p = re.sub(r"\^\*", "^", p)  # ICU allows quantifying the anchor
+    p = re.sub(r"\\([A-Za-z])",
+               lambda m: m.group(0) if m.group(1) in _ICU_ESCAPES
+               else m.group(1), p)
+    return p
+
+
+def _brackets_balanced(pattern):
+    depth = {"(": 0, "[": 0}
+    in_class = False
+    i = 0
+    while i < len(pattern):
+        ch = pattern[i]
+        if ch == "\\":
+            i += 2; continue
+        if in_class:
+            if ch == "]":
+                in_class = False
+        elif ch == "[":
+            in_class = True; depth["["] += 1
+        elif ch == "]":
+            depth["["] -= 1
+        elif ch == "(":
+            depth["("] += 1
+        elif ch == ")":
+            depth["("] -= 1
+            if depth["("] < 0:
+                return False
+        i += 1
+    return depth["("] == 0 and not in_class
+
+
 def check_regex(path, lineno, pattern, what="pattern"):
-    # Patterns are ICU regexes in Surge; Python re is close enough that a
-    # compile failure here is a real syntax error in practice.
+    # Surge patterns are ICU regexes. Compile-check after ICU->Python
+    # translation; a failure then is a real syntax error in ICU too.
+    # Semantic lints catch patterns that compile but cannot match as
+    # intended (audit 2026-12-09: ^*.host over-broad, \c dead rule).
+    if pattern.startswith("^*"):
+        warn(path, lineno,
+             "%s %r starts with '^*' (quantified anchor): matches the "
+             "host substring anywhere in the URL, not just the host"
+             % (what, pattern[:60]))
+    for m in re.finditer(r"\\([A-Za-z])", pattern):
+        if m.group(1) not in _ICU_ESCAPES:
+            warn(path, lineno,
+                 "%s %r uses unknown escape \\%s (ICU treats it as a "
+                 "control/literal char; likely a typo for %s)"
+                 % (what, pattern[:60], m.group(1), m.group(1)))
+            break
+    if not _brackets_balanced(pattern):
+        err(path, lineno, "%s regex has unbalanced brackets: %r"
+            % (what, pattern[:80]))
+        return
     try:
-        re.compile(pattern)
+        re.compile(_icu_to_python(pattern))
     except re.error as exc:
-        # Surge uses ICU regex; constructs like (?|...) are legal there
-        # but not in Python, so a Python compile failure is only a
-        # warning. Unbalanced brackets/parens are errors in ICU too.
-        if pattern.count("(") != pattern.count(")") or \
-                pattern.count("[") != pattern.count("]"):
-            err(path, lineno, "%s regex has unbalanced brackets" % what)
-        else:
-            warn(path, lineno, "%s regex not Python-compilable "
-                 "(ICU-only syntax?): %s" % (what, exc))
+        # [\w-.] style classes are legal ICU/JS but not Python.
+        fixed = re.sub(r"\[([^\]]*?)\]",
+                       lambda m: "[" + m.group(1).replace("-.", "\\-.") + "]",
+                       _icu_to_python(pattern))
+        try:
+            re.compile(fixed)
+        except re.error:
+            err(path, lineno, "%s regex does not compile (ICU): %s in %r"
+                % (what, exc, pattern[:80]))
 
 
 def is_placeholder(value):
@@ -543,11 +624,36 @@ def check_rule(path, lineno, line, arguments):
 # ---------------------------------------------------------------- rewrites
 
 def shlex_split(path, lineno, line):
-    try:
-        return shlex.split(line)
-    except ValueError as exc:
-        err(path, lineno, "unbalanced quotes: %s" % exc)
+    """Surge field tokenizer: whitespace-separated fields; a quote opens
+    a quoted region only at a token start or right after '=' (jq
+    expressions, Map Local data="..."/header="..."). Backslashes outside
+    quotes are preserved verbatim -- shlex.split ate them (\\/ \\. \\?),
+    which corrupted 72% of pattern tokens and caused 152 false regex
+    warnings (audit 2026-12-09)."""
+    toks, buf, quote = [], [], None
+    i = 0
+    while i < len(line):
+        ch = line[i]
+        if quote:
+            if ch == "\\" and quote == '"' and i + 1 < len(line) \
+                    and line[i + 1] in '"\\':
+                buf.append(line[i + 1]); i += 2; continue
+            if ch == quote:
+                quote = None; i += 1; continue
+            buf.append(ch); i += 1; continue
+        if ch in " \t":
+            if buf:
+                toks.append("".join(buf)); buf = []
+            i += 1; continue
+        if ch in "\"'" and (not buf or buf[-1] == "="):
+            quote = ch; i += 1; continue
+        buf.append(ch); i += 1
+    if quote:
+        err(path, lineno, "unbalanced quotes")
         return None
+    if buf:
+        toks.append("".join(buf))
+    return toks
 
 
 def check_url_rewrite(path, lineno, line):
@@ -704,12 +810,39 @@ def check_body_rewrite(path, lineno, line, arguments, jq_available):
 # ------------------------------------------------------------------ script
 
 def parse_kv_params(path, lineno, rest, known_keys, what):
-    """name = key=value,key=value with quoted values containing commas."""
+    """name = key=value,key=value. Split only on commas that precede a
+    known key= and are outside quotes, so a pattern/argument value
+    containing ',timeout=99' or quoted commas is not mis-split
+    (audit 2026-12-09). Unknown keys still surface via the generic
+    key= shape when they start an item."""
     params = {}
-    # Split on commas that precede a known key= (values may contain
-    # commas inside quotes or URLs with query strings).
-    pattern = r",\s*(?=[a-z][a-z0-9-]*=)"
-    for item in re.split(pattern, rest.strip()):
+    items, buf, quote = [], [], None
+    text = rest.strip()
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            buf.append(ch)
+            if ch == "\\" and quote == '"' and i + 1 < len(text):
+                buf.append(text[i + 1]); i += 2; continue
+            if ch == quote:
+                quote = None
+            i += 1; continue
+        if ch in "\"'" and buf and buf[-1] == "=":
+            quote = ch; buf.append(ch); i += 1; continue
+        if ch == ",":
+            ahead = text[i + 1:].lstrip()
+            m = re.match(r"([A-Za-z][A-Za-z0-9_-]*)=", ahead)
+            if m and (m.group(1) in known_keys or not buf):
+                items.append("".join(buf)); buf = []; i += 1; continue
+            if m and "=" in "".join(buf):
+                # unknown key after a complete item: split so the
+                # unknown-parameter warning can fire
+                items.append("".join(buf)); buf = []; i += 1; continue
+        buf.append(ch); i += 1
+    if buf:
+        items.append("".join(buf))
+    for item in items:
         item = item.strip()
         if not item:
             err(path, lineno, "empty %s parameter (trailing comma?)" % what)
@@ -764,7 +897,18 @@ def check_cronexp(path, lineno, value, arguments):
 def check_script(path, lineno, line, arguments):
     # scripting/overview.html: name = type=...,script-path=... ;
     # script-path mandatory; unknown type rejects the line.
-    if "=" not in line:
+    if "=" not in line or re.match(
+            r"^(http-request|http-response|cron|generic|event|rule|dns)"
+            r"\s+\S+\s+\S+=", line):
+        # Legacy form "<type> <value> <parameters>" is still parseable
+        # (scripting/overview.html); validate the parameters loosely.
+        m = re.match(r"^(\S+)\s+(\S+)\s+(.*)$", line)
+        if m and m.group(1) in SCRIPT_TYPES:
+            params = parse_kv_params(path, lineno, m.group(3),
+                                     SCRIPT_KEYS, "script")
+            if not params.get("script-path"):
+                err(path, lineno, "legacy script missing script-path")
+            return m.group(1) + "-legacy", m.group(1)
         err(path, lineno, "Script line wants: name = type=...,script-path=...")
         return None
     name, rest = line.split("=", 1)
@@ -802,13 +946,19 @@ def check_script(path, lineno, line, arguments):
             check_cronexp(path, lineno, params["cronexp"], arguments)
     elif "cronexp" in params:
         warn(path, lineno, "cronexp= on a %s script has no effect" % stype)
+    if "event-name" in params and stype != "event":
+        warn(path, lineno, "event-name= on a %s script has no effect" % stype)
+    if "requires-body" in params and stype not in ("http-request",
+                                                   "http-response"):
+        warn(path, lineno,
+             "requires-body= on a %s script has no effect" % stype)
     if stype == "event":
         if params.get("event-name") not in EVENT_NAMES:
             err(path, lineno,
                 "event script %s needs event-name in %s"
                 % (name, sorted(EVENT_NAMES)))
     for key in ("requires-body", "binary-body-mode", "debug", "enable",
-                "wake-system"):
+                "wake-system", "allow-other-hosts"):
         if key in params:
             v = unquote(params[key])
             if v in ("0", "1"):
@@ -891,6 +1041,18 @@ def check_mitm(path, lineno, line):
         if v not in ("true", "false") and not is_placeholder(v):
             err(path, lineno, "[MITM] %s=%r is not a Boolean" % (key, v))
         return
+    if key == "client-source-address":
+        v = value.replace("%APPEND%", "").replace("%INSERT%", "").strip()
+        for item in v.split(","):
+            item = item.strip()
+            if not item or is_placeholder(item):
+                continue
+            try:
+                ipaddress.ip_network(item, strict=False)
+            except ValueError:
+                err(path, lineno,
+                    "client-source-address %r is not an IP/CIDR" % item)
+        return
     if key == "hostname":
         # http/mitm.html Host List: [-]host[:port], * and ? wildcards,
         # :0 = all ports, <ip-address>/<simple-hostname> special tokens.
@@ -911,6 +1073,11 @@ def check_mitm(path, lineno, line):
                 continue
             if is_placeholder(host):
                 continue
+            if host.count("*") > 1 or re.search(r"\*[^.]*\*", host):
+                warn(path, lineno,
+                     "MITM hostname %r has multiple wildcards (host list "
+                     "wildcards are single-label; likely never matches)"
+                     % host)
             m = re.fullmatch(r"(-?)([\w.*?\-]+|<[\w-]+>)(?::(\d+))?", host)
             if not m:
                 err(path, lineno, "bad MITM hostname %r" % host)
@@ -975,6 +1142,15 @@ def check_general(path, lineno, line, seen_keys):
     if key.lower() in seen_keys:
         err(path, lineno, "duplicate [General] key %r" % key)
     seen_keys.add(key.lower())
+    bool_keys = {"ipv6", "allow-wifi-access",
+                 "wifi-assist", "exclude-simple-hostnames",
+                 "encrypted-dns-follow-outbound-mode",
+                 "use-local-host-item-for-proxy"}
+    if key.lower() in bool_keys:
+        v = line.split("=", 1)[1].strip()
+        v = v.replace("%APPEND%", "").replace("%INSERT%", "").strip()
+        if v not in ("true", "false") and not is_placeholder(v):
+            err(path, lineno, "[General] %s=%r is not a Boolean" % (key, v))
 
 
 # -------------------------------------------------------------------- file
@@ -986,6 +1162,7 @@ def validate_file(path, jq_available):
     arguments = {}
     placeholders = {}
     script_types = {}
+    script_name_counts = {}
     panels = []          # (lineno, line) checked after scripts are known
     hosts = []
     section = None
@@ -995,8 +1172,9 @@ def validate_file(path, jq_available):
 
     for lineno, line in enumerate(lines, 1):
         s = line.strip()
-        for m in PLACEHOLDER_RE.finditer(line):
-            placeholders.setdefault(m.group(1), lineno)
+        if not s.startswith("#!"):
+            for m in PLACEHOLDER_RE.finditer(line):
+                placeholders.setdefault(m.group(1), lineno)
         if re.search(r"(?<!\{)\{\{(?!\{)", line) or "%PARAMETER%" in line:
             err(path, lineno,
                 "malformed placeholder (official form is {{{name}}}; "
@@ -1057,10 +1235,8 @@ def validate_file(path, jq_available):
             result = check_script(path, lineno, s, arguments)
             if result:
                 name, stype = result
-                if name in script_types:
-                    warn(path, lineno,
-                         "duplicate script name %r (request/response pair?)"
-                         % name)
+                script_name_counts[name] = \
+                    script_name_counts.get(name, 0) + 1
                 script_types.setdefault(name, stype)
         elif section == "Panel":
             panels.append((lineno, s))
@@ -1090,7 +1266,19 @@ def validate_file(path, jq_available):
         elif "=" not in s and section not in ("IP Rewrite", "SSID Setting"):
             err(path, lineno, "[%s] line wants key = value" % section)
 
+    for name, count in script_name_counts.items():
+        if count > 1 and script_types.get(name) in ("generic", "rule",
+                                                    "dns"):
+            warn(path, 1,
+                 "script name %r used %d times; %s scripts are invoked "
+                 "by name, duplicates are ambiguous"
+                 % (name, count, script_types.get(name)))
+    panel_names = {}
     for lineno, s in panels:
+        pname = s.split("=", 1)[0].strip()
+        if pname in panel_names:
+            warn(path, lineno, "duplicate Panel name %r" % pname)
+        panel_names[pname] = lineno
         check_panel(path, lineno, s, script_types)
     for lineno, s in hosts:
         check_host(path, lineno, s, script_types)
@@ -1101,12 +1289,19 @@ def validate_file(path, jq_available):
     if "arguments-desc" in header and "arguments" not in header:
         warn(path, 1, "#!arguments-desc without #!arguments")
     for name, lineno in placeholders.items():
-        if name not in arguments and name != "GATEWAY_ADDRESS":
+        if not re.fullmatch(r"[A-Za-z0-9_]+", name):
+            err(path, lineno,
+                "placeholder {{{%s}}}: parameter names are letters, "
+                "numbers, underscores only (profile/module.html); Surge "
+                "will not substitute it" % name)
+        elif name not in arguments and name != "GATEWAY_ADDRESS":
             err(path, lineno,
                 "placeholder {{{%s}}} not declared in #!arguments" % name)
-    for name in arguments:
-        if name not in placeholders:
-            warn(path, 1, "argument %s declared but never used" % name)
+    unused = [n for n in arguments if n not in placeholders]
+    if unused:
+        warn(path, 1, "%d argument(s) declared but never used: %s"
+             % (len(unused), ", ".join(unused[:8])
+                + ("..." if len(unused) > 8 else "")))
 
 
 def main(argv):
