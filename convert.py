@@ -15,7 +15,7 @@ import re
 import sys
 import urllib.request
 
-REPO_RAW = "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/"
+REPO_RAW = "https://raw.githubusercontent.com/Zoe993/MoKuai/main/"
 UPSTREAM_API = "https://api.github.com/repos/your98k/Rule-Hub/contents/Stash"
 UPSTREAM_RAW = "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/"
 
