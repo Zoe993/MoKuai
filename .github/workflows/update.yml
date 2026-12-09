@@ -17,10 +17,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Discover upstream modules and convert
+      - name: Pull eight sources, dedupe per kind, convert
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pip install pyyaml && python3 convert.py --discover
+        run: pip install pyyaml && python3 multisource.py
       - name: Restore hand-maintained modules
         run: |
           # manual-modules.json lists files auto-conversion must never
@@ -43,7 +43,7 @@ jobs:
         run: python3 validate.py
       - name: Commit if changed
         run: |
-          git add modules/ scripts/ sources.json README.md exclude.json manual-modules.json modules.json convert.py validate.py
+          git add modules/ loon/ stash/ qx/ shadowrocket/ egern/ scripts/ sources.json dedupe.json README.md exclude.json manual-modules.json modules.json convert.py validate.py multisource.py
           if git diff --cached --quiet; then
             echo "No upstream changes."
             exit 0
