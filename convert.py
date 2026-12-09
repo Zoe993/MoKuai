@@ -876,6 +876,38 @@ def update_readme(path, sources):
         fh.write(readme)
 
 
+def normalize_category(category, name="", desc=""):
+    """Merge every upstream category into five (Zoe 2026-12-09):
+    去广告 / 功能增强 / 会员解锁 / 网络隐私 / 其他. Author-name
+    categories （奶思的模块/Google/zqzess...) are not categories;
+    the source label already distinguishes them."""
+    first = re.split(r"[,，、/]", (category or "").strip())[0].strip().lower()
+    text = (name + " " + desc).lower()
+    if first in ("去广告", "app adblock", "surge去广告", "🚫 ad block",
+                 "奶思的模块"):
+        return "去广告"
+    if first in ("会员解锁", "解锁会员", "解锁", "内购解锁", "18+"):
+        return "会员解锁"
+    if first in ("网络隐私", "网络优化", "网络", "dns", "ipv6",
+                 "网络检测"):
+        return "网络隐私"
+    if first in ("功能增强", "工具", "实用工具", "本地工具",
+                 "utilities", "tweaks", "enhancement", "panels",
+                 "影音", "定时任务", "签到", "ck获取", "配置管理",
+                 "ai分流", "boxjs", "apple", "surge"):
+        return "功能增强"
+    if first in ("", "bookmarks", "basic", "key", "mk", "appraven"):
+        return "其他"
+    # author/series categories: classify by what the module does
+    if re.search(r"会员|解锁|内购|vip|premium", text):
+        return "会员解锁"
+    if re.search(r"去广告|广告拦截|广告屏蔽|净化|adblock|去开屏", text):
+        return "去广告"
+    if re.search(r"dns|隐私|vpn|代理|分流", text):
+        return "网络隐私"
+    return "功能增强"
+
+
 def write_modules_index(path="modules.json"):
     """Static index for the surge模块 web page: one JSON file instead of
     GitHub API + per-module fetches (unauthenticated API rate limits and
@@ -944,7 +976,7 @@ def write_modules_index(path="modules.json"):
                 "file": fn,
                 "name": name,
                 "desc": desc,
-                "category": category,
+                "category": normalize_category(category, name, desc),
                 "source": source_by_file.get(fn, "Rule-Hub"),
                 "updated_at": meta.get("updated_at") or header_date,
                 "popularity": meta.get("popularity"),
