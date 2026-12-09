@@ -20,6 +20,7 @@ candidate appears. Hand-maintained modules (manual-modules.json) are
 never touched; existing output filenames stay stable when the winning
 source changes.
 """
+import base64
 import concurrent.futures
 import datetime
 import hashlib
@@ -383,9 +384,87 @@ class ModuleBuilder:
         self.dropped += 1
 
 
+
+# ------------------------------------------------------------ arg naming
+# Surge parameter names are [A-Za-z0-9_] only (profile/module.html).
+# Upstream Loon/Surge-native modules use dotted (Host.OverseaVideo) and
+# Chinese names; rename deterministically and rewrite placeholders, or
+# Surge silently never substitutes them (audit 2026-12-09: 132 places).
+_ARG_RENAME = {}
+def arg_name(name):
+    if re.fullmatch(r"[A-Za-z0-9_]+", name):
+        return name
+    if name in _ARG_RENAME:
+        return _ARG_RENAME[name]
+    new = re.sub(r"[^A-Za-z0-9_]+", "_", name).strip("_")
+    if not new or new[0].isdigit():
+        # Chinese/other names: stable hash suffix keeps it unique
+        import hashlib as _hl
+        new = "arg_" + _hl.sha1(name.encode()).hexdigest()[:8]
+    _ARG_RENAME[name] = new
+    return new
+
+
+def rename_placeholders(text):
+    return re.sub(r"\{\{\{([^{}]+)\}\}\}",
+                  lambda m: "{{{%s}}}" % arg_name(m.group(1)), text)
+
+
+def fix_pattern(pattern):
+    """Repair patterns that compile in ICU but cannot match as intended:
+    ^*.host (quantified anchor, matches substring anywhere) and unknown
+    escapes like \c / \i (typos for the literal letter)."""
+    if pattern.startswith("^*"):
+        rest = pattern[2:]
+        rest = rest.replace(".", r"\.")
+        pattern = r"^https?://[^/]*\." + rest.lstrip(".")
+    pattern = re.sub(r"\\([A-Za-z])",
+                     lambda m: m.group(0) if m.group(1) in
+                     "dDwWsSbBAzZfnrtv0123456789pPQExuU" else m.group(1),
+                     pattern)
+    return pattern
+
+
+def fix_map_local_line(line):
+    """Map Local data= with unescaped quotes/spaces breaks field
+    tokenization (data="{"code": 0}"); re-encode such bodies base64."""
+    m = re.match(r"^(\S+)\s+(.*)$", line)
+    if not m:
+        return line
+    pattern, rest = m.group(1), m.group(2)
+    if "mock-data-is-base64=true" in rest:
+        # Loon/Qx mock flag: body is base64; Surge spells it data-type
+        rest = rest.replace(" mock-data-is-base64=true", "")
+        rest = re.sub(r"data-type=text", "data-type=base64", rest)
+        rest = re.sub(r'data="([^"]*)"', r"data=\1", rest)
+        return "%s %s" % (fix_pattern(pattern), rest)
+    rest = rest.replace(" mock-data-is-base64=false", "")
+    dm = re.search(r"data=(.*?)(?=\s+(?:header|status-code|"
+                   r"update-interval|data-type)=|$)", rest)
+    if not dm:
+        return line
+    raw = dm.group(1).strip()
+    body = raw[1:-1] if len(raw) >= 2 and raw[0] == raw[-1] == '"' else raw
+    if '"' not in body and " " not in body:
+        return line
+    b64 = base64.b64encode(body.encode()).decode()
+    rest = rest[:dm.start()] + "data=" + b64 + rest[dm.end():]
+    rest = re.sub(r"data-type=text", "data-type=base64", rest)
+    if "data-type=" not in rest:
+        rest = "data-type=base64 " + rest
+    return "%s %s" % (fix_pattern(pattern), rest)
+
+
 def fix_rule(line, b, arguments):
     """Normalize one [Rule] line; returns line or None."""
     s = line.strip()
+    if re.fullmatch(r"[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+", s):
+        return "DOMAIN,%s,REJECT" % s
+    s = re.sub(r"^ip6-cidr\s*,", "IP-CIDR6,", s, flags=re.I)
+    s = re.sub(r"^DOMAIN,\*\.?([^,]+),", r"DOMAIN-SUFFIX,\1,", s)
+    _m = re.match(r"^([A-Za-z][A-Za-z0-9-]*),", s)
+    if _m and _m.group(1) != _m.group(1).upper():
+        s = _m.group(1).upper() + s[_m.end(1):]
     s = re.sub(r"^DST-PORT\b", "DEST-PORT", s)
     s = re.sub(r"^NETWORK\b", "PROTOCOL", s)
     s = re.sub(r"^host-suffix\s*,\s*", "DOMAIN-SUFFIX,", s, flags=re.I)
@@ -395,6 +474,12 @@ def fix_rule(line, b, arguments):
     s = re.sub(r"^ip-cidr\s*,\s*", "IP-CIDR,", s, flags=re.I)
     s = re.sub(r"^user-agent\s*,\s*", "USER-AGENT,", s, flags=re.I)
     s = re.sub(r"^url-regex\s*,\s*", "URL-REGEX,", s, flags=re.I)
+    # trailing // comment would hide the policy token from the checks
+    s = re.sub(r"\s+//\s.*$", "", s)
+    # Loon REJECT-DICT/ARRAY/IMG/200 in rule position: Surge rule
+    # policies have no such variants; REJECT is the intercepting
+    # equivalent (never silently map to the proxy policy).
+    s = re.sub(r",\s*REJECT-(DICT|ARRAY|IMG|200|TINYGIF)\b", ",REJECT", s)
     # Qx lowercase policies
     s = re.sub(r",\s*reject\s*$", ",REJECT", s)
     s = re.sub(r",\s*direct\s*$", ",DIRECT", s)
@@ -429,6 +514,13 @@ def fix_rule(line, b, arguments):
     return s
 
 
+def _jq_expr(rest):
+    expr = rest.strip()
+    if len(expr) >= 2 and expr[0] == expr[-1] and expr[0] in "'\"`":
+        expr = expr[1:-1]
+    return expr.replace("'", "\\u0027")
+
+
 def add_rewrite_action(b, pattern, action, rest=""):
     """Map a Qx/Loon rewrite action onto Surge sections."""
     action = action.strip().lower()
@@ -442,19 +534,26 @@ def add_rewrite_action(b, pattern, action, rest=""):
             b.add("URL Rewrite", "%s %s %s" % (pattern, rest, action))
         else:
             b.drop()
-    elif action in ("response-body-json-jq", "json-jq"):
-        expr = rest.strip("'\"")
+    elif action in ("response-body-json-jq", "json-jq",
+                    "jsonjq-response-body"):
         b.add("Body Rewrite",
-              "http-response-jq %s '%s'" % (pattern, expr.replace("'", "\\u0027")))
-    elif action in ("request-body-json-jq",):
-        expr = rest.strip("'\"")
+              "http-response-jq %s '%s'" % (pattern, _jq_expr(rest)))
+    elif action in ("request-body-json-jq", "jsonjq-request-body"):
         b.add("Body Rewrite",
-              "http-request-jq %s '%s'" % (pattern, expr.replace("'", "\\u0027")))
+              "http-request-jq %s '%s'" % (pattern, _jq_expr(rest)))
     elif action in ("response-body-json-del", "json-del"):
         paths = [p.strip() for p in re.split(r"[,\s]+", rest) if p.strip()]
         if paths:
-            expr = "del(%s)" % ", ".join(
-                p if p.startswith(".") else "." + p for p in paths)
+            def _jqpath2(p):
+                p = p[1:] if p.startswith(".") else p
+                out = ""
+                for seg in p.split("."):
+                    if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", seg):
+                        out += "." + seg
+                    else:
+                        out += '["%s"]' % seg.replace('"', '\\"')
+                return out
+            expr = "del(%s)" % ", ".join(_jqpath2(p) for p in paths)
             b.add("Body Rewrite", "http-response-jq %s '%s'" % (pattern, expr))
         else:
             b.drop()
@@ -469,22 +568,47 @@ def add_rewrite_action(b, pattern, action, rest=""):
         direction = "http-response" if action.startswith("response") \
             else "http-request"
         act = "header-" + action.split("header-", 1)[1]
-        b.add("Header Rewrite", "%s %s %s %s" % (direction, pattern, act, rest))
+        if act == "header-del" and len(rest.split()) > 1:
+            for hdr in rest.split():
+                b.add("Header Rewrite", "%s %s header-del %s"
+                      % (direction, pattern, hdr))
+        else:
+            b.add("Header Rewrite", "%s %s %s %s"
+                  % (direction, pattern, act, rest))
     elif action == "mock-response-body":
         # data-type=text data="..." status-code=200 header=...
-        b.add("Map Local", "%s %s" % (pattern, rest))
+        b.add("Map Local", fix_map_local_line("%s %s" % (pattern, rest)))
+    elif action in ("response-body", "request-body"):
+        # Qx: pattern response-body <regex> response-body <replacement>
+        kind = "http-response" if action.startswith("response") \
+            else "http-request"
+        parts = re.split(r"\s+(?:response|request)-body\s+", rest,
+                         maxsplit=1)
+        if len(parts) == 2 and parts[0] and parts[1]:
+            b.add("Body Rewrite", "%s %s %s %s"
+                  % (kind, fix_pattern(pattern), parts[0], parts[1]))
+        else:
+            b.drop()
     elif action in ("script-response-body", "script-request-body",
                     "script-response-header", "script-request-header",
-                    "script-analyze-echo-response", "echo-response"):
+                    "script-analyze-echo-response", "echo-response",
+                    "script-echo-response", "request-header",
+                    "request-body-script"):
         if action == "echo-response":
             b.add("Map Local", map_local_line(pattern, "reject-dict"))
             return
-        stype = "http-response" if "response" in action else "http-request"
+        # echo-response scripts generate the response: they run on the
+        # request side in Surge (audit: was mapped to http-response).
+        if "echo" in action or action.startswith("request"):
+            stype = "http-request"
+        else:
+            stype = "http-response"
         url = rest.split()[0] if rest else ""
         if url.startswith("http"):
             name = script_name(url, b)
-            b.add("Script", "%s = type=%s, pattern=%s, script-path=%s, "
-                            "requires-body=true" % (name, stype, pattern, url))
+            body = "" if "header" in action else ", requires-body=true"
+            b.add("Script", "%s = type=%s, pattern=%s, script-path=%s%s"
+                  % (name, stype, fix_pattern(pattern), url, body))
         else:
             b.drop()
     else:
@@ -508,39 +632,138 @@ LOON_DSL_RE = re.compile(
     r"^(request|response)\s+if\s+\$\{url\}\s*~=\s*/(.+?)/([a-z]*)\s+then\s+(.+)$")
 
 
-def convert_loon_dsl(line, b):
+def _dsl_args_list(args):
+    """Parse a Loon DSL argument list: JSON-ish array/string/bool."""
+    args = args.strip()
+    if args.startswith("["):
+        try:
+            import json as _json
+            return _json.loads(args)
+        except Exception:
+            return re.findall(r'"([^"]+)"', args)
+    if args.startswith('"') or args.startswith("'"):
+        return [args.strip("\"'")]
+    return [args] if args else []
+
+
+def convert_loon_dsl(line, b, arguments=None):
     m = LOON_DSL_RE.match(line.strip())
     if not m:
         b.drop()
         return
     direction, pattern, _flags, rest = m.groups()
-    pattern = pattern.replace("\\/", "/")
-    # action(args) with optional `with k=v, ...`
-    am = re.match(r"([\w\-]+)\s*(?:\((.*)\))?\s*(?:with\s+(.*))?$", rest)
+    pattern = fix_pattern(pattern.replace("\\/", "/"))
+    am = re.match(r"([\w\-\.]+)\s*(?:\((.*)\))?\s*(?:with\s+(.*))?$",
+                  rest, re.S)
     if not am:
         b.drop()
         return
-    action, args, _with = am.group(1), (am.group(2) or "").strip(), am.group(3)
+    action, args, with_clause = am.group(1), (am.group(2) or "").strip(), \
+        am.group(3) or ""
     amap = {"reject_dict": "reject-dict", "reject_array": "reject-array",
             "reject_img": "reject-img", "reject": "reject"}
-    if action in amap:
+    # dotted kelee actions (audit 2026-12-09: 192 lines were dropped)
+    if action in ("response.json.delete", "request.json.delete",
+                  "response_body_json_del", "json_del"):
+        paths = _dsl_args_list(args)
+        if not paths:
+            b.drop(); return
+        def _jqpath(p):
+            p = p[1:] if p.startswith(".") else p
+            out = ""
+            for seg in p.split("."):
+                if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", seg):
+                    out += "." + seg
+                else:
+                    out += '["%s"]' % seg.replace('"', '\\"')
+            return out
+        expr = "del(%s)" % ", ".join(_jqpath(p) for p in paths)
+        kind = "http-response-jq" if direction == "response" \
+            else "http-request-jq"
+        b.add("Body Rewrite", "%s %s '%s'" % (kind, pattern, expr))
+    elif action in ("response.json.jq", "request.json.jq",
+                    "response_body_json_jq", "json_jq"):
+        expr = args.strip()
+        if len(expr) >= 2 and expr[0] == expr[-1] and expr[0] in "\"'`":
+            expr = expr[1:-1]
+        expr = expr.replace('\\"', '"').replace("'", "\\u0027")
+        kind = "http-response-jq" if direction == "response" \
+            else "http-request-jq"
+        b.add("Body Rewrite", "%s %s '%s'" % (kind, pattern, expr))
+    elif action in ("response.json.replace", "request.json.replace"):
+        mm = re.match(r'^"([^"]+)"\s*,\s*(.+)$', args, re.S)
+        if not mm:
+            b.drop(); return
+        path = mm.group(1)
+        _p = path[1:] if path.startswith(".") else path
+        path = "".join(
+            "." + seg if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", seg)
+            else '["%s"]' % seg.replace('"', '\\"')
+            for seg in _p.split("."))
+        expr = "%s = %s" % (path, mm.group(2).strip())
+        kind = "http-response-jq" if direction == "response" \
+            else "http-request-jq"
+        b.add("Body Rewrite", "%s %s '%s'"
+              % (kind, pattern, expr.replace("'", "\\u0027")))
+    elif action in ("response.body.mock", "request.body.mock",
+                    "mock_file", "map"):
+        body = args.strip().strip("\"'")
+        if body in ("{}", "[]", ""):
+            add_rewrite_action(b, pattern,
+                               "reject-dict" if body == "{}" else
+                               "reject-array" if body == "[]" else
+                               "reject-200")
+        elif body.startswith("http"):
+            b.add("Map Local", "%s data-type=file data=%s "
+                  "status-code=200" % (pattern, body))
+        else:
+            b64 = base64.b64encode(body.encode()).decode()
+            b.add("Map Local", "%s data-type=base64 data=%s "
+                  "status-code=200" % (pattern, b64))
+    elif action in ("response.body.replace", "request.body.replace"):
+        mm = re.match(r'^"([^"]*)"\s*,\s*"([^"]*)"$', args, re.S)
+        if not mm:
+            b.drop(); return
+        kind = "http-response" if direction == "response" else "http-request"
+        b.add("Body Rewrite", "%s %s %s %s"
+              % (kind, pattern, mm.group(1), mm.group(2)))
+    elif action in amap:
         add_rewrite_action(b, pattern, amap[action])
     elif action == "script":
-        url = args.strip("'\"")
-        if url.startswith("http"):
-            stype = "http-request" if direction == "request" else "http-response"
-            name = script_name(url, b)
-            b.add("Script", "%s = type=%s, pattern=%s, script-path=%s, "
-                            "requires-body=true" % (name, stype, pattern, url))
-        else:
-            b.drop()
-    elif action in ("response_body_json_del", "json_del"):
-        add_rewrite_action(b, pattern, "response-body-json-del",
-                           args.replace('"', ""))
-    elif action in ("response_body_json_jq", "json_jq"):
-        add_rewrite_action(b, pattern, "response-body-json-jq", args)
+        # script("url") / script("url", {${A}, ${B}}) with enable=${x},
+        # timeout=N, binary_body_mode=true, requires_body=true
+        um = re.match(r'^"([^"]+)"\s*(?:,\s*\{(.*)\})?\s*$', args, re.S)
+        if not um or not um.group(1).startswith("http"):
+            b.drop(); return
+        url = um.group(1)
+        stype = "http-request" if direction == "request" else "http-response"
+        parts = ["type=%s" % stype, "pattern=%s" % pattern,
+                 "script-path=%s" % url]
+        with_params = {}
+        for kv in re.split(r",\s*(?=[\w\-]+\s*=)", with_clause):
+            if "=" in kv:
+                k, v = kv.split("=", 1)
+                with_params[k.strip()] = v.strip()
+        if with_params.get("requires_body", "true") != "false":
+            parts.append("requires-body=true")
+        if with_params.get("binary_body_mode") == "true":
+            parts.append("binary-body-mode=true")
+        if with_params.get("timeout"):
+            parts.append("timeout=%s" % with_params["timeout"])
+        enable = with_params.get("enable", "")
+        em = re.fullmatch(r"\$\{([\w.]+)\}", enable)
+        if em:
+            parts.append("enable={{{%s}}}" % arg_name(em.group(1)))
+        elif enable in ("true", "false"):
+            parts.append("enable=%s" % enable)
+        arg_names = re.findall(r"\$\{([\w.]+)\}", um.group(2) or "")
+        if arg_names:
+            parts.append("argument=" + "&".join(
+                "%s={{{%s}}}" % (arg_name(a), arg_name(a))
+                for a in arg_names))
+        b.add("Script", "%s = %s" % (script_name(url, b), ", ".join(parts)))
     elif action in ("redirect",):
-        add_rewrite_action(b, pattern, "302", args.strip("'\""))
+        add_rewrite_action(b, pattern, "302", args.strip("\"'"))
     else:
         b.drop()
 
@@ -558,20 +781,59 @@ def convert_classic_rewrite(line, b):
     add_rewrite_action(b, pattern, action, rest)
 
 
-def convert_loon_script(line, b):
+def convert_loon_script(line, b, arguments=None):
     s = line.strip()
-    if LOON_DSL_RE.match(s):
-        convert_loon_dsl(s, b)
+    # cron ${TaskCron} then script("url") / generic then script("url")
+    m = re.match(r"^(cron|generic)(?:\s+\$\{([\w.]+)\})?\s+then\s+"
+                 r'script\("([^"]+)"(?:\s*,\s*\{(.*)\})?\)'
+                 r"(?:\s+with\s+(.*))?$", s)
+    if m:
+        kind, cron_arg, url, argset, with_clause = m.groups()
+        if not url.startswith("http"):
+            b.drop(); return
+        parts = []
+        if kind == "cron":
+            parts.append("type=cron")
+            if cron_arg:
+                parts.append('cronexp="{{{%s}}}"' % arg_name(cron_arg))
+            else:
+                parts.append('cronexp="0 0 * * *"')
+        else:
+            parts.append("type=generic")
+        parts.append("script-path=%s" % url)
+        arg_names = re.findall(r"\$\{([\w.]+)\}", argset or "")
+        if arg_names:
+            parts.append("argument=" + "&".join(
+                "%s={{{%s}}}" % (arg_name(a), arg_name(a))
+                for a in arg_names))
+        for kv in re.split(r",\s*(?=[\w\-]+\s*=)", with_clause or ""):
+            if "=" in kv:
+                k, v = kv.split("=", 1)
+                k, v = k.strip(), v.strip()
+                em = re.fullmatch(r"\$\{([\w.]+)\}", v)
+                if k == "enable" and em:
+                    parts.append("enable={{{%s}}}" % arg_name(em.group(1)))
+                elif k == "timeout" and v.isdigit():
+                    parts.append("timeout=%s" % v)
+        b.add("Script", "%s = %s" % (script_name(url, b), ", ".join(parts)))
         return
-    # cron "expr" script-path=..., tag=...
+    if LOON_DSL_RE.match(s):
+        convert_loon_dsl(s, b, arguments)
+        return
     m = re.match(r'^cron\s+"([^"]+)"\s+(.*)$', s)
     if m:
         params = parse_params(m.group(2))
         url = params.get("script-path", "")
         if url.startswith("http"):
-            b.add("Script", "%s = type=cron, cronexp=%s, script-path=%s"
-                            % (script_name(url, b),
-                               m.group(1).replace("?", "*"), url))
+            parts = ["type=cron",
+                     'cronexp="%s"' % m.group(1).replace("?", "*"),
+                     "script-path=%s" % url]
+            if params.get("argument"):
+                parts.append("argument=%s" % params["argument"])
+            if params.get("timeout"):
+                parts.append("timeout=%s" % params["timeout"])
+            b.add("Script", "%s = %s" % (script_name(url, b),
+                                         ", ".join(parts)))
         else:
             b.drop()
         return
@@ -587,14 +849,24 @@ def convert_loon_script(line, b):
             return
         name = script_name(url, b)
         if stype in ("http-request", "http-response"):
-            b.add("Script", "%s = type=%s, pattern=%s, script-path=%s, "
-                            "requires-body=true"
-                            % (name, stype, pattern, url))
+            parts = ["type=%s" % stype,
+                     "pattern=%s" % fix_pattern(pattern),
+                     "script-path=%s" % url]
+            if params.get("requires-body", "true") != "false":
+                parts.append("requires-body=true")
+            for k in ("argument", "timeout", "enable", "binary-body-mode",
+                      "max-size", "engine"):
+                if params.get(k):
+                    parts.append("%s=%s" % (k, params[k]))
+            b.add("Script", "%s = %s" % (name, ", ".join(parts)))
         elif stype == "generic":
-            b.add("Script", "%s = type=generic, script-path=%s" % (name, url))
+            parts = ["type=generic", "script-path=%s" % url]
+            if params.get("argument"):
+                parts.append("argument=%s" % params["argument"])
+            b.add("Script", "%s = %s" % (name, ", ".join(parts)))
         else:
             b.add("Script", "%s = type=event, event-name=%s, script-path=%s"
-                            % (name, stype, url))
+                  % (name, stype, url))
         return
     b.drop()
 
@@ -604,7 +876,10 @@ def parse_params(text):
     for part in re.split(r",\s*(?=[\w\-]+=)", text or ""):
         if "=" in part:
             k, v = part.split("=", 1)
-            params[k.strip()] = v.strip().strip("'\"")
+            v = v.strip()
+            if len(v) >= 2 and v[0] == v[-1] and v[0] in "'\"":
+                v = v[1:-1]
+            params[k.strip()] = v
     return params
 
 
@@ -615,6 +890,12 @@ def fix_script_line(line, b):
         b.drop()
         return
     name, rest = s.split("=", 1)
+    rest = re.sub(r"\brequire-body=", "requires-body=", rest)
+    _paths = re.findall(r"script-path=([^,]+)", rest)
+    if len(_paths) > 1 and "pattern=" not in rest \
+            and not _paths[0].strip().startswith(("http://", "https://")):
+        rest = rest.replace("script-path=" + _paths[0],
+                            "pattern=" + _paths[0].strip(), 1)
     params = parse_params(rest)
     if "type" not in params or "script-path" not in params:
         b.drop()
@@ -622,7 +903,7 @@ def fix_script_line(line, b):
     keep = ["type", "pattern", "cronexp", "event-name", "script-path",
             "requires-body", "binary-body-mode", "timeout", "argument",
             "engine", "debug", "max-size", "wake-system", "enable",
-            "allow-other-hosts", "script-update-interval"]
+            "allow-other-hosts", "script-update-interval", "ability"]
     parts = []
     for k in keep:
         if k in params:
@@ -632,6 +913,8 @@ def fix_script_line(line, b):
                 v = {"1": "true", "0": "false"}.get(v, v)
             if k == "cronexp":
                 v = v.replace("?", "*")
+            if k == "pattern":
+                v = fix_pattern(v)
             parts.append("%s=%s" % (k, v))
     b.add("Script", "%s = %s" % (name.strip(), ", ".join(parts)))
 
@@ -642,7 +925,9 @@ def fix_url_rewrite(line, b):
     if len(parts) < 3:
         b.drop()
         return
-    pattern, replacement, action = parts[0], parts[1], parts[2].lower()
+    pattern = fix_pattern(parts[0])
+    replacement = parts[1].replace("\\/", "/")
+    action = parts[2].lower()
     if action in MAP_LOCAL_BODY:
         b.add("Map Local", map_local_line(pattern, action))
     elif action == "transparent":
@@ -659,6 +944,11 @@ def fix_mitm_hosts(value):
     hosts = []
     for h in value.split(","):
         h = h.strip().replace("%APPEND%", "").replace("%INSERT%", "").strip()
+        # upstream glue bug: cupid.51job*.comhostname
+        h = re.sub(r"(\.(?:com|cn|net|org))hostname$", r"\1", h)
+        if any(c in h for c in "()|"):
+            _m = re.search(r"([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)", h)
+            h = _m.group(1) if _m else ""
         h = re.sub(r":\*$", ":0", h)
         if h and h not in hosts:
             hosts.append(h)
@@ -680,9 +970,12 @@ CATEGORY_MAP = {
 def render(header, b):
     lines = []
     for k in ("name", "desc", "category", "author", "homepage", "icon",
-              "date", "version", "system", "arguments", "arguments-desc"):
+              "date", "version", "system", "requirement", "arguments",
+              "arguments-desc"):
         if header.get(k):
-            lines.append("#!%s=%s" % (k, header[k]))
+            lines.append("#!%s=%s" % (k, str(header[k])
+                                      .replace("\r\n", "\\n")
+                                      .replace("\n", "\\n")))
     for section in SECTION_ORDER:
         rows = b.sections.get(section)
         if rows:
@@ -720,17 +1013,19 @@ def normalize_module(text, c):
                         header.setdefault(k, vals[0])
                 elif k in ("name", "desc", "author", "homepage", "icon",
                            "date", "version", "category",
-                           "arguments-desc"):
-                    header.setdefault(k, v)
+                           "arguments-desc", "requirement"):
+                    header.setdefault(k, rename_placeholders(v))
                 elif k == "arguments":
-                    for part in v.split(","):
+                    # quote-aware split: defaults like "CHN,HKG,TWN"
+                    # must not fragment; dotted/Chinese names renamed
+                    for part in val.split_top(v):
                         part = part.strip()
                         if ":" in part:
                             ak, av = part.split(":", 1)
-                            if re.fullmatch(r"[A-Za-z0-9_]+", ak.strip()):
-                                arguments[ak.strip()] = av.strip()
-                        elif part and re.fullmatch(r"[A-Za-z0-9_]+", part):
-                            arguments[part] = '""'
+                            if ak.strip():
+                                arguments[arg_name(ak.strip())] = av.strip()
+                        elif part:
+                            arguments[arg_name(part)] = '""' 
             continue
         if s.startswith("#") or s.startswith("//") or s.startswith(";"):
             continue
@@ -748,6 +1043,7 @@ def normalize_module(text, c):
             continue
         if section is None:
             continue
+        s = rename_placeholders(s)
         if section == "Rule":
             fixed = fix_rule(s, b, arguments)
             if fixed:
@@ -756,7 +1052,7 @@ def normalize_module(text, c):
                 b.drop()
         elif section == "Rewrite":
             if LOON_DSL_RE.match(s):
-                convert_loon_dsl(s, b)
+                convert_loon_dsl(s, b, arguments)
             else:
                 convert_classic_rewrite(s, b)
         elif section == "URL Rewrite":
@@ -765,11 +1061,42 @@ def normalize_module(text, c):
                          "Panel", "Host", "General"):
             if section == "Map Local" and "data-type" not in s:
                 b.drop()
+            elif section == "Map Local":
+                b.add(section, fix_map_local_line(s))
+            elif section == "Header Rewrite":
+                # legacy form without direction -> explicit http-request;
+                # pattern repair for ^*.host / unknown escapes
+                toks = s.split(None, 1)
+                if toks and toks[0] not in ("http-request",
+                                            "http-response"):
+                    s = "http-request " + fix_pattern(toks[0]) + \
+                        (" " + toks[1] if len(toks) > 1 else "")
+                else:
+                    parts = s.split(None, 2)
+                    if len(parts) == 3:
+                        s = "%s %s %s" % (parts[0],
+                                          fix_pattern(parts[1]), parts[2])
+                b.add(section, s)
+            elif section == "Body Rewrite":
+                parts = s.split(None, 2)
+                if len(parts) == 3:
+                    s = "%s %s %s" % (parts[0], fix_pattern(parts[1]),
+                                      parts[2])
+                b.add(section, s)
+            elif section == "General":
+                # skip-proxy/tun-excluded-routes without %APPEND% would
+                # override the user's profile list
+                gm = re.match(r"^(skip-proxy|tun-excluded-routes|"
+                              r"always-real-ip)\s*=\s*(.*)$", s)
+                if gm and "%APPEND%" not in gm.group(2) \
+                        and "%INSERT%" not in gm.group(2):
+                    s = "%s = %%APPEND%% %s" % (gm.group(1), gm.group(2))
+                b.add(section, s)
             else:
                 b.add(section, s)
         elif section == "Script":
             if c["format"] == "loon":
-                convert_loon_script(s, b)
+                convert_loon_script(s, b, arguments)
             else:
                 fix_script_line(s, b)
         elif section == "MITM":
@@ -779,9 +1106,19 @@ def normalize_module(text, c):
             # must not carry ca material etc. (validate.py hard-errors)
         elif section == "Argument":
             # Loon [Argument] name = type,default,... -> Surge argument
-            m = re.match(r"([\w]+)\s*=\s*\w+\s*,\s*([^,]+)", s)
+            m = re.match(r"([\w.]+)\s*=\s*(.+)$", s)
             if m:
-                arguments.setdefault(m.group(1), m.group(2).strip())
+                _parts = val.split_top(m.group(2))
+                if len(_parts) < 2:
+                    m = None
+                else:
+                    default = _parts[1].strip()
+            if m:
+                if "?" in default and re.fullmatch(
+                        r"[\d*,/\-?A-Za-z]+(?: [\d*,/\-?A-Za-z]+){4,5}",
+                        default.strip("\"'")):
+                    default = default.replace("?", "*")
+                arguments.setdefault(arg_name(m.group(1)), default)
         else:
             b.drop()
     if mitm_hosts:
@@ -860,6 +1197,50 @@ def finalize(header, arguments, b, c):
                                           cat.split(",")[0].strip())
     if c.get("author") and not header.get("author"):
         header["author"] = c["author"]
+    # supplements (e.g. PinDuoDuo Titan bypass) survive source switches
+    supp = conv.SUPPLEMENTS.get(c.get("supplement_key", ""))
+    if supp:
+        for rule in supp.get("rules", []):
+            b.add("Rule", rule)
+        for ml in supp.get("map_local", []):
+            b.add("Map Local", ml)
+    # --- argument wiring (audit 2026-12-09: 204 dead switches)
+    body_text = "\n".join(
+        line for rows in b.sections.values() for line in rows)
+    used = set(re.findall(r"\{\{\{([^{}]+)\}\}\}", body_text))
+    for _name in sorted(used):
+        if _name not in arguments \
+                and re.fullmatch(r"[A-Za-z0-9_]+", _name):
+            # upstream used {{{name}}} without declaring it; declare
+            # empty default so Surge substitutes (script falls back
+            # to its own defaults) instead of leaving it literal
+            arguments[_name] = '""'
+    unused = [k for k in arguments if k not in used]
+    scripts = b.sections.get("Script", [])
+    enables = [k for k in unused if k.endswith("_enable")
+               or k == "enable"]
+    if scripts and len(enables) == 1 and len(unused) == 1:
+        # single dead enable switch: wire it to every script
+        key = enables[0]
+        b.sections["Script"] = [
+            line if ",enable=" in line or " enable=" in line
+            else line + ",enable={{{%s}}}" % key
+            for line in scripts]
+        unused = []
+    elif scripts and unused and c["format"] in ("loon", "qx"):
+        # Loon/Qx scripts read $argument automatically upstream; in
+        # Surge they need an explicit argument= to receive values.
+        synth = "&".join("%s={{{%s}}}" % (k, k) for k in unused)
+        wired = []
+        for line in scripts:
+            if "argument=" not in line:
+                line = line + ",argument=" + synth
+            wired.append(line)
+        b.sections["Script"] = wired
+        unused = []
+    # remaining unused declarations are dead UI knobs: drop them
+    for k in unused:
+        arguments.pop(k, None)
     if arguments:
         parts = []
         for k, v in arguments.items():
@@ -870,13 +1251,22 @@ def finalize(header, arguments, b, c):
                 v = '"%s"' % v
             parts.append("%s:%s" % (k, v))
         header["arguments"] = ", ".join(parts)
-    # supplements (e.g. PinDuoDuo Titan bypass) survive source switches
-    supp = conv.SUPPLEMENTS.get(c.get("supplement_key", ""))
-    if supp:
-        for rule in supp.get("rules", []):
-            b.add("Rule", rule)
-        for ml in supp.get("map_local", []):
-            b.add("Map Local", ml)
+    else:
+        header.pop("arguments", None)
+        header.pop("arguments-desc", None)
+    # duplicate script names: suffix later occurrences (Panel/Host
+    # references keep pointing at the first, as before)
+    if scripts:
+        seen, deduped = {}, []
+        for line in b.sections["Script"]:
+            if "=" in line:
+                nm, rest = line.split("=", 1)
+                nm = nm.strip()
+                seen[nm] = seen.get(nm, 0) + 1
+                if seen[nm] > 1:
+                    line = "%s_%d =%s" % (nm, seen[nm], rest)
+            deduped.append(line)
+        b.sections["Script"] = deduped
     return render(header, b)
 
 
@@ -1039,6 +1429,8 @@ def evaluate(c):
         return c, None, "convert failed: %s" % exc
     if ratio > 0.5:
         return c, None, "dropped %.0f%% of lines in conversion" % (ratio * 100)
+    if cov == 0:
+        return c, None, "no functional content after conversion (MITM-only)"
     c = dict(c)
     c["coverage"] = cov
     c["dropped_ratio"] = round(ratio, 3)
