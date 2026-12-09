@@ -1,0 +1,7 @@
+#!name=AppStore限免APP
+#!desc=AppStore限免APP通知
+#!category=去广告
+#!homepage=https://yfamilys.com
+
+[Script]
+AppStore限免APP = type=cron, cronexp=17 17 17 * * *, script-path=https://raw.githubusercontent.com/deezertidal/private/main/appsdoor.js, wake-system=true

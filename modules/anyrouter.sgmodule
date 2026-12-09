@@ -1,0 +1,9 @@
+#!name=AnyRouter
+#!desc=Proxy rules for AnyRouter API
+#!category=Utilities
+#!author=Siriusrry
+#!arguments=policy:Proxy
+
+[Rule]
+DOMAIN-SUFFIX,anyrouter.top,{{{policy}}},extended-matching
+DOMAIN-SUFFIX,a-ocnfniawgw.cn-shanghai.fcapp.run,DIRECT,extended-matching

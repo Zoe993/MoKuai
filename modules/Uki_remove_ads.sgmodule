@@ -1,0 +1,24 @@
+#!name=Uki去广告
+#!desc=移除开屏广告、应用内悬浮窗，各类横幅、信息流广告、搜索填充词、我的页面广告。
+#!category=去广告
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Uki.png
+#!date=2026-10-02 13:57:49
+
+[Map Local]
+^https://api\.chenlongtech\.cn/v\d/friends/startInfo$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.chenlongtech\.cn/v\d/friends/indexBanner$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.chenlongtech\.cn/v\d/friends/getPopup data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.chenlongtech\.cn/v\d/friends/allPopUpConfig$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.chenlongtech\.cn/v\d/friends/advConf$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.chenlongtech\.cn/v\d/user/checkQTSheInsurance$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+
+[Script]
+Uki_remove_ads = type=http-response, pattern=^https://api\.chenlongtech\.cn/v\d/lover/productList, script-path=https://kelee.one/Resource/JavaScript/Uki/Uki_remove_ads.js, requires-body=true
+Uki_remove_ads_2 = type=http-response, pattern=^https://api\.chenlongtech\.cn/v\d/friends/closeFriend/home, script-path=https://kelee.one/Resource/JavaScript/Uki/Uki_remove_ads.js, requires-body=true
+Uki_remove_ads_3 = type=http-response, pattern=^https://api\.chenlongtech\.cn/v\d/party/config$, script-path=https://kelee.one/Resource/JavaScript/Uki/Uki_remove_ads.js, requires-body=true
+Uki_remove_ads_4 = type=http-response, pattern=^https://api\.chenlongtech\.cn/v1/post/fetchSearchRecommend$, script-path=https://kelee.one/Resource/JavaScript/Uki/Uki_remove_ads.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.chenlongtech.cn

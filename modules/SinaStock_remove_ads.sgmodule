@@ -1,0 +1,16 @@
+#!name=新浪财经去广告
+#!desc=移除开屏广告、弹窗广告、横幅广告、信息流广告，精简我的页面。
+#!category=去广告
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SinaStock.png
+#!date=2026-10-02 13:57:49
+
+[Map Local]
+^https://news\.cj\.sina\.cn/search/tips\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://search\.cj\.sina\.cn/stock/get_index_new\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://recommend\.cj\.sina\.cn/app/v2/search/discovery$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://quotes\.sina\.com\.cn/cn/api/openapi\.php/PriceChangeService\.getSearchList\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+
+[MITM]
+hostname = %APPEND% app.cj.sina.com.cn, news.cj.sina.cn, search.cj.sina.cn, recommend.cj.sina.cn, quotes.sina.com.cn, newscj.xincai.com

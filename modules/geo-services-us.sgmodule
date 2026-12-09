@@ -1,0 +1,10 @@
+#!name= Redirect Geo Services to 🇺🇸US
+#!desc=(V1) 只作用于检测地区，不修改Apple Maps和Apple News，可以通过搭配使用其他模块达成混合效果。
+#!category=功能增强
+#!author=NSRingo
+
+[Script]
+Geo Services US = type=http-response, pattern=^https?:\/\/gspe\d*-ssl\.ls\.apple\.com(\/pep\/gcc), script-path=https://raw.githubusercontent.com/NSRingo/MapKit/main/archive/js/Geo_Services_US.js, requires-body=true, argument=GeoCountryCode=US
+
+[MITM]
+hostname = %APPEND% gspe1-ssl.ls.apple.com

@@ -1,0 +1,9 @@
+#!name=soundcloud
+#!desc=SoundCloudGo+
+#!category=去广告
+
+[Script]
+SoundCloudGo+ = type=http-response, pattern=https://api-mobile.soundcloud.com/configuration/ios, script-path=https://raw.githubusercontent.com/Marol62926/MarScrpt/main/soundcloud.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api-mobile.soundcloud.com

@@ -1,0 +1,21 @@
+#!name=滴滴出行 · 广告过滤
+#!desc=0.1.0 测试版。拦截广告追踪域名，使用内置 JQ 与 Map Local 清理首页横幅、顺风车/代驾弹窗及推荐目的地；取消上游对导航栏与钱包的死板白名单，保留正常入口。无外部脚本，需 Surge iOS 5.14+、重写、MITM 及已信任证书。
+#!category=去广告
+#!author=nuvora-f44c84
+#!homepage=https://github.com/nuvora-f44c84/surge-modules/blob/main/docs/didi-adblock.md
+#!version=0.1.0
+
+[Rule]
+DOMAIN,gwp.xiaojukeji.com,REJECT,extended-matching
+DOMAIN,gwpgz.diditaxi.com.cn,REJECT,extended-matching
+DOMAIN,adtrack.xiaojukeji.com,REJECT,extended-matching
+
+[Map Local]
+(?i)^https://res\.xiaojukeji\.com/resapi/activity/mget(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https://daijia\.kuaidadi\.com(:443)?/gateway\?api=(?:prado\.cms\.delivery\.batch|prado\.cms\.AggregateDeliveryRemoteService\.aggregateDelivery|lj\.c\.p\.queryLevelAndRightsStatus|lj\.cos\.p\.popup) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https://api\.udache\.com/gulfstream/porsche/v\d/pSFCHomePage\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https://htwkop-st\.xiaojukeji\.com/gateway\?api=cms\.htw\.delivery\.batch data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https://freight\.xiaojukeji\.com/gateway\?api=freight\.d\.core\.multiDisplayV\d data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% as.xiaojukeji.com, conf.diditaxi.com.cn, common.diditaxi.com.cn, res.xiaojukeji.com, api.udache.com, daijia.kuaidadi.com, htwkop-st.xiaojukeji.com, htwkop.xiaojukeji.com, freight.xiaojukeji.com, poi.map.xiaojukeji.com

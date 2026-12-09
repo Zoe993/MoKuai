@@ -1,0 +1,12 @@
+#!name=Koan 提问日记
+#!desc=Koan 提问日记解锁
+#!category=去广告
+#!author=89996462
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/.png
+
+[Script]
+Koan = type=http-response, pattern=^http[s]?:\/\/koan.bopulab.cn\/user\/getBriefByUserIdV3, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/Koan.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% koan.bopulab.cn

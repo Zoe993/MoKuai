@@ -1,0 +1,12 @@
+#!name=小伴龙学数学
+#!desc=小伴龙学数学解锁
+#!category=去广告
+#!author=89996462
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/Plugallery.png
+
+[Script]
+XBLXSX = type=http-response, pattern=^http[s]?:\/\/xblmath.youban.com\/api-go-2\/svr\/get\/vip, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/XBLXSX.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% xblmath.youban.com

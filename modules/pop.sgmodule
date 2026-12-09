@@ -1,0 +1,14 @@
+#!name=block pop ads
+#!desc=block some pop ads
+#!category=去广告
+#!author=ppproxy
+
+[Rule]
+URL-REGEX,^https?:\/\/dss0\.bdstatic\.com\/.+/tam-ogel\/.+\.jpg,REJECT
+URL-REGEX,^https?:\/\/gw\.alicdn\.com\/imgextra\/\w{2}\/[\w!]+-\d-tps-\d{3}-\d{4}\.(jpg|png)$,REJECT
+URL-REGEX,^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=start,REJECT
+URL-REGEX,^https?:\/\/wmapi\.meituan\.com\/api\/v\d+\/loadInfo\?,REJECT
+DOMAIN-SUFFIX,ad.12306.cn,REJECT
+
+[MITM]
+hostname = %APPEND% ad.12306.cn, dss0.bdstatic.com, gw.alicdn.com, wmapi.meituan.com, api.m.jd.com

@@ -1,0 +1,18 @@
+#!name= Enable Apple TV app
+#!desc=(V1) 解锁TV app全功能：使用🇺🇸US「体育节目」和「儿童」页面，语言：英语(EN)
+#!category=功能增强
+#!author=NSRingo
+
+[Script]
+Apple TV = type=http-response, pattern=^https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/configurations\?.*, script-path=https://raw.githubusercontent.com/NSRingo/TV/main/archive/js/Apple_TV_EN.js, requires-body=true
+Apple TV = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/canvases\/Roots\/(watchNow|tahoma_watchnow|movies|tv|sports|kids)\?.*, script-path=https://raw.githubusercontent.com/NSRingo/TV/main/archive/js/Apple_TV_EN.js
+Apple TV = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/(movies|shows|sports|sporting-events).*, script-path=https://raw.githubusercontent.com/NSRingo/TV/main/archive/js/Apple_TV_EN.js
+Apple TV = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com(\/uts\/)(v1|v2|v3)\/shelves\/uts.col.UpNext.*, script-path=https://raw.githubusercontent.com/NSRingo/TV/main/archive/js/Apple_TV_EN.js
+Apple TV = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com(\/uts\/)(v1|v2|v3)\/brands\?.*, script-path=https://raw.githubusercontent.com/NSRingo/TV/main/archive/js/Apple_TV_EN.js
+Apple TV = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com(\/uts\/)(v1|v2|v3)\/playables.*, script-path=https://raw.githubusercontent.com/NSRingo/TV/main/archive/js/Apple_TV_EN.js
+Apple TV = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com(\/uts\/)(v1|v2|v3)\/favorites\?.*, script-path=https://raw.githubusercontent.com/NSRingo/TV/main/archive/js/Apple_TV_EN.js
+Apple TV = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com(\/uts\/)(v1|v2|v3)\/watchlist.*, script-path=https://raw.githubusercontent.com/NSRingo/TV/main/archive/js/Apple_TV_EN.js
+Apple TV = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/favorites\/(add|remove).*, script-path=https://raw.githubusercontent.com/NSRingo/TV/main/archive/js/Apple_TV_EN.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% uts-api.itunes.apple.com

@@ -1,0 +1,7 @@
+#!name=NjetchAutoLogin
+#!desc=南京工业大学校园网Njtech-Home自动登录
+#!category=zqzess
+#!author=zqzess
+
+[Script]
+NjetchAutologin = type=event, event-name=network-changed, script-path=https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/Mine/NjtechAutoLogin/NjtechAutoLogin.js, timeout=10

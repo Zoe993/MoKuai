@@ -1,0 +1,177 @@
+name: '银行类 去广告'
+desc: '国内主流银行 App 开屏、轮播广告、理财弹窗与推广素材纯声明式净化，支持响应体清洗开关，需 MitM。'
+author: 'your98k'
+homepage: 'https://github.com/your98k/Rule-Hub'
+icon: 'https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/zhaoshangyinhang.png'
+category: '去广告'
+date: '2026-12-04'
+version: '2.0.0'
+
+arguments-version: 1
+arguments:
+  clean_bank_body:
+    type: switch
+    title: '清理银行响应体广告节点'
+    description: '开启后对建行、饿了么生活插件及天府通接口响应执行结构化字段清洗；遇页面显示异常可关闭排查。'
+    default: true
+
+rules:
+  - 'DOMAIN,adv.ccb.com,REJECT,pre-matching'
+
+http:
+  force-http-engine:
+    - 'image1.ccb.com:80'
+
+  mitm:
+    - 'static.95508.com'
+    - 'mps.95508.com'
+    - 'unionsr.chinalifeonline.com.cn'
+    - 'imcs.citicbank.com'
+    - 'autoload.bank.ecitic.com'
+    - 'wap.bank.ecitic.com:6443'
+    - 'lban.spdb.com.cn'
+    - 'wap.spdb.com.cn'
+    - 'image.spdbccc.com.cn'
+    - 's3gw.cmbimg.com'
+    - 'webappcfg.paas.cmbchina.com'
+    - 'mbmodule-openapi.paas.cmbchina.com'
+    - 'image1.ccb.com'
+    - 'download1.bankcomm.com'
+    - 'mres.aibank.com'
+    - 'cdnmobibank.bankofbeijing.com.cn'
+    - 'cdn-xyk-app.bankofbeijing.com.cn'
+    - 'mobile.cebbank.com'
+    - 'yghsh.cebbank.com'
+    - 'pv.elife.icbc.com.cn'
+    - 'mbank.grcbank.com'
+    - 'static.creditcard.hxb.com.cn'
+    - 'm.prod.app.hsbcfts.com.cn'
+    - 'cdn.jlbank.com.cn'
+    - 'yunbusiness.ccb.com'
+    - 'waimai-guide.ele.me'
+    - 'www.cmbc.com.cn'
+    - 'midc.cdn-static.abchina.com.cn'
+    - 'enjoy.cdn-static.abchina.com'
+    - 'firefly.abchina.com.cn'
+    - 'cdn.sdb.com.cn'
+    - 'mobile.1qianbao.com'
+    - 'pacdn.m.stock.pingan.com'
+    - 'cgbank.oss-cn-shenzhen.aliyuncs.com'
+    - 'chl.tf.cn'
+    - 'wechat.tf.cn'
+    - 'images.cib.com.cn'
+    - 'file.cibfintech.com'
+    - 'static.xyzq.cn'
+    - 'static.psbc.com:8090'
+    - 'mcc.psbc.com:9090'
+    - 'd.psbc.com:9091'
+    - 'static.mobile-bank.psbc.com'
+    - 'mlife.jf365.boc.cn'
+    - 'mbasecc.bas.cmbchina.com'
+    - 'mbasecc.bcs.cmbchina.com'
+    - 'intellicc.bas.cmbchina.com'
+    - 'intellicc.bcs.cmbchina.com'
+    - 'direct.z-bank.com'
+
+  mock:
+    # 广发银行 / 邮储 / 兴业（1x1 透明图拦截广告图与压缩资源）
+    - match: '^https?://mps\.95508\.com/mps/club/cardPortals/adv/\d{25}\.(?:png|jpg)'
+      status-code: 200
+      headers:
+        Content-Type: 'image/gif'
+      base64: 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+    - match: '^https?://static\.95508\.com/icppweb/images/modelMaterial/(?:accurate|advertising)/202\d{5}/.*\.(?:png|jpg)'
+      status-code: 200
+      headers:
+        Content-Type: 'image/gif'
+      base64: 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+    - match: '^https?://(?:static\.psbc\.com:8090/mbank_f/images/\d+\.png|mcc\.psbc\.com:9090/mcc/resources/\d+\.(?:jpg|png)|d\.psbc\.com:9091/mcc/resources/\d+\.(?:jpg|png|jpeg)|file\.cibfintech\.com/file/M0[1-9]/.*\.zip)'
+      status-code: 200
+      headers:
+        Content-Type: 'image/gif'
+      base64: 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+    - match: '^https://static\.95508\.com/icppweb/images/modelMaterial/advertising/'
+      status-code: 404
+      base64: ''
+
+    # 中信银行 / 浦发银行 / 招商银行
+    - match: '^https?://(?:imcs\.citicbank\.com|autoload\.bank\.ecitic\.com/imcslego)/cloud/(?:[A-Za-z0-9]{32}\.(?:jpg|jpeg|png)\?width=(?:5..|6..|7..|1125|1242|1400|1863|1330|1500|1080|\d{4})&height=(?:2436|2688|1624|12..|3031|4032|1137|2880|3248|720|23..|1462|\d{4})|\w+\.png\?width=(?:[1-9]\d{0,2}|1[0-2]\d\d|1300)&height=(?:1[5-9]\d\d|2[0-6]\d\d))'
+      status-code: 404
+      base64: ''
+    - match: '^https?://imcs\.citicbank\.com/cloud/.+(?:1125.+2436|1242.+2688|750.+1638|563.+1218)'
+      status-code: 200
+      headers:
+        Content-Type: 'application/json; charset=utf-8'
+      text: '{}'
+    - match: '^https?://wap\.bank\.ecitic\.com:6443/NMBFOServer/cbframework\.do\?act=CUBEPAGEDATA'
+      status-code: 200
+      base64: ''
+    - match: '^https://lban\.spdb\.com\.cn/mspmk-web-component/(?:getAdvertisementList\.ah$|getAdvList\.ah$|prefetchAdvList\.ah)'
+      status-code: 200
+      headers:
+        Content-Type: 'application/json; charset=utf-8'
+      text: '{}'
+    - match: '^https?://wap\.spdb\.com\.cn/mspmk-web-homeassist/OpenScreenAdv\.ah$'
+      status-code: 404
+      base64: ''
+    - match: '^https?://image\.spdbccc\.com\.cn/group\d/M00/[A-Z0-9]{2}/[A-Z0-9]{2}/.+(?:4038|0571|M511|V-008|g549|b0628|fg817|5w501|Jo341|Z4583|oo845|i4905|MY245|YU472|Y401|w428|s000)'
+      status-code: 200
+      headers:
+        Content-Type: 'application/json; charset=utf-8'
+      text: '{}'
+    - match: '^https://s3gw\.cmbimg\.com/mbappinitads/'
+      status-code: 404
+      base64: ''
+    - match: '^https?://webappcfg\.paas\.cmbchina\.com/v\d/func/getmarketconfig'
+      status-code: 200
+      base64: ''
+    - match: '^https?://(?:mbmodule-openapi\.paas|mbasecc\.(?:bas|bcs)|intellicc\.bcs)\.cmbchina\.com/(?:graphic/v2/module/graphic|Edge/api/mlife\.(?:clientface\.clientservice\.api\.advertiseService/preCacheAdvertiseSec|intelli\.adrender\.api\.AdWork/getAdsBySlotId))'
+      status-code: 200
+      headers:
+        Content-Type: 'application/json; charset=utf-8'
+      text: '{}'
+    - match: '^https?://intellicc\.bas\.cmbchina\.com/Edge/api/mlife\.intelli\.render\.api\.render/getDynamicDataSec'
+      status-code: 404
+      base64: ''
+
+    # 建行 / 农行 / 交行 / 工行 / 光大 / 民生 / 百信 / 北京 / 华夏 / 汇丰 / 吉林 / 广州农商 / 平安 / 壹钱包 / 天府通 / 众邦 / 中行
+    - match: '^http://image1\.ccb\.com/newsinfo/eBranch/check/(?:nf/newfin/activity|po/poortheme/activity)/\w+\.png'
+      status-code: 404
+      base64: ''
+    - match: '^https?://yunbusiness\.ccb\.com/clp_service/txCtrl\?txcode=A3341(?:A002|A006|A009|A119|A120|C147)'
+      status-code: 200
+      base64: ''
+    - match: '^https?://download1\.bankcomm\.com/(?:chngweb/CHNRCSP/media|mobs6-inner/offline/static/releaseConf)'
+      status-code: 404
+      base64: ''
+    - match: '^https?://(?:mres\.aibank\.com/app/resource/cim/cim0000001/.+\.jpg|cdnmobibank\.bankofbeijing\.com\.cn/cdn/MarketingCloud/.+/.+/99_1/.+\.jpg|cdn-xyk-app\.bankofbeijing\.com\.cn/cdn/resource/image/advertise|mobile\.cebbank\.com/cebclient/ClientNoticeList|yghsh\.cebbank\.com/static/picture/.*\.jpg|pv\.elife\.icbc\.com\.cn/OFSTPV/utm\.gif|mbank\.grcbank\.com/ydyh/resources/startpage/.*\.(?:jpg|png)|static\.creditcard\.hxb\.com\.cn/mcube/apps/group\d/M00/00/2[A-Z0-9]/amRG7WO.+\.jpg|cdn\.jlbank\.com\.cn/jlstaticresource/APPSTART|www\.cmbc\.com\.cn/m/image/(?:loadingpage/|banner/.*\.png)|firefly\.abchina\.com\.cn/firefly-collection/Collect|enjoy\.cdn-static\.abchina\.com/yx-engine-web/file/download/(?!7dc2|fe96|cea3|06a8|1b11|d57b|6918|61db|2d58|aa23)|cdn\.sdb\.com\.cn/widget/magic-module-sprite/general-banner|mobile\.1qianbao\.com/mtp-web/ui/op_common_query_business_yqb\.json|cgbank\.oss-cn-shenzhen\.aliyuncs\.com/visual/advertisingImg/.+\.jpg|images\.cib\.com\.cn/commons/uploads/commons/[A-Za-z0-9]{32}\.jpg\?ver=20221[1-2]|static\.xyzq\.cn/image/splash/opera3.*\.jpg|mlife\.jf365\.boc\.cn/AppPrj/FirstPic\.do\?txnId=2PIC000001|direct\.z-bank\.com/portal/AdvertImageDownLoad4Mobile\.do)'
+      status-code: 200
+      base64: ''
+    - match: '^https?://midc\.cdn-static\.abchina\.com\.cn/distributecenterimg/file/download/(?:ed64|74b5)'
+      status-code: 404
+      base64: ''
+    - match: '^https?://static\.mobile-bank\.psbc\.com/mgs'
+      status-code: 404
+      base64: ''
+    - match: '^https?://(?:unionsr\.chinalifeonline\.com\.cn/gslm/upload/)'
+      status-code: 200
+      base64: ''
+    - match: '^https?://(?:m\.prod\.app\.hsbcfts\.com\.cn/api/sapp/biz/config/open/queryappversion\?channelCode=|cdn\.sdb\.com\.cn/widget/(?:magic-module-sprite/dialog-normal|pb/pb-plugins-recomend-content)|pacdn\.m\.stock\.pingan\.com/images/|chl\.tf\.cn/channelmg/sys/socso/socsonew/queryIsRealNameAdertInfo|wechat\.tf\.cn/mini-financial/model/queryPopup)'
+      status-code: 200
+      headers:
+        Content-Type: 'application/json; charset=utf-8'
+      text: '{}'
+    - match: '^https?://waimai-guide\.ele\.me/\w+/mtop\.alsc\.eleme\.\w+\.trigger\.respond'
+      status-code: 200
+      headers:
+        Content-Type: 'application/json; charset=utf-8'
+      text: '{}'
+    - match: '^https?://waimai-guide\.ele\.me/\w+/mtop\.(?:alsc\.wamai\.store\.detail\.miniapp\.popup|venus\.shopcouponpopupservice\.getshopcouponspopup)'
+      status-code: 404
+      base64: ''
+
+  body-rewrite:
+    - '^https?://yunbusiness\.ccb\.com/basic_service/txCtrl\?txcode=A3341AB05 response-jq if (${args.clean_bank_body} and type == "object" and (.data | type) == "object" and (.data.STOREY_DISPLAY_INFO | type) == "array") then .data.STOREY_DISPLAY_INFO |= map(if type == "object" then .IS_DISPLAY = "1" else . end) else . end'
+    - '^https?://yunbusiness\.ccb\.com/basic_service/txCtrl\? response-jq if (${args.clean_bank_body} and (type == "object" or type == "array")) then walk(if type == "object" and has("TAG_AD_INFO") then del(.TAG_AD_INFO) else . end) else . end'
+    - '^https?://waimai-guide\.ele\.me/\w+/mtop\.venus\.shopresourceservice\.getshopresource response-jq if (${args.clean_bank_body} and (type == "object" or type == "array")) then walk(if type == "object" and has("posterList") then del(.posterList) else . end) else . end'
+    - '^https?://chl\.tf\.cn/channelmg/sys/socso/order/queryOrderInfo response-jq if (${args.clean_bank_body} and (type == "object" or type == "array")) then walk(if type == "object" and has("imgUrl") then del(.imgUrl) else . end) else . end'

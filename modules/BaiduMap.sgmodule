@@ -1,27 +1,29 @@
-#!name=百度地图去广告
-#!desc=百度地图开屏、打车营销、周边推广与我的页净化，支持分模块开关（需去签名校验版本与 MitM）。（由 Stash 覆写转换，源版本 2.2.0，2026-12-05）
-#!author=your98k
-#!homepage=https://github.com/your98k/Rule-Hub
-#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/BaiduMap.png
-#!category=去广告
-#!arguments=clean_mine_page:true,clean_nearby_feed:true
-#!arguments-desc=clean_mine_page: 精简我的页服务与营销，true 开 / false 关。 clean_nearby_feed: 过滤周边页推广卡片，true 开 / false 关。
-# 转换说明：原版 1 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+#!name=百度地图
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!date=2026-11-11 21:17:23
+#!arguments=bdduditu_enable:true
 
 [Rule]
-DOMAIN,afd.baidu.com,REJECT,pre-matching
-AND,((DOMAIN,sofire-h3.baidu.com),(PROTOCOL,UDP)),REJECT-DROP,pre-matching
+DOMAIN,afd.baidu.com,REJECT
+DOMAIN,afdconf.baidu.com,REJECT
+DOMAIN,httpdns.baidubce.com,REJECT
+DOMAIN,lc.map.baidu.com,REJECT
+
+[URL Rewrite]
+^https?:\/\/dss0\.bdstatic\.com\/.+/tam-ogel\/.+\.(jpg|mp4) _ reject
+^https?:\/\/tb1\.bdstatic\.com\/tb\/cms\/ngmis\/adsense\/*.jpg _ reject
 
 [Map Local]
-^https://yongche\.baidu\.com/(?:gomarketing/api/popup/getentrancecordovaurl$|goorder/passenger/(?:cobuild/pull\?|operationgirdle$|baseinfo$)) data-type=text data="{'errno':0,'data':{}}" status-code=200 header="Content-Type: application/json"
-^https://(?:ecom\.map\.baidu\.com/ad-ops/afd/popup|maphotel\.baidu\.com/hotel/goextranet/activity/detail)\? data-type=text data="{'errno':0,'data':{}}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/dss0\.bdstatic\.com\/-0U0bnSm1A5BphGlnYG\/ data-type=text data=" " status-code=200
+^https?:\/\/tb2\.bdstatic\.com\/tb\/mobile\/spb\/widget\/jump data-type=tiny-gif status-code=200
+^https?:\/\/ss0\.bdstatic\.com/.+?_\d{3}_\d{4}\.jpg data-type=text data=" " status-code=200
+^https?:\/\/gss0\.bdstatic\.com\/.+?\/static\/wiseindex\/img\/bd_red_packet\.png data-type=tiny-gif status-code=200
 
-[Body Rewrite]
-http-response-jq ^https://newclient\.map\.baidu\.com/feed/govui/rich_content 'if type == "object" then del(.data) else . end'
-http-response-jq ^https://newclient\.map\.baidu\.com/client/noticebar/get\? 'if (type == "object" and (.content | type) == "object") then .content |= del(.multi_data) else . end'
-http-response-jq ^https://newclient\.map\.baidu\.com/(?:client/)?usersystem/mine/page\? 'if ({{{clean_mine_page}}} and type == "object") then .data = {} else . end'
-http-response-jq ^https://newclient\.map\.baidu\.com/client/phpui2/\?qt=ads&type=user_home_new_service 'if ({{{clean_mine_page}}} and type == "object") then del(.ads) else . end'
-http-response-jq ^https://newclient\.map\.baidu\.com/living/nearby/api\? 'if ({{{clean_nearby_feed}}} and type == "object" and (.Result | type) == "object" and (.Result.cards | type) == "array") then (.Result.cards |= [to_entries[] | select(.key != 1 and .key != 4 and .key != 5 and .key != 9) | .value]) else . end'
+[Script]
+百度地图广告 = type=http-response, pattern=^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/baidumap.js, requires-body=true, timeout=60
 
 [MITM]
-hostname = %APPEND% newclient.map.baidu.com, yongche.baidu.com, ecom.map.baidu.com, maphotel.baidu.com
+hostname = %APPEND% dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com

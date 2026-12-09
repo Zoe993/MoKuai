@@ -1,21 +1,19 @@
-#!name=得物 去广告
-#!desc=得物开屏、优惠券、搜索热词、钱包入口与发现页纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
-#!author=your98k
-#!homepage=https://github.com/your98k/Rule-Hub
-#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/dewu.png
+#!name=得物去广告
+#!desc=移除开屏广告、弹窗、搜索词填充、热搜榜、猜你想搜、推荐关注、推荐信息流，精简消息中心和我的页面。
 #!category=去广告
-#!arguments=clean_profile_wallet:true,clean_discovery:true
-#!arguments-desc=clean_profile_wallet: 精简我的页与钱包入口，true 开 / false 关。 clean_discovery: 精简发现页入口列表，true 开 / false 关。
-# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Dewu.png
+#!date=2026-10-02 13:57:49
 
 [Map Local]
-^https://app\.dewu\.com/(?:api/v1/app/advertisement/|hacking-newbie/v1/app/coupon/module\?) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://app\.dewu\.com/(?:api/v1/app/search/lexicon/v(?:1/rank|3/background)_words|sns-rec/v1/(?:attention/feed|search/(?:word-skip/new-list|hotword-list)))\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-
-[Body Rewrite]
-http-response-jq ^https://app\.dewu\.com/api/v1/app/biz-aggregate/me/user-index\? 'if ({{{clean_profile_wallet}}} and type == "object" and (.data | type) == "object" and (.data.modules | type) == "array") then ["merchant","discountCoupon"] as $drop_mod | ["coupon","allowance","gift","balance"] as $keep_wallet | .data.modules |= map(select(type != "object" or ((.key? // "") as $k | ($drop_mod | index($k)) == null)) | if (type == "object" and .key? == "wallet" and (.data | type) == "object" and (.data.menus | type) == "array") then .data.menus |= map(select(type == "object" and ((.key? // "") as $m | ($keep_wallet | index($m)) != null))) else . end) else . end'
-http-response-jq ^https://app\.dewu\.com/api/v1/app/account/wallet/page/entrance\? 'if ({{{clean_profile_wallet}}} and type == "object" and (.data? | type) == "object") then ["MAIN","ASYNC_COMMON","ASYNC_GOODS_FEEDS"] as $keep_grp | .data |= ((if (.groupInfoDTOS? | type) == "array" then .groupInfoDTOS |= map(if (type == "object" and (.moduleInfoDTO? | type) == "object") then .moduleInfoDTO = {assetModule: .moduleInfoDTO.assetModule} else . end) else . end) | (if (.moduleNames? | type) == "array" then .moduleNames |= map(select(. == "assetModule")) else . end) | (if (.groupNames? | type) == "array" then .groupNames |= map(select(. as $g | ($keep_grp | index($g)) != null)) else . end)) else . end'
-http-response-jq ^https://app\.dewu\.com/identify-discovery/v1/discovery/index\? 'if ({{{clean_discovery}}} and type == "object" and (.data | type) == "object" and (.data.groups | type) == "array") then .data.groups |= map(if (type == "object" and (.items? | type) == "array") then .items |= map(select(type == "object" and .title? == "消息中心")) else . end) else . end'
+^https://app\.dewu\.com/api/v1/app/advertisement/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://app\.dewu\.com/hacking-newbie/v1/app/coupon/module\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://app\.dewu\.com/api/v1/app/search/lexicon/v3/background_words\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://app\.dewu\.com/api/v1/app/search/lexicon/v1/rank_words\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://app\.dewu\.com/sns-rec/v1/attention/feed\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://app\.dewu\.com/sns-rec/v1/search/word-skip/new-list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://app\.dewu\.com/sns-rec/v1/search/hotword-list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [MITM]
 hostname = %APPEND% app.dewu.com

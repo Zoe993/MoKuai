@@ -1,0 +1,10 @@
+#!name=Google Search for jd: search.jd.com
+#!desc=Prefix search query with "jd " to search https://search.jd.com/Search
+#!category=Google
+#!author=bit-kitchen
+
+[URL Rewrite]
+^https?://www\.google\.com/search\?(?:.*&)?q=jd(?:\+|%20)([^&]+).* https://search.jd.com/Search?keyword=$1 302
+
+[MITM]
+hostname = %APPEND% www.google.com

@@ -1,0 +1,9 @@
+#!name=Retake
+#!desc=Retake解锁会员
+#!category=去广告
+#!author=89996462
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/retake.png
+
+[MITM]
+hostname = %APPEND% buy.itunes.apple.com

@@ -1,0 +1,11 @@
+#!name=Imgur Direct Link
+#!desc=Imgur 图片直接链接
+#!category=Imgur
+#!author=bit-kitchen
+
+[Header Rewrite]
+http-request ^https://i\.imgur\.com/ header-del Referer
+http-request ^https://i\.imgur\.com/ header-add Referer https://imgur.com/
+
+[MITM]
+hostname = %APPEND% i.imgur.com

@@ -1,0 +1,11 @@
+#!name=阿水ai签到
+#!desc=适用于阿水ai 签到  https://ai.ashuiai.com   群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share
+#!category=暗夜
+#!author=anyehttp
+
+[Script]
+阿水ai签到 = type=cron, cronexp=0 0 * * *, script-path=https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/asai.js
+阿水ai获取ck = type=http-request, pattern=^https:\/\/api22.xiabb\.chat\/chatapi\/auth\/memberInfo, script-path=https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/asai.js
+
+[MITM]
+hostname = %APPEND% api22.xiabb.chat

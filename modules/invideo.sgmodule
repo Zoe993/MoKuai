@@ -1,0 +1,9 @@
+#!name=invideo
+#!desc=invideo会员
+#!category=去广告
+
+[Script]
+invideo会员 = type=http-response, pattern=https://payments.invideo.io/(verify_purchase|subscription), script-path=https://raw.githubusercontent.com/Marol62926/MarScrpt/main/filmr.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% payments.invideo.io

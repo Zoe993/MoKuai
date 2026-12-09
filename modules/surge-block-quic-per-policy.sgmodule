@@ -1,0 +1,7 @@
+#!name=Surge block-quic: per-policy
+#!desc=Determined by the policy's block-quic parameter.
+#!category=Surge
+#!author=bit-kitchen
+
+[General]
+block-quic = per-policy

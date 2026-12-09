@@ -1,0 +1,14 @@
+#!name=咪咕视频 · 广告域名补充
+#!desc=0.1.0 测试版。精确拦截 6 个域名；无需 MITM 或脚本。不保证移除品牌画面、倒计时及所有广告，异常时停用。
+#!category=去广告
+#!author=nuvora-f44c84
+#!homepage=https://github.com/nuvora-f44c84/surge-modules
+#!version=0.1.0
+
+[Rule]
+DOMAIN,ggc.cmvideo.cn,REJECT
+DOMAIN,ggv.cmvideo.cn,REJECT
+DOMAIN,ggic03.miguvideo.com,REJECT
+DOMAIN,ggmk.miguvideo.com,REJECT
+DOMAIN,ggadoffline.miguvideo.com,REJECT
+DOMAIN,ggx05.miguvideo.com,REJECT

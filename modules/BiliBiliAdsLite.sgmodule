@@ -1,0 +1,20 @@
+#!name=哔哩哔哩广告净化[残缺版]
+#!desc=轻量版去广告
+#!category=去广告
+#!author=@ddgksf2013
+#!date=2026-01-17
+
+[Map Local]
+^https?:\/\/app\.bilibili\.com\/x\/v2\/splash\/show data-type=text data="" status-code=200 header="Content-Type: application/json"
+
+[Script]
+bilibili_ads = type=http-response, pattern=^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list, script-path=https://ddgksf2013.top/scripts/bilibili.ads.js, requires-body=true
+bilibili_ads_2 = type=http-response, pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/myinfo\?, script-path=https://ddgksf2013.top/scripts/bilibili.ads.js, requires-body=true
+bilibili_ads_3 = type=http-response, pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/feed\/index, script-path=https://ddgksf2013.top/scripts/bilibili.ads.js, requires-body=true
+bilibili_ads_4 = type=http-response, pattern=^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/tab, script-path=https://ddgksf2013.top/scripts/bilibili.ads.js, requires-body=true
+bilibili_ads_5 = type=http-response, pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/mine, script-path=https://ddgksf2013.top/scripts/bilibili.ads.js, requires-body=true
+bilibili_ads_6 = type=http-response, pattern=^https?:\/\/app\.bilibili\.com\/x\/resource\/top\/activity, script-path=https://ddgksf2013.top/scripts/bilibili.ads.js, requires-body=true
+bilibili_ads_7 = type=http-response, pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/search\/square, script-path=https://ddgksf2013.top/scripts/bilibili.ads.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% app.bilibili.com

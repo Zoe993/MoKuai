@@ -1,0 +1,11 @@
+#!name=bedtime fan
+#!desc=助眠风扇解锁
+#!category=去广告
+#!author=Marol62926
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/bedtimefan.png
+
+[Script]
+助眠风扇 = type=http-response, pattern=https://api.revenuecat.com/v1/(receipts|subscribers)/*, script-path=https://raw.githubusercontent.com/Marol62926/MarScrpt/main/bedtimeFan.js, requires-body=true, max-size=0
+
+[MITM]
+hostname = %APPEND% api.revenuecat.com

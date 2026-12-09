@@ -1,0 +1,12 @@
+#!name=阿布睡前故事
+#!desc=阿布睡前故事解锁会员
+#!category=去广告
+#!author=89996462
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/absqgs.png
+
+[Script]
+阿布睡前故事 = type=http-response, pattern=http:\/\/tutugushiapi\.tutuerge\.com, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/abushuiqiangushi.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% tutugushiapi.tutuerge.com

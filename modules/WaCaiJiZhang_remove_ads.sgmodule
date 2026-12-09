@@ -1,0 +1,15 @@
+#!name=挖财记账去广告
+#!desc=移除弹窗广告、推广语横幅和右下角悬浮广告。
+#!category=去广告
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/WaCaiJiZhang.png
+#!date=2026-10-02 13:57:49
+
+[Map Local]
+^https://jz\.wacaijizhang\.com/api/banners/ribbon\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://jz\.wacaijizhang\.com/api/banners/list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://jz\.wacaijizhang\.com/api/resource/universal/fetch$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+
+[MITM]
+hostname = %APPEND% jz.wacaijizhang.com

@@ -1,0 +1,15 @@
+#!name=中通快递
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!date=2026-11-11 21:17:23
+
+[Map Local]
+^https?:\/\/hdgateway\.zto\.com\/getApolloConfig data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/hdgateway\.zto\.com\/track data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/hdgateway\.zto\.com\/getAdInfo data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/hdgateway\.zto\.com\/listJumperShow data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% hdgateway.zto.com

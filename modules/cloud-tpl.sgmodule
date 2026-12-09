@@ -1,0 +1,17 @@
+#!name=筋斗云@${env}
+#!desc=筋斗云@author=gsonhub @version=${version}
+#!category=功能增强
+#!author=gsons
+
+[General]
+force-http-engine-hosts = %APPEND%  cloud.log   cloud.json
+
+[Script]
+somersaultcloud = type=http-request, pattern=^https?:\/\/(www\.|)somersaultcloud\.(xyz|top)\/user\/profile, script-path=${baseUrl}/cloud.js?v=${version}, timeout=10
+somersaultcloud-cron = type=cron, cronexp=0 */1 * * *, script-path=${baseUrl}/cloud.js?v=${version}, timeout=30
+somersaultcloud-service = type=http-request, pattern=^https?:\/\/cloud\.(json|log), script-path=${baseUrl}/cloud.js?v=${version}, requires-body=true, timeout=10, max-size=0
+somersaultcloud-for-cron = type=cron, cronexp=*/5 * * * *, script-path=${baseUrl}/cloud.js?v=${version}, timeout=30, argument=auto_sign_ip
+somersaultcloud-network-changed = type=event, event-name=network-changed, script-path=${baseUrl}/cloud.js?v=${version}, argument=auto_sign_ip
+
+[MITM]
+hostname = %APPEND% www.somersaultcloud.top, www.somersaultcloud.xyz

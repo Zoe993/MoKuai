@@ -1,0 +1,9 @@
+#!name=fimo
+#!desc=Fimo
+#!category=去广告
+
+[Script]
+Fimo = type=http-response, pattern=^https://server.yoyiapp.com/fimo-user/user$, script-path=https://github.com/deezertidal/private/raw/master/js-backup/Crack/fimo.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% server.yoyiapp.com

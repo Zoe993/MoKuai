@@ -1,0 +1,10 @@
+#!name=Google Search for pkgs: pkgs.org/search/
+#!desc=Prefix search query with "pkgs " to search pkgs.org/search/
+#!category=Google
+#!author=bit-kitchen
+
+[URL Rewrite]
+^https?://www\.google\.com/search\?(?:.*&)?q=pkgs(?:\+|%20)([^&]+).* https://pkgs.org/search/?q=$1 302
+
+[MITM]
+hostname = %APPEND% www.google.com

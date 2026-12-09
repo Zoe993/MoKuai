@@ -1,0 +1,10 @@
+#!name=OKX 自由球 2026
+#!desc=自動完美進球，隨便踢球即可。踢完球後要關掉不然 App 可能會運作不正常。 v20260630
+#!category=去广告
+#!author=Black-Magic-Lab
+
+[Script]
+[OKX]FreeKick = type=http-request, pattern=^https:\/\/www\.okx\.com\/priapi\/v1\/card\/outer\/okx\/campaign\/task\/progress$, script-path=https://kinta.ma/surge/scripts/okx_freekick.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% www.okx.com

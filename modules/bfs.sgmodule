@@ -1,0 +1,12 @@
+#!name=BingAI for Safari
+#!desc=bing ai伪装edge浏览器
+#!category=去广告
+#!author=deezertidal
+#!homepage=https://yfamilys.com/
+#!icon=https://yfamilys.com/IMG/bing.png
+
+[Script]
+BingAI = type=http-request, pattern=^https?://www.bing.com, script-path=https://yfamilys.com/module/bfs.js, requires-body=false
+
+[MITM]
+hostname = %APPEND% www.bing.com

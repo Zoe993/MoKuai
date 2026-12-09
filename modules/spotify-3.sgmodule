@@ -1,0 +1,12 @@
+#!name=Spotify RmAd
+#!desc=https://github.com/zhihenglu/SurgeModule/
+#!category=影音
+#!author=ppproxy
+
+[URL Rewrite]
+^https?://spclient.wg.spotify.com/ad-logic/* _ reject
+^https?://spclient.wg.spotify.com/ads/* _ reject
+^https?://spclient.wg.spotify.com/.+ad_slot _ reject
+
+[MITM]
+hostname = %APPEND% spclient.wg.spotify.com

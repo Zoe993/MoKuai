@@ -1,0 +1,14 @@
+#!name=肯德基去广告
+#!desc=肯德基去开屏推荐广告和首页弹窗
+#!category=APP Adblock
+#!author=MeChenCC
+
+[URL Rewrite]
+^https?:\/\/res\.kfc\.com\.cn\/advertisement\/ _ reject
+^https?:\/\/dynamicad\.kfc\.com\.cn\/api\/app5\/homepage\/ai\/popup _ reject
+
+[Map Local]
+^https?://res.kfc.com.cn/CRM/kfcad/apphome6/\w+.json\? data-type=text data="{}" status-code=200
+
+[MITM]
+hostname = %APPEND% res.kfc.com.cn, dynamicad.kfc.com.cn

@@ -1,0 +1,12 @@
+#!name=Cubox
+#!desc=Cubox解锁
+#!category=会员解锁
+#!author=89996462
+#!homepage=https://yfamily.ml
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/cubox.png
+
+[Script]
+Cubox = type=http-response, pattern=^https:\/\/cubox\.pro\/c\/api\/userInfo, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/cubox.js, requires-body=true, max-size=0
+
+[MITM]
+hostname = %APPEND% cubox.pro

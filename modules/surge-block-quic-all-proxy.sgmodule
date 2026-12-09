@@ -1,0 +1,7 @@
+#!name=Surge block-quic: all-proxy
+#!desc=Overrides the proxy policy's block-quic parameter, blocking all.
+#!category=Surge
+#!author=bit-kitchen
+
+[General]
+block-quic = all-proxy

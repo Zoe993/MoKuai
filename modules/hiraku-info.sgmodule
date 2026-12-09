@@ -1,0 +1,11 @@
+#!name=皮樂今天翻車了嗎
+#!desc=皮樂今天翻車了嗎：引用 1 个脚本。
+#!category=网络隐私
+#!author=Black-Magic-Lab
+#!system=ios
+
+[Script]
+hiraku_info_panel.js = type=generic, script-path=https://kinta.ma/surge/scripts/hiraku_info_panel.js
+
+[Panel]
+HirakuInfoPanel=title="",content="",style=info,script-name=hiraku_info_panel.js,update-interval=1

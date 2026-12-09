@@ -1,0 +1,7 @@
+#!name=Block QUIC Protocol
+#!desc=Forced fallback HTTP2/HTTP1.1
+#!category=去广告
+#!author=ppproxy
+
+[Rule]
+AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP

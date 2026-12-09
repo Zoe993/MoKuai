@@ -1,0 +1,7 @@
+#!name=ChatGPT Desktop
+#!desc=破解GPT访问限制
+#!category=能蟹仔
+#!author=@Androidcn
+
+[MITM]
+hostname = %APPEND% ab.chatgpt.com

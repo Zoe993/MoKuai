@@ -1,0 +1,15 @@
+#!name=ASurge: Test Pixiv
+#!desc=Test Pixiv
+#!category=ASurge
+#!author=Aoang
+#!homepage=https://github.com/Aoang/Surge
+#!date=2024-10-15 00:00:00
+
+[Rule]
+URL-REGEX,^https?:\/\/app-api\.pixiv\.net\/v1\/live\/,REJECT
+
+[Script]
+Pixiv Premium = type=http-response, pattern=^https:\/\/oauth\.secure\.pixiv\.net\/auth\/token, script-path=https://surge.x2ox.com/Script/oauth.secure.pixiv.net.js, requires-body=true, max-size=0, script-update-interval=0
+
+[MITM]
+hostname = %APPEND% oauth.secure.pixiv.net, app-api.pixiv.net

@@ -1,0 +1,19 @@
+#!name=PAKO 自用去广告
+#!desc=拦截插件中列出的开屏广告、广告接口及相关广告资源请求。
+#!category=去广告
+#!author=未提供（Minis 转换）
+#!homepage=未提供（本地原件）
+#!version=v1.0.0
+
+[URL Rewrite]
+^https:\/\/pgdt\.gtimg\.cn _ reject
+^https:\/\/m1\.ad\.10010\.com _ reject
+^https:\/\/ytx-file\.110route\.cn _ reject
+^https:\/\/open\.e\.kuaishou\.cn\/rest\/e\/v3\/open _ reject
+^https:\/\/(cn|www)\.pornhub\.com\/_xa\/ads.* _ reject
+^https:\/\/p0\.pipi\.cn _ reject
+^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/ad\/.* _ reject
+^https:\/\/p0\.pipi\.cn\/adAdmin\/[\w]+\.(jpg|png)\?.*$ _ reject
+
+[MITM]
+hostname = %APPEND% pgdt.gtimg.cn, m1.ad.10010.com, ytx-file.110route.cn, open.e.kuaishou.cn, cn.pornhub.com, www.pornhub.com, p0.pipi.cn, wx.maoyan.com

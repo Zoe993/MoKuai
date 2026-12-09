@@ -1,0 +1,10 @@
+#!name=Github Private
+#!desc=Access GitHub private repositories
+#!category=去广告
+#!author=blankmagic
+
+[Script]
+Github Private = type=http-request, pattern=^https?:\/\/(raw|gist)\.githubusercontent.com, script-path=Scripts/github-private.js, requires-body=false
+
+[MITM]
+hostname = %APPEND% raw.githubusercontent.com, gist.githubusercontent.com

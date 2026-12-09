@@ -1,0 +1,11 @@
+#!name=中国电信@${env}
+#!desc=中国电信@author=gsonhub @version=${version}
+#!category=功能增强
+#!author=gsons
+
+[General]
+force-http-engine-hosts = %APPEND%  10000.log 10000.json
+
+[Script]
+telecom-http-service = type=http-request, pattern=^https?:\/\/10000\.(json|log), script-path=${baseUrl}/telecom.js?v=${version}, requires-body=true, timeout=10, max-size=0
+telecom-for-cron = type=cron, cronexp=*/5 * * * *, script-path=${baseUrl}/telecom.js?v=${version}, timeout=10

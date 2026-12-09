@@ -1,0 +1,7 @@
+#!name=Surge Takeover Mode: Proxy Only
+#!desc=Take over the network with a proxy server, and do not use VIF.
+#!category=Surge
+#!author=bit-kitchen
+
+[General]
+compatibility-mode = 2

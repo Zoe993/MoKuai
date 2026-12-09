@@ -1,0 +1,18 @@
+#!name=Block YouTube Advertising
+#!desc=仅用于视频广告（by 神机规则）
+#!category=zqzess
+#!author=zqzess
+
+[Rule]
+AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+
+[URL Rewrite]
+(^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) $1$2$3 header
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad _ reject
+^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v\d\/player\/ad_break _ reject
+^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads _ reject
+^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) _ reject
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext _ reject
+
+[MITM]
+hostname = %APPEND% -redirector*.googlevideo.com, *.googlevideo.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com

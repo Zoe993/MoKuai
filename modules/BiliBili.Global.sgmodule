@@ -1,0 +1,33 @@
+#!name=📺 BiliBili: 🌐 Global
+#!desc=哔哩哔哩：全球模式\n中国站自动线路及全区搜索
+#!category=去广告
+#!author=VirgilClyne[https://github.com/VirgilClyne]
+#!homepage=https://biliverse.github.io/guide/global
+#!icon=https://github.com/Biliverse/Global/raw/main/src/assets/icon_rounded.png
+#!date=2026-10-17 07:17:30
+
+[Map Local]
+^https:\/\/(?:biliverse\.github\.io|app\.bilibili\.com)\/api\/Global(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+
+[Script]
+request_bundle = type=http-request, pattern=^https?:\/\/www\.bilibili\.com\/bangumi\/play\/(ss|ep)\d+\/?, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/request.bundle.js, requires-body=true
+request_bundle_2 = type=http-request, pattern=^https?:\/\/(grpc|app)\.bili(bili\.com|api\.net)\/bilibili\.app\.viewunite\.v1\.View\/View$, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/request.bundle.js, requires-body=true
+response_bundle = type=http-response, pattern=^https?:\/\/(grpc|app)\.bili(bili\.com|api\.net)\/bilibili\.app\.viewunite\.v1\.View\/View$, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/response.bundle.js, requires-body=true
+request_bundle_3 = type=http-request, pattern=^https?:\/\/api\.bili(bili\.com|api\.net)\/pgc\/view\/(v2\/app|web|pc)\/season\?, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/request.bundle.js, requires-body=true
+response_bundle_2 = type=http-response, pattern=^https?:\/\/api\.bili(bili\.com|api\.net)\/pgc\/view\/(v2\/app|web|pc)\/season\?, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/response.bundle.js, requires-body=true
+response_bundle_3 = type=http-response, pattern=^https?:\/\/api\.bili(bili\.com|api\.net)\/pgc\/view\/(v2\/app|web|pc)\/ep\/list\?, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/response.bundle.js, requires-body=true
+request_bundle_4 = type=http-request, pattern=^https?:\/\/(grpc|app)\.bili(bili\.com|api\.net)\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite$, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/request.bundle.js, requires-body=true
+request_bundle_5 = type=http-request, pattern=^https?:\/\/(grpc|app)\.bili(bili\.com|api\.net)\/bilibili\.pgc\.gateway\.player\.v2\.PlayURL\/PlayView$, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/request.bundle.js, requires-body=true
+request_bundle_6 = type=http-request, pattern=^https?:\/\/api\.bili(bili\.com|api\.net)\/pgc\/player\/(api|web)\/playurl(\/html5)?\?, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/request.bundle.js, requires-body=true
+request_bundle_7 = type=http-request, pattern=^https?:\/\/api\.bili(bili\.com|api\.net)\/pgc\/player\/web\/v2\/playurl\?, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/request.bundle.js, requires-body=true
+request_bundle_8 = type=http-request, pattern=^https?:\/\/search\.bilibili\.com\/all\?, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/request.bundle.js, requires-body=true
+request_bundle_9 = type=http-request, pattern=^https?:\/\/(grpc|app)\.bili(bili\.com|api\.net)\/bilibili\.polymer\.app\.search\.v1\.Search\/(SearchAll|SearchByType)$, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/request.bundle.js, requires-body=true
+request_bundle_10 = type=http-request, pattern=^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/search(\/type)?\?, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/request.bundle.js, requires-body=true
+request_bundle_11 = type=http-request, pattern=^https?:\/\/api\.bili(bili\.com|api\.net)\/x\/web-interface\/wbi\/search\/(all\/v2|type)\?, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/request.bundle.js, requires-body=true
+request_bundle_12 = type=http-request, pattern=^https?:\/\/api\.bili(bili\.com|api\.net)\/x\/web-interface\/search\/(all\/v2|type)\?, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/request.bundle.js, requires-body=true
+request_bundle_13 = type=http-request, pattern=^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/space\?, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/request.bundle.js, requires-body=true
+request_bundle_14 = type=http-request, pattern=^https?:\/\/api\.bili(bili\.com|api\.net)\/x\/space\/wbi\/acc\/info\?, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/request.bundle.js, requires-body=true
+request_bundle_15 = type=http-request, pattern=^https?:\/\/api\.bili(bili\.com|api\.net)\/x\/space\/acc\/info\?, script-path=https://github.com/Biliverse/Global/releases/download/v0.9.3/request.bundle.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% biliverse.github.io, www.bilibili.com, search.bilibili.com, app.bilibili.com, app.biliapi.net, api.bilibili.com, api.biliapi.net, grpc.biliapi.net

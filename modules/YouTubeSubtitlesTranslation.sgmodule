@@ -1,0 +1,25 @@
+#!name=YouTube双语翻译
+#!desc=字幕增强及双语翻译，支持Youtube Music歌词翻译。此插件需要置于YouTube去广告插件之下，且和YouTube去广告插件的歌词翻译冲突，不支持tvOS设备。
+#!category=功能增强
+#!author=VirgilClyne[https://github.com/VirgilClyne]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YouTube.png
+#!date=2026-10-02 13:57:49
+#!arguments=Type:"Official", AutoCC:true, ShowOnly:true, Position:"Forward"
+
+[Script]
+YouTube_Subtitles_request = type=http-request, pattern=^https?://(www|m|tv)\.youtube\.com/youtubei/v1/player\?(.*), script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_request.js", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}, requires-body=true
+YouTube_Subtitles_response = type=http-response, pattern=^https?://(www|m|tv)\.youtube\.com/youtubei/v1/player\?(.*), script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_response.js", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}, requires-body=true
+YouTube_Subtitles_request_2 = type=http-request, pattern=^https?://youtubei\.googleapis\.com/youtubei/v1/player\?(.*), script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_request.js", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}, requires-body=true
+YouTube_Subtitles_response_2 = type=http-response, pattern=^https?://youtubei\.googleapis\.com/youtubei/v1/player\?(.*), script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_response.js", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}, requires-body=true
+YouTube_Subtitles_response_3 = type=http-response, pattern=^https?://youtubei\.googleapis\.com/youtubei/v1/get_watch\?(.*), script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_response.js", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}, requires-body=true
+YouTube_Subtitles_request_3 = type=http-request, pattern=^https?://(www|m)\.youtube\.com/api/timedtext\?(.*), script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_request.js", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}, requires-body=true
+YouTube_Composite_Subtitles_response = type=http-response, pattern=^https?://(www|m)\.youtube\.com/api/timedtext\?(.*)subtype=(Official|External), script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Composite_Subtitles_response.js, requires-body=true
+YouTube_Subtitles_Translate_response = type=http-response, pattern=^https?://(www|m)\.youtube\.com/api/timedtext\?(.*)subtype=Translate, script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_Translate_response.js, requires-body=true
+YouTube_Subtitles_request_4 = type=http-request, pattern=^https?://music\.youtube\.com/youtubei/v1/browse\?(.*), script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_request.js", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}, requires-body=true
+YouTube_Subtitles_request_5 = type=http-request, pattern=^https?://youtubei\.googleapis\.com/youtubei/v1/browse\?(.*), script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_request.js", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}, requires-body=true
+YouTube_Subtitles_Translate_response_2 = type=http-response, pattern=^https?://music\.youtube\.com/youtubei/v1/browse\?(.*)subtype=Translate, script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_Translate_response.js, requires-body=true
+YouTube_Subtitles_Translate_response_3 = type=http-response, pattern=^https?://youtubei\.googleapis\.com/youtubei/v1/browse\?(.*)subtype=Translate, script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_Subtitles_Translate/YouTube_Subtitles_Translate_response.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% www.youtube.com, m.youtube.com, tv.youtube.com, music.youtube.com, youtubei.googleapis.com

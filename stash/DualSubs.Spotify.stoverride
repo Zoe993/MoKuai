@@ -1,0 +1,82 @@
+name: "🍿️ DualSubs: 🎵 Spotify"
+desc: |-
+  Spotify 增强及双语歌词
+openUrl: "https://dualsubs.github.io/preferences/"
+author: |-
+  VirgilClyne[https://github.com/VirgilClyne]
+homepage: "https://DualSubs.github.io/guide/spotify"
+icon: "https://github.com/DualSubs/Spotify/raw/main/src/assets/icon_rounded.png"
+category: "🍿️ DualSubs"
+date: "2026-10-16 01:55:01"
+version: "1.10.0"
+
+http:
+  mitm:
+    - "dualsubs.github.io"
+    - "api.spotify.com"
+    - "spclient.wg.spotify.com"
+    - "*-spclient.spotify.com"
+  script:
+    - match: ^https:\/\/dualsubs\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$
+      name: PreferencePanes.API
+      type: request
+      require-body: true
+      max-size: 65536
+    - match: ^https:\/\/dualsubs\.github\.io\/api\/Spotify(?:\?.*)?$
+      name: 📺 DualSubs.Spotify.Config
+      type: request
+      require-body: false
+    - match: ^https?:\/\/api\.spotify\.com\/v1\/tracks\?
+      name: 🍿️ DualSubs.Spotify.response
+      type: response
+      require-body: true
+
+    - match: ^https?:\/\/(.+-spclient|spclient\.wg).spotify\.com(:443)?\/color-lyrics\/v2\/track\/(.+)\?(.*)format=json
+      name: 🍿️ DualSubs.Spotify.request
+      type: request
+      require-body: true
+    - match: ^https?:\/\/(.+-spclient|spclient\.wg).spotify\.com(:443)?\/color-lyrics\/v2\/track\/\w+\?(.*)
+      name: 🍿️ DualSubs.Spotify.request
+      type: request
+      require-body: true
+      binary-mode: true
+
+    - match: ^https?:\/\/(.+-spclient|spclient\.wg).spotify\.com(:443)?\/color-lyrics\/v2\/track\/(.+)\?(.*)format=json(.*)subtype=Translate
+      name: 🍿️ DualSubs.Translate.Lyrics.response
+      type: response
+      require-body: true
+    - match: ^https?:\/\/(.+-spclient|spclient\.wg).spotify\.com(:443)?\/color-lyrics\/v2\/track\/\w+\?(.*)subtype=Translate
+      name: 🍿️ DualSubs.Translate.Lyrics.response
+      type: response
+      require-body: true
+      binary-mode: true
+
+    - match: ^https?:\/\/(.+-spclient|spclient\.wg).spotify\.com(:443)?\/color-lyrics\/v2\/track\/(.+)\?(.*)format=json(.*)subtype=External
+      name: 🍿️ DualSubs.External.Lyrics.response
+      type: response
+      require-body: true
+    - match: ^https?:\/\/(.+-spclient|spclient\.wg).spotify\.com(:443)?\/color-lyrics\/v2\/track\/\w+\?(.*)subtype=External
+      name: 🍿️ DualSubs.External.Lyrics.response
+      type: response
+      require-body: true
+      binary-mode: true
+
+script-providers:
+  PreferencePanes.API:
+    url: https://github.com/NSNanoCat/PreferencePanes/releases/download/v1.3.1/api.js
+    interval: 86400
+  📺 DualSubs.Spotify.Config:
+    url: https://github.com/DualSubs/Spotify/releases/download/v1.10.0/config.bundle.js
+    interval: 86400
+  🍿️ DualSubs.Spotify.request:
+    url: https://github.com/DualSubs/Spotify/releases/download/v1.10.0/request.bundle.js
+    interval: 86400
+  🍿️ DualSubs.Spotify.response:
+    url: https://github.com/DualSubs/Spotify/releases/download/v1.10.0/response.bundle.js
+    interval: 86400
+  🍿️ DualSubs.Translate.Lyrics.response:
+    url: https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js
+    interval: 86400
+  🍿️ DualSubs.External.Lyrics.response:
+    url: https://github.com/DualSubs/Universal/releases/latest/download/External.Lyrics.response.bundle.js
+    interval: 86400

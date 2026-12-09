@@ -1,0 +1,10 @@
+#!name=Fantastical
+#!desc=IPA Trial
+#!category=去广告
+#!author=yxjxx
+
+[Script]
+fantastical.js = type=http-response, pattern=^https:\/\/api\.flexibits\.com\/v1\/(auth|account)\/(device|details|appstore-receipt)\/$, script-path=https://raw.githubusercontent.com/yxjxx/Maintaining-Scripts/master/js_bkp/fantastical.js, requires-body=true, max-size=0
+
+[MITM]
+hostname = %APPEND% api.flexibits.com

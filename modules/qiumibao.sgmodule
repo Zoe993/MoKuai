@@ -1,0 +1,13 @@
+#!name=球迷报
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!date=2026-11-11 21:17:23
+
+[URL Rewrite]
+^https?:\/\/a\.qiumibao\.com\/activities\/config\.php _ reject
+^https?:\/\/a\.qiumibao\.com\/ios\/config\/\?version_code= _ reject
+
+[MITM]
+hostname = %APPEND% a.qiumibao.com

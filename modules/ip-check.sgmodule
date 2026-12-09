@@ -1,0 +1,10 @@
+#!name=IP-Check
+#!desc=查看节点IP信息
+#!category=深巷有喵的模块
+#!author=Rabbit-Spec
+
+[Script]
+IP-Check = type=generic, script-path=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/IP-Check/Moore/IP-Check.js, timeout=3
+
+[Panel]
+IP-Check = script-name=IP-Check, title="节点详情", content="请刷新", style=info, update-interval=1

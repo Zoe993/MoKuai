@@ -1,0 +1,16 @@
+#!name=4 in 1
+#!desc=模块插件重写合集
+#!category=去广告
+#!author=ybnet
+#!homepage=https://yfamilys.com
+#!icon=https://yfamilys.com/IMG/ybnet.png
+
+[URL Rewrite]
+^https?://www\.google\.com/search\?q=%E6%A8%A1%E5%9D%97.*$ https://yfamilys.com/shadowrocket 302
+^https?://www\.google\.com/search\?q=%E6%8F%92%E4%BB%B6.*$ https://yfamilys.com/loon 302
+^https?://www\.google\.com/search\?q=%E9%87%8D%E5%86%99.*$ https://yfamilys.com/quantumultx 302
+^https?://www\.google\.com/search\?q=sg.*$ https://yfamilys.com/surge 302
+^https?://www\.google\.com/search\?q=%E8%A6%86%E5%86%99.*$ https://yfamilys.com/stash 302
+
+[MITM]
+hostname = %APPEND% yfamilys.com, www.google.com

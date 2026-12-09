@@ -1,0 +1,12 @@
+#!name=威锋净化[墨鱼版]
+#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求
+#!category=去广告
+#!author=@ddgksf2013
+#!date=2026-06-06
+
+[Map Local]
+^https?:\/\/api\.wfdata\.club\/v\d\/yesfeng\/(infoCenterAd|yesList) data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.wfdata\.club\/v\d\/content\/home_insert data-type=text data="" status-code=200 header="Content-Type: application/json"
+
+[MITM]
+hostname = %APPEND% api.wfdata.club

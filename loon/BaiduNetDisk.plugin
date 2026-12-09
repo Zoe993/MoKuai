@@ -1,0 +1,38 @@
+#!name=百度网盘
+#!desc=只过滤百度网盘 App 开屏广告；纯本地规则，零远程脚本、不上报、不联网；需开启 Loon MITM 并信任证书；规则更新 2026-10-09 17:10
+#!author=FFDNS[https://github.com/Thelongdarkorg/loon-plugins]
+#!icon=https://raw.githubusercontent.com/Thelongdarkorg/loon-plugins/main/icons/baidunetdisk.jpg
+#!tag=去广告
+#!system=iOS,iPadOS
+
+[Rule]
+# 本插件仅拦截开屏广告，无主机级分流规则；开屏接口与广告图均在 [Rewrite] 段按 URL 拦截。
+# 凡在 [MITM] 解密的域，必配套 QUIC REJECT（QUIC 走 UDP、MITM 解不了，否则路径规则在 QUIC 请求上静默失效）。
+AND,((DOMAIN,pan.baidu.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,vlion.cn),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,advlion.cn),(PROTOCOL,QUIC)),REJECT
+
+[Rewrite]
+# ===== 开屏广告核心接口（返回空体，App 不展示开屏）=====
+# 开屏开关（返回 mode=0 即不展示广告）
+^https://pan\.baidu\.com/buy/ad/conf reject-dict
+# 开屏广告获取接口
+^https://pan\.baidu\.com/buy/ad/get reject-dict
+# 开屏分析上报
+^https://pan\.baidu\.com/buy/ad/analytics reject-dict
+# 竞价接口
+^https://pan\.baidu\.com/rest/2\.0/membership/advertise/dsp reject-dict
+# 通用广告接口（rest/*/pcs/adv）
+^https://pan\.baidu\.com/rest/\d+\.\d+/pcs/adv reject-dict
+# 开屏/竞价 analytics
+^https://pan\.baidu\.com/api/analytics\?.*(?:splash|bidding|iOS_key_splash|iOS_bidding) reject-dict
+
+# ===== 开屏广告图 CDN 兜底（拦截图片 URL，防接口层漏拦时白屏）=====
+# 微鲤广告图
+^https://.*\.vlion\.cn/.+ reject-200
+^https://.*\.advlion\.com/.+ reject-200
+# 百青藤广告图
+^https://.*\.baidu\.com.*ad/.* reject-200
+
+[MITM]
+hostname = pan.baidu.com, *.vlion.cn, *.advlion.com

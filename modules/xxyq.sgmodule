@@ -1,0 +1,12 @@
+#!name=小小优趣
+#!desc=小小优趣解锁会员
+#!category=去广告
+#!author=lutqhysky
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/xxyq.png
+
+[Script]
+小小优趣 = type=http-response, pattern=^https?:\/\/prod\.ukids\.cn\/uch5\/getUser, script-path=https://raw.githubusercontent.com/lutqhysky/quantumultx/mylove/xiaoxiaoyouqu/Script/xxyq.js, requires-body=true, max-size=0
+
+[MITM]
+hostname = %APPEND% prod.ukids.cn

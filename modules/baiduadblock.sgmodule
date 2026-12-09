@@ -1,0 +1,38 @@
+#!name=百度系 @zqzess
+#!desc=百度系广告屏蔽
+#!category=zqzess
+#!author=zqzess
+
+[Rule]
+DOMAIN-KEYWORD,jomodns,REJECT
+DOMAIN,res.mi.baidu.com,REJECT
+DOMAIN,r6.mo.baidu.com,REJECT
+URL-REGEX,^https:\/\/mime\.baidu\.com\/v5\/activity\/advertisementnonrealtime,REJECT
+URL-REGEX,^https:\/\/mime\.baidu\.com\/v5\/start_screen_ads\/list,REJECT
+URL-REGEX,^https:\/\/mime\.baidu\.com\/v5\/hotpatch\/check\?hotpatch,REJECT
+
+[URL Rewrite]
+^https:\/\/dss0\.bdstatic\.com\/.+/tam-ogel\/.+\.jpg _ reject
+http:\/\/rp\.hpplay\.cn\/logouts _ reject
+https:\/\/pan\.baidu\.com\/pmall\/order\/privilege\/info _ reject
+https:\/\/pan\.baidu\.com\/rest\/.+\/pcs\/adx _ reject
+https:\/\/pan\.baidu\.com\/api\/useractivity\/activity _ reject
+https?:\/\/pan\.baidu\.com\/act\/.+\/bchannel\/list _ reject
+https:\/\/sofire\.baidu\.com\/ios\/.+ _ reject
+https:\/\/ndstatic\.cdn\.bcebos\.com\/activity\/welfare\/js\/.+\.js _ reject
+https:\/\/ndstatic\.cdn\.bcebos\.com\/activity\/welfare\/index\.html _ reject
+https:\/\/staticsns\.cdn\.bcebos\.com\/amis\/.+/banner.png _ reject
+https:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/ts_ad\/ _ reject
+https:\/\/pan\.baidu\.com\/rest\/2.0\/pcs\/adv\? _ reject
+https:\/\/pan\.baidu\.com\/component\/view\/(1510|1130)\?(vip|from) _ reject
+^https?:\/\/c\.tieba\.baidu\.com\/c\/s\/splashSchedule _ reject
+^https?:\/\/c\.tieba\.baidu\.com\/c\/f\/forum\/getAdInfo _ reject
+^https?:\/\/c\.tieba\.baidu\.com\/\w+\/\w+\/(sync|newRnSync|mlog) _ reject
+^https?:\/\/((25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\/\w+\/\w+\/(sync|newRnSync|mlog) _ reject
+^https?:\/\/((25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\/c\/s\/splashSchedule _ reject
+^https:\/\/pn\.baidu\.com\/iad\/.+\.json _ reject
+^https:\/\/feed-image\.baidu\.com\/0\/pic\/ _ reject
+^http:\/\/.+\/c\/s\/(trackConfig|dashengVideo|splashSchedule) _ reject
+
+[MITM]
+hostname = %APPEND% ndstatic.cdn.bcebos.com, staticsns.cdn.bcebos.com, issuecdn.baidupcs.com, dss0.bdstatic.com, *.baidu.com, -imerres.baidu.com

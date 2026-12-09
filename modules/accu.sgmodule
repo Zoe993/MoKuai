@@ -1,0 +1,12 @@
+#!name=accuweather解锁
+#!desc=AccuWeather解锁会员
+#!category=去广告
+#!author=Marol62926
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/accu.png
+
+[Script]
+AccuWeather = type=http-response, pattern=https://app-subscription-proxy.accuweather.com/subscriptions/v1/apple/validate, script-path=https://raw.githubusercontent.com/Marol62926/MarScrpt/main/accuWeather.js, requires-body=true, max-size=0
+
+[MITM]
+hostname = %APPEND% app-subscription-proxy.accuweather.com

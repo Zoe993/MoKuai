@@ -1,0 +1,13 @@
+#!name=Geocaching 助手
+#!desc=用于修正 Geocaching 的 GPS 坐标、翻译 log / describe
+#!category=去广告
+#!author=FoKit
+
+[Script]
+Geocaching cache = type=http-response, pattern=^https:\/\/api\.groundspeak\.com\/mobile\/v\d\/geocaches\/GC[A-Z0-9]{5}(?:\/(geocachelogs|userwaypoints|additionalwaypoints))?(?:\?.*)?$, script-path=https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/geocaching_helper.js, requires-body=true, timeout=60, max-size=0
+Geocaching map = type=http-response, pattern=^https:\/\/api\.groundspeak\.com\/mobile\/v\d\/map\/search\?adventuresTake, script-path=https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/geocaching_helper.js, requires-body=true, timeout=60, max-size=0
+Geocaching unlock = type=http-response, pattern=^https:\/\/api\.groundspeak\.com\/mobile\/v\d\/profileview, script-path=https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/geocaching_helper.js, requires-body=true, timeout=60, max-size=0
+Adventure Lab = type=http-response, pattern=^https:\/\/api\.groundspeak\.com\/adventuresmobile\/v\d\/public\/adventures\/[a-zA-Z0-9-]+, script-path=https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/geocaching_helper.js, requires-body=true, timeout=60, max-size=0
+
+[MITM]
+hostname = %APPEND% api.groundspeak.com

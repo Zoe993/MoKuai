@@ -1,0 +1,10 @@
+#!name=Google Search for !: DuckDuckGo Bangs
+#!desc=Prefix search query with "!" to search DuckDuckGo with Bangs. https://duckduckgo.com/bangs
+#!category=Google
+#!author=bit-kitchen
+
+[URL Rewrite]
+^https?://www\.google\.com/search\?(?:.*&)?q=((!|%21)[^&]+).* https://duckduckgo.com/?q=$1 302
+
+[MITM]
+hostname = %APPEND% www.google.com

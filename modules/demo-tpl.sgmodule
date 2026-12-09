@@ -1,0 +1,10 @@
+#!name=开发示例@${env}
+#!desc=开发示例@author=gsonhub @version=${version}
+#!category=功能增强
+#!author=gsons
+
+[General]
+force-http-engine-hosts = %APPEND%  demo.log
+
+[Script]
+bing-http-service = type=http-request, pattern=^https?:\/\/demo\.log, script-path=${baseUrl}/demo.js?v=${version}, requires-body=true, timeout=10, max-size=0

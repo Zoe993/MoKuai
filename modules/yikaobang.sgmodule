@@ -1,0 +1,14 @@
+#!name=医考帮
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!date=2026-11-11 21:17:23
+
+[URL Rewrite]
+^https?:\/\/api\.yikaobang\.com\.cn\/client\/main\/homePageSmallAd _ reject
+^https?:\/\/api\.yikaobang\.com\.cn\/index\.php\/Client\/main\/startPage _ reject
+^https?:\/\/api\.yikaobang\.com\.cn\/index\.php\/version\/version\/check _ reject
+
+[MITM]
+hostname = %APPEND% api.yikaobang.com.cn

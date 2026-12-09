@@ -1,0 +1,12 @@
+#!name=京东&淘宝历史价格
+#!desc=提供京东和淘宝历史价格查询的支持
+#!category=Enhancement
+#!author=Siriusrry
+
+[Script]
+Jd_price = type=http-response, pattern=^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=(wareBusiness|serverConfig|basicConfig), script-path=https://github.com/Siriusrry/Surge/raw/master/Module/Jd%20%26%20Tb-Price/Jd-Price.js, requires-body=true
+Taobao_price = type=http-request, pattern=^http:\/\/.+\/amdc\/mobileDispatch, script-path=https://github.com/Siriusrry/Surge/raw/master/Module/Jd%20%26%20Tb-Price/Tb-Price.js, requires-body=true
+Taobao_price2 = type=http-response, pattern=^https?:\/\/trade-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.detail\.getdetail, script-path=https://github.com/Siriusrry/Surge/raw/master/Module/Jd%20%26%20Tb-Price/Tb-Price.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.m.jd.com, trade-acs.m.taobao.com

@@ -1,12 +1,9 @@
-#!name=AppRaven 会员解锁
-#!desc=AppRaven 会员相关字段置为已购，纯声明式改写响应。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）
-#!author=your98k
-#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/AppRaven.png
-#!category=会员解锁
-# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+#!name=appraven
+#!desc=Appraven
+#!category=去广告
 
-[Body Rewrite]
-http-response ^https://appraven\.net/appraven/graphql '"premium":false' '"premium":true' '"hasInAppPurchases":false' '"hasInAppPurchases":true' '"youOwn":false' '"youOwn":true' '"arcade":false' '"arcade":true' '"preorder":false' '"preorder":true'
+[Script]
+Appraven = type=http-response, pattern=^https?:\/\/appraven\.net\/AppRaven\/(app|social|buy), script-path=https://raw.githubusercontent.com/deezertidal/private/master/js-backup/Crack/appraven.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% appraven.net

@@ -1,0 +1,57 @@
+name: 'RevenueCat'
+desc: 'RevenueCat 系列会员订阅解锁合集，支持按作者脚本分流开关，需 MitM。'
+author: 'your98k'
+homepage: 'https://github.com/your98k/Rule-Hub'
+icon: 'https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/RevenueCat.png'
+date: '2026-12-04'
+version: '2.0.0'
+category: '解锁会员'
+arguments-version: 1
+arguments:
+  RevenueCat_chxm1023:
+    type: switch
+    title: 'RevenueCat-chxm1023'
+    default: false
+    description: 开关：按作者分包，开启后对 chxm1023 提供的目标 App 生效。若某 App 崩溃或报错，先关闭此项排除。默认关闭。
+  RevenueCat_Guding88:
+    type: switch
+    title: 'RevenueCat-Guding88'
+    default: false
+    description: 开关：按作者分包，开启后对 Guding88 提供的目标 App 生效。若某 App 崩溃或报错，先关闭此项排除。默认关闭。
+http:
+  mock:
+    - match: '^https://api\.lianjiu\.fun/app/api/v1/profile'
+      status-code: 404
+      base64: ''
+  mitm:
+    - 'api.revenuecat.com'
+    - 'api.rc-backup.com'
+    - 'api.lianjiu.fun'
+  script:
+    - name: 'Reheji'
+      match: '^https://api\.(revenuecat|rc-backup)\.com/.+/(receipts$|subscribers/?(.*?)*$)'
+      type: 'response'
+      require-body: true
+    - name: 'Reheji'
+      match: '^https://api\.(revenuecat|rc-backup)\.com/.+/(receipts$|subscribers/?(.*?)*$)'
+      type: 'request'
+    - name: 'APPheji_Revenuecat'
+      match: '^https?://api\.(revenuecat|rc-backup)\.com/v1/(subscribers/[^/]+$|receipts$)'
+      type: 'response'
+      require-body: true
+    - name: 'APPheji_Revenuecat'
+      match: '^https?://api\.(revenuecat|rc-backup)\.com/v1/(subscribers/[^/]+$|receipts$)'
+      type: 'request'
+    - name: 'deleteHeader'
+      match: '^https://api\.(revenuecat|rc-backup)\.com/.+/(receipts$|subscribers/?(.*?)*$)'
+      type: 'request'
+script-providers:
+  Reheji:
+    url: 'https://raw.githubusercontent.com/chxm1023/Rewrite/main/Reheji.js'
+    interval: 86400
+  APPheji_Revenuecat:
+    url: 'https://raw.githubusercontent.com/Guding88/Script/main/APPheji_Revenuecat.js'
+    interval: 86400
+  deleteHeader:
+    url: 'https://raw.githubusercontent.com/ddgksf2013/Scripts/master/deleteHeader.js'
+    interval: 86400

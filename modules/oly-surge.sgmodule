@@ -1,0 +1,11 @@
+#!name=欧莱雅会员俱乐部签到
+#!desc=微信公众号搜索欧莱雅会员俱乐部小程序 自动完成签到任务
+#!category=暗夜
+#!author=anyehttp
+
+[Script]
+欧莱雅会员俱乐部签到 = type=cron, cronexp=0 0 * * *, script-path=https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/oly.js
+欧莱雅获取Cookie = type=http-request, pattern=^https:\/\/membercenter\.lorealparis\.com\.cn\/api\/member-portal\/store\/lrl\/, script-path=https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/oly.js
+
+[MITM]
+hostname = %APPEND% membercenter.lorealparis.com.cn

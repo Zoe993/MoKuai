@@ -1,0 +1,7 @@
+#!name=macOS翻译
+#!desc=解决macOS下翻译功能不可用的问题
+#!category=功能增强
+#!author=Rabbit-Spec
+
+[General]
+skip-proxy = seed-sequoia.siri.apple.com, sequoia.apple.com

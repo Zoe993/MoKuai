@@ -1,0 +1,9 @@
+#!name=Background Eraser
+#!desc=奥软抠图
+#!category=去广告
+
+[Script]
+奥软抠图 = type=http-response, pattern=https?:\/\/gw\.aoscdn\.com\/base\/vip\/client\/authorizations$, script-path=https://raw.githubusercontent.com/deezertidal/private/master/js-backup/Crack/apowersoft.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% gw.aoscdn.com

@@ -1,0 +1,14 @@
+#!name=WPS@${env}
+#!desc=WPS@author=gsonhub @version=${version}
+#!category=去广告
+#!author=gsons
+
+[General]
+force-http-engine-hosts = %APPEND%  wps.log
+
+[Script]
+wps-service = type=http-response, pattern=^https?:\/\/vaf\.wps\.cn\/proxy\/msg-sender\/api\/v1\/masshelper\/c\/detail, script-path=${baseUrl}/wps.js?v=${version}, requires-body=true, max-size=0
+wps-http-service = type=http-request, pattern=^https?:\/\/wps\.log, script-path=${baseUrl}/wps.js?v=${version}, requires-body=true, timeout=10, max-size=0
+
+[MITM]
+hostname = %APPEND% vaf.wps.cn

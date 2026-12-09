@@ -1,0 +1,12 @@
+#!name=proknockout
+#!desc=proKnockout解锁会员
+#!category=去广告
+#!author=lutqhysky
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/proknockout.png
+
+[Script]
+proKnockout = type=http-response, pattern=https://buy.itunes.apple.com/verifyReceipt, script-path=https://raw.githubusercontent.com/deezertidal/shadowrocket-rules/main/js/proKnockout.js, requires-body=true, max-size=0
+
+[MITM]
+hostname = %APPEND% buy.itunes.apple.com

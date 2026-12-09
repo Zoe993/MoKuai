@@ -1,0 +1,14 @@
+#!name=平安白云@${env}
+#!desc=平安白云@author=gsonhub @version=${version}
+#!category=去广告
+#!author=gsons
+
+[General]
+force-http-engine-hosts = %APPEND%  pingan.log  pingan.json.cpolar.cn pingan.json
+
+[Script]
+pingan-service = type=http-response, pattern=^https?:\/\/(www\.|)pinganbaiyun\.(cn|com)\/baiyunuser\/entranceguard\/getList$, script-path=${baseUrl}/pingan.js?v=${version}, requires-body=true, argument=gsonhub, max-size=0
+pingan-http-service = type=http-request, pattern=^https?:\/\/pingan\.(json|log|), script-path=${baseUrl}/pingan.js?v=${version}, requires-body=true, timeout=10, max-size=0
+
+[MITM]
+hostname = %APPEND% www.pinganbaiyun.cn, pingan.json.cpolar.cn, pingan.json

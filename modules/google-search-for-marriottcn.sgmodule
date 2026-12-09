@@ -1,0 +1,10 @@
+#!name=Google Search for marriottcn: www.marriott.com.cn
+#!desc=Prefix search query with "marriottcn " to search www.marriott.com.cn
+#!category=Google
+#!author=bit-kitchen
+
+[URL Rewrite]
+^https?://www\.google\.com/search\?(?:.*&)?q=marriottcn(?:\+|%20)([^&]+).* https://www.marriott.com.cn/search/findHotels.mi?destinationAddress.destination=$1 302
+
+[MITM]
+hostname = %APPEND% www.google.com

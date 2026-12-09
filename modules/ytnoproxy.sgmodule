@@ -1,0 +1,13 @@
+#!name=YTNoProxy
+#!desc=YouTube No Proxy
+#!category=功能增强
+#!author=yxjxx
+
+[Rule]
+AND,((SUBNET,SSID:Meituan), (DOMAIN-SUFFIX,googlevideo.com)),DIRECT
+
+[Script]
+MTYouTube = type=dns, script-path=https://raw.githubusercontent.com/yxjxx/Maintaining-Scripts/master/js/mt.js, debug=true, script-update-interval=0
+
+[Host]
+*.googlevideo.com = script:MTYouTube

@@ -1,0 +1,7 @@
+#!name=FutaDNS (futa.gg)
+#!desc=啟用 FutaDNS
+#!category=网络隐私
+#!author=Black-Magic-Lab
+
+[General]
+doh-server = https://doh.futa.gg/dns-query

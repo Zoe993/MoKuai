@@ -1,0 +1,9 @@
+#!name=时光手账
+#!desc=时光手账解锁
+#!category=去广告
+
+[Script]
+时光手账解锁 = type=http-response, pattern=https://api.shouzhang.com/memcenterlk/member, script-path=https://raw.githubusercontent.com/Marol62926/MarScrpt/main/timebook.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.shouzhang.com

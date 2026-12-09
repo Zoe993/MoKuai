@@ -1,0 +1,12 @@
+#!name=photoshop Express
+#!desc=PhotoshopExpress解锁高级订阅
+#!category=去广告
+#!author=litieyin
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/photoshop.png
+
+[Script]
+PhotoshopExpress = type=http-response, pattern=^https:\/\/lcs-mobile-cops\.adobe\.io\/mobile_profile, script-path=https://raw.githubusercontent.com/litieyin/AD_VIP/main/Script/photoshop.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% lcs-mobile-cops.adobe.io

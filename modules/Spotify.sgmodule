@@ -1,31 +1,34 @@
-#!name=Spotify 去广告
-#!desc=Spotify 广告域名与 QUIC 拦截、请求缓存头清理、推广接口屏蔽及 Protobuf/Gabo 脚本去广告，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
-#!author=your98k
-#!homepage=https://github.com/your98k/Rule-Hub
-#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/spotify.png
+#!name=Spotify Premium
+#!desc=会员配置、首页与播放页去广告，集成歌词补全和双语翻译
 #!category=去广告
-#!arguments=HideDiscoveryFeed:true,HideMembershipInfo:true,HideAiDj:true
-#!arguments-desc=HideDiscoveryFeed: 隐藏发现页信息流，true 开 / false 关。 HideMembershipInfo: 隐藏会员信息，true 开 / false 关。 HideAiDj: 隐藏 AI DJ，true 开 / false 关。
-# 转换说明：原版 1 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。
+#!date=2026-12-02
+#!version=2026.12.02.1
+#!arguments=Lyrics:"true", Translate:"true", TargetLanguage:"zh-CN"
+#!arguments-desc=Lyrics：启用歌词补全。Translate：启用歌词翻译。TargetLanguage：翻译目标语言，默认 zh-CN。已有官方歌词优先保留；外部歌词按歌名、歌手和时长匹配。更新后请停用其他 Spotify 歌词模块，避免重复处理同一接口。
 
 [Rule]
-AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
-DOMAIN,aet.spotify.com,REJECT,pre-matching
+AND,((DOMAIN-SUFFIX, spotify.com), (PROTOCOL, QUIC)),REJECT
+DOMAIN,aet.spotify.com,REJECT
 
-[Map Local]
-^https://(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?/pendragon data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?/(?:ads/|ad-logic/|[^?#]*/ad-on-app-open|premium-marketing/upsellOffer) data-type=text data="" status-code=404
+[URL Rewrite]
+^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon _ reject
+^https:\/\/.*-spclient\.spotify\.com(:443)?\/pam-view-service\/ _ reject
+^https:\/\/.*37i9dQZF1EYkqdzj48dyYq _ reject
 
 [Header Rewrite]
-http-request ^https://(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?/(?:user-customization-service/v1/customize|remote-config-resolver/v\d+/configuration|nebula/v\d+/configuration/attributes)(?:\?[^#]*)?$ header-del if-none-match
+http-request ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ header-del if-none-match
+
+[Map Local]
+^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service data-type=text data="" status-code=200 header="Cache-Control:no-cache|Content-Length:0"
 
 [Script]
-spotify-gabo = type=http-request,pattern=^https://(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?/gabo-receiver-service,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/spotify-gabo.js,script-update-interval=86400
-spotify-search-ad = type=http-response,pattern=^https://(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?/browsita/v./browse,requires-body=true,binary-body-mode=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/spotify-search-ad.js,script-update-interval=86400
-spotify-home-ad = type=http-response,pattern=^https://(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?/casita/v./home/,requires-body=true,binary-body-mode=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/spotify-home-ad.js,script-update-interval=86400
-spotify-scroll-ad = type=http-response,pattern=^https://(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?/scrollsita/v./scroll/spotify,requires-body=true,binary-body-mode=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/spotify-scroll-ad.js,script-update-interval=86400
-spotify-proto = type=http-response,pattern=^https://(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?/(?:bootstrap/v1/bootstrap|user-customization-service/v1/customize|remote-config-resolver/v\d+/configuration|nebula/v\d+/configuration/attributes)(?:\?.*)?$,requires-body=true,binary-body-mode=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/spotify-proto.js,script-update-interval=86400
-spotify-optional = type=http-request,pattern=^https://(?:(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?/watch-feed-entrypoints/v\d+/discovery-from-seed|[\w-]+-spclient\.spotify\.com(?::443)?/pam-view-service/|.*37i9dQZF1EYkqdzj48dyYq),timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/spotify-optional.js,script-update-interval=86400,argument="{'HideDiscoveryFeed':{{{HideDiscoveryFeed}}},'HideMembershipInfo':{{{HideMembershipInfo}}},'HideAiDj':{{{HideAiDj}}}}"
+spotify-home = type=http-response, pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/casita\/v1\/home\/default\/?(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-home.js?v=0e4692c6dc47, requires-body=true, binary-body-mode=true, timeout=5, max-size=2097152
+spotify-search = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-search.js?v=511d67b05081, requires-body=true, binary-body-mode=true, timeout=5, max-size=2097152
+spotify-scroll = type=http-response, pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v[0-9]+\/scroll\/spotify:[^?#]+(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-lyrics.js?v=caf13ded9c7b, requires-body=true, binary-body-mode=true, timeout=8, argument=Lyrics={{{Lyrics}}}&Translate={{{Translate}}}&TargetLanguage={{{TargetLanguage}}}, max-size=2097152
+spotify-lyrics = type=http-response, pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/[A-Za-z0-9]{22}(?:\/image\/[^/?#]+)?\/?(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-lyrics.js?v=caf13ded9c7b, requires-body=true, binary-body-mode=true, timeout=20, argument=Lyrics={{{Lyrics}}}&Translate={{{Translate}}}&TargetLanguage={{{TargetLanguage}}}, max-size=2097152
+spotify-lyrics-metadata = type=http-response, pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-fA-F0-9]{32})(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-lyrics.js?v=caf13ded9c7b, requires-body=true, binary-body-mode=true, timeout=5, argument=Lyrics={{{Lyrics}}}&Translate={{{Translate}}}&TargetLanguage={{{TargetLanguage}}}, max-size=2097152
+spotify-lyrics-playback = type=http-response, pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/connect-state\/v1\/devices\/[^/?#]+\/?(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-lyrics.js?v=caf13ded9c7b, requires-body=true, binary-body-mode=true, timeout=5, argument=Lyrics={{{Lyrics}}}&Translate={{{Translate}}}&TargetLanguage={{{TargetLanguage}}}, max-size=2097152
+spotify-proto = type=http-response, pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-proto.js?v=c43b7098ce22, requires-body=true, binary-body-mode=true, timeout=5, max-size=2097152, script-update-interval=86400
 
 [MITM]
-hostname = %APPEND% spclient.wg.spotify.com, *spclient.spotify.com
+hostname = %APPEND% spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com

@@ -1,0 +1,14 @@
+#!name=iDaily净化[墨鱼版]
+#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求
+#!category=去广告
+#!author=@ddgksf2013
+#!date=2026-01-16
+
+[URL Rewrite]
+^https?:\/\/dlabel\.ctaiot\.com\/api\/spreadstart\/list\.json _ reject
+^https?:\/\/dlabel\.ctaiot\.com\/api\/status\/advise\/control\.json _ reject
+^https?:\/\/dlabel\.ctaiot\.com\/api\/spread\/journey\/select\.json _ reject
+^https?:\/\/dlabel\.ctaiot\.com\/api\/spreadslide\/list\.json _ reject
+
+[MITM]
+hostname = %APPEND% dlabel.ctaiot.com

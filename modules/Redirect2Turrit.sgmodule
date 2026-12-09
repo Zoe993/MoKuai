@@ -1,0 +1,10 @@
+#!name=Redirect2Turrit
+#!desc=TG外链接跳转Turrit
+#!category=功能增强
+#!author=ddgksf2013
+
+[URL Rewrite]
+^https?:\/\/t.me\/(.+) turrit://resolve?domain=$1 307
+
+[MITM]
+hostname = %APPEND% t.me

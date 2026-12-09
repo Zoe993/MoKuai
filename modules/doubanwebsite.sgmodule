@@ -1,0 +1,13 @@
+#!name=豆瓣电影移动版网页优化
+#!desc=支持跳转豆瓣APP
+#!category=去广告
+#!author=@ddgksf2013 @Neurogram
+#!homepage=https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Html/Douban.conf
+#!icon=https://raw.githubusercontent.com/BlackSpacee/icon/main/Apps/Douban.png
+#!date=[2024/1/31]
+
+[Script]
+豆瓣跳转 = type=http-response, pattern=^https?:\/\/m\.douban\.com\/(home_guide|movie|tv|book|group|music), script-path=https://github.com/ddgksf2013/Scripts/raw/master/douban.js, requires-body=true, timeout=60, max-size=-1
+
+[MITM]
+hostname = %APPEND% m.douban.com

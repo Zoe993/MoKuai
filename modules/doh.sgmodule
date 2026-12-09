@@ -1,0 +1,7 @@
+#!name=DOH
+#!desc=DOH设置
+#!category=去广告
+#!author=funnyzak
+
+[General]
+doh-server = https://ea-dns.rubyfish.cn/dns-query

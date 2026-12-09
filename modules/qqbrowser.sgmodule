@@ -1,0 +1,12 @@
+#!name=QQ浏览器
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!date=2026-11-11 21:17:23
+
+[URL Rewrite]
+^https?:\/\/us\.l\.qq\.com\/exapp\?spsa=\d _ reject
+
+[MITM]
+hostname = %APPEND% us.l.qq.com

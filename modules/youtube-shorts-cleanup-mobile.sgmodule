@@ -1,0 +1,14 @@
+#!name=YouTube Shorts Cleanup (iOS app)
+#!desc=Intended for the YouTube iOS app only; the desktop web version is a separate module. Removes the Shorts shelf from the home feed and search results. The app asks InnerTube for protobuf rather than JSON, so the filter edits the wire format directly: it locates the section list, drops the sections that are Shorts, and copies every other byte through unchanged. The watch page is not filtered.
+#!category=影音
+#!author=Cyberenchanter
+
+[Header Rewrite]
+^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(?:browse|search) header-replace accept-encoding identity
+
+[Script]
+youtube-mobile-browse-cleanup = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/browse(?:[?#]|$), script-path=https://raw.githubusercontent.com/cyberenchanter/surge-scripts/main/js/youtube_shorts_cleanup_mobile.js, requires-body=true, binary-body-mode=true, max-size=-1
+youtube-mobile-search-cleanup = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/search(?:[?#]|$), script-path=https://raw.githubusercontent.com/cyberenchanter/surge-scripts/main/js/youtube_shorts_cleanup_mobile.js, requires-body=true, binary-body-mode=true, max-size=-1
+
+[MITM]
+hostname = %APPEND% youtubei.googleapis.com

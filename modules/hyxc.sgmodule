@@ -1,0 +1,12 @@
+#!name=幻影相册
+#!desc=幻影相册VIP
+#!category=去广告
+#!author=89996462
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/hyxc.png
+
+[Script]
+幻影相册 = type=http-response, pattern=^https?:\/\/buy\.itunes\.apple\.com\/verifyReceipt$, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/hyxc.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% buy.itunes.apple.com

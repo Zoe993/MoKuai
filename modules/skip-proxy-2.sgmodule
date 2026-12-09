@@ -1,0 +1,7 @@
+#!name=SkipProxy
+#!desc=跳过部分应用的代理检测，网上国网、多看阅读、建行生活等应用
+#!category=zqzess
+#!author=zqzess
+
+[General]
+skip-proxy = %APPEND% www.baidu.com,yunbusiness.ccb.com

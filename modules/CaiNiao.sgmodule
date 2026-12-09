@@ -1,26 +1,25 @@
 #!name=菜鸟
-#!desc=菜鸟首页瀑布流、搜索热词、寄件券、我的页营销与发现页纯声明式去广告，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
-#!author=your98k
-#!homepage=https://github.com/your98k/Rule-Hub
-#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/cainiaoguoguo.png
+#!desc=菜鸟[菜鸟裹裹](支付宝小程序)净化
 #!category=去广告
-#!arguments=clean_home_search:true,clean_mine_discovery:true,clean_splash_ads:true
-#!arguments-desc=clean_home_search: 净化首页搜索词与运营模块，true 开 / false 关。 clean_mine_discovery: 精简我的页与发现页推广，true 开 / false 关。 clean_splash_ads: 拦截通用推广资源与开屏投放，true 开 / false 关。
-# 转换说明：原版 1 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
-
-[Rule]
-AND,((URL-REGEX,^http://.+/amdc/mobileDispatch),(USER-AGENT,Cainiao4iPhone*)),REJECT
+#!author=@ddgksf2013
+#!homepage=https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/Cainiao.conf
+#!icon=https://raw.githubusercontent.com/BlackSpacee/icon/main/Apps/Cainiao.png
+#!date=[2024/3/20]
 
 [Map Local]
-^https://nbcps-mtop\.cainiao\.com/gw/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn data-type=text data="" status-code=404
-^https://netflow-mtop\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index data-type=text data="" status-code=404
-^https://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.(?:adkeyword\.get\.cn|guoguo\.nbnetflow\.ads\.m?show) data-type=text data="" status-code=404
+^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(show|mshow)\.cn\/ data-type=text data=" " status-code=200
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.show data-type=text data=" " status-code=200
+^https?:\/\/acs4miniapp-inner\.m\.taobao\.com\/gw\/mtop\.alimama\.abyss\.unionpage\.get data-type=text data=" " status-code=200
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.adx\.flyad\.getad data-type=text data=" " status-code=200
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.nbmensa\.research\.researchservice\.consultmerge data-type=text data=" " status-code=200
 
-[Body Rewrite]
-http-response-jq ^https://(?:cn-acs\.m|e2e-mtop)\.cainiao\.com/gw/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch(?:\?|$) 'if ({{{clean_home_search}}} and type == "object" and (.data | type) == "object" and (.data.data | type) == "object" and (.data.data.data | type) == "object") then .data.data.data |= (del(.operationList) | if (.mainSearch | type) == "object" and (.mainSearch.bizData | type) == "object" then .mainSearch.bizData |= del(.searchContents) else . end) else . end'
-http-response-jq ^https://e2e-mtop\.cainiao\.com/gw/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch\.cn(?:\?|$) 'if ({{{clean_mine_discovery}}} and type == "object" and (.data | type) == "object" and (.data.data | type) == "object") then .data.data |= del(.banner, .activity, .vip) else . end'
-http-response-jq ^https://longquan-mtop\.cainiao\.com/gw/mtop\.com\.cainiao\.longquan\.place\.getpageresourcecontent\.cn 'if ({{{clean_mine_discovery}}} and type == "object" and (.data | type) == "object" and (.data.result | type) == "object" and (.data.result.placeContentMap | type) == "object" and (.data.result.placeContentMap["780001"] | type) == "object") then .data.result.placeContentMap["780001"] |= del(.contentList) else . end'
-http-response-jq ^https://netflow-mtop\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads 'if ({{{clean_splash_ads}}} and type == "object" and ((.data?.result?[0]?.materialId? // "") != "39017")) then .data = {} else . end'
+[Script]
+amdc = type=http-response, pattern=^http:\/\/amdc\.m\.taobao\.com, script-path=https://github.com/ddgksf2013/Scripts/raw/master/amdc.js, requires-body=true, timeout=60
+邻居推广 = type=http-response, pattern=^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbpresentation\.homepage\.merge\.get\.cn, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cainiao_json.js, requires-body=true, timeout=60
+福利推广 = type=http-response, pattern=^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbpresentation\.protocol\.homepage\.get\.cn, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cainiao_json.js, requires-body=true, timeout=60
+好物推荐 = type=http-response, pattern=^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.adkeyword, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cainiao_json.js, requires-body=true, timeout=60
+商品推广 = type=http-response, pattern=^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index\.cn, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cainiao_json.js, requires-body=true, timeout=60
+寄件推广 = type=http-response, pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.mshow, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cainiao_json.js, requires-body=true, timeout=60
 
 [MITM]
-hostname = %APPEND% netflow-mtop.cainiao.com, nbcps-mtop.cainiao.com, cn-acs.m.cainiao.com, e2e-mtop.cainiao.com, longquan-mtop.cainiao.com
+hostname = %APPEND% cn-acs.m.cainiao.com, guide-acs.m.taobao.com, acs4miniapp-inner.m.taobao.com

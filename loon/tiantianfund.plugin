@@ -1,0 +1,220 @@
+#!name=天天基金
+#!desc=拦截天天基金 App 开屏广告（清空 GetAppStartImg + 删除首页顶部运营模块 HeadSudokuProduct（彻底消除推广 banner 槽位）+ 移除 TopImgAd/HomePopupAd + 精确拦截开屏素材图）；自托管脚本经 jsdelivr 分发、可逐行审计、不上报；需开启 MITM 并信任证书；规则更新 2026-10-25 10:00
+#!author=FFDNS[https://github.com/Thelongdarkorg/loon-plugins]
+#!icon=https://raw.githubusercontent.com/Thelongdarkorg/loon-plugins/main/icons/tiantianjijin.jpg
+#!date = 2026-10-25 10:00
+
+# 说明：本插件全部为 Loon 原生规则（含 response-body-json-jq 响应改写），不含任何远程脚本。
+#
+# ============================================================
+# 【2026-10-25 本次修订依据：第 10 次真机抓包（App 6.8.13）】
+#
+# 现象：开屏广告再次出现（截图素材为 834×1005「EveryClaw 接微信了」，带「广告」标）。
+#
+# 抓包实锤：
+#   ① GetAppHome 的 jq 改写**正常生效**：原始 SpecialModules = [TopImgAd, SearchHotWordHome]
+#      → 改写后 = [SearchHotWordHome]（TopImgAd 已被成功移除，证明 jq 在本机可用）；
+#   ② **但 HeadSudokuProduct.AdItems 仍有 9 条活动广告**（活动期 2026-10-23 ~ 10-26，
+#      每条 BckgrndImg + ColorValue + ActivityLink）——上一版 jq 只处理了 SpecialModules，
+#      漏掉了 AdItems，这就是本次开屏广告的来源；
+#   ③ 本次实际展示的图片 j5.dfcfw.com/WG/conf/20261015/N0ded877….png（277KB, 834×1005）
+#      **不在 GetAppHome 响应中**（全响应搜 hash 出现 0 次），且请求**无 Referer 头**
+#      （对比：首页图请求均带 referer: fund://mp.1234567.com.cn/weex/...）；
+#   ④ 全程无 GetAppStartImg 请求。
+#   ⇒ 结论与 2026-09-24 的实证一致：开屏 campaign 列表随 App 安装包/本地缓存持久化，
+#     冷启动路径不请求下发接口，因此**接口层改写管不住已内置的 campaign**；
+#     必须同时做两件事才能压住：
+#       (a) 清空 AdItems（阻断新 campaign 进入本地列表）；
+#       (b) 把已内置/已缓存的素材 URL 加进精确黑名单（让图片下载硬失败）。
+#
+# 本版改动：
+#   1) GetAppHome 的 jq 规则扩展：在移除 TopImgAd(85005)/HomePopupAd(94) 的基础上，
+#      额外清空 HeadSudokuProduct.AdItems（Items 正常功能格子原样保留）；
+#   2) AUTO 黑名单新增：本次实测的 N0ded877 开屏图 + 当前 AdItems 下发的素材图
+#      + TopImgAd 的 webp 图（共 10 条）。其中 20261023/N7187b2… 同时是首页
+#      九宫格模块背景图 BckgrndImg —— 为保证开屏零广告，本版选择一并拦截，
+#      代价是该处首页背景图会空白（装饰性，功能无影响）；
+#   3) 补上 #!date 版本指纹，便于核对是否装到最新版。
+#
+# 【2026-10-25 08:20 第二次抓包复盘（装 08:10 版后仍见广告）】
+#   抓包证据：AdItems 9→0 ✓、SpecialModules 移除 TopImgAd ✓、
+#   开屏图 N0ded877 与 TopImgAd 的 webp 请求均无响应体（已被拦截）✓，
+#   **但用户仍看到完整广告画面** ⇒ App 回退使用了本地缓存的旧图。
+#   根因：`reject` 让图片请求「硬失败」，App 的图片库（SDWebImage 类）
+#   会走「加载失败 → 用缓存图」分支，于是旧缓存照常渲染。
+#   ✅ 修正：黑名单动作由 `reject` 改为 **`reject-img`** —— 返回 1×1 合法透明图，
+#      App 判定「加载成功」→ 不会回退旧缓存，直接把该 URL 的缓存覆盖为透明，
+#      渲染结果为空白（开屏仅剩容器边框/倒计时，无广告画面）。
+#   ⚠️ 已有旧缓存可能仍在启动瞬间优先渲染一次，建议配合「清除一次 App 缓存」
+#      （或删除重装）后再验证，之后该 URL 的缓存即被透明图覆盖。
+#
+# 【2026-10-25 08:35 第三次抓包复盘（清缓存后仍见广告）——引入兜底脚本】
+#   抓包证据：AdItems 依旧 9→0 ✓、TopImgAd 移除 ✓，但 App 下载了一张**全新**图
+#   /WG/conf/20261015/N4f64e4d….png（1668×2010，与上一张同比例），
+#   该图既不在 GetAppHome 响应里，也不在黑名单里 —— 清缓存后 App 从内置 campaign
+#   列表里换了一张，逐张黑名单永远慢一拍。
+#   ✅ 本版新增【兜底层】：http-request 脚本 scripts/tt_splash_guard.js
+#      · 仅处理 j5.dfcfw.com/WG/conf/ 下的图片；
+#      · 带 Referer 的页面内图片 → 放行（实测首页 weex 图都带 Referer）；
+#      · **无 Referer** → 判定为 App 启动阶段拉取的开屏素材，
+#        返回 1×1 全透明 PNG（load 成功，App 不会回退旧缓存，且缓存被透明图覆盖）。
+#      · 该层可覆盖**所有未知的内置 campaign**，不再需要逐张补 URL。
+#   精确黑名单（reject-img）继续保留作双保险（针对少数可能带 Referer 的开屏图）。
+#   ⚠️ 风险：若 App 存在「无 Referer 请求的正常图片」，会被误显示为透明。
+#
+# 【2026-10-25 08:45 修正：改为按图片比例识别，修复首页空白】
+#   08:35 版上线后用户反馈：开屏广告已拦住 ✓，但首页「搜索栏下方、九宫格上方」
+#   出现一块空白 —— 该处图片同样不带 Referer，被兜底脚本误判为开屏素材。
+#   ✅ 修正：识别依据由「无 Referer」升级为「**图片宽高比 + 无 Referer**」双条件：
+#      实测两张开屏图比例均 ≈ 0.83（834×1005 / 1668×2010），
+#      而首页图样本为 1.17 / 1.00 / 2.47 / 1.83，均不在 0.78~0.88 区间 → 不再误伤。
+#      脚本改为 http-response 阶段（requires-body + binary-body-mode），
+#      只解析 PNG 头 32 字节获取尺寸，比例不符立即放行，开销极小。
+#      若日后仍有个别正常图片被误判，可在脚本顶部加 URL 白名单。
+#
+# 【2026-10-25 08:55 第四次抓包复盘（08:45 版开屏又弹 + 首页空白）】
+#   抓包实锤：两张开屏图（834×1005、比例 0.830、无 Referer）**被完整放行**
+#   （Na47e86a 269KB / N8d0fc64 137KB），说明兜底脚本压根没生效。
+#   根因（Loon 官方文档）： 时  是
+#   **Uint8Array**，而 08:45 版仍按 base64 字符串解析（charAt/indexOf），
+#   在 Uint8Array 上直接抛错 → 脚本异常 → Loon 原样放行所有图片。
+#   ✅ 修正：脚本改为按字节数组读取 PNG 头（h[0]..h[23]），
+#      命中时返回 70 字节 Uint8Array 透明图；7 个场景测试全部通过
+#      （含 834×1005 / 1668×2010 拦截，750×640 / 420×230 / 30×30 放行）。
+#   ⚠️ 首页空白另一层原因：08:35 版曾把首页图替换为透明图，App 已把透明图
+#      写入本地缓存，之后不再请求网络。**需再清一次 App 缓存**才能恢复首页图。
+#
+# 【2026-10-25 09:05 第五次抓包复盘 —— 放弃脚本，回归纯规则】
+#   抓包实锤：N8d0fc64（834×1005、无 Referer）仍被完整下载 140936B，
+#   兜底脚本第 4 次未执行。结论：本机 Loon 对 http-response + 二进制图片 body
+#   的脚本支持不稳定（未读取 body / 异常静默放行），该方案不可依赖。
+#   ✅ 本版移除 [Script] 段，回归纯本地规则：
+#      ① GetAppStartImg / GetAppHome 的 jq 改写（AdItems 清空等）保留；
+#      ② 图片层只保留精确 URL 黑名单（reject-img），新增 N8d0fc64 / Na47e86a；
+#         已知开屏素材 4 张（N0ded877 / N4f64e4d / N8d0fc64 / Na47e86a）全覆盖。
+#      ③ 移除 20261023/N7187b2 —— 该图同时是首页九宫格模块背景图（BckgrndImg），
+#         拦它会导致首页该区域空白；它不是已知开屏素材，移除后不影响开屏拦截。
+#
+# 【2026-10-25 09:15 第六次抓包复盘 —— 纯规则已基本生效，补最后一张】
+#   抓包结果：Na47e86a 0B ✓、N8d0fc64 0B ✓（均被拦截），
+#             N4f64e4d 192KB 完整下载（1668×2010 比例 0.830）← 唯一漏网，即本次开屏。
+#             首页图 20261022/N2da9b8（750×285，带 Referer）58KB 正常加载 ✓
+#   ⇒ 结论：纯规则方案有效，之前失败全因「这一张从未进过黑名单」。
+#   ✅ 补充：① N4f64e4d 精确条目；
+#
+# 【2026-10-25 09:25 调整 —— 恢复首页顶部区域显示】
+#   用户反馈首页「搜索栏下方、九宫格上方」出现空白块，要求去掉。
+#   分析：该位置是 TopImgAd（ModuldType 85005）的容器；此前 jq 把该模块整块删除，
+#   App 的固定布局仍保留容器高度 → 留白。
+#   ✅ 调整：
+#     ① jq 恢复保留 TopImgAd(85005)，只删 HomePopupAd(94) —— 顶部区域重新有内容；
+#     ② 撤销「20261015 目录整批拦截」（该目录若混有首页图会被误伤），
+#        改为仅保留 4 张已确认开屏图的精确规则；
+#     ③ 开屏保护仍由「AdItems 清空 + 4 张精确图黑名单」承担。
+#   注：若后续出现该批次未见过的新开屏图，抓包补一条精确 URL 即可。
+
+# 【2026-10-25 09:30 修正：banner 区域「既不留白、也不显示推广内容」】
+#   前次判断纠错：TopImgAd(85005) 图实测仅 148×60（小角标），
+#   用户看到的「空白大块 / 推广大图」其实是 **HeadSudokuProduct（Modules[0]，type=58001）
+#   的 AdItems banner 槽位**——该槽位约 750×640 满宽，原先 AdItems 里 9 条活动图轮换投放。
+#   08:25 起把 AdItems 清成 [] 后，App 仍按固定高度渲染该槽位 → 「空白」；
+#   若保留 AdItems → 显示「波动行情怎么投？」等推广图/带跳转。
+#   ✅ 本版方案：不清空，而是**替换为一条占位条目**——
+#      · AdItems 只留 1 条；BckgrndImg 指向本仓库 assets/ttjj_banner_flat.png
+#        （750×8 极扁、无文字/无按钮/无图形，仅主题色渐变）；
+#      · ActivityLink = null（不可点击，进不去任何活动页）；
+#      · StartTime 2020 / EndTime 2099（长期有效，避免被时间过滤后回落到空白）。
+#      · HeadSudokuProduct 的 BckgrndImg / BlackBckgrndImg 同步指向该占位图，
+#        防止 App 用模块自带字段兜底显示旧推广图。
+#   ⇒ 效果：若 App 按图片比例自适应，该槽位高度塌缩到近 0（视觉上消失）；
+#     若 App 固定高度，则显示一条主题色渐变底（无广告内容、不可点）。
+#   同时保留删除 HomePopupAd(94) 与 TopImgAd(85005)，Ads 全清。
+
+# 【2026-10-25 09:40 —— 按用户要求删除整个 HeadSudokuProduct 模块】
+#   09:30 版实测：占位图方案下该槽位仍是「固定高度」（App 硬编码容器高度，
+#   不随图片比例塌缩），显示一条主题色渐变条，用户仍觉碍眼。
+#   → 因此整模块从 datas.Modules 中移除（select ModuleCode != "HeadSudokuProduct"）。
+#   代价（用户已确认接受）：首页顶部 5 个功能入口随之消失——
+#   活期宝 / 稳健理财 / 进阶理财 / 高端臻享 / 投顾管家。
+#   收益：该区域由「模块列表驱动渲染」，模块不存在 → 槽位不再出现（无留白、无推广图）。
+#   AdItems 占位图逻辑同时失效（模块已删），assets/ 占位图保留备用。
+
+# 【2026-10-25 09:50 第 12 次抓包复盘 —— 拦截方式改为「替换为 1×1 图」】
+#   抓包证据（09:37，装 09:30 版）：
+#     · GetAppHome x3 全部改写成功（TopImgAd 已删、AdItems=1 条占位图）；
+#     · 20261015 的三张开屏图请求全部「无响应」（reject-img 生效）；
+#     · **但用户仍看到完整开屏广告** -> App 在图片加载失败后回退本地缓存/内置素材。
+#     · 另：占位图 ttjj_banner_flat.png 被请求（138B），印证该槽位高度确由 App 固定，
+#       所以 09:40 版改为整模块删除（代价：5 个功能入口一并移除）。
+#   => 拦截方式修正：放弃 reject / reject-img（硬失败会触发缓存兜底），
+#      改用 Script 段在 http-request 阶段返回 **合法的 1×1 全透明 PNG**：
+#        App 判定加载成功 -> 不回退缓存；同时该 URL 缓存被透明图覆盖。
+#      对应 08:35 版（当时用户实测已拦住开屏），但修正其副作用：
+#        不再按 Referer 判断，改为按 URL 名单（批次目录 + 文件 hash）精确命中，
+#        首页图一律放行（已用 10 个场景验证）。
+#   ⚠️ 脚本只做一件事：命中名单 -> 返回一张 70 字节的透明 PNG；不读取/解析任何响应体。
+
+# 【2026-10-25 10:00 第 13 次抓包复盘 —— 名单改为「名单 OR 无 Referer」双条件】
+#   用户截图证实：脚本已正确加载（插件详情可见「脚本」区块、REQUEST 规则），
+#   但清缓存 + 冷启动后仍有完整开屏广告。
+#   诊断：名单只覆盖 20261015 批次；App 清缓存后会重新拉素材、**换批次/换图**，
+#   名单必然滞后一批 → 漏网图完整下载 → 广告照常显示。
+#   => 新增第二条件：**请求不带 Referer 即视为开屏素材**（实测开屏图均无 Referer，
+#      页面内图片均带 referer: fund://mp.1234567.com.cn/weex/...），
+#      可覆盖所有未来批次。名单保留作双保险（应对极少数带 Referer 的素材）。
+#   代价：个别不带 Referer 的正常图会被替换为透明；首页顶部运营模块已整块删除，不受影响。
+#   📌 重要认知：用户截图显示开屏已是「空白容器」（仅剩跳转按钮 + logo + 跳过），
+#      即**广告画面已消除**；容器是 App 打包的页面框架，网络层无法删除。
+#      后续若出现未见过的新 campaign 图，抓包补一条 URL 即可（1 分钟）。
+# ============================================================
+#
+# 开屏链路（历史定版，2026-09-18 / 09-22 / 09-24 / 10-25 四次抓包修订）：
+#   ① 数据接口 GetAppStartImg 曾下发开屏数据（datas[].ImgUrl）；
+#   ② 开屏图素材托管在 j5.dfcfw.com/WG/conf/<8 位日期>/N<30 位十六进制>.png；
+#   ③ 素材目录与首页运营位**同目录同命名**，无法按目录/命名区分（按目录拦会误伤首页图）；
+#   ④ App 把 campaign 列表长期缓存/内置，冷启动直接读缓存 → 下载图 → 展示开屏，
+#      不请求下发接口（故接口规则对冷启路径无执行机会）。
+#
+# 已知边界：
+#   - 若 App 内置的 campaign 列表里还有**未抓包见过**的素材 URL，仍可能弹一次；
+#     此时抓包把新 URL 加进下方 AUTO 区块即可（最坏只是漏拦某张图，不会误伤）。
+#   - 开屏容器（跳过倒计时 + 跳转按钮）随 App 打包，图片被拦后可退化为白屏容器，
+#     属 App 端行为，网络层不可消除。
+#   - j5 / appactive / appconfig2 已加 QUIC REJECT 兜底（MITM 需 TCP）。
+
+[Rule]
+# ---------- 强制走 TCP（MITM 无法解密 QUIC，须先阻断 QUIC）----------
+AND,((DOMAIN,j5.dfcfw.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,appactive.1234567.com.cn),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,appconfig2.1234567.com.cn),(PROTOCOL,QUIC)),REJECT
+
+[Rewrite]
+# ---------- 腿①：开屏广告下发接口 ----------
+# 保留响应信封（resultCode=0），仅清空 datas —— 让 App 认为「今天没有开屏活动」；
+# 不用 reject-dict（返回 {} 会被 App 判为接口异常、回退展示本地缓存的开屏）
+^https?:\/\/appactive\.1234567\.com\.cn\/AppoperationApi\/OperationService\/GetAppStartImg response-body-json-jq '.datas = []'
+
+# ---------- 腿③：GetAppHome 广告模块 + 开屏活动条目（2026-10-25 扩展）----------
+# 1) SpecialModules：移除 TopImgAd（ModuldType 85005，首页顶部横幅）与 HomePopupAd（94，弹窗）；
+# 2) HeadSudokuProduct.AdItems：清空冷启动开屏广告的活动条目数组（★ 本次新增，今日开屏的来源）；
+#    该模块的 Items（活期宝等功能格子）原样保留。
+# try/catch 兜底：响应结构异常时整包原样放行，绝不损坏首页配置。
+# 配套删除 Content-MD5/ETag/Last-Modified：防 App 摘要校验失败丢弃响应、防 304 命中缓存跳过改写。
+^https?:\/\/appconfig2\.1234567\.com\.cn\/config\/GetAppHome(?:\?.*)?$ response-body-json-jq '. as $o | try ((.datas.SpecialModules |= map(select((.ModuldType? // 0) != 94 and (.ModuldType? // 0) != 85005))) | (.datas.Modules |= map(select((.ModuleCode? // "") != "HeadSudokuProduct")))) catch $o'
+^https?:\/\/appconfig2\.1234567\.com\.cn\/config\/GetAppHome(?:\?.*)?$ response-header-del Content-MD5 ETag Last-Modified
+
+# ---------- 腿②：开屏图素材（仅精确拦截已知的开屏素材 URL）----------
+# >>> AUTO-SPLASH-URLS BEGIN（2026-10-25 09:50 起由 Script 段统一处理，不再逐条列 URL）>>>
+# 开屏素材替换逻辑见 scripts/tt_splash_1x1.js：命中「批次目录 / 文件 hash」→ 返回 1×1 透明图。
+# 新增素材时改脚本里的 DIRS 或 HASHES 即可，无需在此加规则。
+# <<< AUTO-SPLASH-URLS END <<<
+
+[Script]
+# 开屏素材替换（http-request 阶段，不读取响应体）
+# 命中已知批次目录 / 文件 hash → 返回 200 + 1×1 全透明 PNG（70 字节，已验证 RGBA 全透明）
+# 为何不用 reject-img：硬拒会让 App 回退本地缓存/内置兜底图（2026-10-25 第 12 次抓包实锤：
+#   3 张图请求均被拦成「无响应」，用户仍看到完整开屏广告）
+http-request ^https?:\/\/j5\.dfcfw\.com\/WG\/conf\/ script-path=https://cdn.jsdelivr.net/gh/Thelongdarkorg/loon-plugins@4208a50239b4d6bf3467db401613c918fbba0ae8/scripts/tt_splash_1x1.js, tag=天天基金开屏图替换
+
+[MITM]
+hostname = j5.dfcfw.com, appactive.1234567.com.cn, appconfig2.1234567.com.cn

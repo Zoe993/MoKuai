@@ -1,0 +1,9 @@
+#!name=piccollage
+#!desc=Piccollage解锁
+#!category=去广告
+
+[Script]
+Piccollage解锁 = type=http-response, pattern=https://piccollage.com/api/graphql, script-path=https://raw.githubusercontent.com/Marol62926/MarScrpt/main/picCollage.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% piccollage.com

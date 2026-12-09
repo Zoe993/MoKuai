@@ -1,20 +1,52 @@
-#!name=QQ音乐 去广告
-#!desc=QQ音乐广告下发、点击统计、效果监测与开屏 QUIC 域名建连前拦截，零 MitM，支持切换拒绝策略。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
-#!author=your98k
-#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/QQMusic.png
-#!category=去广告
-#!arguments=domain_policy:REJECT-DROP
-#!arguments-desc=domain_policy: 广告域建连前拦截策略，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。
+#!name=QQ音乐
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!date=2026-11-11 21:17:23
 
 [Rule]
-DOMAIN,adstats.tencentmusic.com,{{{domain_policy}}},pre-matching
-DOMAIN,ad.tencentmusic.com,{{{domain_policy}}},pre-matching
-DOMAIN,adcdn.tencentmusic.com,{{{domain_policy}}},pre-matching
-DOMAIN,adcdn6.tencentmusic.com,{{{domain_policy}}},pre-matching
-DOMAIN,adexpo.tencentmusic.com,{{{domain_policy}}},pre-matching
-DOMAIN,adclick.tencentmusic.com,{{{domain_policy}}},pre-matching
-DOMAIN,mc.tencentmusic.com,{{{domain_policy}}},pre-matching
-DOMAIN,monitor.music.qq.com,{{{domain_policy}}},pre-matching
-DOMAIN,tmead.y.qq.com,{{{domain_policy}}},pre-matching
-DOMAIN,tmeadbak.y.qq.com,{{{domain_policy}}},pre-matching
-DOMAIN,tmeadquic.y.qq.com,{{{domain_policy}}},pre-matching
+DOMAIN,adstats.tencentmusic.com,REJECT
+DOMAIN,ad.tencentmusic.com,REJECT
+DOMAIN,adcdn.tencentmusic.com,REJECT
+DOMAIN,adcdn6.tencentmusic.com,REJECT
+DOMAIN,adexpo.tencentmusic.com,REJECT
+DOMAIN,adclick.tencentmusic.com,REJECT
+DOMAIN,otheve.beacon.qq.com,REJECT
+DOMAIN,monitor.music.qq.com,REJECT
+DOMAIN,stat.y.qq.com,REJECT
+DOMAIN,tmead.y.qq.com-NO-DROP,REJECT
+DOMAIN,oth.str.mdt.qq.com,REJECT
+DOMAIN,h.trace.qq.com,REJECT
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN,p.l.qq.com,REJECT
+DOMAIN,us.l.qq.com,REJECT
+DOMAIN,tangram.e.qq.com,REJECT
+DOMAIN,tmeadbak.y.qq.com-NO-DROP,REJECT
+DOMAIN-SUFFIX,imtmp.net,REJECT
+DOMAIN,tmeadcomm.y.qq.com,REJECT
+DOMAIN,tmead.y.qq.com,REJECT
+DOMAIN-SUFFIX,rqd.qq.com,REJECT
+DOMAIN-SUFFIX,wup.imtt.qq.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,android.rqd.qq.com,REJECT
+DOMAIN-SUFFIX,e.qq.com,REJECT
+DOMAIN-SUFFIX,v.gdt.qq.com,REJECT
+DOMAIN,amsweb-cdn-gz-1258344696.file.myqcloud.com,REJECT
+DOMAIN,wallpaper-1258344696.file.myqcloud.com,REJECT
+DOMAIN,xs.gdt.qq.com,REJECT
+IP-CIDR,120.222.240.171/32,REJECT,no-resolve
+
+[URL Rewrite]
+^https?:\/\/us\.l\.qq\.com\/exapp _ reject
+^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_splash_info\/ _ reject
+^https?:\/\/.+?\/music\/common\/upload\/t_splash_info\/ _ reject
+^https?:\/\/((25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\/music\/common\/upload\/t_splash_info\/ _ reject
+^https:\/\/music\.y\.qq\.com\/maproxy\/getPbCompressAd _ reject
+
+[Map Local]
+^https?:\/\/y\.gtimg\.cn\/music\/common\/\/upload\/kg_ad/.*?\d{4}\.jpg data-type=tiny-gif status-code=200
+^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/targeted_ads data-type=tiny-gif status-code=200
+
+[MITM]
+hostname = %APPEND% us.l.qq.com, y.gtimg.cn, music.y.qq.com

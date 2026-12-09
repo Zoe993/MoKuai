@@ -1,0 +1,8 @@
+#!name=Apple News
+#!desc=Unblock Apple News
+#!category=功能增强
+#!author=Cyberenchanter
+#!arguments=policy:Proxy
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/DivineEngine/Profiles/master/Surge/Ruleset/Extra/Apple/News.list,{{{policy}}}

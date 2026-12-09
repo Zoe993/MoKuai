@@ -1,0 +1,7 @@
+#!name=Baidu 首页
+#!desc=纯净搜索 @key
+#!category=Key
+#!author=Rabbit-Spec
+
+[MITM]
+hostname = %APPEND% m.baidu.com, www.baidu.com

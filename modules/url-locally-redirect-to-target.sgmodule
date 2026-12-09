@@ -1,0 +1,29 @@
+#!name=URL Locally Redirect to Target
+#!desc=Locally redirect to the target URL directly without going through the redirect link.
+#!category=URL
+#!author=bit-kitchen
+
+[Script]
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://nam.safelink.emails.azure.net/redirect/\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=destination, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://developers.weixin.qq.com/community/middlepage/href\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=href, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://www.youtube.com/redirect\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=q, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://www.google.com/url\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=q&url, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://www.google.com.hk/url\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=q&url, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://link.csdn.net/\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=target, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://link.zhihu.com/\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=target, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://triplink.trip.com/forward/middlepages/channel/edm\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=targetUrl, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://duckduckgo.com/l/\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=uddg, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://mp.weixin.qq.com/mp/readtemplate\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=url, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://go.hoteldig.com/\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=url, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://statics.teams.cdn.office.net/evergreen-assets/safelinks/1/atp-safelinks.html\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=url, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://statics.teams.cdn.office.net/evergreen-assets/safelinks/2/atp-safelinks.html\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=url, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://teams.public.onecdn.static.microsoft/evergreen-assets/safelinks/2/atp-safelinks.html\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=url, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://.+.safelinks.protection.outlook.com/\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=url, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://t.me/iv\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=url, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://i.gkd.li/i\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=url, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://www.linkedin.com/redir/redirect\?, script-path=modules/url-locally-redirect-to-target-via-param.js, argument=url, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://.+.mjt.lu/lnk/, script-path=modules/url-locally-redirect-to-target-via-path-base64.js, engine=webview, debug=false
+url-locally-redirect-to-target.js = type=http-request, pattern=^https://.+.awstrack.me/L0/, script-path=modules/url-locally-redirect-to-target-via-path.js, engine=webview, debug=true
+
+[MITM]
+hostname = %APPEND% nam.safelink.emails.azure.net, developers.weixin.qq.com, mp.weixin.qq.com, www.youtube.com, duckduckgo.com, go.hoteldig.com, www.google.com, www.google.com.hk, statics.teams.cdn.office.net, teams.public.onecdn.static.microsoft, *.safelinks.protection.outlook.com, t.me, triplink.trip.com, *.mjt.lu, link.csdn.net, link.zhihu.com, i.gkd.li, www.linkedin.com, *.awstrack.me

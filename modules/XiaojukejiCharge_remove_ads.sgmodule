@@ -1,0 +1,15 @@
+#!name=小桔充电去广告
+#!desc=移除横幅广告、弹窗广告，精简我的页面。
+#!category=去广告
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XiaojukejiCharge.png
+#!date=2026-10-02 13:57:49
+
+[Map Local]
+^https://energy\.xiaojukeji\.com/energy/hummer/api/resource/display($|\?) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://energy\.xiaojukeji\.com/lego/api/orderSprint/stair/info($|\?) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://energy\.xiaojukeji\.com/station-api/search/preWords$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+
+[MITM]
+hostname = %APPEND% energy.xiaojukeji.com, am.didistatic.com

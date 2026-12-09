@@ -1,0 +1,7 @@
+#!name=URIs
+#!desc=(test)
+#!category=功能增强
+#!author=VirgilClyne
+
+[Script]
+URISearch = type=http-request, pattern=^https?:\/\/(.*), script-path=https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/function/URI/URIs.embedded.test.js, requires-body=false, timeout=5

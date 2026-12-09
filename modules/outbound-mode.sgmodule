@@ -1,0 +1,7 @@
+#!name=Auto Outbound Mode
+#!desc=Automatically switch outbound mode when the network changes.
+#!category=功能增强
+#!author=blankmagic
+
+[Script]
+Outbound Mode = type=event, event-name=network-changed, script-path=Scripts/network-changed.js

@@ -1,0 +1,9 @@
+#!name=地区节点综合排名
+#!desc=检测每个地区节点的流媒体通过率和延迟，综合评分排名后自动连接最优节点
+#!category=网络优化
+#!author=定制版 v1.3
+#!date=2026-10-23
+
+[Script]
+region-rank = type=cron, cronexp=0 0,8,12,20 * * *, script-path=https://raw.githubusercontent.com/ty7817/surge-scripts/e73a6960609d44ded72ffa64caec43315c7b512b/region-streaming-rank.js, timeout=300, wake-system=true, script-update-interval=86400
+region-rank-network = type=event, event-name=network-changed, script-path=https://raw.githubusercontent.com/ty7817/surge-scripts/e73a6960609d44ded72ffa64caec43315c7b512b/region-streaming-rank.js, timeout=300, wake-system=true, script-update-interval=86400

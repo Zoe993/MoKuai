@@ -1,0 +1,11 @@
+#!name=Hao123
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!date=2026-11-11 21:17:23
+
+[Rule]
+DOMAIN-SUFFIX,hao123rt.com,REJECT
+DOMAIN-SUFFIX,1.hao123.com,REJECT
+DOMAIN-SUFFIX,mini.hao123.com,REJECT

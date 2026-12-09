@@ -1,0 +1,8 @@
+#!name=DNS Fake No IP
+#!desc=Make Surge to always return real IP addresses for all DNS queries
+#!category=DNS
+#!author=bit-kitchen
+
+[General]
+always-real-ip = %INSERT% *
+hijack-dns = %INSERT% -*

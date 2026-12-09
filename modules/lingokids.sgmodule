@@ -1,0 +1,12 @@
+#!name=Lingokids
+#!desc=Lingokids解锁会员
+#!category=去广告
+#!author=89996462
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/lingokids.png
+
+[Script]
+Lingokids = type=http-response, pattern=^https:\/\/api\.lingokids\.com\/v1\/renovate_session, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/Lingokids.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.lingokids.com

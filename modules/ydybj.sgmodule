@@ -1,0 +1,9 @@
+#!name=有道云笔记
+#!desc=有道云笔记VIP
+#!category=去广告
+#!author=Alex0510
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/ydybj.png
+
+[Script]
+有道云笔记 = type=http-response, pattern=https://note.youdao.com/yws/(mapi/payment|api/self), script-path=https://raw.githubusercontent.com/Alex0510/Eric/master/surge/Script/ydybj.js, requires-body=true

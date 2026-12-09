@@ -1,0 +1,19 @@
+#!name=gsonhub@prod的脚本v=egfr
+#!desc=中国电信中国联通筋流量查询与监控v=egfr
+#!category=功能增强
+#!author=gsons
+
+[General]
+force-http-engine-hosts = %APPEND% cloud.json cloud.log 10010.json 10010.log pingan.log  10000.log 10000.json
+
+[Script]
+10010-http-service = type=http-request, pattern=^https?:\/\/10010\.(json|log), script-path=https://raw.githubusercontent.com/gsons/boxjs/main/dist/10010.js?v=egfr, requires-body=true, timeout=10, max-size=0
+cloud-cron = type=cron, cronexp=*/2 * * * *, script-path=https://raw.githubusercontent.com/gsons/boxjs/main/dist/cloud.js?v=egfr, timeout=30, argument=ip
+cloud-service = type=http-request, pattern=^https?:\/\/cloud\.(json|log), script-path=https://raw.githubusercontent.com/gsons/boxjs/main/dist/cloud.js?v=egfr, requires-body=true, timeout=10, max-size=0
+pingan-service = type=http-response, pattern=^https?:\/\/(www\.|)pinganbaiyun\.(cn|com)\/baiyunuser\/entranceguard\/getList$, script-path=https://raw.githubusercontent.com/gsons/boxjs/main/dist/pingan.js?v=egfr, requires-body=true, max-size=0
+pingan-http-service = type=http-request, pattern=^https?:\/\/pingan\.log, script-path=https://raw.githubusercontent.com/gsons/boxjs/main/dist/pingan.js?v=egfr, requires-body=true, timeout=10, max-size=0
+10000-http-service = type=http-request, pattern=^https?:\/\/10000\.(json|log), script-path=https://raw.githubusercontent.com/gsons/boxjs/main/dist/10000.js?v=egfr, requires-body=true, timeout=10, max-size=0
+10000-for-cron = type=cron, cronexp=*/1 * * * * *, script-path=https://raw.githubusercontent.com/gsons/boxjs/main/dist/10000.js?v=egfr, timeout=10
+
+[MITM]
+hostname = %APPEND% www.somersaultcloud.top, www.somersaultcloud.xyz, www.pinganbaiyun.cn, *.gdbs.gov.cn

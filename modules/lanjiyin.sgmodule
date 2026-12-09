@@ -1,0 +1,10 @@
+#!name=蓝基因医学
+#!desc=20250126最新
+#!category=去广告
+#!author=Yu9191
+
+[Script]
+lanjiyin = type=http-response, pattern=^https?:\/\/(?:edu|user)\.lezaitizhong\.com, script-path=https://raw.githubusercontent.com/Yu9191/Rewrite/main/lanjiyin.js, requires-body=true, timeout=60, max-size=-1
+
+[MITM]
+hostname = %APPEND% *.lezaitizhong.com

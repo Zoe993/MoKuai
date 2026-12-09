@@ -1,0 +1,31 @@
+#!name=影视网站去广告
+#!desc=常用网页端影视去广告
+#!category=去广告
+#!author=@ddgksf2013
+#!homepage=https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Html/WebAdBlock.conf
+#!date=[2024/2/19]
+
+[Map Local]
+^https?:\/\/(cn|www)\.pornhub\.com\/_xa\/ads data-type=text data="{}" status-code=200
+
+[Script]
+adguard = type=http-response, pattern=^https?:\/\/www\.zxzjhd\.com\/($|[0-9a-zA-Z=_/-]+\.html$), script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/adguard.js, requires-body=true, timeout=60, max-size=-1
+adguard = type=http-response, pattern=^https?:\/\/www\.freeok\.(vip|pro)(\/$|\/[0-9a-zA-Z=_/-]+\.html$), script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/adguard.js, requires-body=true, timeout=60, max-size=-1
+bdys = type=http-response, pattern=^https?:\/\/.*bdys.*com\/($|([a-z]+)\/(play\/)?\d+.*$), script-path=https://github.com/ddgksf2013/Scripts/raw/master/bdys.js, requires-body=true, timeout=60, max-size=-1
+pornhub = type=http-response, pattern=^https?:/\/(cn|www)\.pornhub\.com\/($|(view|video).*$), script-path=https://github.com/ddgksf2013/Scripts/raw/master/pornhub.js, requires-body=true, timeout=60, max-size=-1
+bimi = type=http-response, pattern=^https?:/\/.*bimi.*net\/($|(vodshow|bangumi|type)\/[0-9a-z-\/]+\/$), script-path=https://github.com/ddgksf2013/Scripts/raw/master/bimi.js, requires-body=true, timeout=60, max-size=-1
+18comic = type=http-response, pattern=^https?:\/\/.*18comic\.org\/($|(album|photo).*$), script-path=https://github.com/ddgksf2013/Scripts/raw/master/18comic.js, requires-body=true, timeout=60, max-size=-1
+gimytv = type=http-response, pattern=^https?:\/\/.*gimy.*\/($|[0-9a-zA-Z=_/-]+\.html$), script-path=https://github.com/ddgksf2013/Scripts/raw/master/gimytv.js, requires-body=true, timeout=60, max-size=-1
+qianoo = type=http-response, pattern=^https?:\/\/.*czzy.*\/($|\?btwaf=\w+$|[0-9a-zA-Z=_/-]+\.html), script-path=https://github.com/ddgksf2013/Scripts/raw/master/qianoo.js, requires-body=true, timeout=60, max-size=-1
+cupbox = type=http-response, pattern=^https?:/\/.*cupfox\.*\/($|[\u4E00-\u9FFFa-zA-Z0-9%=_/-]+$), script-path=https://github.com/ddgksf2013/Scripts/raw/master/cupbox.js, requires-body=true, timeout=60, max-size=-1
+cokemv = type=http-response, pattern=^https?:/\/cokemv\.me\/($|vod.*$), script-path=https://github.com/ddgksf2013/Scripts/raw/master/cokemv.js, requires-body=true, timeout=60, max-size=-1
+555 = type=http-response, pattern=^https?:\/\/.*5y.*\/($|[0-9a-zA-Z=_/-]+\.html$), script-path=https://github.com/ddgksf2013/Scripts/raw/master/555.js, requires-body=true, timeout=60, max-size=-1
+nivod = type=http-response, pattern=^https?:\/\/.*nivod.*\/($|[0-9a-zA-Z=_/-]+\.html), script-path=https://github.com/ddgksf2013/Scripts/raw/master/nivod.js, requires-body=true, timeout=60, max-size=-1
+netflix = type=http-response, pattern=^https?:\/\/.*netflix.*\/($|[0-9a-zA-Z=_/-]+\.html$), script-path=https://github.com/ddgksf2013/Scripts/raw/master/netflix.js, requires-body=true, timeout=60, max-size=-1
+lezhu = type=http-response, pattern=^https?:/\/.*lezhutv\.com\/($|(type|detail|play|index).*$), script-path=https://github.com/ddgksf2013/Scripts/raw/master/lezhu.js, requires-body=true, timeout=60, max-size=-1
+tkys = type=http-response, pattern=^https?:\/\/.*tkznp.*com\/($|[0-9a-zA-Z=_/-]+\.html$), script-path=https://github.com/ddgksf2013/Scripts/raw/master/tkys.js, requires-body=true, timeout=60, max-size=-1
+zhenbuka = type=http-response, pattern=^https?:\/\/.*ikandy.*fun\/($|(vod|top).*$), script-path=https://github.com/ddgksf2013/Scripts/raw/master/zhenbuka.js, requires-body=true, timeout=60, max-size=-1
+libvio = type=http-response, pattern=^https?:\/\/.*libvio.*me\/($|[0-9a-zA-Z=_/-]+\.html$), script-path=https://github.com/ddgksf2013/Scripts/raw/master/libvio.js, requires-body=true, timeout=60, max-size=-1
+
+[MITM]
+hostname = %APPEND% www.zxzjhd.com, m.nivod4.tv, *.freeok.*, *netflix*, *bdys*, *cupfox*, *cokemv*, *pornhub.com, *lezhutv*, *bimi*, 18comic.org, *5y*, *gimy*, *tkznp*, *czzy*, *ikandy*, *libvio*

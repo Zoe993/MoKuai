@@ -1,0 +1,546 @@
+name: '京东'
+desc: '京东广告拦截、去埋点、商品页直播讲解断流、启动页开屏净化、购物车净化与慢慢买历史比价，保留全部比价参数并新增去广告开关，需 MitM。'
+author: 'your98k'
+homepage: 'https://github.com/your98k/Rule-Hub'
+openUrl: 'https://apps.apple.com/app/id414245413'
+icon: 'https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/jingdong.png'
+category: '去广告'
+date: '2026-12-07'
+version: '2.2.0'
+
+arguments-version: 1
+arguments:
+  clean_jd_ads:
+    type: switch
+    title: '启用京东接口响应净化'
+    description: '移除精简广告标记、关闭 HTTPDNS 与长连接监控上报并清理购物车空位推荐；关闭后保留原始响应。'
+    default: true
+  jd_live_layer:
+    type: switch
+    title: '[直播摘净]隐藏直播讲解'
+    description: '商品详情响应里带「直播讲解」字样的 liveInfo 节点整体移除；16.2.0 商品页已改 H5，由域名断流兜底。'
+    default: true
+  jd_live_api:
+    type: select
+    title: '[直播摘净]直播详情空返回'
+    description: 'liveBasicDetailV12010 / liveSimpleDetailV1206 直接返回 {}；新版 App 已改 H5，保留兼容旧版本。'
+    default: '(?:)'
+    options:
+      - value: '(?:)'
+        label: '开启'
+      - value: '(?!)'
+        label: '关闭'
+  jd_splash_clean:
+    type: switch
+    title: '[开屏净化]剥离启动页素材'
+    description: '在空 query 的启动配置响应里递归移除广告图集并把展示次数、停留时长归零。'
+    default: true
+  jd_splash_image:
+    type: select
+    title: '[开屏净化]全屏图兜底'
+    description: '改写未命中时把 360buyimg 上的竖版全屏广告图替换为 1×1 透明图，避免闪现。'
+    default: '(?:)'
+    options:
+      - value: '(?:)'
+        label: '开启'
+      - value: '(?!)'
+        label: '关闭'
+  manmanbuy_cookie:
+    type: select
+    title: '[京东比价]获取慢慢买Cookie'
+    description: '首次使用保持 Stash 连接，打开【慢慢买】APP →【我的】并刷新，提示【获取ck成功】后返回京东查看比价。'
+    default: '(?:)'
+    options:
+      - value: '(?:)'
+        label: '开启'
+      - value: '(?!)'
+        label: '关闭'
+  jdprice_title_embed:
+    type: select
+    title: '[京东比价]标题嵌入版'
+    description: '点击商品标题即可直接查看嵌入式历史价格'
+    default: '(?:)'
+    options:
+      - value: '(?:)'
+        label: '开启'
+      - value: '(?!)'
+        label: '关闭'
+  jdprice_detail_notify:
+    type: select
+    title: '[京东比价]详情通知版'
+    description: '点击商品详情页通过弹窗通知查看历史价格；与嵌入版互斥'
+    default: '(?!)'
+    options:
+      - value: '(?:)'
+        label: '开启'
+      - value: '(?!)'
+        label: '关闭'
+  jdprice_detail_table:
+    type: select
+    title: '[京东比价]详情嵌入版（表格图）'
+    description: '点击商品详情页即可直接查看嵌入式历史价格；与通知版互斥'
+    default: '(?:)'
+    options:
+      - value: '(?:)'
+        label: '开启'
+      - value: '(?!)'
+        label: '关闭'
+
+rules:
+  - 'DOMAIN,zt-pull-las.jdcloud.com,REJECT,pre-matching'
+  - 'DOMAIN,zt-pull-ai.jdcloud.com,REJECT,pre-matching'
+  - 'DOMAIN,jdpull-las.jd.com,REJECT,pre-matching'
+  - 'DOMAIN-SUFFIX,discover.300hu.com,REJECT,pre-matching'
+  - 'URL-REGEX,^http://\w{32}\.jddebug\.com/diagnose\?,REJECT,no-track'
+
+http:
+  mitm:
+    - 'api.m.jd.com'
+    - 'in.m.jd.com'
+    - 'apapia-sqk-weblogic.manmanbuy.com'
+    - 'm.360buyimg.com'
+
+  url-rewrite:
+    - '^${args.jd_live_api}https?://api\.m\.jd\.com/client\.action\?(?:[^#]*&)?functionId=(?:liveBasicDetailV12010|liveSimpleDetailV1206)(?:&|$) - reject-dict'
+
+  mock:
+    - match: '^${args.jd_splash_image}https?://m\.360buyimg\.com/mobilecms/s\d{3,4}x(?:1[5-9]\d{2}|[2-9]\d{3})_jfs'
+      status-code: 200
+      headers:
+        Content-Type: 'image/gif'
+      base64: 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+    - match: '^https?://api\.m\.jd\.com/client\.action\?functionId=getWidgetV1052'
+      status-code: 404
+      base64: ''
+    - match: '^https?://api\.m\.jd\.com/(?:\?loginType=11|client\.action\?functionId=(?:cartCouponRecommendGoods|intelligentRecommendSku|obtainGrowingInfo|recommendShop|searchBoxWord|stationPullService|uniformRecommend))'
+      status-code: 200
+      headers:
+        Content-Type: 'application/json; charset=utf-8'
+      text: '{}'
+
+  body-rewrite:
+    - '^https?://api\.m\.jd\.com/client\.action\?functionId=lite_advertising response-jq if (${args.clean_jd_ads} and (type == "object" or type == "array")) then walk(if type == "object" and has("jdLiteAdvertisingVO") then del(.jdLiteAdvertisingVO) else . end) else . end'
+    - '^https?://api\.m\.jd\.com/client\.action\?functionId=basicConfig response-jq if (${args.clean_jd_ads} and type == "object" and (.data? | type) == "object") then .data |= ((if (.JDMessage?.socketmonitor? | type) == "object" then .JDMessage.socketmonitor |= (.isSocketEstablishedAhead = 0 | .isSocketReport = 0) else . end) | (if (.JDHttpToolKit?.httpdns? | type) == "object" then .JDHttpToolKit.httpdns.httpdns = 0 else . end)) else . end'
+    - '^https?://api\.m\.jd\.com/client\.action\?functionId=cart response-jq if (${args.clean_jd_ads} and type == "object") then (del(.emptyCartRecommendFloor) | if (.cartLocationMap? | type) == "object" then .cartLocationMap |= del(.loc_emptyCartFloor2) else . end) else . end'
+    - '^https?://api\.m\.jd\.com/client\.action\?(?:[^#]*&)?functionId=(?:asyncWare|wareBusiness)(?:&|$) response-jq if ${args.jd_live_layer} then walk(if type=="object" then (if ((.liveInfo|tostring)|index("直播讲解")) then del(.liveInfo) else . end) else . end) else . end'
+    - '^https?://api\.m\.jd\.com/client\.action\?$ response-jq if ${args.jd_splash_clean} then walk(if type=="object" then (del(.images?,.imagesV2?,.splashImages?,.startImages?,.adImages?,.adList?,.splashAd?) | (if has("showTimesDaily") then .showTimesDaily=0 else . end) | (if has("fixedDisplayTime") then .fixedDisplayTime=0 else . end)) else . end) else . end'
+
+  script:
+    - name: 'jd-remove-ads'
+      match: '^https://api\.m\.jd\.com/client\.action\?functionId=(?:deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|welcomeHome)'
+      type: response
+      require-body: true
+      max-size: 2097152
+      timeout: 10
+      engine: auto
+    - name: 'jd-price-cookie'
+      match: '^${args.manmanbuy_cookie}https?://apapia-sqk-weblogic\.manmanbuy\.com/baoliao/center/menu/?(?:\?.*)?$'
+      type: request
+      require-body: true
+      max-size: 1048576
+      timeout: 10
+      engine: auto
+    - name: 'jd-price-title-embed'
+      match: '^${args.jdprice_title_embed}https?://api\.m\.jd\.com/client\.action\?functionId=(?:wareBusiness|serverConfig|basicConfig)'
+      type: response
+      require-body: true
+      max-size: 2097152
+      timeout: 15
+      engine: auto
+    - name: 'jd-price-detail-notify'
+      match: '^${args.jdprice_detail_notify}https?://in\.m\.jd\.com/product/graphext/\d+\.html'
+      type: request
+      timeout: 15
+      engine: auto
+    - name: 'jd-price-detail-embed-table'
+      match: '^${args.jdprice_detail_table}https?://in\.m\.jd\.com/product/graphext/\d+\.html'
+      type: response
+      require-body: true
+      max-size: 2097152
+      timeout: 15
+      engine: auto
+
+script-providers:
+  jd-remove-ads:
+    url: 'https://rucu6.pages.dev/Scripts/jingdong.js'
+    interval: 86400
+    headers:
+      User-Agent: 'Loon/3.2.4'
+    payload: |
+      // 2025-05-19 23:40
+      // 开屏改由 http 声明式处理：真机取证（iPhone / 京东 16.2.0）启动配置是 functionId=startup，
+      // 且 functionId 在 POST body 里、URL query 为空，按 ?functionId=start 写规则永远不命中；
+      // 真正的开屏素材是 m.360buyimg.com/mobilecms/s1125x2436_jfs，由 mock 换 1×1 GIF。
+
+      const url = $request.url;
+      if (!$response.body) $done({});
+      let obj = JSON.parse($response.body);
+
+      if (url.includes("functionId=deliverLayer") || url.includes("functionId=orderTrackBusiness")) {
+        // 物流页面
+        if (obj?.bannerInfo) {
+          delete obj.bannerInfo; // 收货时寄快递享八折 享受条件苛刻 故移除
+        }
+        if (obj?.floors?.length > 0) {
+          // 运费八折
+          obj.floors = obj.floors.filter((i) => !["banner", "jdDeliveryBanner"].includes(i?.mId));
+        }
+      } else if (url.includes("functionId=getTabHomeInfo")) {
+        // 新品页面
+        if (obj?.result?.iconInfo) {
+          delete obj.result.iconInfo; // 新品页 悬浮动图
+        }
+        if (obj?.result?.roofTop) {
+          delete obj.result.roofTop; // 新品页 下拉二楼
+        }
+      } else if (url.includes("functionId=myOrderInfo")) {
+        // 订单页面
+        if (obj?.floors?.length > 0) {
+          let newFloors = [];
+          for (let floor of obj.floors) {
+            if (["bannerFloor", "bpDynamicFloor", "plusFloor"].includes(floor?.mId)) {
+              // bannerFloor满意度评分 bpDynamicFloor专属权益 plusFloor开通会员
+              continue;
+            } else {
+              if (floor?.mId === "virtualServiceCenter") {
+                // 服务中心
+                if (floor?.data?.virtualServiceCenters?.length > 0) {
+                  let newItems = [];
+                  for (let item of floor.data.virtualServiceCenters) {
+                    if (item?.serviceList?.length > 0) {
+                      let newCards = [];
+                      for (let card of item.serviceList) {
+                        if (card?.serviceTitle === "精选特惠") {
+                          continue;
+                        }
+                        newCards.push(card);
+                      }
+                      item.serviceList = newCards;
+                    }
+                    newItems.push(item);
+                  }
+                  floor.data.virtualServiceCenters = newItems;
+                }
+              }
+              if (floor?.mId === "customerServiceFloor") {
+                // 客户服务
+                if (floor?.data?.moreText) {
+                  // 点此获得更多服务
+                  if (floor?.data?.moreIcon) {
+                    delete floor.data.moreIcon;
+                  }
+                  if (floor?.data?.moreIcon_dark) {
+                    delete floor.data.moreIcon_dark;
+                  }
+                  if (floor?.data?.moreText) {
+                    floor.data.moreText = " ";
+                  }
+                }
+              }
+              newFloors.push(floor);
+            }
+          }
+          obj.floors = newFloors;
+        }
+      } else if (url.includes("functionId=personinfoBusiness")) {
+        // 个人页面
+        if (obj?.floors?.length > 0) {
+          let newFloors = [];
+          for (let floor of obj.floors) {
+            const items = [
+              "bigSaleFloor", // 双十一
+              "buyOften", // 常买常逛
+              // "iconToolFloor", // 底部工具栏
+              // "keyToolsFloor", // 浏览记录
+              "marketTNFloor", // 商业推广
+              "newAttentionCard", // 关注的频道
+              "newBigSaleFloor", // 双十一
+              "newStyleAttentionCard", // 新版关注的频道
+              // "newWalletIdFloor", // 我的钱包
+              "newsFloor", // 京东快讯
+              "noticeFloor", // 顶部横幅
+              // "orderIdFloor", // 我的订单
+              "recommendfloor" // 我的推荐
+            ];
+            if (items?.includes(floor?.mId)) {
+              continue;
+            } else {
+              if (floor?.mId === "basefloorinfo") {
+                // 弹窗
+                if (floor?.data?.commonPopup) {
+                  delete floor.data.commonPopup;
+                }
+                // 弹窗
+                if (floor?.data?.commonPopup_dynamic) {
+                  delete floor.data.commonPopup_dynamic;
+                }
+                // 底部会员续费横幅
+                if (floor?.data?.commonTips?.length > 0) {
+                  floor.data.commonTips = [];
+                }
+                // 弹窗
+                if (floor?.data?.commonWindows?.length > 0) {
+                  floor.data.commonWindows = [];
+                }
+                if (floor?.data?.floatLayer) {
+                  delete floor.data.floatLayer;
+                }
+              } else if (floor?.mId === "iconToolFloor") {
+                /*
+                // 底部工具栏
+                if (floor?.data?.nodes?.length > 0) {
+                  const sortLists = [
+                    "applezhushou", // apple助手 1-1-1
+                    "lingjindouxin", // 签到领豆 1-1-2
+                    "dongdongnongchangxin", // 京东农场 1-1-3
+                    "chongwangwang", // 宠汪汪 1-1-4
+                    "kehufuwu", // 客户服务 1-2-1
+                    "xianzhiguanjia", // 闲置换钱 1-2-2
+                    "wenyisheng", // 问医生 1-2-3
+                    "jijianfuwu", // 寄件服务 1-2-5
+                    "zhuanzuanhongbao", // 天天赚红包 2-2-1
+                    "huanletaojin" // 欢乐淘金 2-2-2
+                  ];
+                  let node = floor.data.nodes;
+                  if (node?.[0]?.length > 0) {
+                    // 第一组十个
+                    node[0] = node[0]
+                      .filter((i) => sortLists?.includes(i?.functionId))
+                      .sort((a, b) => sortLists.indexOf(a?.functionId) - sortLists.indexOf(b?.functionId));
+                  }
+                  if (node?.[1]?.length > 0) {
+                    // 第二组四个
+                    node[1] = node[1]
+                      .filter((i) => sortLists?.includes(i?.functionId))
+                      .sort((a, b) => sortLists.indexOf(a?.functionId) - sortLists.indexOf(b?.functionId));
+                  }
+                }
+                */
+              } else if (floor?.mId === "orderIdFloor") {
+                if (floor?.data?.commentRemindInfo?.infos?.length > 0) {
+                  // 发布评价的提醒
+                  floor.data.commentRemindInfo.infos = [];
+                }
+              } else if (floor?.mId === "userinfo") {
+                // 个人页 顶部背景图
+                // if (floor?.data?.bgImgInfo?.bgImg) {
+                //   delete floor.data.bgImgInfo.bgImg;
+                // }
+                // 开通plus会员卡片
+                if (floor?.data?.newPlusBlackCard) {
+                  delete floor.data.newPlusBlackCard;
+                }
+              }
+              newFloors.push(floor);
+            }
+          }
+          obj.floors = newFloors;
+        }
+        if (obj?.others?.floors?.length > 0) {
+          // 个人页面 2024-04-18 12.6.2新版本更改路径
+          let newFloors = [];
+          for (let floor of obj.others.floors) {
+            const items = [
+              "bigSaleFloor", // 双十一
+              "buyOften", // 常买常逛
+              // "iconToolFloor", // 底部工具栏
+              // "keyToolsFloor", // 浏览记录
+              "newAttentionCard", // 关注的频道
+              "newBigSaleFloor", // 双十一
+              "newStyleAttentionCard", // 新版关注的频道
+              // "newWalletIdFloor", // 我的钱包
+              "newsFloor", // 京东快讯
+              "noticeFloor", // 顶部横幅
+              // "orderIdFloor", // 我的订单
+              "recommendfloor" // 我的推荐
+              // "userinfo", // 用户信息
+            ];
+            if (items?.includes(floor?.mId)) {
+              continue;
+            } else {
+              if (floor?.mId === "basefloorinfo") {
+                // 弹窗
+                if (floor?.data?.commonPopup) {
+                  delete floor.data.commonPopup;
+                }
+                // 弹窗
+                if (floor?.data?.commonPopup_dynamic) {
+                  delete floor.data.commonPopup_dynamic;
+                }
+                // 底部会员续费横幅
+                if (floor?.data?.commonTips?.length > 0) {
+                  floor.data.commonTips = [];
+                }
+                // 弹窗
+                if (floor?.data?.commonWindows?.length > 0) {
+                  floor.data.commonWindows = [];
+                }
+                // 右下角动图
+                if (floor?.data?.floatLayer) {
+                  delete floor.data.floatLayer;
+                }
+              } else if (floor?.mId === "iconToolFloor") {
+                /*
+                // 底部工具栏
+                if (floor?.data?.nodes?.length > 0) {
+                  const sortLists = [
+                    "applezhushou", // apple助手 1-1-1
+                    "lingjindouxin", // 签到领豆 1-1-2
+                    "dongdongnongchangxin", // 京东农场 1-1-3
+                    "chongwangwang", // 宠汪汪 1-1-4
+                    "kehufuwu", // 客户服务 1-2-1
+                    "xianzhiguanjia", // 闲置换钱 1-2-2
+                    "wenyisheng", // 问医生 1-2-3
+                    "jijianfuwu", // 寄件服务 1-2-5
+                    "zhuanzuanhongbao", // 天天赚红包 2-2-1
+                    "huanletaojin" // 欢乐淘金 2-2-2
+                  ];
+                  let node = floor.data.nodes;
+                  if (node?.[0]?.length > 0) {
+                    // 第一组十个
+                    node[0] = node[0]
+                      .filter((i) => sortLists?.includes(i?.functionId))
+                      .sort((a, b) => sortLists.indexOf(a?.functionId) - sortLists.indexOf(b?.functionId));
+                  }
+                  if (node?.[1]?.length > 0) {
+                    // 第二组四个
+                    node[1] = node[1]
+                      .filter((i) => sortLists?.includes(i?.functionId))
+                      .sort((a, b) => sortLists.indexOf(a?.functionId) - sortLists.indexOf(b?.functionId));
+                  }
+                }
+                */
+              } else if (floor?.mId === "orderIdFloor") {
+                if (floor?.data?.commentRemindInfo?.infos?.length > 0) {
+                  // 发布评价的提醒
+                  floor.data.commentRemindInfo.infos = [];
+                }
+              } else if (floor?.mId === "userinfo") {
+                // 个人页 顶部背景图
+                // if (floor?.data?.bgImgInfo?.bgImg) {
+                //   delete floor.data.bgImgInfo.bgImg;
+                // }
+                // 开通plus会员卡片
+                if (floor?.data?.newPlusBlackCard) {
+                  delete floor.data.newPlusBlackCard;
+                }
+              }
+              newFloors.push(floor);
+            }
+          }
+          obj.others.floors = newFloors;
+        }
+      } else if (url.includes("functionId=welcomeHome")) {
+        // 首页配置
+        if (obj?.floorList?.length > 0) {
+          const delItems = [
+            "bottomXview", // 底部悬浮通栏推广
+            "float", // 悬浮推广小圆图
+            "photoCeiling", // 顶部通栏动图推广
+            // "recommend", // 为你推荐
+            "ruleFloat", // 资质与规则
+            "searchIcon", // 右上角消费券
+            "topRotate", // 左上角logo
+            "tabBarAtmosphere" // 底部悬浮通栏推广
+          ];
+          // 首页 图层列表
+          obj.floorList = obj.floorList.filter((i) => !delItems?.includes(i?.type));
+        }
+        // 首页 顶部背景图
+        // if (obj?.topBgImgBig) {
+        //   delete obj.topBgImgBig;
+        // }  // 首页 下拉二楼
+        if (obj?.webViewFloorList?.length > 0) {
+          obj.webViewFloorList = [];
+        }
+      }
+
+      $done({ body: JSON.stringify(obj) });
+  jd-price-cookie: #!replace
+    # 仅替换此采集 provider，移除合并配置中可能残留的远程 URL。
+    # 仅使用内嵌脚本，防止远程更新覆盖修复。
+    payload: |
+      // 请求体凭据：manmanbuy_val；设备标识：慢慢买CK。
+      // 不依赖 URLSearchParams，不执行比价网络请求，不输出凭据。
+      (() => {
+        const notify = (subtitle, message) => {
+          try {
+            console.log("[慢慢买采集] " + subtitle + "：" + message);
+          } catch (e) {}
+          try {
+            $notification.post("京东比价", subtitle, message);
+          } catch (e) {}
+        };
+        const parseQuery = (text) => {
+          const result = Object.create(null);
+          if (typeof text !== "string") return result;
+          const decode = (value) => {
+            try {
+              return decodeURIComponent(value.replace(/\+/g, " "));
+            } catch (e) {
+              return value;
+            }
+          };
+          for (const pair of text.split("&")) {
+            if (!pair) continue;
+            const index = pair.indexOf("=");
+            const key = index < 0 ? pair : pair.slice(0, index);
+            const value = index < 0 ? "" : pair.slice(index + 1);
+            result[decode(key)] = decode(value);
+          }
+          return result;
+        };
+
+        try {
+          const request = $request;
+          const body = typeof request.body === "string" ? request.body : "";
+          const form = parseQuery(body);
+          let devId = form.c_mmbDevId;
+          if (!devId) {
+            const url = String(request.url || "");
+            const index = url.indexOf("?");
+            devId = parseQuery(index < 0 ? "" : url.slice(index + 1)).c_mmbDevId;
+          }
+          if (!devId) {
+            const headers = request.headers || {};
+            const key = Object.keys(headers).find(
+              (name) => name.toLowerCase() === "cookie"
+            );
+            const cookie = key && typeof headers[key] === "string" ? headers[key] : "";
+            for (const pair of cookie.split(";")) {
+              const value = parseQuery(pair.trim()).c_mmbDevId;
+              if (value) {
+                devId = value;
+                break;
+              }
+            }
+          }
+          if (typeof devId !== "string" || !devId.trim() || /^(null|undefined)$/i.test(devId)) {
+            notify("获取ck失败", "请求中未找到有效 c_mmbDevId，请进入慢慢买 App 的「我的」重试。旧凭据未改动。");
+            return;
+          }
+          const savedBody = form.c_mmbDevId
+            ? body
+            : "c_mmbDevId=" + encodeURIComponent(devId);
+          const savedFull = $persistentStore.write(savedBody, "manmanbuy_val");
+          const savedDev = $persistentStore.write(devId, "慢慢买CK");
+          if (savedFull === true && savedDev === true) {
+            notify("获取ck成功", "两种比价凭据均已保存，可返回京东查看历史价格。采集成功不代表比价接口一定可用。");
+          } else {
+            notify("获取ck失败", "凭据未全部写入 Stash，请重新进入「我的」采集。");
+          }
+        } catch (e) {
+          notify("获取ck失败", "采集或存储发生异常，请查看 Stash 脚本日志并重新采集。");
+        } finally {
+          $done({});
+        }
+      })();
+  jd-price-title-embed:
+    url: 'https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js'
+    interval: 86400
+  jd-price-detail-notify:
+    url: 'https://raw.githubusercontent.com/mw418/Loon/main/script/jd_price.js'
+    interval: 86400
+  jd-price-detail-embed-table:
+    url: 'https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js'
+    interval: 86400

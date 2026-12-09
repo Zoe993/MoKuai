@@ -1,0 +1,47 @@
+name: '航旅纵横 去广告'
+desc: '航旅纵横开屏与礼遇广告请求拦截，并配合二进制响应脚本净化首页推广，需 MitM。'
+openUrl: 'https://apps.apple.com/app/id458527711'
+icon: 'https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/hanglvzonghengumetrip.png'
+author: 'your98k'
+homepage: 'https://github.com/your98k/Rule-Hub'
+category: '去广告'
+date: '2026-12-04'
+version: '2.0.0'
+
+http:
+  mitm:
+    - 'umerp.umetrip.com'
+    - 'umerp.umetrip.com.cn'
+    - 'home.umetrip.com'
+    - 'bkclient.umetrip.com.cn'
+    - 'discardrp.umetrip.com'
+    - 'startup.umetrip.com'
+    - 'oss.umetrip.com'
+    - 'umehome.umetrip.com'
+    - 'sns.umetrip.com'
+    - 'appmsg.umetrip.com'
+
+  mock:
+    - match: '^https?://(?:discardrp|startup)\.umetrip\.com/gateway/api/umetrip/native'
+      status-code: 404
+      base64: ''
+    - match: '^https?://oss\.umetrip\.com/fs/advert/polite'
+      status-code: 200
+      headers:
+        Content-Type: 'application/json; charset=utf-8'
+      text: '{}'
+
+  script:
+    - name: 'umetrip-0'
+      match: '^https?://(bkclient|umerp|home|umehome|sns|appmsg)\.umetrip\.com(\.cn)?/gateway/api/umetrip/native(?:\?.*)?$'
+      type: 'response'
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 10
+      engine: 'auto'
+
+script-providers:
+  umetrip-0:
+    url: 'https://raw.githubusercontent.com/xingjiu29/Umetrip/main/umetrip.js'
+    interval: 86400

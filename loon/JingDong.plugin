@@ -1,0 +1,47 @@
+#!name=京东
+#!desc=过滤京东 App 广告；纯本地规则，零远程脚本、不上报、不联网。需开启 Loon MITM 并信任证书。；规则更新 2026-09-19 09:26
+#!author=FFDNS[https://github.com/Thelongdarkorg/loon-plugins]
+#!icon=https://raw.githubusercontent.com/Thelongdarkorg/loon-plugins/main/icons/jd.jpg
+#!tag=去广告
+#!system=ios
+#!date=2026-09-19
+
+[Rule]
+# 京东诊断域名，直接拒绝
+URL-REGEX, "^http:\/\/\w{32}\.jddebug\.com\/diagnose\?", REJECT
+
+[Rewrite]
+# ---------- 开屏广告（原生 jq 剥离，零远程脚本） ----------
+# start / welcomeHome / deliverLayer 三个接口的开屏/首屏浮层字段，
+# 用 response-body-json-jq 直接删掉（字段已对照 Moli-X/RuCu6 真实响应验证）。
+# 比 reject-dict 返回 {} 更安全（不删整个响应、不崩启动），也比只拦开屏大图更稳：
+# 直接拔掉 JSON 里的开屏配置，App 即便缓存了旧图也没有字段可渲染，根除「偶发闪一次」。
+# 物料广告接口（开屏/信息流物料下发）
+^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=queryMaterialAdverts reject-dict
+# 京东广告交换平台(ADX)实时竞价开屏
+^https?:\/\/(bdsp-x|dsp-x)\.jd\.com\/adx\/ reject
+# 开屏大图：必须精确到开屏专用尺寸 s1125x2436_jfs。
+# 【严禁写成 .*jfs 通配】360buyimg 是京东全站图片 CDN，通配会把商品图一并 reject-200，导致首页大面积空白（本次故障根因）
+^https?:\/\/m\.360buyimg\.com\/mobilecms\/s1125x2436_jfs reject-200
+# 登录页推广位
+^https?:\/\/api\.m\.jd\.com\/\?loginType=11 reject-dict
+# 首页小组件广告
+^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=getWidgetV1052 reject
+# 京东极速版广告位：替换关键字段名，使 App 解析不到广告
+^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=lite_advertising response-body-replace-regex jdLiteAdvertisingVO sooyaaabo
+# 基础配置：关闭 socket 监控 / 上报 与 httpdns
+^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig response-body-json-replace data.JDMessage.socketmonitor.isSocketEstablishedAhead 0 data.JDMessage.socketmonitor.isSocketReport 0 data.JDHttpToolKit.httpdns.httpdns 0
+# 购物车页：删除底部空车楼层与推荐楼层
+^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=cart response-body-json-del cartLocationMap.loc_emptyCartFloor2 emptyCartRecommendFloor
+# 各类推荐 / 推广接口：返回空，App 不展示
+^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(?:cartCouponRecommendGoods|intelligentRecommendSku|obtainGrowingInfo|recommendShop|searchBoxWord|stationPullService|uniformRecommend) reject-dict
+# ---------- 开屏/首屏浮层 精准剥离（原生 jq，替代原远程脚本） ----------
+# start：清空开屏大图列表 + 展示次数归零
+^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=start response-body-json-jq '. as $o | try ((if (.images|type)=="array" then .images=[] else . end) | (if (.showTimesDaily|type)=="number" then .showTimesDaily=0 else . end)) catch $o'
+# welcomeHome：删首屏浮层楼层 + 网页浮层列表
+^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=welcomeHome response-body-json-jq '. as $o | try ((if (.floorList|type)=="array" then .floorList |= map(select(.type as $t | $t == null or (["bottomXview","float","photoCeiling","ruleFloat","searchIcon","topRotate","tabBarAtmosphere"] | index($t) | not))) else . end) | (if (.webViewFloorList|type)=="array" then .webViewFloorList=[] else . end)) catch $o'
+# deliverLayer：删物流页顶部 banner
+^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=deliverLayer response-body-json-jq '. as $o | try ((del(.bannerInfo)) | (if (.floors|type)=="array" then .floors |= map(select(.mId as $m | $m == null or (["banner","jdDeliveryBanner"] | index($m) | not))) else . end)) catch $o'
+
+[MITM]
+hostname = api.m.jd.com, m.360buyimg.com

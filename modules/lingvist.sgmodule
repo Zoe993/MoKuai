@@ -1,0 +1,12 @@
+#!name=Lingvist
+#!desc=Lingvist解锁
+#!category=去广告
+#!author=89996462
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/Plugallery.png
+
+[Script]
+Lingvist = type=http-response, pattern=^https:\/\/payment-api\.lingvist\.com\/1\.4\/user\/services, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/Lingvist.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% payment-api.lingvist.com

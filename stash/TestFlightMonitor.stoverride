@@ -1,0 +1,62 @@
+name: 'TestFlight Monitor'
+desc: 'TestFlight 名额监控与自动加入，有名额即通知。'
+author: 'your98k'
+homepage: 'https://github.com/your98k/Rule-Hub'
+icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/testflight.png
+date: '2026-10-02 12:00'
+openUrl: 'https://apps.apple.com/app/id899247664'
+category: '功能增强, 定时任务'
+arguments-version: 1
+arguments:
+  CaptureAccountToken:
+    type: switch
+    title: '捕获账号令牌'
+    default: false
+    description: 开关：控制「捕获账号令牌」。关闭后该项不再处理，出现异常可改回默认。
+  RunJoin:
+    type: switch
+    title: 'TestFlight自动加入'
+    default: false
+    description: 开关：控制「TestFlight自动加入」。关闭后该项不再处理，出现异常可改回默认。
+  RunMonitor:
+    type: switch
+    title: 'TestFlight自动监控'
+    default: false
+    description: 开关：控制「TestFlight自动监控」。关闭后该项不再处理，出现异常可改回默认。
+  JoinCron:
+    type: input
+    title: '加入TestFlight定时参数'
+    default: "0 0/3 * * * ?"
+    description: cron 表达式，默认「0 0/3 * * * ?」。格式写错会导致任务不执行，且通常没有任何报错。
+  MonitorCron:
+    type: input
+    title: '监控TestFlight定时参数'
+    default: "0 * * * * ?"
+    description: cron 表达式，默认「0 * * * * ?」。格式写错会导致任务不执行，且通常没有任何报错。
+http:
+  mitm:
+    - 'testflight.apple.com'
+  script:
+    - name: 'AutoJoinTFKeys'
+      match: '^https?://testflight\.apple\.com/v3/accounts/.*/apps$'
+      type: 'request'
+rules:
+  - 'DOMAIN,testflight.apple.com,PROXY'
+cron:
+  script:
+    - name: 'AutoJoinTF'
+      cron: '${args.JoinCron}'
+      timeout: 60
+    - name: 'AutoMonitorTF'
+      cron: '${args.MonitorCron}'
+      timeout: 60
+script-providers:
+  AutoJoinTFKeys:
+    url: 'https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/AutoJoinTFKeys.js'
+    interval: 86400
+  AutoJoinTF:
+    url: 'https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/AutoJoinTF.js'
+    interval: 86400
+  AutoMonitorTF:
+    url: 'https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/AutoMonitorTF.js'
+    interval: 86400

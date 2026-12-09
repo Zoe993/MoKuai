@@ -1,0 +1,31 @@
+#!name=Traffic Routing Rules
+#!desc=Personal routing rules
+#!category=Enhancement
+#!author=Siriusrry
+#!arguments=policy:Proxy
+
+[Rule]
+DOMAIN-SUFFIX,dreport.meituan.net,REJECT,pre-matching,extended-matching
+DOMAIN-SUFFIX,d.meituan.net,REJECT,pre-matching,extended-matching
+IP-CIDR,202.90.110.46/32,REJECT,pre-matching,no-resolve
+IP-CIDR,202.90.108.13/32,REJECT,pre-matching,no-resolve
+DOMAIN-SUFFIX,disneyadvertising.com,REJECT,pre-matching,extended-matching
+DOMAIN-SUFFIX,emby.wtf,{{{policy}}},extended-matching
+DOMAIN,wspeed.qq.com,REJECT,pre-matching,extended-matching
+IP-CIDR6,2409:8c1e:8f60::/48,DIRECT,no-resolve
+IP-CIDR6,2409:8c54:871::/48,DIRECT,no-resolve
+DOMAIN,api.my-ip.io,DIRECT,extended-matching
+DOMAIN-SUFFIX,golang.com,{{{policy}}},extended-matching
+DOMAIN-SUFFIX,golang.net,{{{policy}}},extended-matching
+DOMAIN-SUFFIX,golang.org,{{{policy}}},extended-matching
+DOMAIN-SUFFIX,uhdnow.com,{{{policy}}},extended-matching
+DOMAIN-SUFFIX,domob.org,DIRECT,extended-matching
+DOMAIN-SUFFIX,yuhangrao.com,DIRECT,extended-matching
+DOMAIN,cpa.siriusrry.com,{{{policy}}},extended-matching
+DOMAIN-SUFFIX,topcashback.cn,DIRECT,extended-matching
+DOMAIN,challenges.cloudflare.com,{{{policy}}},extended-matching
+DOMAIN-SUFFIX,withpersona.com,{{{policy}}},extended-matching
+DOMAIN-SUFFIX,segment.io,{{{policy}}},extended-matching
+DOMAIN-SUFFIX,segment.com,{{{policy}}},extended-matching
+DOMAIN-SUFFIX,customer.io,{{{policy}}},extended-matching
+DOMAIN-SUFFIX,livekit.cloud,{{{policy}}},extended-matching

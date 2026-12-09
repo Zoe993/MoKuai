@@ -1,0 +1,25 @@
+#!name=TubeMax去广告
+#!desc=过滤TubeMax广告
+#!category=去广告
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TubeMax.png
+#!date=2026-10-02 13:57:49
+#!arguments=policy:Proxy
+
+[Rule]
+DOMAIN, app.tubemaxapp.com,{{{policy}}}
+DOMAIN-SUFFIX, adjust.com, REJECT
+DOMAIN-SUFFIX, applvn.com, REJECT
+DOMAIN-SUFFIX, app-measurement.com, REJECT
+DOMAIN-SUFFIX, pangle.io, REJECT
+DOMAIN-SUFFIX, applovin.com, REJECT
+DOMAIN-SUFFIX, appier.net, REJECT
+DOMAIN-SUFFIX, adsmoloco.com, REJECT
+DOMAIN-SUFFIX, adcanvas.com, REJECT
+
+[URL Rewrite]
+^https://.*\.i18n-pglstatp\.com/obj/ad-pattern-sg _ reject
+
+[MITM]
+hostname = %APPEND% *.i18n-pglstatp.com

@@ -1,0 +1,11 @@
+#!name=外链中转页 · 自动直跳
+#!desc=0.1.0 测试版。在请求阶段自动解码并跳过知乎、CSDN、掘金、简书、QQ/QQ邮箱、微博的外链安全确认中转页，直接 302 跳转目标网址；无明文 URL 参数时自动放行。需脚本与 MITM 支持。
+#!category=实用工具
+#!author=nuvora-f44c84
+#!version=0.1.0
+
+[Script]
+direct-link-request = type=http-request, pattern=(?i)^https?:\/\/(?:link\.(?:zhihu\.com|csdn\.net|juejin\.cn)\/\?|(?:\w+\.)?jianshu\.com\/go-wild\?|c\.pc\.qq\.com\/(?:middlem|ios|pc|index)\.html\?|mail\.qq\.com\/cgi-bin\/readtemplate\?|weibo\.cn\/sinaurl\?), script-path=https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/Direct-Link.js, requires-body=false, timeout=5
+
+[MITM]
+hostname = %APPEND% link.zhihu.com, link.csdn.net, link.juejin.cn, www.jianshu.com, jianshu.com, c.pc.qq.com, mail.qq.com, weibo.cn

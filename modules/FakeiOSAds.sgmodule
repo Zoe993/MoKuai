@@ -1,0 +1,11 @@
+#!name=IOS伪装影视APP净化[墨鱼版]
+#!desc=去广告配置（自用，持续更新...）
+#!category=去广告
+#!author=@ddgksf2013
+#!date=2025-10-26
+
+[Map Local]
+^http:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,4}(:\d+)?\/.*?\/v\d\/(version|notice\?|top_notice\?|advert\?position=[^2]+) data-type=text data="" status-code=200 header="Content-Type: application/json"
+
+[MITM]
+hostname = %APPEND% app.dsx.ac

@@ -1,0 +1,19 @@
+#!name=最美壁纸去广告
+#!desc=移除悬浮广告、横幅广告、轮播图广告，精简我的页面。
+#!category=去广告
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/iWallBiZhi.png
+#!date=2026-10-02 13:57:49
+
+[Map Local]
+^https://api\.fzxhmy\.com/seek/trendingword\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.fzxhmy\.com/tone/trending\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+
+[Script]
+core_initialize = type=http-response, pattern=^https://api\.fzxhmy\.com/core/initialize\?, script-path=https://kelee.one/Resource/JavaScript/iWallBiZhi/core_initialize.js, requires-body=true
+landing_initialize = type=http-response, pattern=^https://api\.fzxhmy\.com/landing/initialize\?, script-path=https://kelee.one/Resource/JavaScript/iWallBiZhi/landing_initialize.js, requires-body=true
+landing = type=http-response, pattern=^https://api\.fzxhmy\.com/avatar/landing\?, script-path=https://kelee.one/Resource/JavaScript/iWallBiZhi/landing.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.fzxhmy.com

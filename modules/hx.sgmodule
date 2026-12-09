@@ -1,0 +1,12 @@
+#!name=幻休
+#!desc=幻休解锁会员
+#!category=去广告
+#!author=89996462
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/hx.png
+
+[Script]
+幻休 = type=http-response, pattern=^https:\/\/api\.shaolinzen\.com\/user\/v1\/info, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/HX.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.shaolinzen.com

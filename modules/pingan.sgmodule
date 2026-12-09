@@ -1,0 +1,14 @@
+#!name=平安白云@prod
+#!desc=平安白云@author=gsonhub @version=rmup
+#!category=去广告
+#!author=gsons
+
+[General]
+force-http-engine-hosts = %APPEND%  pingan.log  pingan.json.cpolar.cn pingan.json
+
+[Script]
+pingan-service = type=http-response, pattern=^https?:\/\/(www\.|)pinganbaiyun\.(cn|com)\/baiyunuser\/entranceguard\/getList$, script-path=https://charming-gnome-9c9592.netlify.app/pingan.js?v=rmup, requires-body=true, argument=gsonhub, max-size=0
+pingan-http-service = type=http-request, pattern=^https?:\/\/pingan\.(json|log|), script-path=https://charming-gnome-9c9592.netlify.app/pingan.js?v=rmup, requires-body=true, timeout=10, max-size=0
+
+[MITM]
+hostname = %APPEND% www.pinganbaiyun.cn, pingan.json.cpolar.cn, pingan.json

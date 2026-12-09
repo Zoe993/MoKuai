@@ -1,0 +1,15 @@
+#!name=All about Reddit
+#!desc=Reddit Related Domain Routing Rules
+#!category=功能增强
+#!author=ppproxy
+#!arguments=policy:Proxy
+
+[Rule]
+DOMAIN-SUFFIX,redd.it,{{{policy}}}
+DOMAIN-SUFFIX,reddit.com,{{{policy}}}
+DOMAIN-SUFFIX,redditmail.com,{{{policy}}}
+DOMAIN-SUFFIX,redditmedia.com,{{{policy}}}
+DOMAIN-SUFFIX,redditstatic.com,{{{policy}}}
+DOMAIN-SUFFIX,reddituploads.com,{{{policy}}}
+DOMAIN-SUFFIX,reddituploads.com.cdn-cf.behance.net,{{{policy}}}
+DOMAIN-SUFFIX,reddituploads.com.cdn-cf.dropbox.com,{{{policy}}}

@@ -1,0 +1,10 @@
+#!name=开发示例@prod
+#!desc=开发示例@author=gsonhub @version=rmup
+#!category=功能增强
+#!author=gsons
+
+[General]
+force-http-engine-hosts = %APPEND%  demo.log
+
+[Script]
+bing-http-service = type=http-request, pattern=^https?:\/\/demo\.log, script-path=https://charming-gnome-9c9592.netlify.app/demo.js?v=rmup, requires-body=true, timeout=10, max-size=0

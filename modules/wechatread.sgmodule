@@ -1,0 +1,12 @@
+#!name=微信阅读积分兑换
+#!desc=微信自动阅读积分兑换
+#!category=去广告
+#!author=ddgksf2013
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/wechatread.png
+
+[Script]
+微信自动阅读积分兑换 = type=http-response, pattern=^https?://mp\.weixin\.qq\.com/s\?.*, script-path=https://github.com/deezertidal/private/raw/master/js-backup/Script/wechat_auto_read.js, requires-body=true, timeout=10, max-size=131072, enable=true
+
+[MITM]
+hostname = %APPEND% mp.weixin.qq.com

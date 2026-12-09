@@ -1,0 +1,14 @@
+#!name=WPS每日签到
+#!desc=WPS每日签到并兑换会员，需要进入此插件的主页链接，阅读使用说明操作。
+#!category=签到
+#!author=小白脸
+#!homepage=https://github.com/luestr/ProxyResource/blob/main/Resource/Markdown/WPS/README.md
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/WPS.png
+#!date=2026-10-02 13:57:49
+#!arguments=CaptureCookie:false, AK:"", SK:"", DAY:"1", MAX_RETRIES:"5", CRONEXP:"0 8 * * *"
+
+[Script]
+WPS_checkin = type=http-request, pattern=^https://moapi\.wps\.cn/app/ios/v1/app$, script-path=https://kelee.one/Resource/JavaScript/WPS/WPS_checkin.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% moapi.wps.cn

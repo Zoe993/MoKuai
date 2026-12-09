@@ -1,0 +1,11 @@
+#!name=青海移动@${env}
+#!desc=青海移动@author=gsonhub @version=${version}
+#!category=功能增强
+#!author=gsons
+
+[General]
+force-http-engine-hosts = %APPEND%  10086.log 10086.json
+
+[Script]
+10086-http-service = type=http-request, pattern=^https?:\/\/10086\.(json|log), script-path=${baseUrl}/10086.js?v=${version}, requires-body=true, timeout=10, max-size=0
+10086-for-cron = type=cron, cronexp=*/5 * * * *, script-path=${baseUrl}/10086.js?v=${version}, timeout=10

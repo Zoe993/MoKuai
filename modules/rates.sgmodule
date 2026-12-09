@@ -1,0 +1,7 @@
+#!name=今日汇率
+#!desc=定时汇率
+#!category=去广告
+#!homepage=https://yfamilys.com
+
+[Script]
+今日汇率 = type=cron, cronexp=8 8 8 * * *, script-path=https://raw.githubusercontent.com/deezertidal/private/main/rates.js, timeout=10, wake-system=true, enable=true, script-update-interval=0

@@ -1,0 +1,12 @@
+#!name=b612相机
+#!desc=B612咔叽会员解锁
+#!category=去广告
+#!author=ddgksf2013
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/b612.png
+
+[Script]
+B612咔叽 = type=http-response, pattern=https://user-kaji-api.b612kaji.com/v1/purchase/subscription/subscriber/status, script-path=https://github.com/deezertidal/private/raw/master/js-backup/Crack/612.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% user-kaji-api.b612kaji.com

@@ -1,0 +1,11 @@
+#!name=Wikiwand
+#!desc=Wikipedia to Wikiwand
+#!category=去广告
+#!author=blankmagic
+
+[URL Rewrite]
+^https://zh.(m.)?wikipedia.org/zh(-\w*)?(?=/) https://www.wikiwand.com/zh$2 302
+^https://(\w*).(m.)?wikipedia.org/wiki https://www.wikiwand.com/$1 302
+
+[MITM]
+hostname = %APPEND% *.wikipedia.org, *.wikiwand.com

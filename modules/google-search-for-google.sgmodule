@@ -1,0 +1,10 @@
+#!name=Google Search for g: www.google.com
+#!desc=Prefix search query with "g " to search www.google.com
+#!category=Google
+#!author=bit-kitchen
+
+[URL Rewrite]
+^https?://www\.google\.com/search\?(?:.*&)?q=g(?:\+|%20)([^&]+).* https://www.google.com/search?q=$1 302
+
+[MITM]
+hostname = %APPEND% www.google.com

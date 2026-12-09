@@ -1,0 +1,10 @@
+#!name=AGC
+#!desc=AGC解锁会员1-17
+#!category=会员解锁
+#!author=Yu9191
+
+[Script]
+AGC = type=http-response, pattern=https://api.agcplayer.com/, script-path=https://raw.githubusercontent.com/Yu9191/Rewrite/main/AGC.js, requires-body=true, timeout=60, max-size=-1
+
+[MITM]
+hostname = %APPEND% api.agcplayer.com

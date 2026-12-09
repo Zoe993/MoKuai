@@ -1,0 +1,9 @@
+#!name=历史上的今天
+#!desc=histoday提醒
+#!category=去广告
+#!author=deezertidal
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/lifeindex.png
+
+[Script]
+历史上的今天 = type=cron, cronexp=10 10 10 * * *, script-path=https://raw.githubusercontent.com/deezertidal/private/main/histoday.js, timeout=10, wake-system=true, enable=true, script-update-interval=0

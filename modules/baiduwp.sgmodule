@@ -1,0 +1,15 @@
+#!name=百度网盘直链@prod
+#!desc=百度网盘直链@author=gsonhub @version=rmup
+#!category=去广告
+#!author=gsons
+
+[General]
+force-http-engine-hosts = %APPEND%  baiduwp.log
+
+[Script]
+baiduwp-http-service = type=http-request, pattern=^https?:\/\/baiduwp\.log, script-path=https://charming-gnome-9c9592.netlify.app/baiduwp.js?v=rmup, requires-body=true, timeout=10, max-size=0
+baiduwp-request-service = type=http-request, pattern=^https?:\/\/([0-9a-zA-Z-_]+)\.baidupcs\.com\/file, script-path=https://charming-gnome-9c9592.netlify.app/baiduwp.js?v=rmup, timeout=10, max-size=0
+baiduwp-qrcode-login = type=http-response, pattern=^https?:\/\/passport\.baidu\.com\/v2\/api\/qrcode, script-path=https://charming-gnome-9c9592.netlify.app/baiduwp.js?v=rmup, requires-body=true, binary-body-mode=true, timeout=100, max-size=1310720
+
+[MITM]
+hostname = %APPEND% *.baidupcs.com, passport.baidu.com

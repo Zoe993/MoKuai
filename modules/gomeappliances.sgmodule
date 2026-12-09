@@ -1,0 +1,16 @@
+#!name=国美电器
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!date=2026-11-11 21:17:23
+
+[Rule]
+DOMAIN-SUFFIX,prom.gome.com.cn,REJECT
+
+[URL Rewrite]
+^https?:\/\/prom\.mobile\.gome\.com\.cn\/mobile\/promotion\/promscms\/\w+\.jsp _ reject
+^https?:\/\/prom\.mobile\.gome\.com\.cn\/mobile\/promotion\/promscms\/sale\w+\.jsp _ reject
+
+[MITM]
+hostname = %APPEND% prom.mobile.gome.com.cn

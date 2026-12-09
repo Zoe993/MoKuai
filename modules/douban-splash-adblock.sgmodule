@@ -1,0 +1,9 @@
+#!name=豆瓣开屏广告过滤
+#!desc=清空豆瓣开屏预加载与展示接口的广告；需 Surge iOS 5.14.0+，开启重写与 MITM 并信任证书。只解密 api.douban.com。已缓存广告可能需要后续启动才消失。
+#!category=去广告
+#!author=nuvora-f44c84
+#!homepage=https://github.com/nuvora-f44c84/surge-modules
+#!version=0.2.0
+
+[MITM]
+hostname = %APPEND% api.douban.com

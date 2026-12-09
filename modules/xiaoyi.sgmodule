@@ -1,0 +1,13 @@
+#!name=小艺
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!date=2026-11-11 21:17:23
+
+[URL Rewrite]
+^https?://api.xiaoyi.com\/v5\/app\/mobile\/ads _ reject
+^https?://api.xiaoyi.com\/v5\/app\/config\?userid=.* _ reject
+
+[MITM]
+hostname = %APPEND% api.xiaoyi.com

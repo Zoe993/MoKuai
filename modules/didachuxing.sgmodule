@@ -1,0 +1,18 @@
+#!name=嘀嗒出行
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!date=2026-11-11 21:17:23
+
+[URL Rewrite]
+^https?:\/\/capis(-\d)?\.didapinche\.com\/adbase _ reject
+^https?:\/\/capis(-\d)?\.didapinche\.com\/ad\/ _ reject
+
+[Map Local]
+^https?:\/\/adx-cn\.anythinktech\.com\/bid data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/capis(-?\w*)?\.didapinche\.com\/publish\/api\/upgrade data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/www\.didapinche\.com\/app\/adstat\/ data-type=text data=" " status-code=200
+
+[MITM]
+hostname = %APPEND% capis*.didapinche.com, adx-cn.anythinktech.com, www.didapinche.com

@@ -1,36 +1,38 @@
-#!name=小红书
-#!desc=小红书广告域拦截、水印图屏蔽、搜索热词净化、信息流时间显示与去水印保存增强，支持开关，需 MitM。（由 Stash 覆写转换）
-#!author=your98k
-#!homepage=https://github.com/your98k/Rule-Hub
-#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/xiaohongshu.png
+#!name=小红书去广告
+#!desc=过滤信息流推广，移除图片及视频水印
 #!category=去广告
-#!arguments=rednote_feedtime:false,clean_search_ads:true,domain_policy:REJECT-DROP
-#!arguments-desc=rednote_feedtime: 首页笔记标题前显示时间，true 开 / false 关。 clean_search_ads: 清空搜索页横幅与热搜提示，true 开 / false 关。 domain_policy: 广告域建连前拦截策略，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。
-# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+#!date=2026-12-03
+#!version=2026.12.03.1
 
 [Rule]
-DOMAIN,ads-img-al.xhscdn.com,{{{domain_policy}}},pre-matching
-DOMAIN,ads-img-qc.xhscdn.com,{{{domain_policy}}},pre-matching
-DOMAIN,ads-video-al.xhscdn.com,{{{domain_policy}}},pre-matching
-DOMAIN,ads-video-qc.xhscdn.com,{{{domain_policy}}},pre-matching
-DOMAIN,t-ads.xiaohongshu.com,{{{domain_policy}}},pre-matching
-
-[Map Local]
-^https?://ci\.(?:xiaohongshu|rnote)\.com/system_config/watermark data-type=text data="" status-code=200
-^https://edith\.(?:xiaohongshu|rnote)\.com/api/sns/(?:v1/surprisebox/(?:get_style|open|submit_action)|v\d+/(?:guide/user_banner|note/guide)) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://www\.(?:xiaohongshu|rnote)\.com/api/(?:marketing/box/trigger\?|sns/v\d+/(?:ads/resource|hey/\w+/hey_gallery)) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,xiaohongshu.com)),REJECT
 
 [Body Rewrite]
-http-response-jq ^https://edith\.(?:xiaohongshu|rnote)\.com/api/sns/v1/search/banner_list$ 'if ({{{clean_search_ads}}} and type == "object") then .data = {} else . end'
-http-response-jq ^https://edith\.(?:xiaohongshu|rnote)\.com/api/sns/v1/search/hot_list$ 'if ({{{clean_search_ads}}} and type == "object" and (.data? | type) == "object") then .data.items = [] else . end'
-http-response-jq ^https://edith\.(?:xiaohongshu|rnote)\.com/api/sns/v4/search/hint 'if ({{{clean_search_ads}}} and type == "object" and (.data? | type) == "object") then .data.hint_words = [] else . end'
+http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com(?::443)?\/api\/sns\/v1\/search\/banner_list(?:\?[^#]*)?$ '(. as $original | try (if (.data | type) == "object" or (.data | type) == "array" then .data = {} else . end) catch $original)'
+http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com(?::443)?\/api\/sns\/v1\/search\/hot_list(?:\?[^#]*)?$ '(. as $original | try (if ((getpath(["data"]) // {}) | has("items")) then (setpath(["data","items"]; [])) else . end) catch $original)'
+http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com(?::443)?\/api\/sns\/v4\/search\/hint '(. as $original | try (if ((getpath(["data"]) // {}) | has("hint_words")) then (setpath(["data","hint_words"]; [])) else . end) catch $original)'
+http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com(?::443)?\/api\/sns\/v4\/search\/trending\/?(?:\?[^#]*)?$ '(. as $original | try (if ((getpath(["data"]) // {}) | has("queries")) then (setpath(["data","queries"]; [])) else . end) catch $original) | (. as $original | try (if ((getpath(["data"]) // {}) | has("hint_word")) then (setpath(["data","hint_word"]; {})) else . end) catch $original)'
+
+[Map Local]
+(?i)^https:\/\/ci\.xiaohongshu\.com(?::443)?\/system_config\/watermark data-type=tiny-gif status-code=200
+(?i)^https:\/\/edith\.xiaohongshu\.com(?::443)?\/api\/sns\/v1\/surprisebox\/(?:get_style|open|submit_action) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/www\.xiaohongshu\.com(?::443)?\/api\/marketing\/box\/trigger\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/edith\.xiaohongshu\.com(?::443)?\/api\/sns\/(?:v2\/guide\/user_banner|v3\/note\/guide) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/www\.xiaohongshu\.com(?::443)?\/api\/sns\/(?:v1\/ads\/resource|v2\/hey\/\w+\/hey_gallery) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-xiaohongshu = type=http-response,pattern=^https://edith\.(?:xiaohongshu|rnote)\.com/api/sns/(?:v1/system(?:_service|/service/ui)/config\?|v2/(?:system_service/splash_config|note/widgets|user/followings/followfeed)|v5/recommend/user/follow_recommend\?),requires-body=true,max-size=5242880,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xiaohongshu-raw.js,script-update-interval=86400
-RedNote_feedtime = type=http-response,pattern=^https://(?:edith|rec|www)\.(?:xiaohongshu|rnote)\.com/api/sns/v6/homefeed\?,requires-body=true,max-size=5242880,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/RedNote.feedtime.js,script-update-interval=86400,argument={"rednote_feedtime":{{{rednote_feedtime}}}}
-xiaohongshu = type=http-response,pattern=^https://(?:edith|rec|www)\.(?:xiaohongshu|rnote)\.com/api/sns/(?:v4/followfeed\?|v6/homefeed\?|v1/note/(?:imagefeed|live_photo/save)|v2/note/feed|v[34]/note/videofeed|v10/note/video/save),requires-body=true,max-size=5242880,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xiaohongshu-raw.js,script-update-interval=86400
-xiaohongshu = type=http-response,pattern=^https://(?:edith|so)\.(?:xiaohongshu|rnote)\.com/api/sns/v10/search/notes\?,requires-body=true,max-size=5242880,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xiaohongshu-raw.js,script-update-interval=86400
-xiaohongshu = type=http-response,pattern=^https://edith\.(?:xiaohongshu|rnote)\.com/api/sns/(?:v1/interaction/comment/video/download|v5/note/comment/list|v3/note/comment/sub_comments),requires-body=true,max-size=5242880,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xiaohongshu-raw.js,script-update-interval=86400
+移除图片和实况照片水印 = type=http-response, pattern=(?i)^https:\/\/edith\.xiaohongshu\.com(?::443)?\/api\/sns\/v1\/note\/(?:imagefeed|live_photo\/save)\/?(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/xiaohongshu.js?v=8ebc2e29b48d, requires-body=true, timeout=5, max-size=2097152
+移除整体配置 ui = type=http-response, pattern=(?i)^https:\/\/edith\.xiaohongshu\.com(?::443)?\/api\/sns\/v1\/system\/service\/ui\/config\/?(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/xiaohongshu.js?v=8ebc2e29b48d, requires-body=true, timeout=5, max-size=2097152
+移除开屏广告 config = type=http-response, pattern=(?i)^https:\/\/edith\.xiaohongshu\.com(?::443)?\/api\/sns\/v1\/system_service\/config\/?(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/xiaohongshu.js?v=8ebc2e29b48d, requires-body=true, timeout=5, max-size=2097152
+移除开屏广告 splash_config = type=http-response, pattern=(?i)^https:\/\/edith\.xiaohongshu\.com(?::443)?\/api\/sns\/v2\/system_service\/splash_config\/?(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/xiaohongshu.js?v=8ebc2e29b48d, requires-body=true, timeout=5, max-size=2097152
+移除详情页小部件、关注页感兴趣的人 = type=http-response, pattern=(?i)^https:\/\/edith\.xiaohongshu\.com(?::443)?\/api\/sns\/v2\/(?:note\/widgets|user\/followings\/followfeed)\/?(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/xiaohongshu.js?v=8ebc2e29b48d, requires-body=true, timeout=5, max-size=2097152
+移除信息流广告 = type=http-response, pattern=(?i)^https:\/\/edith\.xiaohongshu\.com(?::443)?\/api\/sns\/v4\/followfeed\/?(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/xiaohongshu.js?v=8ebc2e29b48d, requires-body=true, timeout=5, max-size=2097152
+移除详情页感兴趣的人 = type=http-response, pattern=(?i)^https:\/\/edith\.xiaohongshu\.com(?::443)?\/api\/sns\/v5\/recommend\/user\/follow_recommend\/?(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/xiaohongshu.js?v=8ebc2e29b48d, requires-body=true, timeout=5, max-size=2097152
+移除评论区实况照片水印 = type=http-response, pattern=(?i)^https:\/\/edith\.xiaohongshu\.com(?::443)?\/api\/sns\/(?:v1\/interaction\/comment\/video\/download|v5\/note\/comment\/list)\/?(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/xiaohongshu.js?v=8ebc2e29b48d, requires-body=true, timeout=5, max-size=2097152
+移除图片和视频水印 = type=http-response, pattern=(?i)^https:\/\/edith\.xiaohongshu\.com(?::443)?\/api\/sns\/(?:v2\/note\/feed|v3\/note\/videofeed)\/?(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/xiaohongshu.js?v=8ebc2e29b48d, requires-body=true, timeout=5, max-size=2097152
+移除信息流广告 2 = type=http-response, pattern=(?i)^https:\/\/(?:edith|rec)\.xiaohongshu\.com(?::443)?\/api\/sns\/v6\/homefeed\/?(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/xiaohongshu.js?v=8ebc2e29b48d, requires-body=true, timeout=5, max-size=2097152
+移除搜索页广告 = type=http-response, pattern=(?i)^https:\/\/(?:edith|so)\.xiaohongshu\.com(?::443)?\/api\/sns\/v10\/search\/notes\/?(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/xiaohongshu.js?v=8ebc2e29b48d, requires-body=true, timeout=5, max-size=2097152
+移除视频水印 = type=http-response, pattern=(?i)^https:\/\/(?:edith|rec|www)\.xiaohongshu\.com(?::443)?\/api\/sns\/(?:v4\/note\/videofeed|v10\/note\/video\/save)\/?(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/xiaohongshu.js?v=8ebc2e29b48d, requires-body=true, timeout=5, max-size=2097152
 
 [MITM]
-hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.com, www.xiaohongshu.com, so.xiaohongshu.com, ci.rnote.com, edith.rnote.com, rec.rnote.com, www.rnote.com, so.rnote.com
+hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, www.xiaohongshu.com

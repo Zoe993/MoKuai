@@ -1,0 +1,7 @@
+#!name=Surge block-quic: always-allow
+#!desc=Overrides the proxy policy's block-quic parameter, allowing everything.
+#!category=Surge
+#!author=bit-kitchen
+
+[General]
+block-quic = always-allow

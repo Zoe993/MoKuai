@@ -1,0 +1,22 @@
+#!name=openai
+#!desc=openai and stripe
+#!category=功能增强
+#!author=ppproxy
+#!arguments=policy:Proxy
+
+[Rule]
+DOMAIN-SUFFIX,openai.com,{{{policy}}}
+DOMAIN-SUFFIX,chatgpt.com,{{{policy}}}
+DOMAIN-SUFFIX,oaistatic.com,{{{policy}}}
+DOMAIN-SUFFIX,oaiusercontent.com,{{{policy}}}
+DOMAIN,cdn.auth0.com,{{{policy}}}
+DOMAIN-SUFFIX,cdn.oaistatic.com,{{{policy}}}
+DOMAIN,chat.openai.com.cdn.cloudflare.net,{{{policy}}}
+DOMAIN,openaiapi-site.azureedge.net,{{{policy}}}
+DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,{{{policy}}}
+DOMAIN,openaicomproductionae4b.blob.core.windows.net,{{{policy}}}
+DOMAIN,production-openaicom-storage.azureedge.net,{{{policy}}}
+DOMAIN-SUFFIX,o33249.ingest.sentry.io,{{{policy}}}
+DOMAIN,api.statsig.com,{{{policy}}}
+DOMAIN-SUFFIX,anthropic.com,{{{policy}}}
+DOMAIN-SUFFIX,claude.ai,{{{policy}}}

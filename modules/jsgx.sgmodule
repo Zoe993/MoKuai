@@ -1,0 +1,12 @@
+#!name=精塾国学
+#!desc=精塾国学解锁会员
+#!category=去广告
+#!author=lutqhysky
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/jsgx.png
+
+[Script]
+精塾国学 = type=http-response, pattern=^https?:\/\/47\.104\.228\.152:9100\/api\/apiAppUser\/getUser, script-path=https://raw.githubusercontent.com/lutqhysky/quantumultx/mylove/jingshuguoxue/Script/jingshuguoxue.js, requires-body=true, max-size=0
+
+[MITM]
+hostname = %APPEND% 47.104.228.152:9100

@@ -1,0 +1,13 @@
+#!name= Modify Location Services to 🇺🇳I18N
+#!desc=(BETA) 修改定位服务(Location Services)配置文件(Configs)和GCC(Geo Country Code)检测结果。
+#!category=功能增强
+#!author=NSRingo
+
+[Script]
+Location_Services.beta = type=http-request, pattern=^https?:\/\/gspe\d*-ssl\.ls\.apple\.com(\/pep\/gcc), script-path=https://raw.githubusercontent.com/NSRingo/MapKit/main/archive/js/Location_Services.beta.js, requires-body=false, binary-body-mode=false, argument=GeoCountryCode=US, max-size=0, script-update-interval=0
+Location_Services.beta = type=http-request, pattern=^https?:\/\/configuration\.ls\.apple\.com(\/config\/defaults\?).*, script-path=https://raw.githubusercontent.com/NSRingo/MapKit/main/archive/js/Location_Services.beta.js, requires-body=false, binary-body-mode=false, max-size=0, script-update-interval=0
+Location_Services.beta = type=http-response, pattern=^https?:\/\/configuration\.ls\.apple\.com(\/config\/defaults\?).*, script-path=https://raw.githubusercontent.com/NSRingo/MapKit/main/archive/js/Location_Services.beta.js, requires-body=true, binary-body-mode=false, argument=EnableAlberta=false&GEOAddressCorrectionEnabled=true&LocalitiesAndLandmarksSupported=true&PedestrianAREnabled=true&ShouldEnableLagunaBeach=true, max-size=0, script-update-interval=0
+Location_Services.beta = type=http-request, pattern=^https?:\/\/dispatcher\.is\.autonavi\.com(\/dispatcher), script-path=https://raw.githubusercontent.com/NSRingo/MapKit/main/archive/js/Location_Services.beta.js, requires-body=true, binary-body-mode=true, max-size=0, script-update-interval=0
+
+[MITM]
+hostname = %APPEND% configuration.ls.apple.com, gspe1-ssl.ls.apple.com, dispatcher.is.autonavi.com

@@ -1,0 +1,15 @@
+#!name=Google Search for gt: translate.google.com
+#!desc=Prefix search query with "gt " to search translate.google.com
+#!category=Google
+#!author=bit-kitchen
+
+[URL Rewrite]
+^https?://www\.google\.com/search\?(?:.*&)?q=gt(?:\+|%20)([^&]+).* https://translate.google.com/?text=$1 302
+^https?://www\.google\.com/search\?(?:.*&)?q=gten(?:\+|%20)([^&]+).* https://translate.google.com/?sl=auto&tl=en&text=$1 302
+^https?://www\.google\.com/search\?(?:.*&)?q=gtja(?:\+|%20)([^&]+).* https://translate.google.com/?sl=auto&tl=ja&text=$1 302
+^https?://www\.google\.com/search\?(?:.*&)?q=gtko(?:\+|%20)([^&]+).* https://translate.google.com/?sl=auto&tl=ko&text=$1 302
+^https?://www\.google\.com/search\?(?:.*&)?q=gttw(?:\+|%20)([^&]+).* https://translate.google.com/?sl=auto&tl=zh-TW&text=$1 302
+^https?://www\.google\.com/search\?(?:.*&)?q=gtzh(?:\+|%20)([^&]+).* https://translate.google.com/?sl=auto&tl=zh&text=$1 302
+
+[MITM]
+hostname = %APPEND% www.google.com

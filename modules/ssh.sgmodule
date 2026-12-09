@@ -1,0 +1,8 @@
+#!name=SSH Local
+#!desc=Direct SSH traffic(Dst-Port)
+#!category=功能增强
+#!author=Cyberenchanter
+#!arguments=policy:Proxy
+
+[Rule]
+DEST-PORT,22,{{{policy}}}

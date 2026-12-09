@@ -1,0 +1,10 @@
+#!name=Redirect2Swift
+#!desc=TG外链接跳转Swiftgram
+#!category=功能增强
+#!author=ddgksf2013
+
+[URL Rewrite]
+^https?:\/\/t.me\/(.+) sg://resolve?domain=$1 307
+
+[MITM]
+hostname = %APPEND% t.me

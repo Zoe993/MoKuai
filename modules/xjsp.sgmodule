@@ -1,0 +1,12 @@
+#!name=香蕉视频
+#!desc=解锁观看限制
+#!category=去广告
+#!author=NobyDa
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/xjsp.png
+
+[Script]
+香蕉视频 = type=http-response, pattern=https?:\/\/.+?\.(pipi|fuli|xiang(jiao|xiang))apps\.com\/(ucp\/index|getGlobalData|(\/|)vod\/reqplay\/), script-path=https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/File/xjsp.js, requires-body=true, max-size=0
+
+[MITM]
+hostname = %APPEND% ios.fuliapps.com, apple.fuliapps.com, ios.xiangjiaoapps.com, apple.xiangjiaoapps.com, *.xiangxiangapps.com, *.pipiapps.com

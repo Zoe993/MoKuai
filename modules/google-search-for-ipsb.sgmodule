@@ -1,0 +1,10 @@
+#!name=Google Search for IP.SB
+#!desc=Prefix search query with "ip.sb " to search https://ip.sb/ip/
+#!category=Google
+#!author=bit-kitchen
+
+[URL Rewrite]
+^https?://www\.google\.com/search\?(?:.*&)?q=ipsb(?:\+|%20)([^&]+).* https://ip.sb/ip/$1 302
+
+[MITM]
+hostname = %APPEND% www.google.com

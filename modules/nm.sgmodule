@@ -1,0 +1,7 @@
+#!name=网易云热歌榜
+#!desc=网易云热歌榜
+#!category=去广告
+#!homepage=https://yfamilys.com
+
+[Script]
+网易云热歌榜 = type=cron, cronexp=19 19 19 * * *, script-path=https://raw.githubusercontent.com/deezertidal/private/main/nm.js, wake-system=true

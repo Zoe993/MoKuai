@@ -1,0 +1,13 @@
+#!name=grow
+#!desc=Grow解锁会员
+#!category=去广告
+#!author=I-am-R-E
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/grow.png
+
+[Script]
+Grow = type=http-response, pattern=^https?:\/\/api\.revenuecat\.com\/v\d\/subscribers\/(\$RCAnonymousID\%)?(\w)+$, script-path=https://raw.githubusercontent.com/I-am-R-E/QuantumultX/main/JavaScript/Grow.js, requires-body=true
+Grow1 = type=http-response, pattern=^https?:\/\/api\.revenuecat\.com\/v\d\/receipts$, script-path=https://raw.githubusercontent.com/I-am-R-E/QuantumultX/main/JavaScript/Grow.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.revenuecat.com

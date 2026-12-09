@@ -1,0 +1,12 @@
+#!name=有道词典
+#!desc=有道词典会员解锁
+#!category=去广告
+#!author=89996462
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/ydcd.png
+
+[Script]
+有道词典 = type=http-response, pattern=^https:\/\/dict\.youdao\.com\/vip\/user\/status, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/wyydcd.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% dict.youdao.com

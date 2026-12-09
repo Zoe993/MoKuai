@@ -1,0 +1,16 @@
+#!name=天猫校园去广告
+#!desc=移除广告配置、开屏广告、弹窗广告、AI助手、促销模块，精简我的页面。
+#!category=去广告
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TmallCampus.png
+#!date=2026-10-02 13:57:49
+
+[Map Local]
+^https://acs\.m\.taobao\.com/gw/mtop\.tmall\.campus\.guide\.advertising\.config\.list/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://acs\.m\.taobao\.com/gw/mtop\.tmall\.campus\.ai\.agent\.assistant\.settings\.get/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://acs\.m\.taobao\.com/gw/mtop\.tmall\.campus\.guide\.delivering\.recall\.general\.data\.query/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://acs\.m\.taobao\.com/gw/mtop\.tmall\.campus\.guide\.app\.home\.pop\.get/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+
+[MITM]
+hostname = %APPEND% acs.m.taobao.com

@@ -1,0 +1,7 @@
+#!name=汇率·加密货币
+#!desc=加密货币汇率
+#!category=去广告
+#!homepage=https://yfamilys.com
+
+[Script]
+加密货币汇率 = type=cron, cronexp=10 10 10 * * *, script-path=https://raw.githubusercontent.com/deezertidal/private/main/crypto.js, timeout=10, wake-system=true, enable=true, script-update-interval=0

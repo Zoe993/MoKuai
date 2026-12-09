@@ -1,0 +1,12 @@
+#!name=儿哥点点
+#!desc=儿歌点点会员
+#!category=去广告
+#!author=ddgksf2013
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/egdd.png
+
+[Script]
+儿歌点点 = type=http-response, pattern=http:\/\/gateway\.ergedd\.com\/dduser\/user\/center\/set, script-path=https://github.com/deezertidal/private/raw/master/js-backup/Crack/egdd.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% gateway.ergedd.com

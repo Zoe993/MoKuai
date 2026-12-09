@@ -1,0 +1,8 @@
+#!name=iCloud Contacts Drop Non-Existent Domains
+#!desc=Drop requests to non-existent domains for iCloud Contacts Sync
+#!category=Apple
+#!author=bit-kitchen
+
+[Rule]
+DOMAIN,p213-contacts.icloud.com,REJECT
+DOMAIN,p235-contacts.icloud.com,REJECT

@@ -1,0 +1,10 @@
+#!name=TestFlight 解锁
+#!desc=解除 TestFlight 区域限制
+#!category=Basic
+#!author=MeChenCC
+
+[General]
+skip-proxy = %APPEND% iosapps.itunes.apple.com
+
+[MITM]
+hostname = %APPEND% testflight.apple.com

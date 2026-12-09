@@ -1,0 +1,8 @@
+#!name=IPv6
+#!desc=IPv6 加 VIF
+#!category=IPv6
+#!author=BlackSpacee
+
+[General]
+ipv6 = true
+ipv6-vif = disabled

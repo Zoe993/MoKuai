@@ -1,0 +1,31 @@
+#!name=All about AI
+#!desc=AI Related Domain Routing Rules
+#!category=功能增强
+#!author=ppproxy
+#!arguments=policy:Proxy
+
+[Rule]
+DOMAIN,ai.google.dev,{{{policy}}}
+DOMAIN,alkalimakersuite-pa.clients6.google.com,{{{policy}}}
+DOMAIN,makersuite.google.com,{{{policy}}}
+DOMAIN-SUFFIX,bard.google.com,{{{policy}}}
+DOMAIN-SUFFIX,deepmind.com,{{{policy}}}
+DOMAIN-SUFFIX,deepmind.google,{{{policy}}}
+DOMAIN-SUFFIX,gemini.google.com,{{{policy}}}
+DOMAIN-SUFFIX,generativeai.google,{{{policy}}}
+DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,{{{policy}}}
+DOMAIN-SUFFIX,apis.google.com,{{{policy}}}
+DOMAIN-KEYWORD,colab,{{{policy}}}
+DOMAIN-KEYWORD,developerprofiles,{{{policy}}}
+DOMAIN-KEYWORD,generativelanguag,{{{policy}}}
+DOMAIN-SUFFIX,googleapis.com,{{{policy}}}
+DOMAIN,cdn.usefathom.com,{{{policy}}}
+DOMAIN-SUFFIX,anthropic.com,{{{policy}}}
+DOMAIN-SUFFIX,claude.ai,{{{policy}}}
+DOMAIN-SUFFIX,claudeusercontent.com,{{{policy}}}
+DOMAIN-SUFFIX,auth0.com,{{{policy}}}
+DOMAIN-SUFFIX,auth0.openai.com,{{{policy}}}
+DOMAIN-SUFFIX,openai.com,{{{policy}}}
+DOMAIN-SUFFIX,chatgpt.com,{{{policy}}}
+DOMAIN-SUFFIX,oaistatic.com,{{{policy}}}
+DOMAIN-SUFFIX,oaiusercontent.com,{{{policy}}}

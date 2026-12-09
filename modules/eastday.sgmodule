@@ -1,0 +1,14 @@
+#!name=东方网
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!date=2026-11-11 21:17:23
+
+[Rule]
+DOMAIN-SUFFIX,afpimages.eastday.com,REJECT
+DOMAIN-SUFFIX,jiaoben.eastday.com,REJECT
+DOMAIN-SUFFIX,mini.eastday.com,REJECT
+DOMAIN-SUFFIX,tt123.eastday.com,REJECT
+DOMAIN-SUFFIX,tt321.eastday.com,REJECT
+DOMAIN-SUFFIX,afpimages.eastday,REJECT

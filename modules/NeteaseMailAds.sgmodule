@@ -1,0 +1,15 @@
+#!name=网易邮箱大师净化[墨鱼版]
+#!desc=应用净化
+#!category=去广告
+#!author=@ddgksf2013
+#!date=2025-05-25
+
+[Map Local]
+^https?:\/\/dashi\.163\.com\/task-center-api\/fapi\/task data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/appconf\.mail\.163\.com\/mmad\/master\/get\.do data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/appconf\.mail\.163\.com\/mailoperating\/mailmaster\/api\/operator\/get data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/appconf\.mail\.163\.com\/mailmaster\/getRegConfig\.do data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/config\/function\.do data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+
+[MITM]
+hostname = %APPEND% dashi.163.com, appconf.mail.163.com, mail.163.com

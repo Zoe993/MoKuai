@@ -1,0 +1,13 @@
+#!name=Picsew
+#!desc=Picsew滚动截图+解锁订阅
+#!category=会员解锁
+#!author=@89996462
+#!homepage=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/Picsew.js
+#!icon=https://raw.githubusercontent.com/BlackSpacee/icon/main/Apps/Picsew.png
+#!date=[2022/10/8]
+
+[Script]
+Picsew = type=http-response, pattern=^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt, script-path=https://raw.githubusercontent.com/ClydeTime/Quantumult/main/Script/Picsew.js, requires-body=true, timeout=60
+
+[MITM]
+hostname = %APPEND% buy.itunes.apple.com

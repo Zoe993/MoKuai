@@ -1,30 +1,60 @@
-#!name=芒果TV 去广告
-#!desc=芒果TV 广告域建连前拦截、开屏皮肤、个人页与详情页模块精简、评论过滤及片源请求净化，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
-#!author=your98k
-#!homepage=https://github.com/your98k/Rule-Hub
-#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/mangguotv.png
-#!category=去广告
-#!arguments=clean_mine_module:true,clean_channel_vod:true,clean_comments:true
-#!arguments-desc=clean_mine_module: 精简我的页服务与推广模块，true 开 / false 关。 clean_channel_vod: 净化频道与视频详情页推广位，true 开 / false 关。 clean_comments: 过滤评论区非正文推广条目，true 开 / false 关。
-# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。 http.force-http-engine 无 Surge 等价转换，已跳过。
+#!name=芒果TV
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!date=2026-11-11 21:17:23
+#!arguments=mhgotv_enable:true
 
 [Rule]
-DOMAIN,mobile.da.mgtv.com,REJECT,pre-matching
+DOMAIN,dflow.bz.mgtv.com,REJECT
+DOMAIN,encounter.bz.mgtv.com,REJECT
+DOMAIN,floor.bz.mgtv.com,REJECT
+DOMAIN,img.da.mgtv.com,REJECT
+DOMAIN,layer.bz.mgtv.com,REJECT
+DOMAIN,mob.bz.mgtv.com,REJECT
+DOMAIN,mobile.da.mgtv.com,REJECT
+DOMAIN,rc-topic-api.bz.mgtv.com,REJECT
+DOMAIN,v2.da.mgtv.com,REJECT
+DOMAIN,video.da.mgtv.com,REJECT
+DOMAIN,vip.bz.mgtv.com,REJECT
+DOMAIN,ys.da.mgtv.com,REJECT
+DOMAIN-SUFFIX,mobile2.da.mgtv.com,REJECT
+DOMAIN-SUFFIX,cdn.cmop.mgtv.com,REJECT
+DOMAIN-SUFFIX,cmop.mgtv.com,REJECT
+DOMAIN-SUFFIX,imgaliyun.da.mgtv.com,REJECT
+DOMAIN-SUFFIX,imgaliyun.res.mgtv.com,REJECT
+DOMAIN-SUFFIX,m2.da.mgtv.com,REJECT
+DOMAIN-SUFFIX,mobaliyun.res.mgtv.com,REJECT
+DOMAIN-SUFFIX,pc.da.mgtv.com,REJECT
+DOMAIN-SUFFIX,pc1.da.mgtv.com,REJECT
+DOMAIN-SUFFIX,pcvideoaliyun.titan.mgtv.com,REJECT
+DOMAIN-SUFFIX,pcvideoyd.titan.mgtv.com,REJECT
+DOMAIN-SUFFIX,pcweb.v1.mgtv.com,REJECT
+DOMAIN-SUFFIX,py.da.mgtv.com,REJECT
+DOMAIN-SUFFIX,web.da.mgtv.com,REJECT
+DOMAIN-SUFFIX,x.da.mgtv.com,REJECT
+DOMAIN-SUFFIX,y.da.mgtv.com,REJECT
+DOMAIN-SUFFIX,da.mgtv.com,REJECT
+
+[URL Rewrite]
+^https?:\/\/[\d\.]+:\d{5}\/\?cmd=indexes _ reject
 
 [Map Local]
-^https://dc\.bz\.mgtv\.com/dynamic/v\d/(?:skin/config|channel/ads)\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https?://mobileso\.bz\.mgtv\.com/(?:spotlight/search|mobile/recommend)/v\d\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://(?:damang\.api\.mgtv\.com/station/album/red/dot\?|hb-boom\.api\.mgtv\.com/release/pullReleaseInfo$|mobile\.api\.mgtv\.com/v\d/mobile/checkUpdate\?) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-
-[Body Rewrite]
-http-response-jq ^https://me\.bz\.mgtv\.com/v3/module/list\? 'def filter_sub: if (.moduleType? == 2 and (.data? | type) == "array") then .data |= map(select(type == "object" and .moduleType? == 11)) elif (.moduleType? == 4 and (.data? | type) == "array") then .data |= map(select(type == "object" and (.moduleType? == 14 or .moduleType? == 23))) elif (.moduleType? == 7 and (.data? | type) == "array") then .data |= map(select(type == "object" and .moduleType? == 16 and .title? != "音乐广场")) else . end; if ({{{clean_mine_module}}} and type == "object" and (.data | type) == "object" and (.data.list | type) == "array") then .data.list |= map(select(type == "object" and ((.id? // -1) as $i | ([1,2,4,7] | index($i)) != null)) | filter_sub) else . end'
-http-response-jq ^https://me\.bz\.mgtv\.com/v4/module/list\? 'def clean_v4: if (.id? == 2 and (.data? | type) == "array") then .data |= map(select(type != "object" or .id? != 65)) elif (.id? == 4 and (.data? | type) == "array") then .data |= map(select(type != "object" or (.title? != "追更banner" and .id? != 57))) elif (.id? == 5 and (.data? | type) == "array") then .data |= map(select(type == "object" and (.id? == 9 or .id? == 13)) | if (.id? == 9 and (.list? | type) == "array") then .list |= map(select(type == "object" and ((.id? // -1) as $x | ([20,60,18] | index($x)) != null))) else . end) elif (.id? == 6 and (.data? | type) == "array") then .data |= map(select(type == "object" and .id? == 15)) else . end; if ({{{clean_mine_module}}} and type == "object" and (.data | type) == "object" and (.data.list | type) == "array") then .data.list |= map(select(type != "object" or (.id? != 3 and .id? != 7)) | if type == "object" then clean_v4 else . end) else . end'
-http-response-jq ^https?://dc\d?\.bz\.mgtv\.com/dynamic/v\d/channel/index/\w 'def keep_mod: select(type != "object" or (.moduleEntityId? != "10579" and .moduleEntityId? != "9686")); if ({{{clean_channel_vod}}} and type == "object") then ((if (.data? | type) == "array" then .data |= map(keep_mod) else . end) | (if (.moduleIDS? | type) == "array" then .moduleIDS |= map(keep_mod) else . end)) else . end'
-http-response-jq ^https://mobile-thor\.api\.mgtv\.com/v\d+/vod/info\? 'if ({{{clean_channel_vod}}} and type == "object" and (.data? | type) == "object") then .data |= ((if (.tabs? | type) == "array" then .tabs |= map(select(type == "object" and (.name? == "视频" or .name? == "讨论"))) else . end) | (if (.template?.modules? | type) == "array" then .template.modules |= map(select(type == "object" and (.dataType? == 101 or .dataType? == 201)) | (if (.clipInfo?.ext?.ipPublishEntrance?) then .clipInfo |= del(.ext) else . end) | (if (.media?.list? | type) == "array" then .media.list |= map(select(type != "object" or .type? != 0)) else . end)) else . end)) else . end'
-http-response-jq ^https://comment\.mgtv\.com/v\d/comment/getCommentList\? 'if ({{{clean_comments}}} and type == "object" and (.data | type) == "object" and (.data.list | type) == "array") then .data.list |= map(select(type == "object" and .type? == 0)) else . end'
+^https?:\/\/[\d\.]+\/odin\/c1\/(channel\/ads|skin\/config)\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/damang\.api\.mgtv\.com\/station\/album\/red\/dot\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/hb-boom\.api\.mgtv\.com\/release\/pullReleaseInfo data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/mobile\.api\.mgtv\.com\/v2\/mobile\/checkUpdate\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/mobileso\.bz\.mgtv\.com\/spotlight\/search\/v1\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-mangotv-vip = type=http-request,pattern=^https?://mobile-stream\.api\.mgtv\.com/v1/video/source,max-size=10485760,timeout=10,script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/mgtv_vip.js,script-update-interval=86400
+芒果TV我的页面 = type=http-response, pattern=^https?:\/\/me\.bz\.mgtv\.com\/v3\/module\/list\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, requires-body=true, timeout=60
+芒果TV首页信息流,顶部tab = type=http-response, pattern=^https?:\/\/mob-st\.bz\.mgtv\.com\/odin\/c1\/channel\/index\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, requires-body=true, timeout=60
+芒果TV = type=http-response, pattern=^https?:\/\/dc2?\.bz\.mgtv\.com\/dynamic\/v1\/channel\/(index|vrsList)\/\w, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, requires-body=true, timeout=60
+芒果TV底部tab = type=http-response, pattern=^https?:\/\/mobile\.api\.mgtv\.com\/mobile\/config\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, requires-body=true, timeout=60
+芒果TV播放详情页 = type=http-response, pattern=^https?:\/\/mobile\.api\.mgtv\.com\/v10\/video\/info\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, requires-body=true, timeout=60
+芒果TV播放详情页 = type=http-response, pattern=^https?:\/\/mobile-thor\.api\.mgtv\.com\/v1\/vod\/info\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, requires-body=true, timeout=60
+芒果TV搜索框填充词 = type=http-response, pattern=^https?:\/\/mobileso\.bz\.mgtv\.com\/mobile\/recommend\/v2\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, requires-body=true, timeout=60
 
 [MITM]
-hostname = %APPEND% dc?.bz.mgtv.com, mobileso.bz.mgtv.com, damang.api.mgtv.com, hb-boom.api.mgtv.com, mobile.api.mgtv.com, mobile.api.hunantv.com, me.bz.mgtv.com, mobile-thor.api.mgtv.com, *mgtv.com, mobile-stream.api.mgtv.com
+hostname = %APPEND% *.mgtv.com

@@ -1,0 +1,9 @@
+#!name=BOOM
+#!desc=Boom
+#!category=去广告
+
+[Script]
+Boom = type=http-response, pattern=^https:\/\/apimboom2\.globaldelight\.net\/itunesreceipt_v2\.php$, script-path=https://github.com/deezertidal/private/raw/master/js-backup/Crack/boom.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% apimboom2.globaldelight.net

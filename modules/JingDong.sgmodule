@@ -1,39 +1,81 @@
-#!name=京东
-#!desc=京东广告拦截、去埋点、商品页直播讲解断流、启动页开屏净化、购物车净化与慢慢买历史比价，保留全部比价参数并新增去广告开关，需 MitM。（由 Stash 覆写转换，源版本 2.2.0，2026-12-07）
-#!author=your98k
-#!homepage=https://github.com/your98k/Rule-Hub
-#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/jingdong.png
-#!category=去广告
-#!arguments=clean_jd_ads:true,jd_live_layer:true,jd_live_api:(?:),jd_splash_clean:true,jd_splash_image:(?:),manmanbuy_cookie:(?:),jdprice_title_embed:(?:),jdprice_detail_notify:(?!),jdprice_detail_table:(?:)
-#!arguments-desc=clean_jd_ads: 启用京东接口响应净化，true 开 / false 关。 jd_live_layer: [直播摘净]隐藏直播讲解，true 开 / false 关。 jd_live_api: [直播摘净]直播详情空返回，可选 (?:)（开启） / (?!)（关闭），默认 (?:)。填错值会报错。 jd_splash_clean: [开屏净化]剥离启动页素材，true 开 / false 关。 jd_splash_image: [开屏净化]全屏图兜底，可选 (?:)（开启） / (?!)（关闭），默认 (?:)。填错值会报错。 manmanbuy_cookie: [京东比价]获取慢慢买Cookie，可选 (?:)（开启） / (?!)（关闭），默认 (?:)。填错值会报错。 jdprice_title_embed: [京东比价]标题嵌入版，可选 (?:)（开启） / (?!)（关闭），默认 (?:)。填错值会报错。 jdprice_detail_notify: [京东比价]详情通知版，可选 (?:)（开启） / (?!)（关闭），默认 (?!)。填错值会报错。 jdprice_detail_table: [京东比价]详情嵌入版（表格图），可选 (?:)（开启） / (?!)（关闭），默认 (?:)。填错值会报错。
-# 转换说明：原版 1 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。 脚本 jd-price-cookie 原为内嵌 payload，已抽取托管到本仓库 scripts/JingDong.jd-price-cookie.js 并引用。
+#!name=京东去广告与界面极致精简
+#!desc=v19：脚本同时兼容 Quantumult X（另有 JDPure.qx.conf 重写和 JDPure.qx.list 分流），Surge 下效果不变。三个开关——首页顶栏保留「特价」（默认开）、保留「新品」（默认关）、「我的」页保留钱包（默认关），也可以在京东「我的 → 设置 → 去广告设置」里点；其余功能一直开着。商品页去「红包即将过期」黄条和分享键上的「领福利」；特价、新品点开直接是商品，新品页只留商品流；首页图标、搜索页热榜去掉；秒送页去「常点」、购物页去顶部图标和「下单返现」悬浮窗、外卖页去插播横幅（京东 App 秒送页另去横条 / 超级补贴，京东外卖 App 首页顶部保持原样），外卖「我的」去「每日赚钱」那排；我的页去「工具」气泡和秒送券；消息页「优惠」「互动」点进去是空的。京东和京东外卖 App 都生效。底栏「逛」是主程序写死的，去不掉。
+#!category=Surge去广告
+#!author=Hey-sayiwanna
+#!date=2026-12-07
+#!version=19
+#!arguments-desc=1. 顶栏保留特价：1=首页顶栏保留「特价」（默认），0=去掉，就没有特价页\n2. 顶栏保留新品：1=首页顶栏加上「新品」，0=不要（默认）\n3. 我的保留钱包：1=京东和京东外卖「我的」页保留钱包栏（白条 / 金条 / 银行卡 / 钱包），0=去掉（默认）\n「首页」「秒送」一直保留；也可以在京东「我的 → 设置 → 去广告设置」里改
 
 [Rule]
-DOMAIN,zt-pull-las.jdcloud.com,REJECT,pre-matching
-DOMAIN,zt-pull-ai.jdcloud.com,REJECT,pre-matching
-DOMAIN,jdpull-las.jd.com,REJECT,pre-matching
-DOMAIN-SUFFIX,discover.300hu.com,REJECT,pre-matching
-URL-REGEX,^http://\w{32}\.jddebug\.com/diagnose\?,REJECT
+AND,((DOMAIN,api.m.jd.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,beta-api.m.jd.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jd.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jddj.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,360buyimg.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,360buy.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,3.cn,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jdcloud.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+DOMAIN,dns.jd.com,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,httpdns.jdcloud.com,REJECT-NO-DROP,extended-matching,pre-matching
+IP-CIDR,101.124.19.122/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,103.224.222.208/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,106.39.206.21/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,106.39.206.25/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,106.39.206.70/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR6,2402:db40:5100:1011::5/128,REJECT-NO-DROP,no-resolve,pre-matching
+URL-REGEX,^https?:\/\/dns\.jd\.com\/,REJECT-NO-DROP
+DOMAIN-SUFFIX,jddebug.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,jzt.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,img-x.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,c-nfa.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,cm.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,ad.3.cn,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,bdsp.x.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,bdsp-x.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,dsp-x.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,jd.c-ptsp.com.cn,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,janapi.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,jd.com,DIRECT
+DOMAIN-SUFFIX,jddj.com,DIRECT
+DOMAIN-SUFFIX,360buyimg.com,DIRECT
+DOMAIN-SUFFIX,360buy.com,DIRECT
+DOMAIN-SUFFIX,3.cn,DIRECT
+DOMAIN-SUFFIX,jdpay.com,DIRECT
+DOMAIN-SUFFIX,300hu.com,DIRECT
+DOMAIN-SUFFIX,healthjd.com,DIRECT
+DOMAIN-SUFFIX,jkcsjd.com,DIRECT
+DOMAIN-SUFFIX,jingxi.com,DIRECT
+
+[Header Rewrite]
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del j-e-c
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del J-E-C
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del j-e-h
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del J-E-H
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del available-dictionary
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del Available-Dictionary
 
 [Map Local]
-^{{{jd_live_api}}}https?://api\.m\.jd\.com/client\.action\?(?:[^#]*&)?functionId=(?:liveBasicDetailV12010|liveSimpleDetailV1206)(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^{{{jd_splash_image}}}https?://m\.360buyimg\.com/mobilecms/s\d{3,4}x(?:1[5-9]\d{2}|[2-9]\d{3})_jfs data-type=text data="" status-code=200
-^https?://api\.m\.jd\.com/client\.action\?functionId=getWidgetV1052 data-type=text data="" status-code=404
-^https?://api\.m\.jd\.com/(?:\?loginType=11|client\.action\?functionId=(?:cartCouponRecommendGoods|intelligentRecommendSku|obtainGrowingInfo|recommendShop|searchBoxWord|stationPullService|uniformRecommend)) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-
-[Body Rewrite]
-http-response-jq ^https?://api\.m\.jd\.com/client\.action\?functionId=lite_advertising 'if ({{{clean_jd_ads}}} and (type == "object" or type == "array")) then walk(if type == "object" and has("jdLiteAdvertisingVO") then del(.jdLiteAdvertisingVO) else . end) else . end'
-http-response-jq ^https?://api\.m\.jd\.com/client\.action\?functionId=basicConfig 'if ({{{clean_jd_ads}}} and type == "object" and (.data? | type) == "object") then .data |= ((if (.JDMessage?.socketmonitor? | type) == "object" then .JDMessage.socketmonitor |= (.isSocketEstablishedAhead = 0 | .isSocketReport = 0) else . end) | (if (.JDHttpToolKit?.httpdns? | type) == "object" then .JDHttpToolKit.httpdns.httpdns = 0 else . end)) else . end'
-http-response-jq ^https?://api\.m\.jd\.com/client\.action\?functionId=cart 'if ({{{clean_jd_ads}}} and type == "object") then (del(.emptyCartRecommendFloor) | if (.cartLocationMap? | type) == "object" then .cartLocationMap |= del(.loc_emptyCartFloor2) else . end) else . end'
-http-response-jq ^https?://api\.m\.jd\.com/client\.action\?(?:[^#]*&)?functionId=(?:asyncWare|wareBusiness)(?:&|$) 'if {{{jd_live_layer}}} then walk(if type=="object" then (if ((.liveInfo|tostring)|index("直播讲解")) then del(.liveInfo) else . end) else . end) else . end'
-http-response-jq ^https?://api\.m\.jd\.com/client\.action\?$ 'if {{{jd_splash_clean}}} then walk(if type=="object" then (del(.images?,.imagesV2?,.splashImages?,.startImages?,.adImages?,.adList?,.splashAd?) | (if has("showTimesDaily") then .showTimesDaily=0 else . end) | (if has("fixedDisplayTime") then .fixedDisplayTime=0 else . end)) else . end) else . end'
+^https?:\/\/sh\.jd\.com\/j\/ data-type=text data="{\"code\":\"0\",\"state\":\"1\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/ccc-x\.jd\.com\/dsp\/ data-type=text data="{\"state\":\"1\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:mars\.jd\.com\/log\/|uranus\.jd\.com\/log\/|saturn\.jd\.com\/log\/|perf(?:-lite)?\.m\.jd\.com\/app_monitor\/|ex\.m\.jd\.com\/exception_monitor\/|cactus\.jd\.com\/behavior_report|h5speed\.m\.jd\.com\/(?:v\d+|event)\/|cltm\.jd\.com\/event\/|anti-sdk-report\.m\.jd\.com\/|dsap\.jd\.com\/api\/v\d+\/websdk\/report|mllog\.jd\.com\/|policy\.jd\.com\/m\/log\/|sgm-w\.jd\.com\/h5|talos-transfer\.jd\.com\/upload) data-type=text data="{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=cfc_traces(?:&|$) data-type=text data="{\"result\":\"请求成功\",\"resultCode\":\"1\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/pro\.m\.jd\.com\/mall\/active\/3LdUeBmbQLYm1FK7rnv7E2tLuNLS\/ data-type=text data="" status-code=200 header="Content-Type:text/html"
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*)(?:&|$) data-type=text data="{\"code\":\"0\",\"subCode\":\"0\",\"isShow\":\"0\",\"msg\":\"success\",\"result\":{},\"success\":true}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=cornerCarousel(?:&|$) data-type=text data="{\"code\":\"0\",\"bizCode\":\"0\",\"message\":\"success\",\"data\":{\"cornerInfoList\":[]}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=getBubbleInfo(?:&|$) data-type=text data="{\"code\":\"0\",\"result\":[]}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/storage\.360buyimg\.com\/jdpure\/blank\.png data-type=base64 data="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNgYGBgAAAABQABeqhXUAAAAABJRU5ErkJggg==" status-code=200 header="Content-Type:image/png"
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=searchBoxWord(?:&|$) data-type=text data="{\"code\":\"0\",\"data\":[],\"list\":[]}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/color\.jddj\.com\/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$) data-type=text data="{\"code\":\"0\",\"result\":[]}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/storage\.jd\.com\/appcms\/\d+homeLabel\w*\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/storage\.360buyimg\.com\/appcartsoa\/(?:client\/cart_egg_entry|datataro)\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-jd-remove-ads = type=http-response,pattern=^https://api\.m\.jd\.com/client\.action\?functionId=(?:deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|welcomeHome),requires-body=true,max-size=2097152,timeout=10,script-path=https://rucu6.pages.dev/Scripts/jingdong.js,script-update-interval=86400
-jd-price-cookie = type=http-request,pattern=^{{{manmanbuy_cookie}}}https?://apapia-sqk-weblogic\.manmanbuy\.com/baoliao/center/menu/?(?:\?.*)?$,requires-body=true,max-size=1048576,timeout=10,script-path=https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/scripts/JingDong.jd-price-cookie.js
-jd-price-title-embed = type=http-response,pattern=^{{{jdprice_title_embed}}}https?://api\.m\.jd\.com/client\.action\?functionId=(?:wareBusiness|serverConfig|basicConfig),requires-body=true,max-size=2097152,timeout=15,script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js,script-update-interval=86400
-jd-price-detail-notify = type=http-request,pattern=^{{{jdprice_detail_notify}}}https?://in\.m\.jd\.com/product/graphext/\d+\.html,timeout=15,script-path=https://raw.githubusercontent.com/mw418/Loon/main/script/jd_price.js,script-update-interval=86400
-jd-price-detail-embed-table = type=http-response,pattern=^{{{jdprice_detail_table}}}https?://in\.m\.jd\.com/product/graphext/\d+\.html,requires-body=true,max-size=2097152,timeout=15,script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js,script-update-interval=86400
+JDPure-Core = type=http-response, pattern=^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf)(?:&|$), script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v18.js, requires-body=true, timeout=8, argument=顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}, engine=jsc, max-size=2097152, script-update-interval=86400
+JDPure-Settings = type=http-request, pattern=^https?:\/\/pro\.m\.jd\.com\/jdpure\/, script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v18.js, requires-body=true, timeout=10, argument=顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}, engine=webview, max-size=65536, script-update-interval=86400
+JDPure-H5 = type=http-response, pattern=^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/, script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v18.js, requires-body=true, timeout=8, argument=顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}, engine=jsc, max-size=2097152, script-update-interval=86400
+
+[Host]
+*.jddebug.com = 0.0.0.0
 
 [MITM]
-hostname = %APPEND% api.m.jd.com, in.m.jd.com, apapia-sqk-weblogic.manmanbuy.com, m.360buyimg.com
+hostname = %APPEND% api.m.jd.com, beta-api.m.jd.com, api-ai.jd.com, color.jddj.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, storage.360buyimg.com, mars.jd.com, sh.jd.com, ccc-x.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com

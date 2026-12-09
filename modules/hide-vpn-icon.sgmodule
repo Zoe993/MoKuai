@@ -1,0 +1,10 @@
+#!name=ASurge: iOS Hide VPN Icon
+#!desc=隐藏状态栏上的 VPN 图标
+#!category=ASurge
+#!author=Aoang
+#!homepage=https://github.com/Aoang/Surge
+#!date=2024-10-15 00:00:00
+#!system=ios
+
+[General]
+hide-vpn-icon=true

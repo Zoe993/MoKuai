@@ -1,0 +1,10 @@
+#!name=Google Search for ipinfo: ipinfo.io
+#!desc=Prefix search query with "ipinfo " to search https://ipinfo.io/
+#!category=Google
+#!author=bit-kitchen
+
+[URL Rewrite]
+^https?://www\.google\.com/search\?(?:.*&)?q=ipinfo(?:\+|%20)([^&]+).* https://ipinfo.io/$1 302
+
+[MITM]
+hostname = %APPEND% www.google.com

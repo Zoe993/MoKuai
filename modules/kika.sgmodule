@@ -1,0 +1,9 @@
+#!name=kika
+#!desc=kika解锁
+#!category=去广告
+
+[Script]
+kika解锁 = type=http-response, pattern=https://api.kikakeyboard.com/v1/ios/subscription/check/user, script-path=https://raw.githubusercontent.com/Marol62926/MarScrpt/main/kika.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.kikakeyboard.com

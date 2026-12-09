@@ -1,0 +1,53 @@
+name: '咪咕视频 去广告'
+desc: '咪咕视频广告调度与贴片拦截，推荐、热词、底栏导航与个人中心声明式净化，并结合 VIP 脚本增强，需 MitM。'
+author: 'your98k'
+icon: 'https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/MiguVideo.png'
+homepage: 'https://github.com/your98k/Rule-Hub'
+openUrl: 'https://apps.apple.com/app/id787130974'
+category: '去广告, 解锁会员'
+date: '2026-12-06'
+version: '2.0.1'
+
+arguments-version: 1
+arguments:
+  clean_rec_hotword:
+    type: switch
+    title: '清空推荐流与搜索热词数据'
+    description: '清空推荐数据源列表与热词接口 body 内容；若发现频道或搜索建议异常可关闭排查。'
+    default: true
+  clean_nav_personal:
+    type: switch
+    title: '精简底栏导航与个人中心推广'
+    description: '底栏仅保留首页、体育、我的并清空个人中心推广数据；若需访问其他底栏标签可关闭。'
+    default: true
+
+http:
+  mitm:
+    - '*.miguvideo.com'
+    - '*.migu.cn'
+    - 'migu.cn'
+    - 'miguvideo.com'
+
+  mock:
+    - match: '^https://.*miguvideo\.com/(?:request/sdk|deliver/site/batchMatch/mergeSpot/miguvideo)'
+      status-code: 404
+      base64: ''
+
+  body-rewrite:
+    - '^https://.*miguvideo\.com/recommend-dynamic/dataSource/v\d/recommend response-jq if (${args.clean_rec_hotword} and type == "object" and (.body | type) == "object") then .body.data = [] else . end'
+    - '^https://.*migu\.cn/search/hotword response-jq if (${args.clean_rec_hotword} and type == "object") then .body = {} else . end'
+    - '^https://.*miguvideo\.com/app-management/v\d/staticcache/navigation-list/miguvideo/ios response-jq ["首页","体育","我的"] as $keep | if (${args.clean_nav_personal} and type == "object" and (.body | type) == "object" and (.body.list | type) == "array") then .body.list |= map(if type == "object" then (.byVersion = 0 | if ((.bottomBar | type) == "object" and (.bottomBar.buttonConfigs | type) == "array") then .bottomBar.buttonConfigs |= map(select(type == "object" and (.defaultbar | type) == "object" and (((.defaultbar.displayText? // "") as $t | ($keep | index($t)) != null)))) else . end) else . end) else . end'
+    - '^https://.*miguvideo\.com/display/v\d/static/PERSONAL_CENTER response-jq if (${args.clean_nav_personal} and type == "object" and (.body | type) == "object" and (.body | has("data")) and .body.data != null) then .body.data = {} else . end'
+
+  script:
+    - name: 'migu_vip'
+      match: '^https?://(play|play-pre|v|v[0-9]?-sc|vmesh|app-sc|vms-sc|display(-sc)?|common-sc|program-sc|d[0-9]-sc|fs-sc|fsdv-sc|mp-user|recommend-dy|chat|chat-wx|public-deliver[0-9]?|public-operbiz[0-9]?|public-img)\.miguvideo\.com/.+'
+      type: 'request'
+    - name: 'migu_vip'
+      match: '^https?://(passport|uem|push|jadeite|jadeiteapp|hound|feedback|rcsdk)\.migu\.cn/.+'
+      type: 'request'
+
+script-providers:
+  migu_vip:
+    url: 'https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/migu_vip.js'
+    interval: 86400

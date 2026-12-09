@@ -1,0 +1,12 @@
+#!name=一键换脸
+#!desc=一键换脸解锁会员
+#!category=去广告
+#!author=89996462
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/yjhl.png
+
+[Script]
+一键换脸 = type=http-response, pattern=^https:\/\/c-api\.wjpaa\.cn\/capi\/wxRegisterLogin, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/yjhl.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% c-api.wjpaa.cn

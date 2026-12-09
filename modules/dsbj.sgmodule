@@ -1,0 +1,12 @@
+#!name=读书笔记
+#!desc=读书笔记解锁会员
+#!category=去广告
+#!author=ddgksf2013
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/dsbj.png
+
+[Script]
+读书笔记 = type=http-response, pattern=https://xrckeji.com/union/app/user/query, script-path=https://raw.githubusercontent.com/deezertidal/private/master/js-backup/Crack/mzjz.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% xrckeji.com

@@ -1,0 +1,9 @@
+#!name=Calm解锁
+#!desc=Calm解锁限制
+#!category=去广告
+
+[Script]
+caml解锁 = type=http-response, pattern=https://api.calm.com/(me|device|ios/receipt), script-path=https://raw.githubusercontent.com/Alex0510/Eric/Alex0510/surge/surge/Script/caml.js, requires-body=true, max-size=0, script-update-interval=0
+
+[MITM]
+hostname = %APPEND% api.calm.com

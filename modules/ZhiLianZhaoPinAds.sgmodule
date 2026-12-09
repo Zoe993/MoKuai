@@ -1,0 +1,16 @@
+#!name=智联招聘净化[墨鱼版]
+#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求
+#!category=去广告
+#!author=@ddgksf2013
+#!date=2026-03-09
+
+[URL Rewrite]
+^https?:\/\/cgate\.zhaopin\.com\/behavior\/nps\/getNpsPopupList _ reject
+^https?:\/\/cgate\.zhaopin\.com\/operation\/ad\/ _ reject
+^https?:\/\/cgate\.zhaopin\.com\/marketbusiness\/ad\/ _ reject
+^https?:\/\/223\.5\.5\.5\/resolve _ reject
+^https?:\/\/cgate\.zhaopin\.com\/campusbusiness\/.*getAdvertisement _ reject
+^https?:\/\/cgate\.zhaopin\.com\/bdp\/tips-calc\/getSchoolHomePageTips _ reject
+
+[MITM]
+hostname = %APPEND% cgate.zhaopin.com

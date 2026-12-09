@@ -1,0 +1,11 @@
+#!name=Topluntan
+#!desc=Topluntan
+#!category=去广告
+#!author=Yu9191
+
+[Script]
+Topluntan = type=http-response, pattern=^https://super\.toppps\.com/app-api/v(1|3)/(toppps/(live/getLiveSpaceDetailsV|products)|blueMain), script-path=https://raw.githubusercontent.com/Yu9191/Rewrite/refs/heads/main/TOPlt.js, requires-body=true, timeout=60, max-size=-1
+Topluntan-Video = type=http-request, pattern=^https://mpv\.videocc\.net/.*\.mp4, script-path=https://raw.githubusercontent.com/Yu9191/Rewrite/refs/heads/main/TOPlt.js, timeout=60
+
+[MITM]
+hostname = %APPEND% super.toppps.com, mpv.videocc.net

@@ -1,0 +1,13 @@
+#!name=Bilibili Feed Cleanup
+#!desc=Intended for desktop version of Bilibili web only. Removes ads, sponsored videos, live streaming and promo floor cards (anime/course plugs) from the homepage feed and search results. Works in two layers: a script injected into the homepage document handles cards preloaded into the HTML, and a response filter handles the recommendation and search APIs.
+#!category=影音
+#!author=Cyberenchanter
+
+[Script]
+bilibili-page-cleanup = type=http-response, pattern=^https:\/\/www\.bilibili\.com\/(?:index\.html)?(?:[?#]|$), script-path=https://raw.githubusercontent.com/cyberenchanter/surge-scripts/main/js/bilibili_feed_cleanup_frontend.js, requires-body=true, max-size=10485760
+bilibili-video-cleanup = type=http-response, pattern=^https:\/\/www\.bilibili\.com\/video\/, script-path=https://raw.githubusercontent.com/cyberenchanter/surge-scripts/main/js/bilibili_feed_cleanup_frontend.js, requires-body=true, max-size=10485760
+bilibili-feed-cleanup = type=http-response, pattern=^https:\/\/api\.bilibili\.com\/x\/web-interface\/(?:wbi\/)?index\/top\/feed\/rcmd\?, script-path=https://raw.githubusercontent.com/cyberenchanter/surge-scripts/main/js/bilibili_feed_cleanup.js, requires-body=true, max-size=0
+bilibili-search-cleanup = type=http-response, pattern=^https:\/\/api\.bilibili\.com\/x\/web-interface\/(?:wbi\/)?search\/all\/v2\?, script-path=https://raw.githubusercontent.com/cyberenchanter/surge-scripts/main/js/bilibili_feed_cleanup.js, requires-body=true, max-size=0
+
+[MITM]
+hostname = %APPEND% www.bilibili.com, api.bilibili.com

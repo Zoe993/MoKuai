@@ -1,0 +1,11 @@
+#!name=stripe
+#!desc=stripe only
+#!category=功能增强
+#!author=ppproxy
+#!arguments=policy:Proxy
+
+[Rule]
+DOMAIN-SUFFIX,stripe.com,{{{policy}}}
+DOMAIN-SUFFIX,stripecdn.com,{{{policy}}}
+DOMAIN-SUFFIX,stripe.network,{{{policy}}}
+DOMAIN-SUFFIX,stripe-camo.global.ssl.fastly.net,{{{policy}}}

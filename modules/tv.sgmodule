@@ -1,0 +1,7 @@
+#!name=电视热度榜
+#!desc=电视热度面板
+#!category=去广告
+#!homepage=https://yfamilys.com
+
+[Script]
+电视剧热度榜 = type=cron, cronexp=11 11 11 * * *, script-path=https://raw.githubusercontent.com/deezertidal/private/main/tv.js, wake-system=true

@@ -1,0 +1,13 @@
+#!name=Fileball网盘挂载
+#!desc=支持挂载阿里云盘、夸克网盘和PikPak网盘，点击下方署名查看使用方法。
+#!category=功能增强
+#!author=小白脸
+#!homepage=https://github.com/luestr/ProxyResource/blob/main/Resource/Markdown/Fileball/README.md
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Fileball.png
+#!date=2026-10-02 13:57:49
+
+[Script]
+Fileball_mount = type=http-request, pattern=^http://(aliyun|quark|pikpak)\.example\.com, script-path=https://kelee.one/Resource/JavaScript/Fileball/Fileball_mount.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% aliyun.example.com, quark.example.com, pikpak.example.com

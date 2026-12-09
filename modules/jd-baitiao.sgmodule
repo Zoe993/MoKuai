@@ -1,0 +1,11 @@
+#!name=JD BaiTiao
+#!desc=Jingdong BaiTiao Check-In.
+#!category=功能增强
+#!author=funnyzak
+#!system=ios
+
+[Script]
+JD_BaiTiao.js = type=cron, cronexp=0 9 * * *, script-path=https://raw.githubusercontent.com/chavyleung/scripts/master/jd/JD_BaiTiao.js, script-update-interval=0
+
+[MITM]
+hostname = %APPEND% api.m.jd.com

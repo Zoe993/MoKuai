@@ -1,0 +1,15 @@
+#!name=KTV@prod
+#!desc=KTV@author=gsonhub @version=191ml
+#!category=去广告
+#!author=gsons
+
+[General]
+force-http-engine-hosts = %APPEND%  ktv.log
+
+[Script]
+bing-http-service = type=http-request, pattern=^https?:\/\/ktv\.log, script-path=https://charming-gnome-9c9592.netlify.app/ktv.js?v=191ml, requires-body=true, timeout=10, max-size=0
+ktv1-service = type=http-response, pattern=^https?:\/\/app-normal-biz\.y-wechat\.cn\/public\/mini_pro\/user\/get_user_info$, script-path=https://charming-gnome-9c9592.netlify.app/ktv.js?v=191ml, requires-body=true, argument=gsonhub, max-size=0
+ktv2-service = type=http-response, pattern=^https?:\/\/app-core-biz\.y-wechat\.cn\/core\/login\/login$, script-path=https://charming-gnome-9c9592.netlify.app/ktv.js?v=191ml, requires-body=true, argument=gsonhub, max-size=0
+
+[MITM]
+hostname = %APPEND% app-normal-biz.y-wechat.cn, app-core-biz.y-wechat.cn

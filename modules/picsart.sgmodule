@@ -1,0 +1,12 @@
+#!name=picsart
+#!desc=picsart解锁会员
+#!category=去广告
+#!author=NobyDa
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/picsart.png
+
+[Script]
+Picsart = type=http-response, pattern=https:\/\/api\.(picsart|meiease)\.c(n|om)\/users\/show\/me\.json, script-path=https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/PicsArt.js, requires-body=true, max-size=0
+
+[MITM]
+hostname = %APPEND% api.picsart.c*, api.meiease.c*

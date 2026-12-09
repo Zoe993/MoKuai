@@ -1,0 +1,12 @@
+#!name=pocket lists
+#!desc=Pocket Lists解锁会员
+#!category=去广告
+#!author=superuv
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/pocketlist.png
+
+[Script]
+Pocket Lists = type=http-response, pattern=^https:\/\/pocketlists\.com\/api\/v1\/pocketlists.me.get, script-path=https://raw.githubusercontent.com/deezertidal/private/main/pocketlists.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% pocketlists.com

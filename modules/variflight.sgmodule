@@ -1,0 +1,18 @@
+#!name=飞常准
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!date=2026-11-11 21:17:23
+
+[Rule]
+DOMAIN,adv-adlog.variflight.com,REJECT
+DOMAIN,adv-ads.variflight.com,REJECT
+DOMAIN,app-ad.variflight.com,REJECT
+
+[URL Rewrite]
+^https?:\/\/app\.variflight\.com\/ad\/ _ reject
+^https?:\/\/app\.variflight\.com\/v\d\/advert\/ _ reject
+
+[MITM]
+hostname = %APPEND% app.variflight.com

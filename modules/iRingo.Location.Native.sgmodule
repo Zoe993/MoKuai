@@ -1,17 +1,17 @@
-#!name= iRingo: 📍 Location
-#!desc=自定义 Apple 网络定位地区检测结果（含代理规则，需 Stash 3.7+）。（由 Stash 覆写转换，源版本 4.3.2-native.1，2026-11-17 01:20）
-#!author=your98k
+#!name= iRingo: 📍 Location
+#!desc=自定义「定位服务」\n通过「基于网络的地区检测」结果始终为用户设置的地区。
+#!category= iRingo
+#!author=VirgilClyne[https://github.com/VirgilClyne]
 #!homepage=https://NSRingo.github.io/guide/GeoServices/location
 #!icon=https://images.macrumors.com/article-new/2019/07/ios_location_services-250x250.jpg
-#!category= iRingo
-#!arguments=gcc:US,log_level:WARN
-#!arguments-desc=gcc: 定位地区，可选 AUTO（自动（保留原始结果）） / CN（🇨🇳 中国大陆） / HK（🇭🇰 中国香港） / MO（🇲🇴 中国澳门） / TW（中国台湾） / SG（🇸🇬 新加坡） / JP（🇯🇵 日本） / KR（🇰🇷 韩国） / US（🇺🇸 美国） / CA（🇨🇦 加拿大） / GB（🇬🇧 英国） / IE（🇮🇪 爱尔兰） / DE（🇩🇪 德国） / FR（🇫🇷 法国） / NL（🇳🇱 荷兰） / AU（🇦🇺 澳大利亚） / NZ（🇳🇿 新西兰） / TH（🇹🇭 泰国） / MY（🇲🇾 马来西亚） / ID（🇮🇩 印度尼西亚），默认 US。填错值会报错。 log_level: 脚本日志等级，可选 OFF（关闭） / ERROR（错误） / WARN（警告） / INFO（信息） / DEBUG（调试） / ALL（全部），默认 WARN。填错值会报错。
+#!arguments=GeoCountryCode:US
+#!arguments-desc=GeoCountryCode: [地区检测] 地理国家或地区代码
 
 [Rule]
 DOMAIN,gspe1-ssl.ls.apple.com,DIRECT
 
 [Script]
-GeoServices.Location.response = type=http-response,pattern=^https?:\/\/gspe1-ssl\.ls\.apple\.com\/pep\/gcc,requires-body=true,max-size=65536,timeout=10,script-path=https://github.com/NSRingo/MapKit/releases/download/v4.3.2/response.bundle.js,script-update-interval=86400,argument=Storage=Argument&PEP.GCC={{{gcc}}}&LogLevel={{{log_level}}}
+📍 Location.pep.gcc.response = type=http-response, pattern=^https?:\/\/gspe1-ssl\.ls\.apple\.com\/pep\/gcc, script-path=https://github.com/NSRingo/GeoServices/releases/latest/download/response.bundle.js, requires-body=true, argument=PEP.GCC={{{GeoCountryCode}}}
 
 [MITM]
 hostname = %APPEND% gspe1-ssl.ls.apple.com

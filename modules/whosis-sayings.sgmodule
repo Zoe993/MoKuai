@@ -1,0 +1,11 @@
+#!name=是誰在講幹話
+#!desc=https://github.com/tasi788/Whosis-Sayings
+#!category=Panels
+#!author=Black-Magic-Lab
+#!system=ios
+
+[Script]
+whosis_sayings_panel.js = type=generic, script-path=https://kinta.ma/surge/scripts/whosis_sayings_panel.js
+
+[Panel]
+WhosisSayingsPanel=title="",content="",style=info,script-name=whosis_sayings_panel.js,update-interval=1

@@ -1,0 +1,12 @@
+#!name=云听
+#!desc=云听解锁会员
+#!category=去广告
+#!author=ddgksf2013
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/yunting.png
+
+[Script]
+云听 = type=http-response, pattern=http://getway.radio.cn/app*, script-path=https://raw.githubusercontent.com/deezertidal/private/master/js-backup/Crack/yt.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% getway.radio.cn

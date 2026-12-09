@@ -1,0 +1,13 @@
+#!name=腾讯大王卡动态免流@${env}
+#!desc=腾讯大王卡动态免流@author=gsonhub @version=${version}
+#!category=功能增强
+#!author=gsons
+
+[General]
+force-http-engine-hosts = %APPEND%  tencent.log  tencent.json
+
+[Script]
+tencent-http-service = type=http-request, pattern=^https?:\/\/tencent\.(json|log), script-path=${baseUrl}/tencent.js?v=${version}, requires-body=true, timeout=10, max-size=0
+tencent-for-cron1 = type=cron, cronexp=*/1 * * * *, script-path=${baseUrl}/tencent.js?v=${version}, timeout=30, argument=network-check
+tencent-for-cron5 = type=cron, cronexp=*/10 * * * *, script-path=${baseUrl}/tencent.js?v=${version}, timeout=30, argument=network-token
+tencent-network-changed = type=event, event-name=network-changed, script-path=${baseUrl}/tencent.js?v=${version}, argument=network-changed

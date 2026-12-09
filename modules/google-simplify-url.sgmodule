@@ -1,0 +1,13 @@
+#!name=Google Simplify URL
+#!desc=简化 Google 搜索结果链接，方便分享。
+#!category=Google
+#!author=bit-kitchen
+
+[General]
+always-real-ip = %INSERT% -www.google.com
+
+[Script]
+google-simplify-url.js = type=http-request, pattern=^https://www.google.com/search\?, script-path=modules/google-simplify-url.js, engine=webview, debug=false
+
+[MITM]
+hostname = %APPEND% www.google.com

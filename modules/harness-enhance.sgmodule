@@ -1,0 +1,17 @@
+#!name=Harness Enhance
+#!desc=Enhance harness.io experience.
+#!category=Harness
+#!author=bit-kitchen
+
+[General]
+always-real-ip = %INSERT% app.harness.io, -*.harness.io, -proxy-free.ff.harness.io
+
+[URL Rewrite]
+^https://.+.harness.io/api/csp/csp-report _ reject
+^https://proxy-free.ff.harness.io/metrics/ _ reject
+
+[Header Rewrite]
+http-response ^https://.+.harness.io/auth/assets/ header-del Cache-Control
+
+[MITM]
+hostname = %APPEND% *.harness.io, proxy-free.ff.harness.io

@@ -1,23 +1,50 @@
-#!name=酷安去广告
-#!desc=清理酷安搜索热词、首页与信息流赞助卡片及评论区推广，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.1.1，2026-12-06）
-#!author=your98k
-#!homepage=https://github.com/your98k/Rule-Hub
-#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/CoolApk.png
+#!name=酷安
+#!desc=过滤酷安 App 广告（开屏 SDK 广告域名 / 热搜 / 首页信息流 / 帖子详情推广卡 / 回复楼层 / 页面卡片 / 我的页面入口）；纯本地规则，零远程脚本、不上报、不联网。开屏部分免 MITM，其余需开启 Loon MITM 并信任证书。
 #!category=去广告
-#!arguments=clean_home_feed:true,clean_comments:true,clean_init_tabs:true
-#!arguments-desc=clean_home_feed: 清理首页与信息流推广，true 开 / false 关。 clean_comments: 清理帖子详情与评论广告，true 开 / false 关。 clean_init_tabs: 精简启动配置与推广标签页，true 开 / false 关。
-# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+#!author=FFDNS[https://github.com/Thelongdarkorg/loon-plugins]
+#!icon=https://raw.githubusercontent.com/Thelongdarkorg/loon-plugins/main/icons/coolapk.jpg
+#!date=2026-10-28 11:05
+#!system=ios
 
-[Map Local]
-^https://api\.coolapk\.com/v6/search\?.*type=hot[Ss]earch data-type=text data="{'data':[]}" status-code=200 header="Content-Type: application/json"
+[Rule]
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+AND,((DOMAIN-SUFFIX,pangolin-sdk-toutiao.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+AND,((DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+AND,((DOMAIN-SUFFIX,pglstatp-toutiao.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+AND,((DOMAIN-SUFFIX,pangle.io),(PROTOCOL,QUIC)),REJECT
+DOMAIN,ad.toutiao.com,REJECT
+AND,((DOMAIN,ad.toutiao.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+AND,((DOMAIN-SUFFIX,gdt.qq.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN-SUFFIX,gdtimg.com,REJECT
+AND,((DOMAIN-SUFFIX,gdtimg.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN-SUFFIX,pgdt.gtimg.cn,REJECT
+AND,((DOMAIN-SUFFIX,pgdt.gtimg.cn),(PROTOCOL,QUIC)),REJECT
+DOMAIN-SUFFIX,ad.qq.com,REJECT
+AND,((DOMAIN-SUFFIX,ad.qq.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN-SUFFIX,kuaishouzt.com,REJECT
+AND,((DOMAIN-SUFFIX,kuaishouzt.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT
+AND,((DOMAIN-SUFFIX,open.e.kuaishou.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN-SUFFIX,kwaiad.com,REJECT
+AND,((DOMAIN-SUFFIX,kwaiad.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN-SUFFIX,adkwai.com,REJECT
+AND,((DOMAIN-SUFFIX,adkwai.com),(PROTOCOL,QUIC)),REJECT
 
 [Body Rewrite]
-http-response-jq ^https://api\.coolapk\.com/v6/feed/detail\? 'def valid_reply: select(type == "object" and has("id") and .id != null); if ({{{clean_comments}}} and type == "object" and (.data? | type) == "object") then .data |= ((if (.hotReplyRows? | type) == "array" then .hotReplyRows |= map(valid_reply) else . end) | (if (.topReplyRows? | type) == "array" then .topReplyRows |= map(valid_reply) else . end) | .detailSponsorCard = [] | .include_goods = [] | .include_goods_ids = []) else . end'
-http-response-jq ^https://api\.coolapk\.com/v6/feed/replyList 'if ({{{clean_comments}}} and type == "object" and (.data? | type) == "array") then .data |= map(select(type == "object" and has("id") and .id != null)) else . end'
-http-response-jq ^https://api\.coolapk\.com/v6/main/dataList 'if ({{{clean_home_feed}}} and type == "object" and (.data? | type) == "array") then .data |= map(select(type != "object" or (.entityTemplate? != "sponsorCard" and .title? != "精选配件"))) else . end'
-http-response-jq ^https://api\.coolapk\.com/v6/page/dataList 'if ({{{clean_home_feed}}} and type == "object" and (.data? | type) == "array") then .data |= map(select(type != "object" or (.entityTemplate? != "sponsorCard" and .entityTemplate? != "imageScaleCard" and .title? != "酷安热搜"))) else . end'
-http-response-jq ^https://api\.coolapk\.com/v6/main/indexV8 '[8639,29349,33006,32557] as $drop_ids | if ({{{clean_home_feed}}} and type == "object" and (.data? | type) == "array") then .data |= map(select(type != "object" or (((.entityId? // -1) as $id | ($drop_ids | index($id)) == null) and .entityTemplate? != "sponsorCard" and (((.title? // "") | tostring | test("值得买|红包")) | not)))) else . end'
-http-response-jq ^https://api\.coolapk\.com/v6/main/init '[944,945,6390] as $drop_ids | if ({{{clean_init_tabs}}} and type == "object" and (.data? | type) == "array") then .data |= map(select(type != "object" or ((.entityId? // -1) as $id | ($drop_ids | index($id)) == null)) | if (type == "object" and .entityId? == 20131 and (.entities? | type) == "array") then .entities |= map(select(type != "object" or .title? != "酷品")) else . end) else . end'
+http-response-jq ^https:\/\/api\.coolapk\.com\/v6\/feed\/detail\? '.data.hotReplyRows |= if . then map(select(.id?)) else . end | .data.topReplyRows |= if . then map(select(.id?)) else . end | reduce ("detailSponsorCard", "include_goods", "include_goods_ids") as $key (.; .data[$key] = [])'
+http-response-jq ^https:\/\/api\.coolapk\.com\/v6\/feed\/replyList 'if .data? and ((.data | type) == "array") and (.data | length > 0) then .data |= map(select(.id?)) else . end'
+http-response-jq ^https:\/\/api\.coolapk\.com\/v6\/main\/dataList '.data |= (if (type=="array" and length>0) then map(select((.entityTemplate!="sponsorCard") and (.title!="精选配件"))) else . end)'
+http-response-jq ^https:\/\/api\.coolapk\.com\/v6\/page\/dataList '.data |= (if (type=="array" and length>0) then map(select((.title? != "话题热议") and (.title? != "酷安热搜") and (.entityTemplate? != "imageScaleCard") and (.entityTemplate? != "sponsorCard") and (.entityId? != 36104 and .entityId? != 24309 and .entityId? != 12889 and .entityId? != 21063 and .entityId? != 35730 and .entityId? != 35846 and .entityId? != 28374 and .entityId? != 28375 and .entityId? != 27332 and .entityId? != 20090 and .entityId? != 28773 and .entityId? != 29343 and .entityId? != 21106)) | if .entities then .entities |= map(select(.title? != "睡个好觉需要什么？")) else . end) else . end)'
+http-response-jq ^https:\/\/api\.coolapk\.com\/v6\/main\/indexV8 '.data |= (if (type=="array" and length>0) then map(select((.entityTemplate? != "sponsorCard") and (.entityId? != 8639 and .entityId? != 29349 and .entityId? != 33006 and .entityId? != 32557 and .entityId? != 28621) and (((.title? // "") | test("值得买|红包")) | not))) else . end)'
+http-response-jq ^https:\/\/api\.coolapk\.com\/v6\/main\/init 'del(.data[]? | select(.entityId? == 944 or .entityId? == 945 or .entityId? == 6390 or .entityId? == 24455 or .entityId? == 36839 or .entityId? == 1635 or .title? == "关注")) | .data |= map(if .entityId? == 20131 then .entities |= map(select(.title? != "酷品")) else . end) | .data |= map(if .entities then .entities |= map(select(.entityId? != 1635 and .entityId? != 2261 and .entityId? != 1633 and .entityId? != 413 and .entityId? != 417 and .entityId? != 1754 and .entityId? != 1966 and .entityId? != 2274 and .entityId? != 1170 and .entityId? != 1175 and .entityId? != 1190 and .entityId? != 2258 and .title? != "关注")) else . end)'
+http-response-jq ^https:\/\/api\.coolapk\.com\/v6\/account\/loadConfig\?key=my_page_card_config '.data |= map(select(.entityType != "textLink" and (.entityId != 1001 and .entityId != 1003 and .entityId != 1004 and .entityId != 1005)) | if .entities then .entities |= map(select(.entityType != "textLink")) else . end)'
+
+[Map Local]
+^https:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [MITM]
 hostname = %APPEND% api.coolapk.com

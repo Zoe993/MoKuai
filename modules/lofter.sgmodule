@@ -1,0 +1,14 @@
+#!name=lofter
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!date=2026-11-11 21:17:23
+
+[Map Local]
+^https?:\/\/ad\.lofter.com\/v1\.1\/yitou\/madr data-type=text data=" " status-code=200
+^https?:\/\/images\.pinduoduo\.com\/marketing\_api data-type=text data=" " status-code=200
+^https?:\/\/lofter\.lf127\.net\/ad\-material data-type=text data=" " status-code=200
+
+[MITM]
+hostname = %APPEND% ad.lofter.com, images.pinduoduo.com, lofter.lf127.net

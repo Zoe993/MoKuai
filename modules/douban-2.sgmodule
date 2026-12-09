@@ -1,0 +1,11 @@
+#!name=豆瓣影视
+#!desc=Web版豆瓣电影和电视剧添加便捷播放源按钮
+#!category=去广告
+#!author=deezertidal
+#!icon=https://raw.githubusercontent.com/Coldvvater/Loon/master/IMG/Douban.PNG
+
+[Script]
+豆瓣影视 = type=http-response, pattern=^https?:\/\/m\.douban\.com\/movie\/subject\/\d+\/, script-path=https://raw.githubusercontent.com/I-am-R-E/Surge/main/JavaScript/DouBan.js, requires-body=true, timeout=10
+
+[MITM]
+hostname = %APPEND% m.douban.com
