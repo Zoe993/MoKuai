@@ -887,6 +887,9 @@ def write_modules_index(path="modules.json"):
     # surge模块 web page (Zoe 2026-12-09: every module notes its source)
     source_by_file = {}
     formats_by_file = {}
+    # updated_at/popularity for web page sorting (Zoe 2026-12-09),
+    # computed by multisource.py into sources.json; None when unknown
+    meta_by_file = {}
     try:
         with open("sources.json", encoding="utf-8") as fh:
             for src in json.load(fh):
@@ -896,6 +899,12 @@ def write_modules_index(path="modules.json"):
                         source_by_file[base] = src["site"]
                     if src.get("formats"):
                         formats_by_file[base] = src["formats"]
+                    meta_by_file[base] = {
+                        "updated_at": src.get("updated_at"),
+                        "popularity": src.get("popularity"),
+                        "sites_count": src.get("sites_count"),
+                        "candidates_count": src.get("candidates_count"),
+                    }
     except (OSError, ValueError):
         pass
     for manual_path in load_manual():
@@ -908,6 +917,7 @@ def write_modules_index(path="modules.json"):
             name = fn[:-len(".sgmodule")]
             desc = ""
             category = ""
+            header_date = None
             try:
                 with open(os.path.join("modules", fn), encoding="utf-8", errors="replace") as fh:
                     for _ in range(15):
@@ -923,14 +933,23 @@ def write_modules_index(path="modules.json"):
                         m = re.match(r"#!category=(.+)", line)
                         if m:
                             category = m.group(1).strip()
+                        m = re.match(r"#!date=(\d{4})[-./](\d{1,2})[-./](\d{1,2})", line)
+                        if m:
+                            header_date = "%s-%02d-%02d" % (
+                                m.group(1), int(m.group(2)), int(m.group(3)))
             except OSError:
                 pass
+            meta = meta_by_file.get(fn, {})
             items.append({
                 "file": fn,
                 "name": name,
                 "desc": desc,
                 "category": category,
                 "source": source_by_file.get(fn, "Rule-Hub"),
+                "updated_at": meta.get("updated_at") or header_date,
+                "popularity": meta.get("popularity"),
+                "sites_count": meta.get("sites_count"),
+                "candidates_count": meta.get("candidates_count"),
                 "formats": formats_by_file.get(
                     fn, {"surge": REPO_RAW + "modules/"
                          + urllib.parse.quote(fn)}),
