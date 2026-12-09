@@ -28,6 +28,7 @@ import math
 import os
 import re
 import sys
+import threading
 import time
 import tempfile
 import urllib.parse
@@ -980,6 +981,11 @@ def safe_filename(c, used):
 
 
 CACHE_DIR = os.environ.get("MULTISOURCE_CACHE")
+# aggregators throttle bursts; cap per-host concurrency
+HOST_SEMAPHORES = {"yfamilys.com": threading.Semaphore(3),
+                   "son.zhiaon.top": threading.Semaphore(8),
+                   "kelee.one": threading.Semaphore(8),
+                   "ddgksf2013.top": threading.Semaphore(8)}
 
 
 def evaluate(c):
