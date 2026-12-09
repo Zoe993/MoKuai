@@ -9,6 +9,7 @@ Usage:
   convert.py INPUT.stoverride OUTPUT.sgmodule
   convert.py --all sources.json     # fetch each source URL and convert
 """
+import base64
 import json
 import os
 import re
@@ -272,11 +273,41 @@ def parse_yaml(text):
 
 # ---------------------------------------------------------------- conversion
 
-ARG_RE = re.compile(r"\$\{args\.([A-Za-z0-9_]+)(?:\|[A-Za-z]+)?\}")
+ARG_RE = re.compile(r"\$\{args\.([\w.]+)(\|[A-Za-z]+)?\}")
+
+_ARG_RENAME = {}
 
 
-def subst(text):
-    return ARG_RE.sub(r"{{{\1}}}", str(text))
+def arg_name(name):
+    """Surge parameter names: letters/numbers/underscores only."""
+    if name in _ARG_RENAME:
+        return _ARG_RENAME[name]
+    new = re.sub(r"[^A-Za-z0-9_]+", "_", name).strip("_")
+    if not new or new[0].isdigit():
+        import hashlib as _hl
+        new = "arg_" + _hl.sha1(name.encode()).hexdigest()[:8]
+    _ARG_RENAME[name] = new
+    return new
+
+
+def subst(text, arguments=None):
+    """${args.x} -> {{{x}}}. The |json modifier means the value is
+    inserted as a JSON literal: string/select/input values must be
+    quoted ("{{{x}}}"), switch/number values stay bare. Stripping the
+    modifier unquoted produced invalid JSON like {'tgapp':Telegram}
+    (audit 2026-12-09, 455 places)."""
+    def _sub(m):
+        name, modifier = m.group(1), m.group(2)
+        if modifier == "|json" and arguments is not None:
+            spec = arguments.get(name) or arguments.get(arg_name(name)) or {}
+            if isinstance(spec, dict):
+                default = spec.get("default")
+                if spec.get("type") == "switch" or \
+                        isinstance(default, (bool, int, float)):
+                    return "{{{%s}}}" % arg_name(name)
+            return '"{{{%s}}}"' % arg_name(name)
+        return "{{{%s}}}" % arg_name(name)
+    return ARG_RE.sub(_sub, str(text))
 
 
 def fmt_default(value):
@@ -346,23 +377,26 @@ def convert(data, source_name=""):
     out = []
     extras = {}
 
+    def _hdr(v):
+        return str(v).replace("\r\n", "\\n").replace("\n", "\\n")
     name = data.get("name", source_name or "Converted Module")
-    out.append("#!name=%s" % name)
+    out.append("#!name=%s" % _hdr(name))
     desc = data.get("desc") or data.get("description") or ""
     version = data.get("version")
     date = data.get("date")
     suffix = "（由 Stash 覆写转换%s）" % (
         "，源版本 %s%s" % (version, "，%s" % date if date else "") if version else "")
-    out.append("#!desc=%s%s" % (desc, suffix))
+    out.append("#!desc=%s%s" % (_hdr(desc), suffix))
     for field in ("author", "homepage", "icon", "category"):
         if data.get(field):
-            out.append("#!%s=%s" % (field, data[field]))
+            out.append("#!%s=%s" % (field, _hdr(data[field])))
 
     # Surge (manual.nssurge.com/profile/module.html):
     #   #!arguments=name:value,name2:value2  referenced as {{{name}}}
     arguments = data.get("arguments") or {}
     if not isinstance(arguments, dict):
         arguments = {}
+    arguments = {arg_name(k): v for k, v in arguments.items()}
     # fix argument defaults/options that name a Stash builtin policy
     # (e.g. proxy_policy default PROXY) -- Surge has no such policy
     for key, spec in list(arguments.items()):
@@ -401,7 +435,7 @@ def convert(data, source_name=""):
     for item in data.get("rules") or []:
         if isinstance(item, dict):
             continue
-        span = rule_policy_span(subst(item).replace(",no-track", ""))
+        span = rule_policy_span(subst(item, arguments).replace(",no-track", ""))
         if span and span[0] not in SURGE_BUILTIN_POLICIES \
                 and not span[0].startswith("{{{"):
             unknown_policies.add(span[0])
@@ -450,7 +484,7 @@ def convert(data, source_name=""):
         if isinstance(item, dict) and "__comment__" in item:
             rule_lines.append("# %s" % item["__comment__"])
             continue
-        line = subst(item)
+        line = subst(item, arguments)
         # Stash rule types with no Surge counterpart (manual.nssurge.com/
         # rules/overview.html type index): DST-PORT is DEST-PORT, and
         # NETWORK,TCP/UDP is PROTOCOL,TCP/UDP in Surge.
@@ -502,7 +536,7 @@ def convert(data, source_name=""):
             if "__comment__" in item:
                 url_lines.append("# %s" % item["__comment__"])
             continue
-        line = subst(item).strip()
+        line = subst(item, arguments).strip()
         line = re.sub(r"\s+transparent$", " header", line)
         # Stash writes the reject placeholder as '-'; Surge wants '_'
         line = re.sub(r"\s+-\s+(reject(?:-[\w]+)?)$", r" _ \1", line)
@@ -518,7 +552,7 @@ def convert(data, source_name=""):
         if not isinstance(item, dict) or "match" not in item:
             continue
         mock_count += 1
-        pattern = subst(item["match"])
+        pattern = subst(item["match"], arguments)
         text = str(item.get("text", "")).strip()
         status = item.get("status-code") or 200
         try:
@@ -530,11 +564,16 @@ def convert(data, source_name=""):
                          % status)
             status = 200
         if text:
-            # Map Local data-type=text returns the literal body (official
-            # equivalent of a Stash mock, including non-empty JSON).
-            body = text.replace('"', "'")
-            line = '%s data-type=text data="%s" status-code=%d' % (
-                pattern, body, status)
+            # Map Local returns the literal body (official equivalent
+            # of a Stash mock). Bodies containing quotes go base64:
+            # swapping " for ' corrupted the JSON (audit 2026-12-09).
+            if '"' in text or " " in text:
+                line = '%s data-type=base64 data=%s status-code=%d' % (
+                    pattern,
+                    base64.b64encode(text.encode()).decode(), status)
+            else:
+                line = '%s data-type=text data="%s" status-code=%d' % (
+                    pattern, text, status)
             if text[0] in "{[":
                 line += ' header="Content-Type: application/json"'
             map_local_lines.append(line)
@@ -554,7 +593,7 @@ def convert(data, source_name=""):
     for item in http.get("header-rewrite") or []:
         if isinstance(item, dict):
             continue
-        line = subst(item)
+        line = subst(item, arguments)
         m = re.match(r"^(\S+)\s+(request|response)-(add|del|replace-regex|replace)\s+(.*)$", line)
         if m:
             line = "http-%s %s header-%s %s" % (m.group(2), m.group(1), m.group(3), m.group(4))
@@ -576,7 +615,7 @@ def convert(data, source_name=""):
     for item in http.get("body-rewrite") or []:
         if isinstance(item, dict):
             continue
-        line = subst(item).strip()
+        line = subst(item, arguments).strip()
         m = re.match(r"^(\S+)\s+(response-jq|request-jq|"
                      r"response-replace-regex|request-replace-regex)\s+(.*)$",
                      line, re.S)
@@ -642,12 +681,12 @@ def convert(data, source_name=""):
         parts = []
         if item.get("cron"):
             parts.append("type=cron")
-            parts.append('cronexp="%s"' % subst(item["cron"]))
+            parts.append('cronexp="%s"' % subst(item["cron"], arguments))
         else:
             stype = str(item.get("type", "response")).lower()
             parts.append("type=http-%s" % ("request" if stype == "request" else "response"))
             if item.get("match"):
-                parts.append("pattern=%s" % subst(item["match"]))
+                parts.append("pattern=%s" % subst(item["match"], arguments))
             if item.get("require-body"):
                 parts.append("requires-body=true")
             if item.get("binary-mode"):
@@ -660,11 +699,72 @@ def convert(data, source_name=""):
         if provider.get("interval"):
             parts.append("script-update-interval=%s" % provider["interval"])
         if item.get("argument"):
-            arg = subst(item["argument"])
+            arg = subst(item["argument"], arguments)
             if "," in arg or " " in arg:
-                arg = '"%s"' % arg.replace('"', "'")
+                if '"' in arg and "'" not in arg:
+                    arg = "'%s'" % arg
+                elif '"' in arg:
+                    arg = '"%s"' % arg.replace('"', "'")
+                else:
+                    arg = '"%s"' % arg
             parts.append("argument=%s" % arg)
         script_lines.append("%s = %s" % (sname, ",".join(parts)))
+
+    # ---- argument wiring: parameters never referenced via ${args.}
+    # (Stash scripts read them automatically; Surge scripts only get
+    # what argument= passes). Synthesize argument=k={{{k}}}&... onto
+    # scripts that have none, cron first (audit 2026-12-09).
+    body_all = "\n".join(rule_lines + url_lines + map_local_lines
+                          + header_lines + body_lines + script_lines)
+    used_args = set(re.findall(r"\{\{\{([^}]+)\}\}\}", body_all))
+    unused_args = [k for k in arguments if k not in used_args]
+    if unused_args and script_lines:
+        synth = "&".join("%s={{{%s}}}" % (k, k) for k in unused_args)
+        wired = []
+        for line in script_lines:
+            if "argument=" not in line:
+                line = line + ",argument=" + synth
+            wired.append(line)
+        script_lines = wired
+        notes.append("未被 ${args.} 引用的参数 %s 已合成 argument= 传给"
+                     "脚本（Surge 不会自动传参）。" % "/".join(unused_args))
+    elif unused_args:
+        for k in unused_args:
+            arguments.pop(k, None)
+        # header already emitted; rebuild arguments lines without them
+        out = [l for l in out if not l.startswith("#!arguments")]
+        if arguments:
+            pairs = ["%s:%s" % (k, fmt_argument_value(
+                (v or {}).get("default", "") if isinstance(v, dict) else ""))
+                for k, v in arguments.items()]
+            out.insert(2, "#!arguments=%s" % ",".join(pairs))
+    # duplicate script names get numeric suffixes
+    seen_names, deduped = {}, []
+    for line in script_lines:
+        if "=" in line:
+            nm, rest = line.split("=", 1)
+            nm = nm.strip()
+            seen_names[nm] = seen_names.get(nm, 0) + 1
+            if seen_names[nm] > 1:
+                line = "%s_%d =%s" % (nm, seen_names[nm], rest)
+        deduped.append(line)
+    script_lines = deduped
+
+    _body = "\n".join(rule_lines + url_lines + map_local_lines
+                        + header_lines + body_lines + script_lines)
+    _undeclared = [arg_name(n) for n in sorted(set(re.findall(
+        r"\{\{\{([^{}]+)\}\}\}", _body)))
+        if arg_name(n) not in arguments]
+    if _undeclared:
+        for n in _undeclared:
+            arguments[n] = {"default": ""}
+        out = [l for l in out if not l.startswith("#!arguments=")]
+        _pairs = ["%s:%s" % (k, fmt_argument_value(
+            (v or {}).get("default", "") if isinstance(v, dict) else ""))
+            for k, v in arguments.items()]
+        out.insert(2, "#!arguments=%s" % ",".join(_pairs))
+        notes.append("参数 %s 上游未声明，已补声明（默认空）。"
+                     % "/".join(_undeclared))
 
     # ---- local supplements (see SUPPLEMENTS; survive daily upstream pull)
     supplement = SUPPLEMENTS.get(source_name)
@@ -679,7 +779,8 @@ def convert(data, source_name=""):
             notes.append(supplement["note"])
 
     # ---- unsupported keys
-    known_http = {"mitm", "mock", "url-rewrite", "header-rewrite", "body-rewrite", "script"}
+    known_http = {"mitm", "mock", "url-rewrite", "header-rewrite",
+                  "body-rewrite", "script", "force-http-engine"}
     for key in http:
         if key not in known_http:
             notes.append("http.%s 无 Surge 等价转换，已跳过。" % key)
@@ -690,10 +791,19 @@ def convert(data, source_name=""):
         if key not in known_top:
             notes.append("顶层字段 %s 无 Surge 等价转换，已跳过。" % key)
 
+    force_hosts = http.get("force-http-engine") or []
+    if force_hosts:
+        notes.append("http.force-http-engine 转为 [General] "
+                     "force-http-engine-hosts（%APPEND% 追加）。")
     if notes:
         out.append("# 转换说明：" + " ".join(notes))
     out.append("")
 
+    if force_hosts:
+        out.append("[General]")
+        out.append("force-http-engine-hosts = %%APPEND%% %s"
+                   % ", ".join(subst(h, arguments) for h in force_hosts))
+        out.append("")
     if rule_lines:
         out.append("[Rule]")
         out.extend(rule_lines)
@@ -729,11 +839,14 @@ def convert(data, source_name=""):
         out.append("[MITM]")
         # Surge (manual.nssurge.com/profile/host-list.html + profile/module.html):
         #   hostname = %APPEND% host[:port]; ":0" = all ports, Stash ":*" invalid
-        hosts = [re.sub(r":\*$", ":0", subst(h).strip()) for h in hosts]
+        hosts = [re.sub(r":\*$", ":0", subst(h, arguments).strip()) for h in hosts]
         out.append("hostname = %%APPEND%% %s" % ", ".join(hosts))
         out.append("")
 
-    return "\n".join(out).rstrip() + "\n", extras
+    _text = "\n".join(out).rstrip() + "\n"
+    _text = re.sub(r"\{\{\{([^{}]+)\}\}\}",
+                   lambda m: "{{{%s}}}" % arg_name(m.group(1)), _text)
+    return _text, extras
 
 
 def convert_text(text, source_name=""):
