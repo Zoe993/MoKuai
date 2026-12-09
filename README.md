@@ -1673,6 +1673,8 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kaixinpai.sgmodule`
 - **看东方（百视TV）** (`看东方（百视TV）`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kandongfang.sgmodule`
+- **看理想** (`看理想`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kanlixiang.sgmodule`
 - **看天下** (`看天下`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kantianxia.sgmodule`
 - **快对答案** (`快对答案`)
@@ -1701,8 +1703,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kjxyy.sgmodule`
 - **看理想VIP解锁** (`看理想VIP解锁`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/klx-2.sgmodule`
-- **看理想** (`看理想`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/klx.sgmodule`
 - **酷狗音乐热歌榜** (`酷狗音乐热歌榜`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/km.sgmodule`
 - **Koan 提问日记** (`Koan 提问日记`)
@@ -3545,7 +3545,7 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yonganxing.sgmodule`
 - **永辉** (`永辉`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yonghui.sgmodule`
-- **有道云笔记** (`有道云笔记`)
+- **有道云笔记去广告** (`有道云笔记去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/YoudaoNote_remove_ads.sgmodule`
 - **有道翻译官去广告** (`有道翻译官去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/YoudaoTrans_remove_ads.sgmodule`

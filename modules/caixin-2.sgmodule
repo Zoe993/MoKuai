@@ -1,9 +1,0 @@
-#!name=财新文章解锁
-#!desc=财新会员
-#!category=去广告
-
-[Script]
-财新会员 = type=http-response, pattern=https?:\/\/ipadcms\.caixin\.com\/tmp\/articles, script-path=https://github.com/ddgksf2013/MoYu/raw/master/CaiXinZhouKanProCrack.js, requires-body=true
-
-[MITM]
-hostname = %APPEND% ipadcms.caixin.com

@@ -741,8 +741,7 @@
   "kind": "爱企查",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aiqicha.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/aiqicha.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/aiqicha.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/aiqicha.lpx"
   }
  },
  {
@@ -894,12 +893,11 @@
  {
   "name": "阿里云盘签到",
   "output": "modules/aliyunpancheckin.sgmodule",
-  "url": "https://yfamilys.com/module/aliyun.module",
-  "site": "yfamilys.com",
+  "url": "https://son.zhiaon.top/m/aliyunpancheckin.sgmodule",
+  "site": "son.zhiaon.top",
   "kind": "阿里云盘签到",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aliyunpancheckin.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/aliyunpancheckin.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aliyunpancheckin.sgmodule"
   }
  },
  {
@@ -962,8 +960,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Amap.sgmodule",
    "qx": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/qx/Amap.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/Amap.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/Amap.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/Amap.stoverride"
   }
  },
  {
@@ -1626,8 +1623,7 @@
   "kind": "百度文库",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/BaiduWenku_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/BaiduWenku_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/BaiduWenku_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/BaiduWenku_remove_ads.lpx"
   }
  },
  {
@@ -2232,8 +2228,7 @@
   "site": "son.zhiaon.top",
   "kind": "笔趣阁",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/biquge.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/biquge.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/biquge.sgmodule"
   }
  },
  {
@@ -2421,8 +2416,7 @@
   "kind": "薄荷健康",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bohehealth.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/bohehealth.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/bohehealth.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/bohehealth.lpx"
   }
  },
  {
@@ -3511,8 +3505,7 @@
   "kind": "天天跳绳",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/CrazyRope_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/CrazyRope_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/CrazyRope_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/CrazyRope_remove_ads.lpx"
   }
  },
  {
@@ -3937,8 +3930,7 @@
   "site": "son.zhiaon.top",
   "kind": "电视家",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dianshijia.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dianshijia.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dianshijia.sgmodule"
   }
  },
  {
@@ -4688,8 +4680,7 @@
   "kind": "堆糖",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DuiTang_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/DuiTang_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/DuiTang_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/DuiTang_remove_ads.lpx"
   }
  },
  {
@@ -5484,8 +5475,7 @@
   "kind": "foodie",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Foodie_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/Foodie_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/Foodie_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/Foodie_remove_ads.lpx"
   }
  },
  {
@@ -7012,7 +7002,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/HimalayaFM.sgmodule",
    "qx": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/qx/HimalayaFM.conf",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/HimalayaFM.module",
    "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/HimalayaFM.lpx",
    "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/HimalayaFM.stoverride"
   }
@@ -7320,8 +7309,7 @@
   "site": "son.zhiaon.top",
   "kind": "黄油相机",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/huangyouxiangji.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/huangyouxiangji.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/huangyouxiangji.sgmodule"
   }
  },
  {
@@ -8010,8 +7998,7 @@
   "kind": "得间小说",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iReaderDejian_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/iReaderDejian_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/iReaderDejian_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/iReaderDejian_remove_ads.lpx"
   }
  },
  {
@@ -8336,12 +8323,11 @@
  {
   "name": "简讯",
   "output": "modules/jianxun.sgmodule",
-  "url": "https://yfamilys.com/module/jianxun.module",
-  "site": "yfamilys.com",
+  "url": "https://son.zhiaon.top/m/jianxun.sgmodule",
+  "site": "son.zhiaon.top",
   "kind": "简讯",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jianxun.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/jianxun.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jianxun.sgmodule"
   }
  },
  {
@@ -8750,6 +8736,16 @@
   }
  },
  {
+  "name": "看理想",
+  "output": "modules/kanlixiang.sgmodule",
+  "url": "https://son.zhiaon.top/m/kanlixiang.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "看理想",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kanlixiang.sgmodule"
+  }
+ },
+ {
   "name": "看天下",
   "output": "modules/kantianxia.sgmodule",
   "url": "https://son.zhiaon.top/m/kantianxia.sgmodule",
@@ -8801,8 +8797,7 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Keep.sgmodule",
    "qx": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/qx/Keep.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/Keep.lpx",
-   "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/Keep.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/Keep.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/Keep.stoverride"
   }
  },
  {
@@ -8899,17 +8894,6 @@
   "kind": "看理想vip",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/klx-2.sgmodule"
-  }
- },
- {
-  "name": "看理想",
-  "output": "modules/klx.sgmodule",
-  "url": "https://yfamilys.com/module/klx.module",
-  "site": "yfamilys.com",
-  "kind": "看理想",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/klx.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/klx.module"
   }
  },
  {
@@ -9193,8 +9177,7 @@
   "kind": "快影",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/KwaiVideoeditor_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/KwaiVideoeditor_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/KwaiVideoeditor_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/KwaiVideoeditor_remove_ads.lpx"
   }
  },
  {
@@ -9266,8 +9249,7 @@
   "site": "son.zhiaon.top",
   "kind": "蓝基因",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lanjiyin-2.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/lanjiyin-2.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lanjiyin-2.sgmodule"
   }
  },
  {
@@ -11944,8 +11926,7 @@
   "site": "son.zhiaon.top",
   "kind": "人民日报",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/peoplesdaily.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/peoplesdaily.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/peoplesdaily.sgmodule"
   }
  },
  {
@@ -12270,8 +12251,7 @@
   "site": "son.zhiaon.top",
   "kind": "pixelance",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pixelanceai.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/pixelanceai.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pixelanceai.sgmodule"
   }
  },
  {
@@ -14418,8 +14398,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Soul.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/Soul.stoverride",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/Soul.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/Soul.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/Soul.lpx"
   }
  },
  {
@@ -14440,8 +14419,7 @@
   "site": "son.zhiaon.top",
   "kind": "搜图神器",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/soutushenqi.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/soutushenqi.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/soutushenqi.sgmodule"
   }
  },
  {
@@ -14505,8 +14483,7 @@
   "kind": "adguard",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/SplashAdGuard.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/SplashAdGuard.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/SplashAdGuard.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/SplashAdGuard.stoverride"
   }
  },
  {
@@ -16386,8 +16363,7 @@
   "kind": "usage",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/usAgePro.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/usAgePro.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/usAgePro.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/usAgePro.stoverride"
   }
  },
  {
@@ -17298,8 +17274,7 @@
   "site": "son.zhiaon.top",
   "kind": "wps",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wps-2.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/wps-2.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wps-2.sgmodule"
   }
  },
  {
@@ -18398,8 +18373,7 @@
   "kind": "医考帮",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yikaobang.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/yikaobang.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/yikaobang.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/yikaobang.lpx"
   }
  },
  {
@@ -18480,8 +18454,7 @@
   "kind": "一甜相机",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Yitian_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/Yitian_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/Yitian_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/Yitian_remove_ads.lpx"
   }
  },
  {
@@ -18570,14 +18543,13 @@
   }
  },
  {
-  "name": "有道云笔记",
+  "name": "有道云笔记去广告",
   "output": "modules/YoudaoNote_remove_ads.sgmodule",
-  "url": "https://yfamilys.com/module/ydybj.module",
-  "site": "yfamilys.com",
+  "url": "https://kelee.one/Tool/Loon/Lpx/YoudaoNote_remove_ads.lpx",
+  "site": "hub.kelee.one",
   "kind": "有道云笔记",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/YoudaoNote_remove_ads.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/YoudaoNote_remove_ads.module",
    "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/YoudaoNote_remove_ads.lpx"
   }
  },
@@ -19573,8 +19545,7 @@
   "site": "son.zhiaon.top",
   "kind": "佐糖",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zuotangall.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/zuotangall.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zuotangall.sgmodule"
   }
  },
  {
