@@ -103,17 +103,6 @@
   }
  },
  {
-  "name": "1blocker",
-  "output": "modules/1blocker.sgmodule",
-  "url": "https://yfamilys.com/module/1blocker.module",
-  "site": "yfamilys.com",
-  "kind": "1blocker",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/1blocker.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/1blocker.module"
-  }
- },
- {
   "name": "21经济网",
   "output": "modules/21economicnet.sgmodule",
   "url": "https://son.zhiaon.top/m/21economicnet.sgmodule",
@@ -628,28 +617,6 @@
   }
  },
  {
-  "name": "Agenda",
-  "output": "modules/agenda.sgmodule",
-  "url": "https://yfamilys.com/module/agenda.module",
-  "site": "yfamilys.com",
-  "kind": "agenda",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/agenda.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/agenda.module"
-  }
- },
- {
-  "name": "AI换脸秀",
-  "output": "modules/ai.sgmodule",
-  "url": "https://yfamilys.com/module/ai.module",
-  "site": "yfamilys.com",
-  "kind": "ai换脸秀",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ai.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ai.module"
-  }
- },
- {
   "name": "ai_auto_node",
   "output": "modules/ai_auto_node.sgmodule",
   "url": "https://raw.githubusercontent.com/Thelongdarkorg/loon-plugins/main/ai_auto_node.plugin",
@@ -719,8 +686,7 @@
   "kind": "爱企查",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aiqicha.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/aiqicha.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/aiqicha.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/aiqicha.lpx"
   }
  },
  {
@@ -741,6 +707,17 @@
   "kind": "爱思助手",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aisiassistant.sgmodule"
+  }
+ },
+ {
+  "name": "Al设计师",
+  "output": "modules/aisjs.sgmodule",
+  "url": "https://yfamilys.com/module/aisjs.module",
+  "site": "yfamilys.com",
+  "kind": "al设计师",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aisjs.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/aisjs.module"
   }
  },
  {
@@ -928,8 +905,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Amap.sgmodule",
    "qx": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/qx/Amap.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/Amap.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/Amap.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/Amap.stoverride"
   }
  },
  {
@@ -1211,17 +1187,6 @@
   }
  },
  {
-  "name": "APTV",
-  "output": "modules/aptv.sgmodule",
-  "url": "https://yfamilys.com/module/aptv.module",
-  "site": "yfamilys.com",
-  "kind": "aptv",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aptv.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/aptv.module"
-  }
- },
- {
   "name": "ArchimedesFM",
   "output": "modules/ArchimedesFM.sgmodule",
   "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/ArchimedesFM.stoverride",
@@ -1230,6 +1195,28 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ArchimedesFM.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/ArchimedesFM.stoverride"
+  }
+ },
+ {
+  "name": "傲软投屏",
+  "output": "modules/artp.sgmodule",
+  "url": "https://yfamilys.com/module/artp.module",
+  "site": "yfamilys.com",
+  "kind": "傲软投屏",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/artp.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/artp.module"
+  }
+ },
+ {
+  "name": "Art Widget",
+  "output": "modules/artwidget.sgmodule",
+  "url": "https://yfamilys.com/module/artwidget.module",
+  "site": "yfamilys.com",
+  "kind": "artwidget",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/artwidget.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/artwidget.module"
   }
  },
  {
@@ -1250,6 +1237,28 @@
   "kind": "亚信科技",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/asiainfotechnology.sgmodule"
+  }
+ },
+ {
+  "name": "爱题词",
+  "output": "modules/atc.sgmodule",
+  "url": "https://yfamilys.com/module/atc.module",
+  "site": "yfamilys.com",
+  "kind": "爱题词",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/atc.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/atc.module"
+  }
+ },
+ {
+  "name": "凹凸啦查妆",
+  "output": "modules/atlcz.sgmodule",
+  "url": "https://yfamilys.com/module/atlcz.module",
+  "site": "yfamilys.com",
+  "kind": "凹凸啦查妆",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/atlcz.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/atlcz.module"
   }
  },
  {
@@ -1306,17 +1315,6 @@
   }
  },
  {
-  "name": "安心天气",
-  "output": "modules/axtq.sgmodule",
-  "url": "https://yfamilys.com/module/axtq.module",
-  "site": "yfamilys.com",
-  "kind": "安心天气",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/axtq.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/axtq.module"
-  }
- },
- {
   "name": "排班日历去广告",
   "output": "modules/AxWorkSchedule_remove_ads.sgmodule",
   "url": "https://kelee.one/Tool/Loon/Lpx/AxWorkSchedule_remove_ads.lpx",
@@ -1325,6 +1323,17 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/AxWorkSchedule_remove_ads.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/AxWorkSchedule_remove_ads.lpx"
+  }
+ },
+ {
+  "name": "爱证件",
+  "output": "modules/azj.sgmodule",
+  "url": "https://yfamilys.com/module/azj.module",
+  "site": "yfamilys.com",
+  "kind": "爱证件",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/azj.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/azj.module"
   }
  },
  {
@@ -1809,17 +1818,6 @@
   }
  },
  {
-  "name": "表格大师",
-  "output": "modules/bgds.sgmodule",
-  "url": "https://yfamilys.com/module/bgds.module",
-  "site": "yfamilys.com",
-  "kind": "表格大师",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bgds.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/bgds.module"
-  }
- },
- {
   "name": "BILI自动地区",
   "output": "modules/bili-region.sgmodule",
   "url": "https://yfamilys.com/module/bili-region.module",
@@ -2086,21 +2084,21 @@
   }
  },
  {
-  "name": "必应@prod",
+  "name": "Bing",
   "output": "modules/bing-2-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/bing-2.sgmodule",
+  "url": "https://son.zhiaon.top/m/bing-3.sgmodule",
   "site": "son.zhiaon.top",
-  "kind": "必应prod",
+  "kind": "bing",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bing-2-2.sgmodule"
   }
  },
  {
-  "name": "Bing",
+  "name": "必应@prod",
   "output": "modules/bing-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/bing-3.sgmodule",
+  "url": "https://son.zhiaon.top/m/bing-2.sgmodule",
   "site": "son.zhiaon.top",
-  "kind": "bing",
+  "kind": "必应prod",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bing-2.sgmodule"
   }
@@ -2132,7 +2130,8 @@
   "site": "son.zhiaon.top",
   "kind": "笔趣阁",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/biquge.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/biquge.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/biquge.module"
   }
  },
  {
@@ -2407,17 +2406,6 @@
   "kind": "bshare",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bshare.sgmodule"
-  }
- },
- {
-  "name": "博商小麦",
-  "output": "modules/bsxm.sgmodule",
-  "url": "https://yfamilys.com/module/bsxm.module",
-  "site": "yfamilys.com",
-  "kind": "博商小麦",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bsxm.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/bsxm.module"
   }
  },
  {
@@ -2722,6 +2710,17 @@
   "kind": "央视频",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cctvvideo.sgmodule"
+  }
+ },
+ {
+  "name": "充电助手",
+  "output": "modules/cdzs.sgmodule",
+  "url": "https://yfamilys.com/module/cdzs.module",
+  "site": "yfamilys.com",
+  "kind": "充电助手",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cdzs.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/cdzs.module"
   }
  },
  {
@@ -3336,17 +3335,6 @@
   }
  },
  {
-  "name": "香哈菜谱大全",
-  "output": "modules/cp.sgmodule",
-  "url": "https://yfamilys.com/module/cp.module",
-  "site": "yfamilys.com",
-  "kind": "香哈菜谱大全",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cp.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/cp.module"
-  }
- },
- {
   "name": "Craft",
   "output": "modules/craft.sgmodule",
   "url": "https://yfamilys.com/module/craft.module",
@@ -3365,8 +3353,7 @@
   "kind": "天天跳绳",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/CrazyRope_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/CrazyRope_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/CrazyRope_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/CrazyRope_remove_ads.lpx"
   }
  },
  {
@@ -3423,17 +3410,6 @@
   }
  },
  {
-  "name": "长图拼接",
-  "output": "modules/ctpj.sgmodule",
-  "url": "https://yfamilys.com/module/ctpj.module",
-  "site": "yfamilys.com",
-  "kind": "长图拼接",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ctpj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ctpj.module"
-  }
- },
- {
   "name": "Ctrip.fmz200",
   "output": "modules/Ctrip.fmz200.sgmodule",
   "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Ctrip.fmz200.stoverride",
@@ -3465,14 +3441,14 @@
   }
  },
  {
-  "name": "长相思",
-  "output": "modules/cxs.sgmodule",
-  "url": "https://yfamilys.com/module/cxs.module",
+  "name": "查妆妆",
+  "output": "modules/czz.sgmodule",
+  "url": "https://yfamilys.com/module/czz.module",
   "site": "yfamilys.com",
-  "kind": "长相思",
+  "kind": "查妆妆",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cxs.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/cxs.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/czz.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/czz.module"
   }
  },
  {
@@ -3603,17 +3579,6 @@
   }
  },
  {
-  "name": "Day One",
-  "output": "modules/dayone.sgmodule",
-  "url": "https://yfamilys.com/module/dayone.module",
-  "site": "yfamilys.com",
-  "kind": "dayone",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dayone.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dayone.module"
-  }
- },
- {
   "name": "倒数日",
   "output": "modules/daysmatter.sgmodule",
   "url": "https://son.zhiaon.top/m/daysmatter.sgmodule",
@@ -3644,25 +3609,14 @@
   }
  },
  {
-  "name": "电池管家",
-  "output": "modules/dcgj.sgmodule",
-  "url": "https://yfamilys.com/module/dcgj.module",
+  "name": "多彩相册",
+  "output": "modules/dcxc.sgmodule",
+  "url": "https://yfamilys.com/module/dcxc.module",
   "site": "yfamilys.com",
-  "kind": "电池管家",
+  "kind": "多彩相册",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dcgj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dcgj.module"
-  }
- },
- {
-  "name": "DeepFaker换脸",
-  "output": "modules/deepfaker.sgmodule",
-  "url": "https://yfamilys.com/module/deepfaker.module",
-  "site": "yfamilys.com",
-  "kind": "deepfaker换脸",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/deepfaker.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/deepfaker.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dcxc.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dcxc.module"
   }
  },
  {
@@ -3698,28 +3652,6 @@
   }
  },
  {
-  "name": "倒放挑战",
-  "output": "modules/dftz.sgmodule",
-  "url": "https://yfamilys.com/module/dftz.module",
-  "site": "yfamilys.com",
-  "kind": "倒放挑战",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dftz.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dftz.module"
-  }
- },
- {
-  "name": "电工计算器",
-  "output": "modules/dgjsj.sgmodule",
-  "url": "https://yfamilys.com/module/dgjsj.module",
-  "site": "yfamilys.com",
-  "kind": "电工计算器",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dgjsj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dgjsj.module"
-  }
- },
- {
   "name": "电E宝",
   "output": "modules/dianebao.sgmodule",
   "url": "https://son.zhiaon.top/m/dianebao.sgmodule",
@@ -3736,7 +3668,8 @@
   "site": "son.zhiaon.top",
   "kind": "电视家",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dianshijia.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dianshijia.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dianshijia.module"
   }
  },
  {
@@ -3915,21 +3848,21 @@
   }
  },
  {
-  "name": "Disney Override",
+  "name": "DisneyPlus",
   "output": "modules/disney-2-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/disney-2.sgmodule",
+  "url": "https://son.zhiaon.top/m/disneyplus.sgmodule",
   "site": "son.zhiaon.top",
-  "kind": "disneyoverride",
+  "kind": "disney",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/disney-2-2.sgmodule"
   }
  },
  {
-  "name": "DisneyPlus",
+  "name": "Disney Override",
   "output": "modules/disney-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/disneyplus.sgmodule",
+  "url": "https://son.zhiaon.top/m/disney-2.sgmodule",
   "site": "son.zhiaon.top",
-  "kind": "disney",
+  "kind": "disneyoverride",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/disney-2.sgmodule"
   }
@@ -4096,28 +4029,6 @@
   "kind": "dns清理缓存",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dnsrefresh.sgmodule"
-  }
- },
- {
-  "name": "WPS稻壳会员",
-  "output": "modules/doc.sgmodule",
-  "url": "https://yfamilys.com/module/doc.module",
-  "site": "yfamilys.com",
-  "kind": "wps稻壳",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/doc.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/doc.module"
-  }
- },
- {
-  "name": "Documents",
-  "output": "modules/documents.sgmodule",
-  "url": "https://yfamilys.com/module/documents.module",
-  "site": "yfamilys.com",
-  "kind": "documents",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/documents.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/documents.module"
   }
  },
  {
@@ -4302,28 +4213,6 @@
   }
  },
  {
-  "name": "大神水印",
-  "output": "modules/dssy.sgmodule",
-  "url": "https://yfamilys.com/module/dssy.module",
-  "site": "yfamilys.com",
-  "kind": "大神水印",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dssy.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dssy.module"
-  }
- },
- {
-  "name": "倒数鸭",
-  "output": "modules/dsy.sgmodule",
-  "url": "https://yfamilys.com/module/dsy.module",
-  "site": "yfamilys.com",
-  "kind": "倒数鸭",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dsy.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dsy.module"
-  }
- },
- {
   "name": "双出口 IP 面板",
   "output": "modules/dual-ip.sgmodule",
   "url": "https://son.zhiaon.top/m/dual-ip.sgmodule",
@@ -4334,13 +4223,14 @@
   }
  },
  {
-  "name": "🍿️ DualSubs: 🎦 Streaming Media",
+  "name": "DualSubs",
   "output": "modules/dualsubs-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/dualsubs.sgmodule",
-  "site": "son.zhiaon.top",
-  "kind": "dualsubsstreamingmedia",
+  "url": "https://github.com/DualSubs/YouTube/releases/latest/download/DualSubs.YouTube.snippet",
+  "site": "ddgksf2013.top",
+  "kind": "dualsubs",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dualsubs-2.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dualsubs-2.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/qx/dualsubs-2.conf"
   }
  },
  {
@@ -4418,14 +4308,13 @@
   }
  },
  {
-  "name": "DualSubs",
+  "name": "🍿️ DualSubs: 🎦 Streaming Media",
   "output": "modules/dualsubs.sgmodule",
-  "url": "https://github.com/DualSubs/YouTube/releases/latest/download/DualSubs.YouTube.snippet",
-  "site": "ddgksf2013.top",
-  "kind": "dualsubs",
+  "url": "https://son.zhiaon.top/m/dualsubs.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "dualsubsstreamingmedia",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dualsubs.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/qx/dualsubs.conf"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dualsubs.sgmodule"
   }
  },
  {
@@ -4464,8 +4353,7 @@
   "kind": "堆糖",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DuiTang_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/DuiTang_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/DuiTang_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/DuiTang_remove_ads.lpx"
   }
  },
  {
@@ -4519,17 +4407,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dygdj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dygdj.module"
-  }
- },
- {
-  "name": "电子请柬制作",
-  "output": "modules/dzqj.sgmodule",
-  "url": "https://yfamilys.com/module/dzqj.module",
-  "site": "yfamilys.com",
-  "kind": "电子请柬制作",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dzqj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dzqj.module"
   }
  },
  {
@@ -4596,17 +4473,6 @@
   }
  },
  {
-  "name": "EFEKT美易",
-  "output": "modules/efekt.sgmodule",
-  "url": "https://yfamilys.com/module/efekt.module",
-  "site": "yfamilys.com",
-  "kind": "efekt美易",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/efekt.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/efekt.module"
-  }
- },
- {
   "name": "儿哥点点",
   "output": "modules/egdd.sgmodule",
   "url": "https://yfamilys.com/module/egdd.module",
@@ -4615,17 +4481,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/egdd.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/egdd.module"
-  }
- },
- {
-  "name": "Ego Reader",
-  "output": "modules/ego.sgmodule",
-  "url": "https://yfamilys.com/module/ego.module",
-  "site": "yfamilys.com",
-  "kind": "egoreader",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ego.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ego.module"
   }
  },
  {
@@ -4689,28 +4544,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/emmo.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/emmo.module"
-  }
- },
- {
-  "name": "Emote",
-  "output": "modules/emote.sgmodule",
-  "url": "https://yfamilys.com/module/emote.module",
-  "site": "yfamilys.com",
-  "kind": "emote",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/emote.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/emote.module"
-  }
- },
- {
-  "name": "Endel",
-  "output": "modules/endel.sgmodule",
-  "url": "https://yfamilys.com/module/endel.module",
-  "site": "yfamilys.com",
-  "kind": "endel",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/endel.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/endel.module"
   }
  },
  {
@@ -4816,17 +4649,6 @@
   }
  },
  {
-  "name": "Faintv",
-  "output": "modules/faintv.sgmodule",
-  "url": "https://yfamilys.com/module/faintv.module",
-  "site": "yfamilys.com",
-  "kind": "faintv",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/faintv.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/faintv.module"
-  }
- },
- {
   "name": "影视去广告",
   "output": "modules/FakeiOSAds.sgmodule",
   "url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/FakeiOSAds.conf",
@@ -4855,17 +4677,6 @@
   "kind": "樊登读书",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/fandengreading.sgmodule"
-  }
- },
- {
-  "name": "饭橘减肥",
-  "output": "modules/fanju.sgmodule",
-  "url": "https://yfamilys.com/module/fanju.module",
-  "site": "yfamilys.com",
-  "kind": "饭橘减肥",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/fanju.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/fanju.module"
   }
  },
  {
@@ -4949,6 +4760,17 @@
   "kind": "飞猫管家",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/feimaoguanjia.sgmodule"
+  }
+ },
+ {
+  "name": "分贝仪",
+  "output": "modules/fenbeiyi.sgmodule",
+  "url": "https://yfamilys.com/module/fenbeiyi.module",
+  "site": "yfamilys.com",
+  "kind": "分贝仪",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/fenbeiyi.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/fenbeiyi.module"
   }
  },
  {
@@ -5132,28 +4954,6 @@
   }
  },
  {
-  "name": "Flomo",
-  "output": "modules/flomo.sgmodule",
-  "url": "https://yfamilys.com/module/flomo.module",
-  "site": "yfamilys.com",
-  "kind": "flomo",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/flomo.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/flomo.module"
-  }
- },
- {
-  "name": "Flowkey钢琴",
-  "output": "modules/flowkey.sgmodule",
-  "url": "https://yfamilys.com/module/flowkey.module",
-  "site": "yfamilys.com",
-  "kind": "flowkey钢琴",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/flowkey.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/flowkey.module"
-  }
- },
- {
   "name": "飞客去广告",
   "output": "modules/FlyerTea_remove_ads.sgmodule",
   "url": "https://kelee.one/Tool/Loon/Lpx/FlyerTea_remove_ads.lpx",
@@ -5183,8 +4983,7 @@
   "kind": "foodie",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Foodie_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/Foodie_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/Foodie_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/Foodie_remove_ads.lpx"
   }
  },
  {
@@ -5455,17 +5254,6 @@
   }
  },
  {
-  "name": "工地记工",
-  "output": "modules/gdrj.sgmodule",
-  "url": "https://yfamilys.com/module/gdrj.module",
-  "site": "yfamilys.com",
-  "kind": "工地记工",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gdrj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/gdrj.module"
-  }
- },
- {
   "name": "🍟 Fries: 🌐 General Enhanced β",
   "output": "modules/general-mac-beta.sgmodule",
   "url": "https://son.zhiaon.top/m/general-mac-beta.sgmodule",
@@ -5674,17 +5462,6 @@
   "kind": "全局github加速访问",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gitproxy.sgmodule"
-  }
- },
- {
-  "name": "高级恋爱话术",
-  "output": "modules/gjlahs.sgmodule",
-  "url": "https://yfamilys.com/module/gjlahs.module",
-  "site": "yfamilys.com",
-  "kind": "高级恋爱话术",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gjlahs.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/gjlahs.module"
   }
  },
  {
@@ -6226,6 +6003,17 @@
   }
  },
  {
+  "name": "故事飞船",
+  "output": "modules/gsfc.sgmodule",
+  "url": "https://yfamilys.com/module/gsfc.module",
+  "site": "yfamilys.com",
+  "kind": "故事飞船",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gsfc.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/gsfc.module"
+  }
+ },
+ {
   "name": "gsonhub@prod的脚本v=egfr",
   "output": "modules/gsonhub.sgmodule",
   "url": "https://son.zhiaon.top/m/gsonhub.sgmodule",
@@ -6286,6 +6074,17 @@
   }
  },
  {
+  "name": "GUGA一超级白板",
+  "output": "modules/guga.sgmodule",
+  "url": "https://yfamilys.com/module/guga.module",
+  "site": "yfamilys.com",
+  "kind": "guga一超级白板",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/guga.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/guga.module"
+  }
+ },
+ {
   "name": "盖得排行去广告",
   "output": "modules/GuideRank_remove_ads.sgmodule",
   "url": "https://kelee.one/Tool/Loon/Lpx/GuideRank_remove_ads.lpx",
@@ -6294,17 +6093,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/GuideRank_remove_ads.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/GuideRank_remove_ads.lpx"
-  }
- },
- {
-  "name": "GuitarTuner",
-  "output": "modules/guitartuner.sgmodule",
-  "url": "https://yfamilys.com/module/guitartuner.module",
-  "site": "yfamilys.com",
-  "kind": "guitartuner",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/guitartuner.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/guitartuner.module"
   }
  },
  {
@@ -6476,17 +6264,6 @@
   "kind": "harness",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/harness-enhance.sgmodule"
-  }
- },
- {
-  "name": "海报工厂",
-  "output": "modules/hbgc.sgmodule",
-  "url": "https://yfamilys.com/module/hbgc.module",
-  "site": "yfamilys.com",
-  "kind": "海报工厂",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hbgc.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/hbgc.module"
   }
  },
  {
@@ -6691,25 +6468,14 @@
   }
  },
  {
-  "name": "慧考智学",
-  "output": "modules/hkzx.sgmodule",
-  "url": "https://yfamilys.com/module/hkzx.module",
+  "name": "婚礼精选",
+  "output": "modules/hljx.sgmodule",
+  "url": "https://yfamilys.com/module/hljx.module",
   "site": "yfamilys.com",
-  "kind": "慧考智学",
+  "kind": "婚礼精选",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hkzx.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/hkzx.module"
-  }
- },
- {
-  "name": "换脸 AI黑科技",
-  "output": "modules/hlai.sgmodule",
-  "url": "https://yfamilys.com/module/hlai.module",
-  "site": "yfamilys.com",
-  "kind": "换脸ai黑科技",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hlai.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/hlai.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hljx.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/hljx.module"
   }
  },
  {
@@ -6806,17 +6572,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hsfs.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/hsfs.module"
-  }
- },
- {
-  "name": "海豚儿童英语",
-  "output": "modules/htetyy.sgmodule",
-  "url": "https://yfamilys.com/module/htetyy.module",
-  "site": "yfamilys.com",
-  "kind": "海豚儿童英语",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/htetyy.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/htetyy.module"
   }
  },
  {
@@ -6920,8 +6675,7 @@
   "site": "son.zhiaon.top",
   "kind": "黄油相机",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/huangyouxiangji.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/huangyouxiangji.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/huangyouxiangji.sgmodule"
   }
  },
  {
@@ -7101,17 +6855,6 @@
   }
  },
  {
-  "name": "Lungy:呼吸练习",
-  "output": "modules/hxlx.sgmodule",
-  "url": "https://yfamilys.com/module/hxlx.module",
-  "site": "yfamilys.com",
-  "kind": "lungy呼吸练习",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hxlx.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/hxlx.module"
-  }
- },
- {
   "name": "呼吸 小组件",
   "output": "modules/hxxzj.sgmodule",
   "url": "https://yfamilys.com/module/hxxzj.module",
@@ -7145,14 +6888,14 @@
   }
  },
  {
-  "name": "绘影字幕",
-  "output": "modules/hyzm.sgmodule",
-  "url": "https://yfamilys.com/module/hyzm.module",
+  "name": "汇中考",
+  "output": "modules/hzk.sgmodule",
+  "url": "https://yfamilys.com/module/hzk.module",
   "site": "yfamilys.com",
-  "kind": "绘影字幕",
+  "kind": "汇中考",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hyzm.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/hyzm.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hzk.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/hzk.module"
   }
  },
  {
@@ -7203,6 +6946,17 @@
   "kind": "icloudcontactsdropnonexistentdomains",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/icloud-contacts-drop-nx-domains.sgmodule"
+  }
+ },
+ {
+  "name": "iconKiller",
+  "output": "modules/iconkiller.sgmodule",
+  "url": "https://yfamilys.com/module/iconkiller.module",
+  "site": "yfamilys.com",
+  "kind": "iconkiller",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iconkiller.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/iconkiller.module"
   }
  },
  {
@@ -7629,21 +7383,21 @@
   }
  },
  {
-  "name": "TestFlight · 区域与通用应用（iRingo）",
+  "name": " iRingo: ✈ TestFlight",
   "output": "modules/iringo-testflight-2-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/iringo-testflight-2.sgmodule",
+  "url": "https://son.zhiaon.top/m/iringo-testflight.sgmodule",
   "site": "son.zhiaon.top",
-  "kind": "testflight区域",
+  "kind": "iringotestflight",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iringo-testflight-2-2.sgmodule"
   }
  },
  {
-  "name": " iRingo: ✈ TestFlight",
+  "name": "TestFlight · 区域与通用应用（iRingo）",
   "output": "modules/iringo-testflight-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/iringo-testflight.sgmodule",
+  "url": "https://son.zhiaon.top/m/iringo-testflight-2.sgmodule",
   "site": "son.zhiaon.top",
-  "kind": "iringotestflight",
+  "kind": "testflight区域",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iringo-testflight-2.sgmodule"
   }
@@ -7867,6 +7621,28 @@
   }
  },
  {
+  "name": "减脂食谱",
+  "output": "modules/jfsp.sgmodule",
+  "url": "https://yfamilys.com/module/jfsp.module",
+  "site": "yfamilys.com",
+  "kind": "减脂食谱",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jfsp.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/jfsp.module"
+  }
+ },
+ {
+  "name": "建工计算器",
+  "output": "modules/jgjsq.sgmodule",
+  "url": "https://yfamilys.com/module/jgjsq.module",
+  "site": "yfamilys.com",
+  "kind": "建工计算器",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jgjsq.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/jgjsq.module"
+  }
+ },
+ {
   "name": "简讯",
   "output": "modules/jianxun.sgmodule",
   "url": "https://son.zhiaon.top/m/jianxun.sgmodule",
@@ -8067,28 +7843,6 @@
   }
  },
  {
-  "name": "极简日记",
-  "output": "modules/jjrj.sgmodule",
-  "url": "https://yfamilys.com/module/jjrj.module",
-  "site": "yfamilys.com",
-  "kind": "极简日记",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jjrj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/jjrj.module"
-  }
- },
- {
-  "name": "尽简衣橱",
-  "output": "modules/jjyc.sgmodule",
-  "url": "https://yfamilys.com/module/jjyc.module",
-  "site": "yfamilys.com",
-  "kind": "尽简衣橱",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jjyc.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/jjyc.module"
-  }
- },
- {
   "name": "驾考宝典 去广告",
   "output": "modules/jkbd-noads.sgmodule",
   "url": "https://son.zhiaon.top/m/jkbd-noads.sgmodule",
@@ -8196,17 +7950,6 @@
   }
  },
  {
-  "name": "九州短剧",
-  "output": "modules/jzdj.sgmodule",
-  "url": "https://yfamilys.com/module/jzdj.module",
-  "site": "yfamilys.com",
-  "kind": "九州短剧",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jzdj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/jzdj.module"
-  }
- },
- {
   "name": "Safari Kagi 搜尋",
   "output": "modules/kagi.sgmodule",
   "url": "https://son.zhiaon.top/m/kagi.sgmodule",
@@ -8217,6 +7960,17 @@
   }
  },
  {
+  "name": "开拍",
+  "output": "modules/kaipai.sgmodule",
+  "url": "https://yfamilys.com/module/kaipai.module",
+  "site": "yfamilys.com",
+  "kind": "开拍",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kaipai.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/kaipai.module"
+  }
+ },
+ {
   "name": "看东方（百视TV）",
   "output": "modules/kandongfang.sgmodule",
   "url": "https://son.zhiaon.top/m/kandongfang.sgmodule",
@@ -8224,6 +7978,16 @@
   "kind": "看东方百视tv",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kandongfang.sgmodule"
+  }
+ },
+ {
+  "name": "看理想",
+  "output": "modules/kanlixiang.sgmodule",
+  "url": "https://son.zhiaon.top/m/kanlixiang.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "看理想",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kanlixiang.sgmodule"
   }
  },
  {
@@ -8291,17 +8055,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/keepads.sgmodule",
    "egern": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/egern/keepads.sgmodule"
-  }
- },
- {
-  "name": "可拍",
-  "output": "modules/kepai.sgmodule",
-  "url": "https://yfamilys.com/module/kepai.module",
-  "site": "yfamilys.com",
-  "kind": "可拍",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kepai.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/kepai.module"
   }
  },
  {
@@ -8376,17 +8129,6 @@
   "kind": "看理想vip",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/klx-2.sgmodule"
-  }
- },
- {
-  "name": "看理想",
-  "output": "modules/klx.sgmodule",
-  "url": "https://yfamilys.com/module/klx.module",
-  "site": "yfamilys.com",
-  "kind": "看理想",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/klx.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/klx.module"
   }
  },
  {
@@ -8693,6 +8435,17 @@
   }
  },
  {
+  "name": "徕卡水印相机",
+  "output": "modules/laika.sgmodule",
+  "url": "https://yfamilys.com/module/laika.module",
+  "site": "yfamilys.com",
+  "kind": "徕卡水印相机",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/laika.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/laika.module"
+  }
+ },
+ {
   "name": "拉卡拉",
   "output": "modules/lakala.sgmodule",
   "url": "https://son.zhiaon.top/m/lakala.sgmodule",
@@ -8709,8 +8462,7 @@
   "site": "son.zhiaon.top",
   "kind": "蓝基因",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lanjiyin-2.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/lanjiyin-2.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lanjiyin-2.sgmodule"
   }
  },
  {
@@ -8751,17 +8503,6 @@
   "kind": "莱充充电签到",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lccd-surge.sgmodule"
-  }
- },
- {
-  "name": "律动鼓点舞",
-  "output": "modules/ldgdw.sgmodule",
-  "url": "https://yfamilys.com/module/ldgdw.module",
-  "site": "yfamilys.com",
-  "kind": "律动鼓点舞",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ldgdw.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ldgdw.module"
   }
  },
  {
@@ -8832,17 +8573,6 @@
   "kind": "联想至像打印",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lenovoprint.sgmodule"
-  }
- },
- {
-  "name": "灵敢提词器",
-  "output": "modules/lgtcq.sgmodule",
-  "url": "https://yfamilys.com/module/lgtcq.module",
-  "site": "yfamilys.com",
-  "kind": "灵敢提词器",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lgtcq.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/lgtcq.module"
   }
  },
  {
@@ -8929,28 +8659,6 @@
   }
  },
  {
-  "name": "Lingokids",
-  "output": "modules/lingokids.sgmodule",
-  "url": "https://yfamilys.com/module/lingokids.module",
-  "site": "yfamilys.com",
-  "kind": "lingokids",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lingokids.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/lingokids.module"
-  }
- },
- {
-  "name": "Lingvist",
-  "output": "modules/lingvist.sgmodule",
-  "url": "https://yfamilys.com/module/lingvist.module",
-  "site": "yfamilys.com",
-  "kind": "lingvist",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lingvist.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/lingvist.module"
-  }
- },
- {
   "name": "LinkedIn",
   "output": "modules/linkedin.sgmodule",
   "url": "https://son.zhiaon.top/m/linkedin.sgmodule",
@@ -9000,17 +8708,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/LiveLab_remove_ads.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/LiveLab_remove_ads.lpx"
-  }
- },
- {
-  "name": "莉景天气",
-  "output": "modules/ljtq.sgmodule",
-  "url": "https://yfamilys.com/module/ljtq.module",
-  "site": "yfamilys.com",
-  "kind": "莉景天气",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ljtq.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ljtq.module"
   }
  },
  {
@@ -9169,17 +8866,6 @@
   }
  },
  {
-  "name": "来音智能陪练",
-  "output": "modules/ly.sgmodule",
-  "url": "https://yfamilys.com/module/ly.module",
-  "site": "yfamilys.com",
-  "kind": "来音智能陪练",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ly.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ly.module"
-  }
- },
- {
   "name": "Lycos",
   "output": "modules/lycos.sgmodule",
   "url": "https://son.zhiaon.top/m/lycos.sgmodule",
@@ -9187,17 +8873,6 @@
   "kind": "lycos",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lycos.sgmodule"
-  }
- },
- {
-  "name": "录音机",
-  "output": "modules/lyj.sgmodule",
-  "url": "https://yfamilys.com/module/lyj.module",
-  "site": "yfamilys.com",
-  "kind": "录音机",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lyj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/lyj.module"
   }
  },
  {
@@ -9418,17 +9093,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/marki_remove_ads.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/marki_remove_ads.lpx"
-  }
- },
- {
-  "name": "目标地图",
-  "output": "modules/mbdt.sgmodule",
-  "url": "https://yfamilys.com/module/mbdt.module",
-  "site": "yfamilys.com",
-  "kind": "目标地图",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mbdt.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/mbdt.module"
   }
  },
  {
@@ -9815,6 +9479,17 @@
   }
  },
  {
+  "name": "mindkit",
+  "output": "modules/mindkit.sgmodule",
+  "url": "https://yfamilys.com/module/mindkit.module",
+  "site": "yfamilys.com",
+  "kind": "mindkit",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mindkit.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/mindkit.module"
+  }
+ },
+ {
   "name": "顺丰速运",
   "output": "modules/mini-program-ddgksf2013.sgmodule",
   "url": "https://son.zhiaon.top/m/mini-program-ddgksf2013.sgmodule",
@@ -9843,6 +9518,17 @@
   "kind": "miniwatts真实电池",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/miniwatts-realbattery.sgmodule"
+  }
+ },
+ {
+  "name": "薄荷壁纸",
+  "output": "modules/mint.sgmodule",
+  "url": "https://yfamilys.com/module/mint.module",
+  "site": "yfamilys.com",
+  "kind": "薄荷壁纸",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mint.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/mint.module"
   }
  },
  {
@@ -9914,17 +9600,6 @@
   "kind": "麦咭tv",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mjtv.sgmodule"
-  }
- },
- {
-  "name": "米克锁屏",
-  "output": "modules/mksp.sgmodule",
-  "url": "https://yfamilys.com/module/mksp.module",
-  "site": "yfamilys.com",
-  "kind": "米克锁屏",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mksp.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/mksp.module"
   }
  },
  {
@@ -10143,17 +9818,6 @@
   }
  },
  {
-  "name": "MOJi辞書",
-  "output": "modules/moji.sgmodule",
-  "url": "https://yfamilys.com/module/moji.module",
-  "site": "yfamilys.com",
-  "kind": "moji辞書",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/moji.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/moji.module"
-  }
- },
- {
   "name": "墨迹天气",
   "output": "modules/mojiweather.sgmodule",
   "url": "https://son.zhiaon.top/m/mojiweather.sgmodule",
@@ -10321,17 +9985,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/myfitnesspal.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/myfitnesspal.module"
-  }
- },
- {
-  "name": "猫语翻译器",
-  "output": "modules/myfyq.sgmodule",
-  "url": "https://yfamilys.com/module/myfyq.module",
-  "site": "yfamilys.com",
-  "kind": "猫语翻译器",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/myfyq.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/myfyq.module"
   }
  },
  {
@@ -10763,17 +10416,6 @@
   }
  },
  {
-  "name": "乃糖小组件",
-  "output": "modules/nt.sgmodule",
-  "url": "https://yfamilys.com/module/nt.module",
-  "site": "yfamilys.com",
-  "kind": "乃糖小组件",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/nt.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/nt.module"
-  }
- },
- {
   "name": "NTPlay",
   "output": "modules/ntplay.sgmodule",
   "url": "https://son.zhiaon.top/m/ntplay.sgmodule",
@@ -10885,6 +10527,17 @@
   "kind": "one",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/one.sgmodule"
+  }
+ },
+ {
+  "name": "OneTodo",
+  "output": "modules/onetodo.sgmodule",
+  "url": "https://yfamilys.com/module/onetodo.module",
+  "site": "yfamilys.com",
+  "kind": "onetodo",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/onetodo.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/onetodo.module"
   }
  },
  {
@@ -11058,17 +10711,6 @@
   }
  },
  {
-  "name": "Panda小组件",
-  "output": "modules/panda.sgmodule",
-  "url": "https://yfamilys.com/module/panda.module",
-  "site": "yfamilys.com",
-  "kind": "panda小组件",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/panda.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/panda.module"
-  }
- },
- {
   "name": "PandaTV",
   "output": "modules/PandaTV.sgmodule",
   "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/PandaTV.stoverride",
@@ -11142,17 +10784,6 @@
   }
  },
  {
-  "name": "PDF Viewer",
-  "output": "modules/pdfviewer.sgmodule",
-  "url": "https://yfamilys.com/module/pdfviewer.module",
-  "site": "yfamilys.com",
-  "kind": "pdfviewer",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pdfviewer.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/pdfviewer.module"
-  }
- },
- {
   "name": "peak",
   "output": "modules/peak.sgmodule",
   "url": "https://yfamilys.com/module/peak.module",
@@ -11184,17 +10815,6 @@
   }
  },
  {
-  "name": "配音",
-  "output": "modules/peiyin.sgmodule",
-  "url": "https://yfamilys.com/module/peiyin.module",
-  "site": "yfamilys.com",
-  "kind": "配音",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/peiyin.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/peiyin.module"
-  }
- },
- {
   "name": "配音秀",
   "output": "modules/peiyinxiu.sgmodule",
   "url": "https://yfamilys.com/module/peiyinxiu.module",
@@ -11222,8 +10842,7 @@
   "site": "son.zhiaon.top",
   "kind": "人民日报",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/peoplesdaily.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/peoplesdaily.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/peoplesdaily.sgmodule"
   }
  },
  {
@@ -11287,17 +10906,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/photomath.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/photomath.module"
-  }
- },
- {
-  "name": "PhotoRoom",
-  "output": "modules/photoroom.sgmodule",
-  "url": "https://yfamilys.com/module/photoroom.module",
-  "site": "yfamilys.com",
-  "kind": "photoroom",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/photoroom.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/photoroom.module"
   }
  },
  {
@@ -11573,17 +11181,6 @@
   }
  },
  {
-  "name": "Planny",
-  "output": "modules/planny.sgmodule",
-  "url": "https://yfamilys.com/module/planny.module",
-  "site": "yfamilys.com",
-  "kind": "planny",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/planny.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/planny.module"
-  }
- },
- {
   "name": "po0 防火墙自动加白",
   "output": "modules/po0-firewall-offset.sgmodule",
   "url": "https://son.zhiaon.top/m/po0-firewall-offset.sgmodule",
@@ -11730,6 +11327,17 @@
   }
  },
  {
+  "name": "普通话测试",
+  "output": "modules/pthcs.sgmodule",
+  "url": "https://yfamilys.com/module/pthcs.module",
+  "site": "yfamilys.com",
+  "kind": "普通话测试",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pthcs.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/pthcs.module"
+  }
+ },
+ {
   "name": "拼图酱",
   "output": "modules/ptj.sgmodule",
   "url": "https://yfamilys.com/module/ptj.module",
@@ -11835,6 +11443,17 @@
   }
  },
  {
+  "name": "千本笔记",
+  "output": "modules/qbbj.sgmodule",
+  "url": "https://yfamilys.com/module/qbbj.module",
+  "site": "yfamilys.com",
+  "kind": "千本笔记",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qbbj.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/qbbj.module"
+  }
+ },
+ {
   "name": "起点",
   "output": "modules/qidian.sgmodule",
   "url": "https://raw.githubusercontent.com/app2smile/rules/master/module/qidian.conf",
@@ -11897,17 +11516,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qimao.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/qimao.lpx",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/qimao.module"
-  }
- },
- {
-  "name": "轻图",
-  "output": "modules/qingtu.sgmodule",
-  "url": "https://yfamilys.com/module/qingtu.module",
-  "site": "yfamilys.com",
-  "kind": "轻图",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qingtu.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/qingtu.module"
   }
  },
  {
@@ -11984,14 +11592,14 @@
   }
  },
  {
-  "name": "钱迹",
-  "output": "modules/qj.sgmodule",
-  "url": "https://yfamilys.com/module/qj.module",
+  "name": "情侣飞行棋",
+  "output": "modules/qlfxq.sgmodule",
+  "url": "https://yfamilys.com/module/qlfxq.module",
   "site": "yfamilys.com",
-  "kind": "钱迹",
+  "kind": "情侣飞行棋",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/qj.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qlfxq.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/qlfxq.module"
   }
  },
  {
@@ -12003,6 +11611,17 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qm.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/qm.module"
+  }
+ },
+ {
+  "name": "全民幸福社",
+  "output": "modules/qmxfs.sgmodule",
+  "url": "https://yfamilys.com/module/qmxfs.module",
+  "site": "yfamilys.com",
+  "kind": "全民幸福社",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qmxfs.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/qmxfs.module"
   }
  },
  {
@@ -12203,6 +11822,17 @@
   "kind": "去哒",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/quda.sgmodule"
+  }
+ },
+ {
+  "name": "趣铃",
+  "output": "modules/quling.sgmodule",
+  "url": "https://yfamilys.com/module/quling.module",
+  "site": "yfamilys.com",
+  "kind": "趣铃",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/quling.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/quling.module"
   }
  },
  {
@@ -12576,17 +12206,6 @@
   }
  },
  {
-  "name": "如期",
-  "output": "modules/rq.sgmodule",
-  "url": "https://yfamilys.com/module/rq.module",
-  "site": "yfamilys.com",
-  "kind": "如期",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/rq.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/rq.module"
-  }
- },
- {
   "name": "RQrun去广告",
   "output": "modules/RQrun_remove_ads.sgmodule",
   "url": "https://kelee.one/Tool/Loon/Lpx/RQrun_remove_ads.lpx",
@@ -12595,6 +12214,17 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/RQrun_remove_ads.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/RQrun_remove_ads.lpx"
+  }
+ },
+ {
+  "name": "软眠眠",
+  "output": "modules/rsm.sgmodule",
+  "url": "https://yfamilys.com/module/rsm.module",
+  "site": "yfamilys.com",
+  "kind": "软眠眠",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/rsm.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/rsm.module"
   }
  },
  {
@@ -12690,17 +12320,6 @@
   }
  },
  {
-  "name": "色采",
-  "output": "modules/sc.sgmodule",
-  "url": "https://yfamilys.com/module/sc.module",
-  "site": "yfamilys.com",
-  "kind": "色采",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sc.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/sc.module"
-  }
- },
- {
   "name": "脚本性能测试",
   "output": "modules/script-bench-surge.sgmodule",
   "url": "https://son.zhiaon.top/m/script-bench-surge.sgmodule",
@@ -12752,17 +12371,6 @@
   "kind": "希沃白板",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/seewowhiteboard5.sgmodule"
-  }
- },
- {
-  "name": "7分钟HIIT运动",
-  "output": "modules/seven.sgmodule",
-  "url": "https://yfamilys.com/module/seven.module",
-  "site": "yfamilys.com",
-  "kind": "7分钟hiit运动",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/seven.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/seven.module"
   }
  },
  {
@@ -12818,6 +12426,17 @@
   }
  },
  {
+  "name": "时光序",
+  "output": "modules/sgx.sgmodule",
+  "url": "https://yfamilys.com/module/sgx.module",
+  "site": "yfamilys.com",
+  "kind": "时光序",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sgx.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/sgx.module"
+  }
+ },
+ {
   "name": "shadowlinkVPN",
   "output": "modules/shadowlinkVPN.sgmodule",
   "url": "https://yfamilys.com/module/shadowlinkVPN.module",
@@ -12867,6 +12486,17 @@
   "kind": "少数派",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/shaoshupai.sgmodule"
+  }
+ },
+ {
+  "name": "Sharp Al",
+  "output": "modules/sharp.sgmodule",
+  "url": "https://yfamilys.com/module/sharp.module",
+  "site": "yfamilys.com",
+  "kind": "sharpal",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sharp.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/sharp.module"
   }
  },
  {
@@ -13217,6 +12847,17 @@
   }
  },
  {
+  "name": "Sketchar",
+  "output": "modules/sketchar.sgmodule",
+  "url": "https://yfamilys.com/module/sketchar.module",
+  "site": "yfamilys.com",
+  "kind": "sketchar",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sketchar.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/sketchar.module"
+  }
+ },
+ {
   "name": "SkipProxy",
   "output": "modules/skip-proxy-2.sgmodule",
   "url": "https://son.zhiaon.top/m/skip-proxy-2.sgmodule",
@@ -13286,6 +12927,17 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/smallpdf.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/smallpdf.module"
+  }
+ },
+ {
+  "name": "Smart Al",
+  "output": "modules/smartai.sgmodule",
+  "url": "https://yfamilys.com/module/smartai.module",
+  "site": "yfamilys.com",
+  "kind": "smartal",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/smartai.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/smartai.module"
   }
  },
  {
@@ -13406,6 +13058,17 @@
   }
  },
  {
+  "name": "SODA相机",
+  "output": "modules/soda.sgmodule",
+  "url": "https://yfamilys.com/module/soda.module",
+  "site": "yfamilys.com",
+  "kind": "soda相机",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/soda.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/soda.module"
+  }
+ },
+ {
   "name": "Sofascore去广告",
   "output": "modules/Sofascore.sgmodule",
   "url": "https://raw.githubusercontent.com/Reukix/ukix/main/Script/Sofascore.sgmodule",
@@ -13437,17 +13100,6 @@
   }
  },
  {
-  "name": "You're So Great",
-  "output": "modules/sogreat.sgmodule",
-  "url": "https://yfamilys.com/module/sogreat.module",
-  "site": "yfamilys.com",
-  "kind": "youresogreat",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sogreat.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/sogreat.module"
-  }
- },
- {
   "name": "搜狐",
   "output": "modules/sohu.sgmodule",
   "url": "https://son.zhiaon.top/m/sohu.sgmodule",
@@ -13455,17 +13107,6 @@
   "kind": "搜狐",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sohu.sgmodule"
-  }
- },
- {
-  "name": "Sorted",
-  "output": "modules/sorted.sgmodule",
-  "url": "https://yfamilys.com/module/sorted.module",
-  "site": "yfamilys.com",
-  "kind": "sorted",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sorted.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/sorted.module"
   }
  },
  {
@@ -13497,8 +13138,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Soul.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/Soul.stoverride",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/Soul.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/Soul.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/Soul.lpx"
   }
  },
  {
@@ -13524,6 +13164,28 @@
   }
  },
  {
+  "name": "Spark Mail",
+  "output": "modules/spark.sgmodule",
+  "url": "https://yfamilys.com/module/spark.module",
+  "site": "yfamilys.com",
+  "kind": "sparkmail",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/spark.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/spark.module"
+  }
+ },
+ {
+  "name": "视频编辑",
+  "output": "modules/spbj.sgmodule",
+  "url": "https://yfamilys.com/module/spbj.module",
+  "site": "yfamilys.com",
+  "kind": "视频编辑",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/spbj.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/spbj.module"
+  }
+ },
+ {
   "name": "浦发银行",
   "output": "modules/spdbank.sgmodule",
   "url": "https://son.zhiaon.top/m/spdbank.sgmodule",
@@ -13541,6 +13203,17 @@
   "kind": "speedtest",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/speedtest.sgmodule"
+  }
+ },
+ {
+  "name": "视频剪辑神器",
+  "output": "modules/spjjsq.sgmodule",
+  "url": "https://yfamilys.com/module/spjjsq.module",
+  "site": "yfamilys.com",
+  "kind": "视频剪辑神器",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/spjjsq.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/spjjsq.module"
   }
  },
  {
@@ -14857,6 +14530,17 @@
   }
  },
  {
+  "name": "ToonMe卡通头像",
+  "output": "modules/toonme.sgmodule",
+  "url": "https://yfamilys.com/module/toonme.module",
+  "site": "yfamilys.com",
+  "kind": "toonme卡通头像",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/toonme.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/toonme.module"
+  }
+ },
+ {
   "name": "Top Widgets",
   "output": "modules/top-widget.sgmodule",
   "url": "https://son.zhiaon.top/m/top-widget.sgmodule",
@@ -14877,14 +14561,14 @@
   }
  },
  {
-  "name": "TouchRetouch",
-  "output": "modules/touchretouch.sgmodule",
-  "url": "https://yfamilys.com/module/touchretouch.module",
+  "name": "淘票票评分",
+  "output": "modules/tpp.sgmodule",
+  "url": "https://yfamilys.com/module/tpp.module",
   "site": "yfamilys.com",
-  "kind": "touchretouch",
+  "kind": "淘票票评分",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/touchretouch.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/touchretouch.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/tpp.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/tpp.module"
   }
  },
  {
@@ -14916,6 +14600,17 @@
   "kind": "truthsocial",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/truthsocial.sgmodule"
+  }
+ },
+ {
+  "name": "天天豆",
+  "output": "modules/ttd.sgmodule",
+  "url": "https://yfamilys.com/module/ttd.module",
+  "site": "yfamilys.com",
+  "kind": "天天豆",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ttd.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ttd.module"
   }
  },
  {
@@ -15077,21 +14772,21 @@
   }
  },
  {
-  "name": "Twitter(X)画质增强_优化版",
+  "name": "Twitter",
   "output": "modules/twitter-2-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/twitter-2.sgmodule",
+  "url": "https://son.zhiaon.top/m/twitter.sgmodule",
   "site": "son.zhiaon.top",
-  "kind": "twitterx画质增强优化版",
+  "kind": "twitter",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/twitter-2-2.sgmodule"
   }
  },
  {
-  "name": "Twitter",
+  "name": "Twitter(X)画质增强_优化版",
   "output": "modules/twitter-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/twitter.sgmodule",
+  "url": "https://son.zhiaon.top/m/twitter-2.sgmodule",
   "site": "son.zhiaon.top",
-  "kind": "twitter",
+  "kind": "twitterx画质增强优化版",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/twitter-2.sgmodule"
   }
@@ -15431,21 +15126,21 @@
   }
  },
  {
-  "name": "vgTimeApp去广告",
+  "name": "vgTime",
   "output": "modules/vgtime-2-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/vgtime-2.sgmodule",
+  "url": "https://son.zhiaon.top/m/vgtime.sgmodule",
   "site": "son.zhiaon.top",
-  "kind": "vgtimeapp",
+  "kind": "vgtime",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/vgtime-2-2.sgmodule"
   }
  },
  {
-  "name": "vgTime",
+  "name": "vgTimeApp去广告",
   "output": "modules/vgtime-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/vgtime.sgmodule",
+  "url": "https://son.zhiaon.top/m/vgtime-2.sgmodule",
   "site": "son.zhiaon.top",
-  "kind": "vgtime",
+  "kind": "vgtimeapp",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/vgtime-2.sgmodule"
   }
@@ -16119,6 +15814,17 @@
   }
  },
  {
+  "name": "万源阅读",
+  "output": "modules/wnyd.sgmodule",
+  "url": "https://yfamilys.com/module/wnyd.module",
+  "site": "yfamilys.com",
+  "kind": "万源阅读",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wnyd.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/wnyd.module"
+  }
+ },
+ {
   "name": "我爱卡社区管家",
   "output": "modules/woaikacommunitymanager.sgmodule",
   "url": "https://son.zhiaon.top/m/woaikacommunitymanager.sgmodule",
@@ -16192,6 +15898,17 @@
   }
  },
  {
+  "name": "物品指南",
+  "output": "modules/wpzn.sgmodule",
+  "url": "https://yfamilys.com/module/wpzn.module",
+  "site": "yfamilys.com",
+  "kind": "物品指南",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wpzn.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/wpzn.module"
+  }
+ },
+ {
   "name": "网速测试大师",
   "output": "modules/wscsds.sgmodule",
   "url": "https://yfamilys.com/module/wscsds.module",
@@ -16200,17 +15917,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wscsds.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/wscsds.module"
-  }
- },
- {
-  "name": "网速管家",
-  "output": "modules/wsgj.sgmodule",
-  "url": "https://yfamilys.com/module/wsgj.module",
-  "site": "yfamilys.com",
-  "kind": "网速管家",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wsgj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/wsgj.module"
   }
  },
  {
@@ -16234,28 +15940,6 @@
   }
  },
  {
-  "name": "微信读书免费卡解锁",
-  "output": "modules/wxds.sgmodule",
-  "url": "https://yfamilys.com/module/wxds.module",
-  "site": "yfamilys.com",
-  "kind": "微信读书免费卡",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wxds.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/wxds.module"
-  }
- },
- {
-  "name": "微信听书",
-  "output": "modules/wxts.sgmodule",
-  "url": "https://yfamilys.com/module/wxts.module",
-  "site": "yfamilys.com",
-  "kind": "微信听书",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wxts.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/wxts.module"
-  }
- },
- {
   "name": "网易云svip会员（完全免费不要到处分享）",
   "output": "modules/wyy-surge.sgmodule",
   "url": "https://son.zhiaon.top/m/wyy-surge.sgmodule",
@@ -16266,14 +15950,14 @@
   }
  },
  {
-  "name": "小伴龙学数学",
-  "output": "modules/xblxsx.sgmodule",
-  "url": "https://yfamilys.com/module/xblxsx.module",
+  "name": "小包搜题",
+  "output": "modules/xbst.sgmodule",
+  "url": "https://yfamilys.com/module/xbst.module",
   "site": "yfamilys.com",
-  "kind": "小伴龙学数学",
+  "kind": "小包搜题",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xblxsx.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/xblxsx.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xbst.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/xbst.module"
   }
  },
  {
@@ -16809,28 +16493,6 @@
   }
  },
  {
-  "name": "小鸡专注",
-  "output": "modules/xjzz.sgmodule",
-  "url": "https://yfamilys.com/module/xjzz.module",
-  "site": "yfamilys.com",
-  "kind": "小鸡专注",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xjzz.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/xjzz.module"
-  }
- },
- {
-  "name": "小鹿声文",
-  "output": "modules/xlsw.sgmodule",
-  "url": "https://yfamilys.com/module/xlsw.module",
-  "site": "yfamilys.com",
-  "kind": "小鹿声文",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xlsw.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/xlsw.module"
-  }
- },
- {
   "name": "xmind思维导图",
   "output": "modules/xmind.sgmodule",
   "url": "https://yfamilys.com/module/xmind.module",
@@ -16929,6 +16591,17 @@
   }
  },
  {
+  "name": "小熊油耗",
+  "output": "modules/xxyh.sgmodule",
+  "url": "https://yfamilys.com/module/xxyh.module",
+  "site": "yfamilys.com",
+  "kind": "小熊油耗",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xxyh.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/xxyh.module"
+  }
+ },
+ {
   "name": "小小优趣",
   "output": "modules/xxyq.sgmodule",
   "url": "https://yfamilys.com/module/xxyq.module",
@@ -16951,25 +16624,14 @@
   }
  },
  {
-  "name": "熊掌记",
-  "output": "modules/xzj.sgmodule",
-  "url": "https://yfamilys.com/module/xzj.module",
+  "name": "新知卫星地图",
+  "output": "modules/xzwsdt.sgmodule",
+  "url": "https://yfamilys.com/module/xzwsdt.module",
   "site": "yfamilys.com",
-  "kind": "熊掌记",
+  "kind": "新知卫星地图",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xzj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/xzj.module"
-  }
- },
- {
-  "name": "小组件盒子",
-  "output": "modules/xzjhz.sgmodule",
-  "url": "https://yfamilys.com/module/xzjhz.module",
-  "site": "yfamilys.com",
-  "kind": "小组件盒子",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xzjhz.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/xzjhz.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xzwsdt.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/xzwsdt.module"
   }
  },
  {
@@ -17003,28 +16665,6 @@
   }
  },
  {
-  "name": "亚瑟浏览器",
-  "output": "modules/yase.sgmodule",
-  "url": "https://yfamilys.com/module/yase.module",
-  "site": "yfamilys.com",
-  "kind": "亚瑟浏览器",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yase.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/yase.module"
-  }
- },
- {
-  "name": "一寸证件照",
-  "output": "modules/yczjz.sgmodule",
-  "url": "https://yfamilys.com/module/yczjz.module",
-  "site": "yfamilys.com",
-  "kind": "一寸证件照",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yczjz.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/yczjz.module"
-  }
- },
- {
   "name": "有道词典",
   "output": "modules/ydcd.sgmodule",
   "url": "https://yfamilys.com/module/ydcd.module",
@@ -17036,21 +16676,21 @@
   }
  },
  {
-  "name": "ydm-淫荡猫",
+  "name": "ydm",
   "output": "modules/ydm-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/ydm.sgmodule",
+  "url": "https://son.zhiaon.top/m/ydm2.sgmodule",
   "site": "son.zhiaon.top",
-  "kind": "ydm淫荡猫",
+  "kind": "ydm",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ydm-2.sgmodule"
   }
  },
  {
-  "name": "ydm",
+  "name": "ydm-淫荡猫",
   "output": "modules/ydm.sgmodule",
-  "url": "https://son.zhiaon.top/m/ydm2.sgmodule",
+  "url": "https://son.zhiaon.top/m/ydm.sgmodule",
   "site": "son.zhiaon.top",
-  "kind": "ydm",
+  "kind": "ydm淫荡猫",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ydm.sgmodule"
   }
@@ -17474,14 +17114,14 @@
   }
  },
  {
-  "name": "一书一课",
-  "output": "modules/ysyk.sgmodule",
-  "url": "https://yfamilys.com/module/ysyk.module",
+  "name": "一起欺词",
+  "output": "modules/yqqc.sgmodule",
+  "url": "https://yfamilys.com/module/yqqc.module",
   "site": "yfamilys.com",
-  "kind": "一书一课",
+  "kind": "一起欺词",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ysyk.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ysyk.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yqqc.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/yqqc.module"
   }
  },
  {
@@ -17512,17 +17152,6 @@
   "kind": "元聚网络漫画岛追书神器甜瓜小说",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yuanjunetwork.sgmodule"
-  }
- },
- {
-  "name": "元气桌面壁纸",
-  "output": "modules/yuanqi.sgmodule",
-  "url": "https://yfamilys.com/module/yuanqi.module",
-  "site": "yfamilys.com",
-  "kind": "元气桌面壁纸",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yuanqi.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/yuanqi.module"
   }
  },
  {
@@ -17617,6 +17246,17 @@
   "kind": "育学园",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yuxueyuan.sgmodule"
+  }
+ },
+ {
+  "name": "一万年日记",
+  "output": "modules/ywnrj.sgmodule",
+  "url": "https://yfamilys.com/module/ywnrj.module",
+  "site": "yfamilys.com",
+  "kind": "一万年日记",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ywnrj.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ywnrj.module"
   }
  },
  {
@@ -18084,17 +17724,6 @@
   }
  },
  {
-  "name": "指南针GPS",
-  "output": "modules/znz.sgmodule",
-  "url": "https://yfamilys.com/module/znz.module",
-  "site": "yfamilys.com",
-  "kind": "指南针gps",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/znz.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/znz.module"
-  }
- },
- {
   "name": "中关村在线",
   "output": "modules/zol.sgmodule",
   "url": "https://son.zhiaon.top/m/zol.sgmodule",
@@ -18116,14 +17745,14 @@
   }
  },
  {
-  "name": "字体册",
-  "output": "modules/ztc.sgmodule",
-  "url": "https://yfamilys.com/module/ztc.module",
+  "name": "真题伴侣",
+  "output": "modules/ztbl.sgmodule",
+  "url": "https://yfamilys.com/module/ztbl.module",
   "site": "yfamilys.com",
-  "kind": "字体册",
+  "kind": "真题伴侣",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ztc.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ztc.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ztbl.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ztbl.module"
   }
  },
  {
@@ -18144,8 +17773,7 @@
   "site": "son.zhiaon.top",
   "kind": "佐糖",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zuotangall.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/zuotangall.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zuotangall.sgmodule"
   }
  },
  {
@@ -18159,6 +17787,17 @@
   }
  },
  {
+  "name": "真心话大冒险",
+  "output": "modules/zxhdmx.sgmodule",
+  "url": "https://yfamilys.com/module/zxhdmx.module",
+  "site": "yfamilys.com",
+  "kind": "真心话大冒险",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zxhdmx.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/zxhdmx.module"
+  }
+ },
+ {
   "name": "知音漫客",
   "output": "modules/zymk.sgmodule",
   "url": "https://yfamilys.com/module/zymk.module",
@@ -18167,6 +17806,17 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zymk.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/zymk.module"
+  }
+ },
+ {
+  "name": "杂志天下",
+  "output": "modules/zztx.sgmodule",
+  "url": "https://yfamilys.com/module/zztx.module",
+  "site": "yfamilys.com",
+  "kind": "杂志天下",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zztx.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/zztx.module"
   }
  }
 ]

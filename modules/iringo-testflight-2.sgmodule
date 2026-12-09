@@ -1,20 +1,19 @@
-#!name= iRingo: ✈ TestFlight
-#!desc=1.自定义TestFlight登录商店地区\n2.多账户保存及切换(需配置BoxJs使用)\n3.让通用应用在任意苹果处理器设备上可安装
+#!name=TestFlight · 区域与通用应用（iRingo）
+#!desc=0.1.1 测试版。基于官方 NSRingo/TestFlight v3.4.0 脚本（由本仓库 raw 地址直供，规避 GitHub Releases 504 超时），解除 TestFlight 测试版 App 的国家或地区限制（默认 US），并开启 iOS / iPadOS / macOS 通用应用支持（Universal=true）；安装包域名 iosapps.itunes.apple.com 自动跳过代理直连下载。需脚本与 MITM 支持。
 #!category= iRingo
 #!author=VirgilClyne[https://github.com/VirgilClyne]
-#!homepage=https://NSRingo.github.io/guide/test-flight
-#!icon=https://developer.apple.com/assets/elements/icons/testflight/testflight-128x128.png
-#!date=2024-12-24 08:53:51
-#!version=3.4.0
-#!arguments=CountryCode:"US", MultiAccount:false, Universal:true, AlwaysShowInstall:false, MergeNotifications:false, LogLevel:"WARN"
-#!arguments-desc=CountryCode: 国家或地区代码\n    ├ AUTO: 🇺🇳自动（跟随地区检测结果）\n    ├ CN: 🇨🇳中国大陆\n    ├ HK: 🇭🇰香港\n    ├ TW: 🇹🇼台湾\n    ├ SG: 🇸🇬新加坡\n    ├ US: 🇺🇸美国\n    ├ JP: 🇯🇵日本\n    ├ AU: 🇦🇺澳大利亚\n    ├ GB: 🇬🇧英国\n    ├ KR: 🇰🇷韩国\n    ├ CA: 🇨🇦加拿大\n    └ IE: 🇮🇪爱尔兰\n不同国家或地区提供的内容或有差别。\n\nMultiAccount: 启用多账号支持\n启用多账号支持会自动保存保存更新当前账号信息。\n\nUniversal: 启用通用应用支持\n启用通用应用支持会解除 TestFlight app 的 iOS/iPadOS/macOS(AppleSilicon) 平台限制。\n\nAlwaysShowInstall: 总是显示安装选项\n当 Testflight 无法加入时，也总是显示app详情页面的安装选项。\n\nMergeNotifications: 合并通知开关\n同步开关全平台的电子邮件通知，如关闭 iOS 的 Testflight 更新电子邮件通知，也会同时关闭 tvOS 的 Testflight 更新电子邮件通知。\n\nLogLevel: [调试] 日志等级\n    ├ OFF: 🔴 关闭\n    ├ ERROR: ❌ 错误\n    ├ WARN: ⚠️ 警告\n    ├ INFO: ℹ️ 信息\n    ├ DEBUG: 🅱️ 调试\n    └ ALL: 全部\n选择脚本日志的输出等级，低于所选等级的日志将全部输出。\n
+#!homepage=https://github.com/nuvora-f44c84/surge-modules/blob/main/docs/iringo-testflight.md
+#!icon=https://developer.apple.com/assets/elements/icons/testflight/testflight-128x128_2x.png
+#!version=0.1.1
+#!arguments=CountryCode:US, MultiAccount:false, Universal:true, AlwaysShowInstall:false, MergeNotifications:false, LogLevel:WARN
+#!arguments-desc=CountryCode：TestFlight 目标国家或地区代码，默认 US（设为 AUTO 则跟随系统地区）；MultiAccount：多账号支持（自动保存与更新账号令牌），默认 false；Universal：通用应用支持（允许在 iOS / iPadOS / macOS 间跨平台安装兼容测试包），默认 true；AlwaysShowInstall：始终显示“安装”按钮（忽略服务端不兼容标记），默认 false；MergeNotifications：合并苹果推送通知，默认 false；LogLevel：日志等级，默认 WARN。
 
 [General]
 skip-proxy = %APPEND% iosapps.itunes.apple.com
 
 [Script]
-✈ TestFlight.request = type=http-request, pattern=^https?:\/\/testflight\.apple\.com\/, script-path=https://github.com/NSRingo/TestFlight/releases/download/v3.4.0/request.bundle.js, requires-body=true, argument=CountryCode="{{{CountryCode}}}"&MultiAccount="{{{MultiAccount}}}"&Universal="{{{Universal}}}"&AlwaysShowInstall="{{{AlwaysShowInstall}}}"&MergeNotifications="{{{MergeNotifications}}}"&LogLevel="{{{LogLevel}}}
-✈ TestFlight.response = type=http-response, pattern=^https?:\/\/testflight\.apple\.com\/, script-path=https://github.com/NSRingo/TestFlight/releases/download/v3.4.0/response.bundle.js, requires-body=true, argument=CountryCode="{{{CountryCode}}}"&MultiAccount="{{{MultiAccount}}}"&Universal="{{{Universal}}}"&AlwaysShowInstall="{{{AlwaysShowInstall}}}"&MergeNotifications="{{{MergeNotifications}}}"&LogLevel="{{{LogLevel}}}
+✈ TestFlight.request = type=http-request, pattern=^https?:\/\/testflight\.apple\.com\/, script-path=https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/iringo/TestFlight-request.bundle.js, requires-body=true, argument=CountryCode={{{CountryCode}}}&MultiAccount={{{MultiAccount}}}&Universal={{{Universal}}}&AlwaysShowInstall={{{AlwaysShowInstall}}}&MergeNotifications={{{MergeNotifications}}}&LogLevel={{{LogLevel}}}
+✈ TestFlight.response = type=http-response, pattern=^https?:\/\/testflight\.apple\.com\/, script-path=https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/iringo/TestFlight-response.bundle.js, requires-body=true, argument=CountryCode={{{CountryCode}}}&MultiAccount={{{MultiAccount}}}&Universal={{{Universal}}}&AlwaysShowInstall={{{AlwaysShowInstall}}}&MergeNotifications={{{MergeNotifications}}}&LogLevel={{{LogLevel}}}
 
 [MITM]
 hostname = %APPEND% testflight.apple.com

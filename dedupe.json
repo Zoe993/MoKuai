@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T02:01:26.922909+00:00",
+ "generated": "2026-12-09T02:04:09.473965+00:00",
  "site_candidate_counts": {
   "Rule-Hub": 136,
   "ddgksf2013.top": 81,
@@ -219,20 +219,8 @@
    ]
   },
   "1blocker": {
-   "output": "modules/1blocker.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "1blocker",
-    "url": "https://yfamilys.com/module/1blocker.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "1blocker",
@@ -240,9 +228,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -750,20 +738,8 @@
    ]
   },
   "7分钟hiit运动": {
-   "output": "modules/seven.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "7分钟HIIT运动",
-    "url": "https://yfamilys.com/module/seven.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 7,
-    "score": 6.65,
-    "error": null
-   },
-   "reason": "coverage 7, score 6.65 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "7分钟HIIT运动",
@@ -771,9 +747,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 7,
-     "score": 6.65,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -985,7 +961,7 @@
      "author": "@hututu0 & Everyone in the community",
      "coverage": 365,
      "score": 473.08,
-     "error": "validate: /tmp/tmp4d04_4dp.sgmodule:170: placeholder {{{per_filter_video_thread}}} not declared in #!arguments"
+     "error": "validate: /tmp/tmp7cqw54ub.sgmodule:170: placeholder {{{per_filter_video_thread}}} not declared in #!arguments"
     }
    ]
   },
@@ -1225,20 +1201,8 @@
    ]
   },
   "agenda": {
-   "output": "modules/agenda.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "Agenda",
-    "url": "https://yfamilys.com/module/agenda.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "Agenda",
@@ -1246,9 +1210,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -1337,20 +1301,8 @@
    ]
   },
   "ai换脸秀": {
-   "output": "modules/ai.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "AI换脸秀",
-    "url": "https://yfamilys.com/module/ai.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "AI换脸秀",
@@ -1358,9 +1310,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -1605,8 +1557,20 @@
    ]
   },
   "al设计师": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/aisjs.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "Al设计师",
+    "url": "https://yfamilys.com/module/aisjs.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "Al设计师",
@@ -1614,9 +1578,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -1744,7 +1708,7 @@
      "author": "gys619",
      "coverage": 746,
      "score": 938.63,
-     "error": "validate: /tmp/tmpxzjq0m1r.sgmodule:353: placeholder {{{logLevel}}} not declared in #!arguments"
+     "error": "validate: /tmp/tmpxnu4ye45.sgmodule:353: placeholder {{{logLevel}}} not declared in #!arguments"
     }
    ]
   },
@@ -2239,7 +2203,7 @@
      "author": "anyehttp",
      "coverage": 3,
      "score": 3.77,
-     "error": "validate: /tmp/tmpbwi1h79g.sgmodule:8: cronexp '{{{定时}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmpg6vd8cnf.sgmodule:8: cronexp '{{{定时}}}' wants 5 or 6 fields (scripting/cron.html)"
     }
    ]
   },
@@ -2295,7 +2259,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp282m7mmc.sgmodule:11: Panel Gofans missing title="
+     "error": "validate: /tmp/tmpjrh2z1v2.sgmodule:11: Panel Gofans missing title="
     },
     {
      "site": "yfamilys.com",
@@ -2367,20 +2331,8 @@
    ]
   },
   "aptv": {
-   "output": "modules/aptv.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "APTV",
-    "url": "https://yfamilys.com/module/aptv.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "APTV",
@@ -2388,9 +2340,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -2423,8 +2375,20 @@
    ]
   },
   "artwidget": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/artwidget.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "Art Widget",
+    "url": "https://yfamilys.com/module/artwidget.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "Art Widget",
@@ -2432,9 +2396,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -2478,7 +2442,7 @@
      "author": "Aoang",
      "coverage": 79,
      "score": 99.29,
-     "error": "validate: /tmp/tmphb_lm29y.sgmodule:62: [Host] value 'erver:119.29.29.29' is not an IP, alias, server: or script:"
+     "error": "validate: /tmp/tmpddpc3d97.sgmodule:62: [Host] value 'erver:119.29.29.29' is not an IP, alias, server: or script:"
     }
    ]
   },
@@ -2774,7 +2738,7 @@
      "author": "BlackSpacee",
      "coverage": 3,
      "score": 3.77,
-     "error": "validate: /tmp/tmpscswdlsv.sgmodule:5: argument SSID default has unbalanced quote"
+     "error": "validate: /tmp/tmpi8iym9hp.sgmodule:5: argument SSID default has unbalanced quote"
     }
    ]
   },
@@ -3238,7 +3202,7 @@
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 56,
      "score": 70.7,
-     "error": "validate: /tmp/tmpha0lsdfl.sgmodule:16: placeholder {{{Storage}}} not declared in #!arguments"
+     "error": "validate: /tmp/tmpxj9bcwrs.sgmodule:16: placeholder {{{Storage}}} not declared in #!arguments"
     },
     {
      "site": "nutrepo.com",
@@ -3249,7 +3213,7 @@
      "author": "哔哩万象",
      "coverage": 56,
      "score": 54.88,
-     "error": "validate: /tmp/tmpcriq1yr7.sgmodule:16: placeholder {{{Storage}}} not declared in #!arguments"
+     "error": "validate: /tmp/tmpp0f_9gxx.sgmodule:16: placeholder {{{Storage}}} not declared in #!arguments"
     },
     {
      "site": "nutrepo.com",
@@ -3260,7 +3224,7 @@
      "author": "哔哩万象",
      "coverage": 56,
      "score": 54.88,
-     "error": "validate: /tmp/tmp25u_diy8.sgmodule:16: placeholder {{{Storage}}} not declared in #!arguments"
+     "error": "validate: /tmp/tmpcqqivt_g.sgmodule:16: placeholder {{{Storage}}} not declared in #!arguments"
     },
     {
      "site": "nutrepo.com",
@@ -3282,7 +3246,7 @@
      "author": "哔哩万象",
      "coverage": 57,
      "score": 55.86,
-     "error": "validate: /tmp/tmpqyac2ydf.sgmodule:3: content before first section"
+     "error": "validate: /tmp/tmp0a_notfy.sgmodule:3: content before first section"
     },
     {
      "site": "nutrepo.com",
@@ -3733,12 +3697,12 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpyh73w47h.sgmodule:10: Panel bb100 missing title="
+     "error": "validate: /tmp/tmpl09g3ryt.sgmodule:10: Panel bb100 missing title="
     }
    ]
   },
   "bing": {
-   "output": "modules/bing-2.sgmodule",
+   "output": "modules/bing-2-2.sgmodule",
    "winner": {
     "site": "son.zhiaon.top",
     "name": "Bing",
@@ -4363,7 +4327,7 @@
      "author": "yxjxx",
      "coverage": 3,
      "score": 3.77,
-     "error": "validate: /tmp/tmp_o8sz2s2.sgmodule:7: cronexp '“0' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmpqxujp094.sgmodule:7: cronexp '“0' wants 5 or 6 fields (scripting/cron.html)"
     }
    ]
   },
@@ -4653,7 +4617,7 @@
      "author": "yxjxx",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpbn3gyok9.sgmodule:11: Panel captureMode missing title="
+     "error": "validate: /tmp/tmpyxu3kw7s.sgmodule:11: Panel captureMode missing title="
     }
    ]
   },
@@ -4865,7 +4829,7 @@
      "author": "keywos wuhu_zz 整点猫咪",
      "coverage": 5,
      "score": 6.31,
-     "error": "validate: /tmp/tmpx9yg8in_.sgmodule:10: Panel CFGPT missing title="
+     "error": "validate: /tmp/tmp2bo_lsf1.sgmodule:10: Panel CFGPT missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -4876,7 +4840,7 @@
      "author": "keywos wuhu_zz 整点猫咪",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp7r5tfut8.sgmodule:10: Panel CFGPT missing title="
+     "error": "validate: /tmp/tmp1fpenec0.sgmodule:10: Panel CFGPT missing title="
     }
    ]
   },
@@ -5587,7 +5551,7 @@
      "author": "@xream https://t.me/zhetengsha",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpixw40m2o.sgmodule:12: Panel Crypto Panel missing title="
+     "error": "validate: /tmp/tmp05px8y7z.sgmodule:12: Panel Crypto Panel missing title="
     }
    ]
   },
@@ -5714,7 +5678,7 @@
      "author": "",
      "coverage": 3,
      "score": 2.85,
-     "error": "validate: /tmp/tmpz3cv6cr8.sgmodule:9: bad MITM hostname 'pre.dailyyoga.com/h2oapi/user/getUserDetail'"
+     "error": "validate: /tmp/tmpb0fq45jv.sgmodule:9: bad MITM hostname 'pre.dailyyoga.com/h2oapi/user/getUserDetail'"
     }
    ]
   },
@@ -5775,20 +5739,8 @@
    ]
   },
   "dayone": {
-   "output": "modules/dayone.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "Day One",
-    "url": "https://yfamilys.com/module/dayone.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "Day One",
@@ -5796,27 +5748,15 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
   "deepfaker换脸": {
-   "output": "modules/deepfaker.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "DeepFaker换脸",
-    "url": "https://yfamilys.com/module/deepfaker.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "DeepFaker换脸",
@@ -5824,9 +5764,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -5859,7 +5799,7 @@
    ]
   },
   "disney": {
-   "output": "modules/disney-2.sgmodule",
+   "output": "modules/disney-2-2.sgmodule",
    "winner": {
     "site": "son.zhiaon.top",
     "name": "DisneyPlus",
@@ -5887,7 +5827,7 @@
    ]
   },
   "disneyoverride": {
-   "output": "modules/disney-2-2.sgmodule",
+   "output": "modules/disney-2.sgmodule",
    "winner": {
     "site": "son.zhiaon.top",
     "name": "Disney Override",
@@ -5926,7 +5866,7 @@
      "author": "NobyDa",
      "coverage": 3,
      "score": 3.77,
-     "error": "validate: /tmp/tmpx76qvkbs.sgmodule:8: debug='{{{调试模式}}}' is not a Boolean"
+     "error": "validate: /tmp/tmpauuhcmh_.sgmodule:8: debug='{{{调试模式}}}' is not a Boolean"
     },
     {
      "site": "nutrepo.com",
@@ -5937,7 +5877,7 @@
      "author": "NobyDa",
      "coverage": 3,
      "score": 2.94,
-     "error": "validate: /tmp/tmp1_1jbkuo.sgmodule:8: debug='{{{调试模式}}}' is not a Boolean"
+     "error": "validate: /tmp/tmptr7uvp1o.sgmodule:8: debug='{{{调试模式}}}' is not a Boolean"
     },
     {
      "site": "nutrepo.com",
@@ -5948,7 +5888,7 @@
      "author": "NobyDa",
      "coverage": 3,
      "score": 2.94,
-     "error": "validate: /tmp/tmp5a7i4xwr.sgmodule:8: debug='{{{调试模式}}}' is not a Boolean"
+     "error": "validate: /tmp/tmp_cqnlxrm.sgmodule:8: debug='{{{调试模式}}}' is not a Boolean"
     }
    ]
   },
@@ -6143,7 +6083,7 @@
      "author": "blankmagic",
      "coverage": 12,
      "score": 15.1,
-     "error": "validate: /tmp/tmp7s0er8vc.sgmodule:15: [Host] script:Dnspod has no type=dns script (profile verification fails)"
+     "error": "validate: /tmp/tmpm76p5wu7.sgmodule:15: [Host] script:Dnspod has no type=dns script (profile verification fails)"
     }
    ]
   },
@@ -6288,20 +6228,8 @@
    ]
   },
   "documents": {
-   "output": "modules/documents.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "Documents",
-    "url": "https://yfamilys.com/module/documents.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "Documents",
@@ -6309,9 +6237,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -6460,7 +6388,7 @@
    ]
   },
   "dualsubs": {
-   "output": "modules/dualsubs.sgmodule",
+   "output": "modules/dualsubs-2.sgmodule",
    "winner": {
     "site": "ddgksf2013.top",
     "name": "DualSubs",
@@ -6688,7 +6616,7 @@
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 26,
      "score": 32.83,
-     "error": "validate: /tmp/tmp3bbl3ym_.sgmodule:17: placeholder {{{Vendor}}} not declared in #!arguments"
+     "error": "validate: /tmp/tmpsi4ac0x9.sgmodule:17: placeholder {{{Vendor}}} not declared in #!arguments"
     },
     {
      "site": "nutrepo.com",
@@ -6804,7 +6732,7 @@
    ]
   },
   "dualsubsstreamingmedia": {
-   "output": "modules/dualsubs-2.sgmodule",
+   "output": "modules/dualsubs.sgmodule",
    "winner": {
     "site": "son.zhiaon.top",
     "name": "🍿️ DualSubs: 🎦 Streaming Media",
@@ -6922,7 +6850,7 @@
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 401,
      "score": 506.28,
-     "error": "validate: /tmp/tmp7wpj_vya.sgmodule:24: placeholder {{{Position}}} not declared in #!arguments"
+     "error": "validate: /tmp/tmp5t9csozk.sgmodule:24: placeholder {{{Position}}} not declared in #!arguments"
     },
     {
      "site": "son.zhiaon.top",
@@ -7077,20 +7005,8 @@
    ]
   },
   "efekt美易": {
-   "output": "modules/efekt.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "EFEKT美易",
-    "url": "https://yfamilys.com/module/efekt.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "EFEKT美易",
@@ -7098,27 +7014,15 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
   "egoreader": {
-   "output": "modules/ego.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "Ego Reader",
-    "url": "https://yfamilys.com/module/ego.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "Ego Reader",
@@ -7126,9 +7030,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -7239,20 +7143,8 @@
    ]
   },
   "emote": {
-   "output": "modules/emote.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "Emote",
-    "url": "https://yfamilys.com/module/emote.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "Emote",
@@ -7260,9 +7152,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -7517,20 +7409,8 @@
    ]
   },
   "endel": {
-   "output": "modules/endel.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "Endel",
-    "url": "https://yfamilys.com/module/endel.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "Endel",
@@ -7538,9 +7418,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -7724,20 +7604,8 @@
    ]
   },
   "faintv": {
-   "output": "modules/faintv.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "Faintv",
-    "url": "https://yfamilys.com/module/faintv.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "Faintv",
@@ -7745,9 +7613,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -8143,20 +8011,8 @@
    ]
   },
   "flomo": {
-   "output": "modules/flomo.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "Flomo",
-    "url": "https://yfamilys.com/module/flomo.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "Flomo",
@@ -8164,27 +8020,15 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
   "flowkey钢琴": {
-   "output": "modules/flowkey.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "Flowkey钢琴",
-    "url": "https://yfamilys.com/module/flowkey.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "Flowkey钢琴",
@@ -8192,9 +8036,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -8210,7 +8054,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpc5qu2ev_.sgmodule:6: argument iconColor default contains unquoted #"
+     "error": "validate: /tmp/tmpjf23tft0.sgmodule:6: argument iconColor default contains unquoted #"
     },
     {
      "site": "son.zhiaon.top",
@@ -8221,7 +8065,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmprkshcdms.sgmodule:5: argument COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmp22a3i8o4.sgmodule:5: argument COLOR default contains unquoted #"
     }
    ]
   },
@@ -8302,9 +8146,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -8376,7 +8220,7 @@
      "author": "VirgilClyne",
      "coverage": 932,
      "score": 1175.34,
-     "error": "validate: /tmp/tmpdkzqcm1j.sgmodule:10: IP-ASN wants exactly TYPE,VALUE,POLICY[,parameters] (quote values containing commas)"
+     "error": "validate: /tmp/tmp27oxapsy.sgmodule:10: IP-ASN wants exactly TYPE,VALUE,POLICY[,parameters] (quote values containing commas)"
     }
    ]
   },
@@ -8504,7 +8348,7 @@
      "author": "VirgilClyne",
      "coverage": 227,
      "score": 286.27,
-     "error": "validate: /tmp/tmp2iq45a59.sgmodule:13: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
+     "error": "validate: /tmp/tmpqwawo6bh.sgmodule:13: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
     }
    ]
   },
@@ -8548,7 +8392,7 @@
      "author": "VirgilClyne",
      "coverage": 255,
      "score": 321.58,
-     "error": "validate: /tmp/tmpmnfh7xqq.sgmodule:13: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
+     "error": "validate: /tmp/tmpoxc5qieo.sgmodule:13: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
     }
    ]
   },
@@ -8698,7 +8542,7 @@
      "author": "VirgilClyne & R·E",
      "coverage": 2,
      "score": 2.52,
-     "error": "validate: /tmp/tmp12febxyb.sgmodule:8: Panel script-name '☁ WARP Panel' has no matching [Script] entry"
+     "error": "validate: /tmp/tmp1i9yy8gz.sgmodule:8: Panel script-name '☁ WARP Panel' has no matching [Script] entry"
     }
    ]
   },
@@ -8938,7 +8782,7 @@
      "author": "gys619",
      "coverage": 412,
      "score": 517.79,
-     "error": "validate: /tmp/tmprpyz05uu.sgmodule:147: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
+     "error": "validate: /tmp/tmp1mfnw7n1.sgmodule:147: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
     }
    ]
   },
@@ -10269,7 +10113,7 @@
      "author": "NobyDa",
      "coverage": 3,
      "score": 3.77,
-     "error": "validate: /tmp/tmp5gy95l9s.sgmodule:8: engine='{{{脚本引擎}}}' not in ['auto', 'jsc', 'webview']"
+     "error": "validate: /tmp/tmphhxjf7r2.sgmodule:8: engine='{{{脚本引擎}}}' not in ['auto', 'jsc', 'webview']"
     },
     {
      "site": "son.zhiaon.top",
@@ -10280,7 +10124,7 @@
      "author": "BlackSpacee",
      "coverage": 3,
      "score": 3.77,
-     "error": "validate: /tmp/tmp_22qhl6c.sgmodule:8: engine='{{{脚本引擎}}}' not in ['auto', 'jsc', 'webview']"
+     "error": "validate: /tmp/tmpwj1blvrb.sgmodule:8: engine='{{{脚本引擎}}}' not in ['auto', 'jsc', 'webview']"
     },
     {
      "site": "nutrepo.com",
@@ -10291,7 +10135,7 @@
      "author": "NobyDa",
      "coverage": 3,
      "score": 2.94,
-     "error": "validate: /tmp/tmpltpza7vt.sgmodule:8: engine='{{{脚本引擎}}}' not in ['auto', 'jsc', 'webview']"
+     "error": "validate: /tmp/tmpgl81mwln.sgmodule:8: engine='{{{脚本引擎}}}' not in ['auto', 'jsc', 'webview']"
     },
     {
      "site": "nutrepo.com",
@@ -10302,7 +10146,7 @@
      "author": "NobyDa",
      "coverage": 3,
      "score": 2.94,
-     "error": "validate: /tmp/tmp4rosjoox.sgmodule:8: engine='{{{脚本引擎}}}' not in ['auto', 'jsc', 'webview']"
+     "error": "validate: /tmp/tmpkl8sqdof.sgmodule:8: engine='{{{脚本引擎}}}' not in ['auto', 'jsc', 'webview']"
     }
    ]
   },
@@ -10346,7 +10190,7 @@
      "author": "可莉🅥",
      "coverage": 4,
      "score": 4.59,
-     "error": "validate: /tmp/tmp53w0fchg.sgmodule:10: unbalanced quotes: No closing quotation"
+     "error": "validate: /tmp/tmpzg4bbnqx.sgmodule:10: unbalanced quotes: No closing quotation"
     }
    ]
   },
@@ -10440,7 +10284,7 @@
      "author": "zqzess",
      "coverage": 35,
      "score": 43.99,
-     "error": "validate: /tmp/tmptuu0sg5n.sgmodule:16: Panel 节点选择 missing title="
+     "error": "validate: /tmp/tmp2lr1aayc.sgmodule:16: Panel 节点选择 missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -10451,7 +10295,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp4xjsfrkl.sgmodule:5: argument COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpdslol165.sgmodule:5: argument COLOR default contains unquoted #"
     }
    ]
   },
@@ -10512,27 +10356,11 @@
    ]
   },
   "guga一超级白板": {
-   "winner": null,
-   "candidates": [
-    {
-     "site": "yfamilys.com",
-     "name": "GUGA一超级白板",
-     "url": "https://yfamilys.com/module/guga.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
-    }
-   ]
-  },
-  "guitartuner": {
-   "output": "modules/guitartuner.sgmodule",
+   "output": "modules/guga.sgmodule",
    "winner": {
     "site": "yfamilys.com",
-    "name": "GuitarTuner",
-    "url": "https://yfamilys.com/module/guitartuner.module",
+    "name": "GUGA一超级白板",
+    "url": "https://yfamilys.com/module/guga.module",
     "format": "shadowrocket",
     "updated": null,
     "author": "",
@@ -10544,14 +10372,30 @@
    "losers": [
     {
      "site": "yfamilys.com",
-     "name": "GuitarTuner",
-     "url": "https://yfamilys.com/module/guitartuner.module",
+     "name": "GUGA一超级白板",
+     "url": "https://yfamilys.com/module/guga.module",
      "format": "shadowrocket",
      "updated": null,
      "author": "",
      "coverage": 3,
      "score": 2.85,
      "error": null
+    }
+   ]
+  },
+  "guitartuner": {
+   "winner": null,
+   "candidates": [
+    {
+     "site": "yfamilys.com",
+     "name": "GuitarTuner",
+     "url": "https://yfamilys.com/module/guitartuner.module",
+     "format": "shadowrocket",
+     "updated": null,
+     "author": "",
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -10980,8 +10824,20 @@
    ]
   },
   "iconkiller": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/iconkiller.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "iconKiller",
+    "url": "https://yfamilys.com/module/iconkiller.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "iconKiller",
@@ -10989,9 +10845,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -11253,7 +11109,7 @@
      "author": "mulanshan",
      "coverage": 4,
      "score": 5.17,
-     "error": "validate: /tmp/tmpryno9fkx.sgmodule:13: debug='{{{启用调试模式}}}' is not a Boolean"
+     "error": "validate: /tmp/tmpfmze8_2o.sgmodule:13: debug='{{{启用调试模式}}}' is not a Boolean"
     }
    ]
   },
@@ -11515,7 +11371,7 @@
      "author": "@MCdasheng",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpvghdpu9y.sgmodule:10: Panel ipInfo missing title="
+     "error": "validate: /tmp/tmpapz_wt5g.sgmodule:10: Panel ipInfo missing title="
     }
    ]
   },
@@ -11559,7 +11415,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmplpg2wc7a.sgmodule:10: Panel ip-info-panel missing title="
+     "error": "validate: /tmp/tmp_9_gda48.sgmodule:10: Panel ip-info-panel missing title="
     }
    ]
   },
@@ -12120,7 +11976,7 @@
    ]
   },
   "iringotestflight": {
-   "output": "modules/iringo-testflight-2.sgmodule",
+   "output": "modules/iringo-testflight-2-2.sgmodule",
    "winner": {
     "site": "son.zhiaon.top",
     "name": " iRingo: ✈ TestFlight",
@@ -12210,7 +12066,7 @@
      "author": "VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM",
      "coverage": 19,
      "score": 23.99,
-     "error": "validate: /tmp/tmpg5_ctmp0.sgmodule:19: placeholder {{{Storage}}} not declared in #!arguments"
+     "error": "validate: /tmp/tmp1rkzrc10.sgmodule:19: placeholder {{{Storage}}} not declared in #!arguments"
     },
     {
      "site": "nutrepo.com",
@@ -13252,20 +13108,8 @@
    ]
   },
   "lingokids": {
-   "output": "modules/lingokids.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "Lingokids",
-    "url": "https://yfamilys.com/module/lingokids.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "Lingokids",
@@ -13273,27 +13117,15 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
   "lingvist": {
-   "output": "modules/lingvist.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "Lingvist",
-    "url": "https://yfamilys.com/module/lingvist.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "Lingvist",
@@ -13301,9 +13133,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -13599,20 +13431,8 @@
    ]
   },
   "lungy呼吸练习": {
-   "output": "modules/hxlx.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "Lungy:呼吸练习",
-    "url": "https://yfamilys.com/module/hxlx.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "Lungy:呼吸练习",
@@ -13620,9 +13440,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -14035,8 +13855,20 @@
    ]
   },
   "mindkit": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/mindkit.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "mindkit",
+    "url": "https://yfamilys.com/module/mindkit.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "mindkit",
@@ -14044,9 +13876,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -14241,20 +14073,8 @@
    ]
   },
   "moji辞書": {
-   "output": "modules/moji.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "MOJi辞書",
-    "url": "https://yfamilys.com/module/moji.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "MOJi辞書",
@@ -14262,9 +14082,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -14631,7 +14451,7 @@
      "author": "FFDNS",
      "coverage": 32,
      "score": 30.4,
-     "error": "validate: /tmp/tmpd1u0htru.sgmodule:19: Map Local data-type=text requires data="
+     "error": "validate: /tmp/tmpzui11w7y.sgmodule:19: Map Local data-type=text requires data="
     }
    ]
   },
@@ -14703,7 +14523,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp1n5oga30.sgmodule:7: argument icolor default contains unquoted #"
+     "error": "validate: /tmp/tmp_5k4o5_0.sgmodule:7: argument icolor default contains unquoted #"
     }
    ]
   },
@@ -14719,7 +14539,7 @@
      "author": "IBL3ND",
      "coverage": 5,
      "score": 6.31,
-     "error": "validate: /tmp/tmpg1y5qo37.sgmodule:10: Panel NetSpeed missing title="
+     "error": "validate: /tmp/tmpr5s9bjsk.sgmodule:10: Panel NetSpeed missing title="
     }
    ]
   },
@@ -14735,7 +14555,7 @@
      "author": "NobyDa",
      "coverage": 2,
      "score": 2.51,
-     "error": "validate: /tmp/tmpjinrl1kk.sgmodule:7: header-replace-regex pattern regex has unbalanced brackets"
+     "error": "validate: /tmp/tmp9ye6ft8k.sgmodule:7: header-replace-regex pattern regex has unbalanced brackets"
     },
     {
      "site": "nutrepo.com",
@@ -14746,7 +14566,7 @@
      "author": "NobyDa",
      "coverage": 2,
      "score": 1.96,
-     "error": "validate: /tmp/tmpjs2vsas7.sgmodule:7: header-replace-regex pattern regex has unbalanced brackets"
+     "error": "validate: /tmp/tmpnx4cmmig.sgmodule:7: header-replace-regex pattern regex has unbalanced brackets"
     },
     {
      "site": "nutrepo.com",
@@ -14757,7 +14577,7 @@
      "author": "NobyDa",
      "coverage": 2,
      "score": 1.96,
-     "error": "validate: /tmp/tmp8uzbc6oi.sgmodule:7: header-replace-regex pattern regex has unbalanced brackets"
+     "error": "validate: /tmp/tmptstvd2zf.sgmodule:7: header-replace-regex pattern regex has unbalanced brackets"
     }
    ]
   },
@@ -14801,7 +14621,7 @@
      "author": "cc63",
      "coverage": 2,
      "score": 2.51,
-     "error": "validate: /tmp/tmpzc3z4orr.sgmodule:8: bare policy '{{{策略组}}}': modules must use built-ins or {{{arguments}}} (profile/module.html)"
+     "error": "validate: /tmp/tmplmk9n2v6.sgmodule:8: bare policy '{{{策略组}}}': modules must use built-ins or {{{arguments}}} (profile/module.html)"
     }
    ]
   },
@@ -14968,7 +14788,7 @@
      "author": "zhiaon",
      "coverage": 6,
      "score": 7.76,
-     "error": "validate: /tmp/tmp_8deb098.sgmodule:10: cronexp '{{{签到执行时间}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmprsgza6ml.sgmodule:10: cronexp '{{{签到执行时间}}}' wants 5 or 6 fields (scripting/cron.html)"
     }
    ]
   },
@@ -15292,8 +15112,20 @@
    ]
   },
   "onetodo": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/onetodo.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "OneTodo",
+    "url": "https://yfamilys.com/module/onetodo.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "OneTodo",
@@ -15301,9 +15133,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -15700,20 +15532,8 @@
    ]
   },
   "panda小组件": {
-   "output": "modules/panda.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "Panda小组件",
-    "url": "https://yfamilys.com/module/panda.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "Panda小组件",
@@ -15721,9 +15541,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -15767,25 +15587,13 @@
      "author": "yxjxx",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpnp6s9pxx.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
+     "error": "validate: /tmp/tmpm6s55fgh.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
     }
    ]
   },
   "pdfviewer": {
-   "output": "modules/pdfviewer.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "PDF Viewer",
-    "url": "https://yfamilys.com/module/pdfviewer.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "PDF Viewer",
@@ -15793,9 +15601,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -15984,20 +15792,8 @@
    ]
   },
   "photoroom": {
-   "output": "modules/photoroom.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "PhotoRoom",
-    "url": "https://yfamilys.com/module/photoroom.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "PhotoRoom",
@@ -16005,9 +15801,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -16219,7 +16015,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpuk4y344h.sgmodule:6: argument icolor default contains unquoted #"
+     "error": "validate: /tmp/tmpqioi1x7f.sgmodule:6: argument icolor default contains unquoted #"
     }
    ]
   },
@@ -16386,20 +16182,8 @@
    ]
   },
   "planny": {
-   "output": "modules/planny.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "Planny",
-    "url": "https://yfamilys.com/module/planny.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "Planny",
@@ -16407,9 +16191,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -17877,7 +17661,7 @@
      "author": "bunizao",
      "coverage": 638,
      "score": 829.4,
-     "error": "validate: /tmp/tmpm9b7c2nt.sgmodule:63: replacement 'in' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmph8cuz8yu.sgmodule:63: replacement 'in' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -17977,7 +17761,7 @@
      "author": "001,mieq",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpyh3fz1qh.sgmodule:13: Panel ruleMatchingTime missing title="
+     "error": "validate: /tmp/tmpk4ppm589.sgmodule:13: Panel ruleMatchingTime missing title="
     }
    ]
   },
@@ -18306,8 +18090,20 @@
    ]
   },
   "sharpal": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/sharp.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "Sharp Al",
+    "url": "https://yfamilys.com/module/sharp.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "Sharp Al",
@@ -18315,9 +18111,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -18405,13 +18201,25 @@
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 33,
      "score": 41.81,
-     "error": "validate: /tmp/tmp89nyqscp.sgmodule:8: argument Domains default has unbalanced quote"
+     "error": "validate: /tmp/tmp295830zq.sgmodule:8: argument Domains default has unbalanced quote"
     }
    ]
   },
   "sketchar": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/sketchar.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "Sketchar",
+    "url": "https://yfamilys.com/module/sketchar.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "Sketchar",
@@ -18419,9 +18227,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -18538,8 +18346,20 @@
    ]
   },
   "smartal": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/smartai.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "Smart Al",
+    "url": "https://yfamilys.com/module/smartai.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "Smart Al",
@@ -18547,9 +18367,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -18582,8 +18402,20 @@
    ]
   },
   "soda相机": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/soda.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "SODA相机",
+    "url": "https://yfamilys.com/module/soda.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "SODA相机",
@@ -18591,9 +18423,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -18637,20 +18469,8 @@
    ]
   },
   "sorted": {
-   "output": "modules/sorted.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "Sorted",
-    "url": "https://yfamilys.com/module/sorted.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "Sorted",
@@ -18658,9 +18478,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -18719,9 +18539,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -18737,7 +18557,7 @@
      "author": "mickeu",
      "coverage": 9,
      "score": 11.7,
-     "error": "validate: /tmp/tmpq7g2rjdj.sgmodule:14: unknown Panel parameter 'title-color' (tools/panel.html)"
+     "error": "validate: /tmp/tmpefyivpvn.sgmodule:14: unknown Panel parameter 'title-color' (tools/panel.html)"
     }
    ]
   },
@@ -18770,8 +18590,20 @@
    ]
   },
   "sparkmail": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/spark.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "Spark Mail",
+    "url": "https://yfamilys.com/module/spark.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "Spark Mail",
@@ -18779,9 +18611,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -19203,7 +19035,7 @@
      "author": "anyehttp",
      "coverage": 6,
      "score": 7.54,
-     "error": "validate: /tmp/tmphbbmcolx.sgmodule:9: cronexp '{{{定时}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmpjzeq4jf1.sgmodule:9: cronexp '{{{定时}}}' wants 5 or 6 fields (scripting/cron.html)"
     }
    ]
   },
@@ -19298,7 +19130,7 @@
      "author": "tickmao",
      "coverage": 12,
      "score": 15.6,
-     "error": "validate: /tmp/tmpo4330mak.sgmodule:5: argument produce_sub default has unbalanced quote"
+     "error": "validate: /tmp/tmpaatmm7r1.sgmodule:5: argument produce_sub default has unbalanced quote"
     },
     {
      "site": "son.zhiaon.top",
@@ -19342,7 +19174,7 @@
      "author": "Sub-Store",
      "coverage": 12,
      "score": 11.76,
-     "error": "validate: /tmp/tmpw9cvphxv.sgmodule:5: argument produce_sub default has unbalanced quote"
+     "error": "validate: /tmp/tmp6wr4xk2l.sgmodule:5: argument produce_sub default has unbalanced quote"
     },
     {
      "site": "nutrepo.com",
@@ -19353,7 +19185,7 @@
      "author": "Sub-Store",
      "coverage": 12,
      "score": 11.76,
-     "error": "validate: /tmp/tmpm7ue4kok.sgmodule:5: argument produce_sub default has unbalanced quote"
+     "error": "validate: /tmp/tmp2rm4tfiu.sgmodule:5: argument produce_sub default has unbalanced quote"
     },
     {
      "site": "nutrepo.com",
@@ -19430,7 +19262,7 @@
      "author": "BlackSpacee",
      "coverage": 20,
      "score": 25.14,
-     "error": "validate: /tmp/tmprvy152ox.sgmodule:12: bad [Host] pattern 'RULE-SET:https://ruleset.skk.moe/Modules/Rules/sukka_local_dns_mapping/alibaba.conf'"
+     "error": "validate: /tmp/tmpqr_gznlb.sgmodule:12: bad [Host] pattern 'RULE-SET:https://ruleset.skk.moe/Modules/Rules/sukka_local_dns_mapping/alibaba.conf'"
     }
    ]
   },
@@ -19446,7 +19278,7 @@
      "author": "zqzess",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp4y8srso2.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
+     "error": "validate: /tmp/tmpe604s1hw.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -19457,7 +19289,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpkxoxih24.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
+     "error": "validate: /tmp/tmpsfmaj_uv.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
     }
    ]
   },
@@ -19781,7 +19613,7 @@
      "author": "ty7817",
      "coverage": 26,
      "score": 32.94,
-     "error": "validate: /tmp/tmpy3ry2l4a.sgmodule:7: malformed placeholder (official form is {{{name}}}; profile/module.html)"
+     "error": "validate: /tmp/tmp7o5ol77m.sgmodule:7: malformed placeholder (official form is {{{name}}}; profile/module.html)"
     }
    ]
   },
@@ -20189,7 +20021,7 @@
      "author": "ty7817",
      "coverage": 38,
      "score": 48.14,
-     "error": "validate: /tmp/tmprs4hhh16.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
+     "error": "validate: /tmp/tmplvk0t8wh.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
     }
    ]
   },
@@ -20205,7 +20037,7 @@
      "author": "ty7817",
      "coverage": 73,
      "score": 92.49,
-     "error": "validate: /tmp/tmp161oz648.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
+     "error": "validate: /tmp/tmpoydea_gx.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
     }
    ]
   },
@@ -20697,7 +20529,7 @@
    ]
   },
   "testflight区域": {
-   "output": "modules/iringo-testflight-2-2.sgmodule",
+   "output": "modules/iringo-testflight-2.sgmodule",
    "winner": {
     "site": "son.zhiaon.top",
     "name": "TestFlight · 区域与通用应用（iRingo）",
@@ -20803,7 +20635,7 @@
      "author": "zhiaon",
      "coverage": 3,
      "score": 3.85,
-     "error": "validate: /tmp/tmpbzf7osnj.sgmodule:10: bad cronexp step in '*/{{{interval_minutes}}}'"
+     "error": "validate: /tmp/tmpwyzbgdnm.sgmodule:10: bad cronexp step in '*/{{{interval_minutes}}}'"
     }
    ]
   },
@@ -20831,7 +20663,7 @@
      "author": "BlackSpacee",
      "coverage": 4,
      "score": 5.03,
-     "error": "validate: /tmp/tmpai5vlvtb.sgmodule:11: debug='{{{调试模式}}}' is not a Boolean"
+     "error": "validate: /tmp/tmpjzi6q3bt.sgmodule:11: debug='{{{调试模式}}}' is not a Boolean"
     },
     {
      "site": "son.zhiaon.top",
@@ -21031,7 +20863,7 @@
      "author": "Tartarus2014",
      "coverage": 11,
      "score": 13.82,
-     "error": "validate: /tmp/tmp6_irh5my.sgmodule:7: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmp_b3ccnez.sgmodule:7: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -21047,7 +20879,7 @@
      "author": "Tartarus2014",
      "coverage": 11,
      "score": 13.82,
-     "error": "validate: /tmp/tmp5lzzfnr7.sgmodule:7: replacement 'KR' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmptmtzap_i.sgmodule:7: replacement 'KR' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -21063,7 +20895,7 @@
      "author": "Tartarus2014",
      "coverage": 11,
      "score": 13.82,
-     "error": "validate: /tmp/tmp6bkx1qtx.sgmodule:7: replacement 'TW' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpd43v82uj.sgmodule:7: replacement 'TW' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -21079,7 +20911,7 @@
      "author": "Tartarus2014",
      "coverage": 11,
      "score": 13.82,
-     "error": "validate: /tmp/tmp7lni1rl5.sgmodule:7: replacement 'UK' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpvepuqlh3.sgmodule:7: replacement 'UK' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -21095,7 +20927,7 @@
      "author": "ppproxy",
      "coverage": 10,
      "score": 12.57,
-     "error": "validate: /tmp/tmp34z64_9l.sgmodule:8: replacement 'KR' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmp95hq6rid.sgmodule:8: replacement 'KR' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -21111,7 +20943,7 @@
      "author": "bunizao",
      "coverage": 8,
      "score": 10.4,
-     "error": "validate: /tmp/tmpd338zg7o.sgmodule:7: replacement 'TW' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpjfdli62t.sgmodule:7: replacement 'TW' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -21127,7 +20959,7 @@
      "author": "Siriusrry",
      "coverage": 12,
      "score": 15.2,
-     "error": "validate: /tmp/tmpz34ct0ht.sgmodule:11: replacement 'US' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpn3_itozs.sgmodule:11: replacement 'US' is not an http/https/ws URL (http/url-rewrite.html)"
     },
     {
      "site": "son.zhiaon.top",
@@ -21138,7 +20970,7 @@
      "author": "Tartarus2014",
      "coverage": 11,
      "score": 13.82,
-     "error": "validate: /tmp/tmpupa2ory1.sgmodule:7: replacement 'US' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpgw5gqmbj.sgmodule:7: replacement 'US' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -21187,8 +21019,20 @@
    ]
   },
   "toonme卡通头像": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/toonme.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "ToonMe卡通头像",
+    "url": "https://yfamilys.com/module/toonme.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "ToonMe卡通头像",
@@ -21196,9 +21040,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -21259,20 +21103,8 @@
    ]
   },
   "touchretouch": {
-   "output": "modules/touchretouch.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "TouchRetouch",
-    "url": "https://yfamilys.com/module/touchretouch.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "TouchRetouch",
@@ -21280,9 +21112,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -21382,7 +21214,7 @@
      "author": "@xream @key",
      "coverage": 8,
      "score": 10.05,
-     "error": "validate: /tmp/tmpbrobfhrc.sgmodule:6: argument color default contains unquoted #"
+     "error": "validate: /tmp/tmp1fgfvrls.sgmodule:6: argument color default contains unquoted #"
     }
    ]
   },
@@ -21398,7 +21230,7 @@
      "author": "@hututu0 & @bunizao",
      "coverage": 34,
      "score": 41.44,
-     "error": "validate: /tmp/tmp97tvupxn.sgmodule:26: bad MITM hostname '{{{H_CARROTWEATHER}}}carrotweather.herokuapp.com'"
+     "error": "validate: /tmp/tmpyn4i6507.sgmodule:26: bad MITM hostname '{{{H_CARROTWEATHER}}}carrotweather.herokuapp.com'"
     }
    ]
   },
@@ -21671,7 +21503,7 @@
      "author": "bunizao",
      "coverage": 23,
      "score": 29.9,
-     "error": "validate: /tmp/tmpz7zfvw5g.sgmodule:14: Panel update-interval '-1' is not seconds"
+     "error": "validate: /tmp/tmpypezhh83.sgmodule:14: Panel update-interval '-1' is not seconds"
     }
    ]
   },
@@ -21715,7 +21547,7 @@
    ]
   },
   "twitter": {
-   "output": "modules/twitter-2.sgmodule",
+   "output": "modules/twitter-2-2.sgmodule",
    "winner": {
     "site": "son.zhiaon.top",
     "name": "Twitter",
@@ -21799,7 +21631,7 @@
    ]
   },
   "twitterx画质增强优化版": {
-   "output": "modules/twitter-2-2.sgmodule",
+   "output": "modules/twitter-2.sgmodule",
    "winner": {
     "site": "son.zhiaon.top",
     "name": "Twitter(X)画质增强_优化版",
@@ -22413,7 +22245,7 @@
    ]
   },
   "vgtime": {
-   "output": "modules/vgtime-2.sgmodule",
+   "output": "modules/vgtime-2-2.sgmodule",
    "winner": {
     "site": "son.zhiaon.top",
     "name": "vgTime",
@@ -22441,7 +22273,7 @@
    ]
   },
   "vgtimeapp": {
-   "output": "modules/vgtime-2-2.sgmodule",
+   "output": "modules/vgtime-2.sgmodule",
    "winner": {
     "site": "son.zhiaon.top",
     "name": "vgTimeApp去广告",
@@ -22480,7 +22312,7 @@
      "author": "anyehttp",
      "coverage": 3,
      "score": 3.77,
-     "error": "validate: /tmp/tmp8ofmy177.sgmodule:11: placeholder {{{name}}} not declared in #!arguments"
+     "error": "validate: /tmp/tmp7ohna27x.sgmodule:11: placeholder {{{name}}} not declared in #!arguments"
     }
    ]
   },
@@ -23577,20 +23409,8 @@
    ]
   },
   "wps稻壳": {
-   "output": "modules/doc.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "WPS稻壳会员",
-    "url": "https://yfamilys.com/module/doc.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 6,
-    "score": 5.7,
-    "error": null
-   },
-   "reason": "coverage 6, score 5.70 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "WPS稻壳会员",
@@ -23598,9 +23418,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 6,
-     "score": 5.7,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -23857,7 +23677,7 @@
    ]
   },
   "ydm": {
-   "output": "modules/ydm.sgmodule",
+   "output": "modules/ydm-2.sgmodule",
    "winner": {
     "site": "son.zhiaon.top",
     "name": "ydm",
@@ -23885,7 +23705,7 @@
    ]
   },
   "ydm淫荡猫": {
-   "output": "modules/ydm-2.sgmodule",
+   "output": "modules/ydm.sgmodule",
    "winner": {
     "site": "son.zhiaon.top",
     "name": "ydm-淫荡猫",
@@ -23941,20 +23761,8 @@
    ]
   },
   "youresogreat": {
-   "output": "modules/sogreat.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "You're So Great",
-    "url": "https://yfamilys.com/module/sogreat.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "You're So Great",
@@ -23962,9 +23770,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -24078,9 +23886,9 @@
      "format": "surge",
      "updated": null,
      "author": "",
-     "coverage": 15,
-     "score": 14.25,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     },
     {
      "site": "nutrepo.com",
@@ -24191,7 +23999,7 @@
      "author": "elnfnoosm",
      "coverage": 10,
      "score": 12.6,
-     "error": "validate: /tmp/tmp96lf4zvl.sgmodule:15: engine='{{{脚本执行引擎}}}' not in ['auto', 'jsc', 'webview']"
+     "error": "validate: /tmp/tmpihx8f6wr.sgmodule:15: engine='{{{脚本执行引擎}}}' not in ['auto', 'jsc', 'webview']"
     },
     {
      "site": "son.zhiaon.top",
@@ -24202,7 +24010,7 @@
      "author": "BlackSpacee",
      "coverage": 10,
      "score": 12.58,
-     "error": "validate: /tmp/tmpr51rhiuq.sgmodule:15: engine='{{{脚本执行引擎}}}' not in ['auto', 'jsc', 'webview']"
+     "error": "validate: /tmp/tmpej0os3h9.sgmodule:15: engine='{{{脚本执行引擎}}}' not in ['auto', 'jsc', 'webview']"
     },
     {
      "site": "son.zhiaon.top",
@@ -24229,7 +24037,7 @@
      "author": "nuvora-f44c84",
      "coverage": 5,
      "score": 6.33,
-     "error": "validate: /tmp/tmpbj9xl3ee.sgmodule:14: Panel update-interval '{{{interval}}}' is not seconds"
+     "error": "validate: /tmp/tmpd4n88fgw.sgmodule:14: Panel update-interval '{{{interval}}}' is not seconds"
     }
    ]
   },
@@ -24245,7 +24053,7 @@
      "author": "ppproxy",
      "coverage": 18,
      "score": 22.65,
-     "error": "validate: /tmp/tmpwfi5e3z3.sgmodule:22: replacement 'citer=A' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpjk2v_hid.sgmodule:22: replacement 'citer=A' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -24568,7 +24376,7 @@
      "author": "Cyberenchanter",
      "coverage": 13,
      "score": 16.47,
-     "error": "validate: /tmp/tmpdtk0v6sk.sgmodule:21: bad MITM hostname 'www.zhihu.com zhuanlan.zhihu.com'"
+     "error": "validate: /tmp/tmpgkgqvyhc.sgmodule:21: bad MITM hostname 'www.zhihu.com zhuanlan.zhihu.com'"
     }
    ]
   },
@@ -24601,27 +24409,11 @@
    ]
   },
   "一万年日记": {
-   "winner": null,
-   "candidates": [
-    {
-     "site": "yfamilys.com",
-     "name": "一万年日记",
-     "url": "https://yfamilys.com/module/ywnrj.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
-    }
-   ]
-  },
-  "一书一课": {
-   "output": "modules/ysyk.sgmodule",
+   "output": "modules/ywnrj.sgmodule",
    "winner": {
     "site": "yfamilys.com",
-    "name": "一书一课",
-    "url": "https://yfamilys.com/module/ysyk.module",
+    "name": "一万年日记",
+    "url": "https://yfamilys.com/module/ywnrj.module",
     "format": "shadowrocket",
     "updated": null,
     "author": "",
@@ -24633,14 +24425,30 @@
    "losers": [
     {
      "site": "yfamilys.com",
-     "name": "一书一课",
-     "url": "https://yfamilys.com/module/ysyk.module",
+     "name": "一万年日记",
+     "url": "https://yfamilys.com/module/ywnrj.module",
      "format": "shadowrocket",
      "updated": null,
      "author": "",
      "coverage": 3,
      "score": 2.85,
      "error": null
+    }
+   ]
+  },
+  "一书一课": {
+   "winner": null,
+   "candidates": [
+    {
+     "site": "yfamilys.com",
+     "name": "一书一课",
+     "url": "https://yfamilys.com/module/ysyk.module",
+     "format": "shadowrocket",
+     "updated": null,
+     "author": "",
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -24728,20 +24536,8 @@
    ]
   },
   "一寸证件照": {
-   "output": "modules/yczjz.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "一寸证件照",
-    "url": "https://yfamilys.com/module/yczjz.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "一寸证件照",
@@ -24749,9 +24545,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -24923,8 +24719,20 @@
    ]
   },
   "一起欺词": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/yqqc.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "一起欺词",
+    "url": "https://yfamilys.com/module/yqqc.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "一起欺词",
@@ -24932,9 +24740,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -25139,8 +24947,20 @@
    ]
   },
   "万源阅读": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/wnyd.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "万源阅读",
+    "url": "https://yfamilys.com/module/wnyd.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "万源阅读",
@@ -25148,9 +24968,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -25401,7 +25221,7 @@
      "author": "vfelix7",
      "coverage": 5,
      "score": 6.31,
-     "error": "validate: /tmp/tmplrum2dfx.sgmodule:10: Panel 世界杯赛程 missing title="
+     "error": "validate: /tmp/tmpmevcfn99.sgmodule:10: Panel 世界杯赛程 missing title="
     }
    ]
   },
@@ -26640,20 +26460,8 @@
    ]
   },
   "乃糖小组件": {
-   "output": "modules/nt.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "乃糖小组件",
-    "url": "https://yfamilys.com/module/nt.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "乃糖小组件",
@@ -26661,9 +26469,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -26863,20 +26671,8 @@
    ]
   },
   "九州短剧": {
-   "output": "modules/jzdj.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "九州短剧",
-    "url": "https://yfamilys.com/module/jzdj.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "九州短剧",
@@ -26884,9 +26680,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -27298,20 +27094,8 @@
    ]
   },
   "亚瑟浏览器": {
-   "output": "modules/yase.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "亚瑟浏览器",
-    "url": "https://yfamilys.com/module/yase.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "亚瑟浏览器",
@@ -27319,9 +27103,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -27931,9 +27715,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -28038,7 +27822,7 @@
      "author": "许舟",
      "coverage": 5,
      "score": 6.41,
-     "error": "validate: /tmp/tmp5w17x3kk.sgmodule:12: Panel 今日入账 missing title="
+     "error": "validate: /tmp/tmpu_hnkvgi.sgmodule:12: Panel 今日入账 missing title="
     }
    ]
   },
@@ -28066,7 +27850,7 @@
      "author": "IBL3ND",
      "coverage": 5,
      "score": 6.31,
-     "error": "validate: /tmp/tmpdaxkf6rz.sgmodule:12: Panel 天气 missing title="
+     "error": "validate: /tmp/tmpxk0vdtmx.sgmodule:12: Panel 天气 missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -28272,7 +28056,7 @@
      "author": "IBL3ND",
      "coverage": 5,
      "score": 6.31,
-     "error": "validate: /tmp/tmpadcz09wu.sgmodule:11: Panel 今日黄历 missing title="
+     "error": "validate: /tmp/tmp441a_die.sgmodule:11: Panel 今日黄历 missing title="
     }
    ]
   },
@@ -28588,9 +28372,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -28623,20 +28407,8 @@
    ]
   },
   "倒放挑战": {
-   "output": "modules/dftz.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "倒放挑战",
-    "url": "https://yfamilys.com/module/dftz.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "倒放挑战",
@@ -28644,9 +28416,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -28679,20 +28451,8 @@
    ]
   },
   "倒数鸭": {
-   "output": "modules/dsy.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "倒数鸭",
-    "url": "https://yfamilys.com/module/dsy.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "倒数鸭",
@@ -28700,9 +28460,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -28751,8 +28511,20 @@
    ]
   },
   "傲软投屏": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/artp.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "傲软投屏",
+    "url": "https://yfamilys.com/module/artp.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "傲软投屏",
@@ -28760,9 +28532,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -28795,20 +28567,8 @@
    ]
   },
   "元气桌面壁纸": {
-   "output": "modules/yuanqi.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "元气桌面壁纸",
-    "url": "https://yfamilys.com/module/yuanqi.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "元气桌面壁纸",
@@ -28816,9 +28576,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -28851,8 +28611,20 @@
    ]
   },
   "充电助手": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/cdzs.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "充电助手",
+    "url": "https://yfamilys.com/module/cdzs.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "充电助手",
@@ -28860,9 +28632,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -29046,7 +28818,7 @@
      "author": "ty7817",
      "coverage": 194,
      "score": 245.79,
-     "error": "validate: /tmp/tmp3y2tfjs1.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
+     "error": "validate: /tmp/tmpnle5l32h.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
     }
    ]
   },
@@ -29090,8 +28862,20 @@
    ]
   },
   "全民幸福社": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/qmxfs.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "全民幸福社",
+    "url": "https://yfamilys.com/module/qmxfs.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "全民幸福社",
@@ -29099,9 +28883,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -29285,7 +29069,7 @@
      "author": "anyehttp",
      "coverage": 6,
      "score": 7.54,
-     "error": "validate: /tmp/tmp3b71k2p1.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmp1mtyn6_j.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
     }
    ]
   },
@@ -29374,8 +29158,20 @@
    ]
   },
   "减脂食谱": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/jfsp.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "减脂食谱",
+    "url": "https://yfamilys.com/module/jfsp.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "减脂食谱",
@@ -29383,9 +29179,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -29474,8 +29270,20 @@
    ]
   },
   "凹凸啦查妆": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/atlcz.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "凹凸啦查妆",
+    "url": "https://yfamilys.com/module/atlcz.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "凹凸啦查妆",
@@ -29483,9 +29291,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -29546,8 +29354,20 @@
    ]
   },
   "分贝仪": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/fenbeiyi.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "分贝仪",
+    "url": "https://yfamilys.com/module/fenbeiyi.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "分贝仪",
@@ -29555,9 +29375,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -29813,7 +29633,7 @@
      "author": "IBL3ND",
      "coverage": 5,
      "score": 6.31,
-     "error": "validate: /tmp/tmp13_iejq6.sgmodule:11: Panel crypto missing title="
+     "error": "validate: /tmp/tmpv5qdo2hm.sgmodule:11: Panel crypto missing title="
     }
    ]
   },
@@ -30097,8 +29917,20 @@
    ]
   },
   "千本笔记": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/qbbj.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "千本笔记",
+    "url": "https://yfamilys.com/module/qbbj.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "千本笔记",
@@ -30106,9 +29938,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -30415,20 +30247,8 @@
    ]
   },
   "博商小麦": {
-   "output": "modules/bsxm.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "博商小麦",
-    "url": "https://yfamilys.com/module/bsxm.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "博商小麦",
@@ -30436,9 +30256,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -31062,20 +30882,8 @@
    ]
   },
   "可拍": {
-   "output": "modules/kepai.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "可拍",
-    "url": "https://yfamilys.com/module/kepai.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "可拍",
@@ -31083,9 +30891,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -32168,7 +31976,7 @@
      "author": "NobyDa",
      "coverage": 3,
      "score": 2.94,
-     "error": "validate: /tmp/tmpwxougzc9.sgmodule:8: cronexp '{{{定时抢购}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmpkbs73522.sgmodule:8: cronexp '{{{定时抢购}}}' wants 5 or 6 fields (scripting/cron.html)"
     },
     {
      "site": "nutrepo.com",
@@ -32179,7 +31987,7 @@
      "author": "NobyDa",
      "coverage": 3,
      "score": 2.94,
-     "error": "validate: /tmp/tmpc7_79flb.sgmodule:8: cronexp '{{{定时抢购}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmpmb0_0zyg.sgmodule:8: cronexp '{{{定时抢购}}}' wants 5 or 6 fields (scripting/cron.html)"
     }
    ]
   },
@@ -32195,7 +32003,7 @@
      "author": "NobyDa",
      "coverage": 6,
      "score": 5.88,
-     "error": "validate: /tmp/tmpwirteok9.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmp4n60x52k.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
     },
     {
      "site": "nutrepo.com",
@@ -32206,7 +32014,7 @@
      "author": "NobyDa",
      "coverage": 6,
      "score": 5.88,
-     "error": "validate: /tmp/tmph7mnimwu.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmp0c47jy77.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
     }
    ]
   },
@@ -32823,9 +32631,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -33048,8 +32856,20 @@
    ]
   },
   "多彩相册": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/dcxc.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "多彩相册",
+    "url": "https://yfamilys.com/module/dcxc.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "多彩相册",
@@ -33057,9 +32877,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -33287,20 +33107,8 @@
    ]
   },
   "大神水印": {
-   "output": "modules/dssy.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "大神水印",
-    "url": "https://yfamilys.com/module/dssy.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "大神水印",
@@ -33308,9 +33116,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -33427,7 +33235,7 @@
      "author": "FFDNS",
      "coverage": 12,
      "score": 11.4,
-     "error": "validate: /tmp/tmp82d7a4u7.sgmodule:14: header-del takes no value"
+     "error": "validate: /tmp/tmphec7dwf0.sgmodule:14: header-del takes no value"
     }
    ]
   },
@@ -33460,8 +33268,20 @@
    ]
   },
   "天天豆": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/ttd.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "天天豆",
+    "url": "https://yfamilys.com/module/ttd.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "天天豆",
@@ -33469,9 +33289,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -33508,9 +33328,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -33694,7 +33514,7 @@
      "author": "VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM",
      "coverage": 19,
      "score": 24.07,
-     "error": "validate: /tmp/tmpmmgmc1px.sgmodule:19: placeholder {{{Storage}}} not declared in #!arguments"
+     "error": "validate: /tmp/tmp121tidyo.sgmodule:19: placeholder {{{Storage}}} not declared in #!arguments"
     }
    ]
   },
@@ -34521,20 +34341,8 @@
    ]
   },
   "如期": {
-   "output": "modules/rq.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "如期",
-    "url": "https://yfamilys.com/module/rq.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "如期",
@@ -34542,9 +34350,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -34711,27 +34519,11 @@
    ]
   },
   "婚礼精选": {
-   "winner": null,
-   "candidates": [
-    {
-     "site": "yfamilys.com",
-     "name": "婚礼精选",
-     "url": "https://yfamilys.com/module/hljx.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
-    }
-   ]
-  },
-  "字体册": {
-   "output": "modules/ztc.sgmodule",
+   "output": "modules/hljx.sgmodule",
    "winner": {
     "site": "yfamilys.com",
-    "name": "字体册",
-    "url": "https://yfamilys.com/module/ztc.module",
+    "name": "婚礼精选",
+    "url": "https://yfamilys.com/module/hljx.module",
     "format": "shadowrocket",
     "updated": null,
     "author": "",
@@ -34743,14 +34535,30 @@
    "losers": [
     {
      "site": "yfamilys.com",
-     "name": "字体册",
-     "url": "https://yfamilys.com/module/ztc.module",
+     "name": "婚礼精选",
+     "url": "https://yfamilys.com/module/hljx.module",
      "format": "shadowrocket",
      "updated": null,
      "author": "",
      "coverage": 3,
      "score": 2.85,
      "error": null
+    }
+   ]
+  },
+  "字体册": {
+   "winner": null,
+   "candidates": [
+    {
+     "site": "yfamilys.com",
+     "name": "字体册",
+     "url": "https://yfamilys.com/module/ztc.module",
+     "format": "shadowrocket",
+     "updated": null,
+     "author": "",
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -34766,7 +34574,7 @@
      "author": "奶思",
      "coverage": 34,
      "score": 42.73,
-     "error": "validate: /tmp/tmp_1m5k3q6.sgmodule:11: DOMAIN-SUFFIX value '-normal-lq.zijieapi.com' is not a hostname"
+     "error": "validate: /tmp/tmpsvxsnv3p.sgmodule:11: DOMAIN-SUFFIX value '-normal-lq.zijieapi.com' is not a hostname"
     }
    ]
   },
@@ -34883,20 +34691,8 @@
    ]
   },
   "安心天气": {
-   "output": "modules/axtq.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "安心天气",
-    "url": "https://yfamilys.com/module/axtq.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "安心天气",
@@ -34904,9 +34700,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -35168,20 +34964,8 @@
    ]
   },
   "小伴龙学数学": {
-   "output": "modules/xblxsx.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "小伴龙学数学",
-    "url": "https://yfamilys.com/module/xblxsx.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "小伴龙学数学",
@@ -35189,9 +34973,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -35296,8 +35080,20 @@
    ]
   },
   "小包搜题": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/xbst.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "小包搜题",
+    "url": "https://yfamilys.com/module/xbst.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "小包搜题",
@@ -35305,9 +35101,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -35709,8 +35505,20 @@
    ]
   },
   "小熊油耗": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/xxyh.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "小熊油耗",
+    "url": "https://yfamilys.com/module/xxyh.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "小熊油耗",
@@ -35718,9 +35526,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -36272,20 +36080,8 @@
    ]
   },
   "小组件盒子": {
-   "output": "modules/xzjhz.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "小组件盒子",
-    "url": "https://yfamilys.com/module/xzjhz.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "小组件盒子",
@@ -36293,9 +36089,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -36434,20 +36230,8 @@
    ]
   },
   "小鸡专注": {
-   "output": "modules/xjzz.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "小鸡专注",
-    "url": "https://yfamilys.com/module/xjzz.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "小鸡专注",
@@ -36455,9 +36239,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -36478,20 +36262,8 @@
    ]
   },
   "小鹿声文": {
-   "output": "modules/xlsw.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "小鹿声文",
-    "url": "https://yfamilys.com/module/xlsw.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "小鹿声文",
@@ -36499,9 +36271,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -36601,20 +36373,8 @@
    ]
   },
   "尽简衣橱": {
-   "output": "modules/jjyc.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "尽简衣橱",
-    "url": "https://yfamilys.com/module/jjyc.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "尽简衣橱",
@@ -36622,9 +36382,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -36769,20 +36529,8 @@
    ]
   },
   "工地记工": {
-   "output": "modules/gdrj.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "工地记工",
-    "url": "https://yfamilys.com/module/gdrj.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "工地记工",
@@ -36790,9 +36538,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -36920,7 +36668,7 @@
      "author": "NobyDa",
      "coverage": 3,
      "score": 3.77,
-     "error": "validate: /tmp/tmphsj11xjo.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmp2f6e6ce0.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
     },
     {
      "site": "nutrepo.com",
@@ -36931,7 +36679,7 @@
      "author": "NobyDa",
      "coverage": 3,
      "score": 2.94,
-     "error": "validate: /tmp/tmphpwhzw6v.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmp2h2l933b.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
     },
     {
      "site": "nutrepo.com",
@@ -36942,7 +36690,7 @@
      "author": "NobyDa",
      "coverage": 3,
      "score": 2.94,
-     "error": "validate: /tmp/tmpijb919cf.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmpsnepumq1.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
     }
    ]
   },
@@ -37658,8 +37406,20 @@
    ]
   },
   "建工计算器": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/jgjsq.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "建工计算器",
+    "url": "https://yfamilys.com/module/jgjsq.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "建工计算器",
@@ -37667,9 +37427,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -37802,8 +37562,20 @@
    ]
   },
   "开拍": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/kaipai.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "开拍",
+    "url": "https://yfamilys.com/module/kaipai.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "开拍",
@@ -37811,9 +37583,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -37873,7 +37645,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmppt96o7nn.sgmodule:11: Panel 当前汇率 missing title="
+     "error": "validate: /tmp/tmpsi8vfqfz.sgmodule:11: Panel 当前汇率 missing title="
     }
    ]
   },
@@ -37966,20 +37738,8 @@
    ]
   },
   "录音机": {
-   "output": "modules/lyj.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "录音机",
-    "url": "https://yfamilys.com/module/lyj.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "录音机",
@@ -37987,9 +37747,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -38183,11 +37943,27 @@
    ]
   },
   "律动鼓点舞": {
-   "output": "modules/ldgdw.sgmodule",
+   "winner": null,
+   "candidates": [
+    {
+     "site": "yfamilys.com",
+     "name": "律动鼓点舞",
+     "url": "https://yfamilys.com/module/ldgdw.module",
+     "format": "shadowrocket",
+     "updated": null,
+     "author": "",
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+    }
+   ]
+  },
+  "徕卡水印相机": {
+   "output": "modules/laika.sgmodule",
    "winner": {
     "site": "yfamilys.com",
-    "name": "律动鼓点舞",
-    "url": "https://yfamilys.com/module/ldgdw.module",
+    "name": "徕卡水印相机",
+    "url": "https://yfamilys.com/module/laika.module",
     "format": "shadowrocket",
     "updated": null,
     "author": "",
@@ -38199,30 +37975,14 @@
    "losers": [
     {
      "site": "yfamilys.com",
-     "name": "律动鼓点舞",
-     "url": "https://yfamilys.com/module/ldgdw.module",
+     "name": "徕卡水印相机",
+     "url": "https://yfamilys.com/module/laika.module",
      "format": "shadowrocket",
      "updated": null,
      "author": "",
      "coverage": 3,
      "score": 2.85,
      "error": null
-    }
-   ]
-  },
-  "徕卡水印相机": {
-   "winner": null,
-   "candidates": [
-    {
-     "site": "yfamilys.com",
-     "name": "徕卡水印相机",
-     "url": "https://yfamilys.com/module/laika.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -38378,7 +38138,7 @@
      "author": "mulanshan",
      "coverage": 7,
      "score": 9.05,
-     "error": "validate: /tmp/tmp8ysd0wof.sgmodule:10: bare policy '{{{小程序广告素材策略}}}': modules must use built-ins or {{{arguments}}} (profile/module.html)"
+     "error": "validate: /tmp/tmpemp2d1n8.sgmodule:10: bare policy '{{{小程序广告素材策略}}}': modules must use built-ins or {{{arguments}}} (profile/module.html)"
     },
     {
      "site": "son.zhiaon.top",
@@ -38494,20 +38254,8 @@
    ]
   },
   "微信听书": {
-   "output": "modules/wxts.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "微信听书",
-    "url": "https://yfamilys.com/module/wxts.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "微信听书",
@@ -38515,9 +38263,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -38684,20 +38432,8 @@
    ]
   },
   "微信读书免费卡": {
-   "output": "modules/wxds.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "微信读书免费卡解锁",
-    "url": "https://yfamilys.com/module/wxds.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "微信读书免费卡解锁",
@@ -38705,9 +38441,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -39101,7 +38837,7 @@
    ]
   },
   "必应prod": {
-   "output": "modules/bing-2-2.sgmodule",
+   "output": "modules/bing-2.sgmodule",
    "winner": {
     "site": "son.zhiaon.top",
     "name": "必应@prod",
@@ -39508,7 +39244,7 @@
      "author": "NobyDa",
      "coverage": 6,
      "score": 5.88,
-     "error": "validate: /tmp/tmptqqv368r.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmpsxex8sgx.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
     },
     {
      "site": "nutrepo.com",
@@ -39519,7 +39255,7 @@
      "author": "NobyDa",
      "coverage": 6,
      "score": 5.88,
-     "error": "validate: /tmp/tmpwheau439.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmplfr0bmxg.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
     }
    ]
   },
@@ -39731,8 +39467,20 @@
    ]
   },
   "情侣飞行棋": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/qlfxq.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "情侣飞行棋",
+    "url": "https://yfamilys.com/module/qlfxq.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "情侣飞行棋",
@@ -39740,9 +39488,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -39775,20 +39523,8 @@
    ]
   },
   "慧考智学": {
-   "output": "modules/hkzx.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "慧考智学",
-    "url": "https://yfamilys.com/module/hkzx.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "慧考智学",
@@ -39796,9 +39532,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -40138,7 +39874,7 @@
      "author": "mickeu",
      "coverage": 14,
      "score": 17.89,
-     "error": "validate: /tmp/tmp9b05np0v.sgmodule:5: argument CRON_SCRIPT_NAME default contains unquoted #"
+     "error": "validate: /tmp/tmprn3tbn4u.sgmodule:5: argument CRON_SCRIPT_NAME default contains unquoted #"
     },
     {
      "site": "son.zhiaon.top",
@@ -40149,7 +39885,7 @@
      "author": "BlackSpacee",
      "coverage": 14,
      "score": 17.59,
-     "error": "validate: /tmp/tmppqd4t9fw.sgmodule:5: argument CRON_SCRIPT_NAME default contains unquoted #"
+     "error": "validate: /tmp/tmpidz7qc7j.sgmodule:5: argument CRON_SCRIPT_NAME default contains unquoted #"
     }
    ]
   },
@@ -40165,7 +39901,7 @@
      "author": "mickeu",
      "coverage": 18,
      "score": 23.4,
-     "error": "validate: /tmp/tmpl4qgl6kk.sgmodule:19: Panel {{{PANEL_NAME}}} missing title="
+     "error": "validate: /tmp/tmpwucislh8.sgmodule:19: Panel {{{PANEL_NAME}}} missing title="
     }
    ]
   },
@@ -40193,7 +39929,7 @@
      "author": "mulanshan",
      "coverage": 20,
      "score": 25.87,
-     "error": "validate: /tmp/tmp_429cg3_.sgmodule:30: debug='{{{启用调试模式}}}' is not a Boolean"
+     "error": "validate: /tmp/tmpd00kz9ow.sgmodule:30: debug='{{{启用调试模式}}}' is not a Boolean"
     },
     {
      "site": "son.zhiaon.top",
@@ -40254,7 +39990,7 @@
      "author": "funnyzak",
      "coverage": 6,
      "score": 7.54,
-     "error": "validate: /tmp/tmpsw5qnlei.sgmodule:8: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpklr6maaj.sgmodule:8: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
     },
     {
      "site": "son.zhiaon.top",
@@ -40276,7 +40012,7 @@
      "author": "blankmagic",
      "coverage": 8,
      "score": 10.05,
-     "error": "validate: /tmp/tmp6dy2fe1b.sgmodule:8: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpl1amj9p9.sgmodule:8: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -40533,7 +40269,7 @@
      "author": "Hey-sayiwanna",
      "coverage": 95,
      "score": 123.5,
-     "error": "validate: /tmp/tmpnt6vmbh0.sgmodule:98: engine='{{{脚本引擎}}}' not in ['auto', 'jsc', 'webview']"
+     "error": "validate: /tmp/tmpvdty6lap.sgmodule:98: engine='{{{脚本引擎}}}' not in ['auto', 'jsc', 'webview']"
     },
     {
      "site": "son.zhiaon.top",
@@ -40610,20 +40346,8 @@
    ]
   },
   "指南针gps": {
-   "output": "modules/znz.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "指南针GPS",
-    "url": "https://yfamilys.com/module/znz.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "指南针GPS",
@@ -40631,9 +40355,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -40777,20 +40501,8 @@
    ]
   },
   "换脸ai黑科技": {
-   "output": "modules/hlai.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "换脸 AI黑科技",
-    "url": "https://yfamilys.com/module/hlai.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "换脸 AI黑科技",
@@ -40798,9 +40510,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -41364,7 +41076,7 @@
      "author": "NobyDa",
      "coverage": 6,
      "score": 7.54,
-     "error": "validate: /tmp/tmpn3_1nrco.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmpqy6uqare.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
     },
     {
      "site": "nutrepo.com",
@@ -41375,7 +41087,7 @@
      "author": "NobyDa",
      "coverage": 6,
      "score": 5.88,
-     "error": "validate: /tmp/tmp7ngj0j66.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmpkxh7nlph.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
     },
     {
      "site": "nutrepo.com",
@@ -41386,7 +41098,7 @@
      "author": "NobyDa",
      "coverage": 6,
      "score": 5.88,
-     "error": "validate: /tmp/tmpau1v0toy.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmpim3pii7l.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
     }
    ]
   },
@@ -41503,8 +41215,20 @@
    ]
   },
   "故事飞船": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/gsfc.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "故事飞船",
+    "url": "https://yfamilys.com/module/gsfc.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "故事飞船",
@@ -41512,9 +41236,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -41642,7 +41366,7 @@
      "author": "可莉🅥",
      "coverage": 10,
      "score": 10.32,
-     "error": "validate: /tmp/tmp33tg12v0.sgmodule:11: PROTOCOL value 'STUN' not in ['HTTP', 'HTTPS', 'QUIC', 'TCP', 'UDP']"
+     "error": "validate: /tmp/tmptxiav3of.sgmodule:11: PROTOCOL value 'STUN' not in ['HTTP', 'HTTPS', 'QUIC', 'TCP', 'UDP']"
     }
    ]
   },
@@ -41899,8 +41623,20 @@
    ]
   },
   "新知卫星地图": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/xzwsdt.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "新知卫星地图",
+    "url": "https://yfamilys.com/module/xzwsdt.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "新知卫星地图",
@@ -41908,9 +41644,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -42154,8 +41890,20 @@
    ]
   },
   "时光序": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/sgx.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "时光序",
+    "url": "https://yfamilys.com/module/sgx.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "时光序",
@@ -42163,9 +41911,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -42544,8 +42292,20 @@
    ]
   },
   "普通话测试": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/pthcs.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "普通话测试",
+    "url": "https://yfamilys.com/module/pthcs.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "普通话测试",
@@ -42553,9 +42313,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -42875,9 +42635,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": "validate: /tmp/tmpvjjn128a.sgmodule:12: bad MITM hostname '(youshiapp.com|judouapp.com|lengapp.com)'"
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -43032,7 +42792,7 @@
      "author": "@hututu0",
      "coverage": 1,
      "score": 1.3,
-     "error": "validate: /tmp/tmpuzkztxcz.sgmodule:7: [General] line wants key = value"
+     "error": "validate: /tmp/tmp9j2dgnie.sgmodule:7: [General] line wants key = value"
     }
    ]
   },
@@ -43143,7 +42903,7 @@
      "author": "IBL3ND",
      "coverage": 5,
      "score": 6.31,
-     "error": "validate: /tmp/tmp5bth1j1j.sgmodule:12: Panel 订阅流量 missing title="
+     "error": "validate: /tmp/tmp5ovn57oq.sgmodule:12: Panel 订阅流量 missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -43154,7 +42914,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.29,
-     "error": "validate: /tmp/tmpu_kwglie.sgmodule:5: argument COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmprabb0ypm.sgmodule:5: argument COLOR default contains unquoted #"
     }
    ]
   },
@@ -43170,7 +42930,7 @@
      "author": "Rabbit-Spec",
      "coverage": 20,
      "score": 25.14,
-     "error": "validate: /tmp/tmp2s4wvws9.sgmodule:5: argument COLOR_1 default contains unquoted #"
+     "error": "validate: /tmp/tmpjh10y9ie.sgmodule:5: argument COLOR_1 default contains unquoted #"
     }
    ]
   },
@@ -43186,7 +42946,7 @@
      "author": "mickeu",
      "coverage": 5,
      "score": 6.39,
-     "error": "validate: /tmp/tmpqe_rlsi3.sgmodule:12: Panel 机场订阅 missing title="
+     "error": "validate: /tmp/tmp4_jqq_r2.sgmodule:12: Panel 机场订阅 missing title="
     }
    ]
   },
@@ -43219,8 +42979,20 @@
    ]
   },
   "杂志天下": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/zztx.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "杂志天下",
+    "url": "https://yfamilys.com/module/zztx.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "杂志天下",
@@ -43228,9 +43000,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -43291,20 +43063,8 @@
    ]
   },
   "来音智能陪练": {
-   "output": "modules/ly.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "来音智能陪练",
-    "url": "https://yfamilys.com/module/ly.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "来音智能陪练",
@@ -43312,9 +43072,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -43375,20 +43135,8 @@
    ]
   },
   "极简日记": {
-   "output": "modules/jjrj.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "极简日记",
-    "url": "https://yfamilys.com/module/jjrj.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "极简日记",
@@ -43396,9 +43144,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -43502,8 +43250,20 @@
    ]
   },
   "查妆妆": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/czz.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "查妆妆",
+    "url": "https://yfamilys.com/module/czz.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "查妆妆",
@@ -43511,9 +43271,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -43981,8 +43741,20 @@
    ]
   },
   "汇中考": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/hzk.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "汇中考",
+    "url": "https://yfamilys.com/module/hzk.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "汇中考",
@@ -43990,9 +43762,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -44604,7 +44376,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp__37z3_u.sgmodule:10: Panel update-interval '{{{UPDATE_INTERVAL}}}' is not seconds"
+     "error": "validate: /tmp/tmp03osayy2.sgmodule:10: Panel update-interval '{{{UPDATE_INTERVAL}}}' is not seconds"
     },
     {
      "site": "son.zhiaon.top",
@@ -44615,7 +44387,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpn8zffgs8.sgmodule:5: argument COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpm19s2ttm.sgmodule:5: argument COLOR default contains unquoted #"
     }
    ]
   },
@@ -44631,7 +44403,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp60eu3ciq.sgmodule:6: argument COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmp0p6uwaoa.sgmodule:6: argument COLOR default contains unquoted #"
     },
     {
      "site": "son.zhiaon.top",
@@ -44642,7 +44414,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp_edpgcft.sgmodule:10: Panel Stream-All-Lite missing title="
+     "error": "validate: /tmp/tmpo7b390po.sgmodule:10: Panel Stream-All-Lite missing title="
     }
    ]
   },
@@ -44714,7 +44486,7 @@
      "author": "zqzess",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpjwbi4guo.sgmodule:10: Panel TrafficStatistics missing title="
+     "error": "validate: /tmp/tmpo111s4qb.sgmodule:10: Panel TrafficStatistics missing title="
     }
    ]
   },
@@ -44730,7 +44502,7 @@
      "author": "完整版 v3.1",
      "coverage": 5,
      "score": 6.33,
-     "error": "validate: /tmp/tmpxvj449de.sgmodule:11: Panel 流量统计 missing title="
+     "error": "validate: /tmp/tmpz1r466_g.sgmodule:11: Panel 流量统计 missing title="
     }
    ]
   },
@@ -44875,20 +44647,8 @@
    ]
   },
   "海报工厂": {
-   "output": "modules/hbgc.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "海报工厂",
-    "url": "https://yfamilys.com/module/hbgc.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "海报工厂",
@@ -44896,9 +44656,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -44959,20 +44719,8 @@
    ]
   },
   "海豚儿童英语": {
-   "output": "modules/htetyy.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "海豚儿童英语",
-    "url": "https://yfamilys.com/module/htetyy.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "海豚儿童英语",
@@ -44980,9 +44728,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -45327,8 +45075,20 @@
    ]
   },
   "淘票票评分": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/tpp.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "淘票票评分",
+    "url": "https://yfamilys.com/module/tpp.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "淘票票评分",
@@ -45336,9 +45096,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -45908,20 +45668,8 @@
    ]
   },
   "灵敢提词器": {
-   "output": "modules/lgtcq.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "灵敢提词器",
-    "url": "https://yfamilys.com/module/lgtcq.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "灵敢提词器",
@@ -45929,9 +45677,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -45991,7 +45739,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpl6eaqjf4.sgmodule:11: Panel 热映电影 missing title="
+     "error": "validate: /tmp/tmpax4kc1_i.sgmodule:11: Panel 热映电影 missing title="
     }
    ]
   },
@@ -46024,20 +45772,8 @@
    ]
   },
   "熊掌记": {
-   "output": "modules/xzj.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "熊掌记",
-    "url": "https://yfamilys.com/module/xzj.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "熊掌记",
@@ -46045,9 +45781,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -46178,9 +45914,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -46324,7 +46060,7 @@
      "author": "NobyDa",
      "coverage": 6,
      "score": 7.54,
-     "error": "validate: /tmp/tmp1emls4hd.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmpz6xwtx0l.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
     },
     {
      "site": "nutrepo.com",
@@ -46335,7 +46071,7 @@
      "author": "NobyDa",
      "coverage": 6,
      "score": 5.88,
-     "error": "validate: /tmp/tmpi_upsvk5.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmp6v4wpqj9.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
     },
     {
      "site": "nutrepo.com",
@@ -46346,7 +46082,7 @@
      "author": "NobyDa",
      "coverage": 6,
      "score": 5.88,
-     "error": "validate: /tmp/tmp2_7sljdq.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmpxhhrs4ar.sgmodule:8: cronexp '{{{定时签到}}}' wants 5 or 6 fields (scripting/cron.html)"
     }
    ]
   },
@@ -46530,8 +46266,20 @@
    ]
   },
   "爱证件": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/azj.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "爱证件",
+    "url": "https://yfamilys.com/module/azj.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "爱证件",
@@ -46539,9 +46287,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -46574,8 +46322,20 @@
    ]
   },
   "爱题词": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/atc.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "爱题词",
+    "url": "https://yfamilys.com/module/atc.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "爱题词",
@@ -46583,9 +46343,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -46674,8 +46434,20 @@
    ]
   },
   "物品指南": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/wpzn.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "物品指南",
+    "url": "https://yfamilys.com/module/wpzn.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "物品指南",
@@ -46683,9 +46455,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -46885,20 +46657,8 @@
    ]
   },
   "猫语翻译器": {
-   "output": "modules/myfyq.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "猫语翻译器",
-    "url": "https://yfamilys.com/module/myfyq.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "猫语翻译器",
@@ -46906,9 +46666,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -47150,20 +46910,8 @@
    ]
   },
   "电子请柬制作": {
-   "output": "modules/dzqj.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "电子请柬制作",
-    "url": "https://yfamilys.com/module/dzqj.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "电子请柬制作",
@@ -47171,27 +46919,15 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
   "电工计算器": {
-   "output": "modules/dgjsj.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "电工计算器",
-    "url": "https://yfamilys.com/module/dgjsj.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "电工计算器",
@@ -47199,9 +46935,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -47234,20 +46970,8 @@
    ]
   },
   "电池管家": {
-   "output": "modules/dcgj.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "电池管家",
-    "url": "https://yfamilys.com/module/dcgj.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "电池管家",
@@ -47255,9 +46979,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -47322,9 +47046,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -48588,20 +48312,8 @@
    ]
   },
   "目标地图": {
-   "output": "modules/mbdt.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "目标地图",
-    "url": "https://yfamilys.com/module/mbdt.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "目标地图",
@@ -48609,9 +48321,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -48856,19 +48568,19 @@
    ]
   },
   "看理想": {
-   "output": "modules/klx.sgmodule",
+   "output": "modules/kanlixiang.sgmodule",
    "winner": {
-    "site": "yfamilys.com",
+    "site": "son.zhiaon.top",
     "name": "看理想",
-    "url": "https://yfamilys.com/module/klx.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
+    "url": "https://son.zhiaon.top/m/kanlixiang.sgmodule",
+    "format": "surge",
+    "updated": "2026-11-11T01:18:23Z",
+    "author": "奶思",
+    "coverage": 2,
+    "score": 2.51,
     "error": null
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 2 candidate(s) across 2 source(s)",
+   "reason": "coverage 2, score 2.51 (recency+format adjusted); 2 candidate(s) across 2 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -48888,9 +48600,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -48951,8 +48663,20 @@
    ]
   },
   "真心话大冒险": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/zxhdmx.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "真心话大冒险",
+    "url": "https://yfamilys.com/module/zxhdmx.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "真心话大冒险",
@@ -48960,15 +48684,27 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
   "真题伴侣": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/ztbl.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "真题伴侣",
+    "url": "https://yfamilys.com/module/ztbl.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.38,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.38 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "真题伴侣",
@@ -48976,9 +48712,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.38,
+     "error": null
     }
    ]
   },
@@ -49671,9 +49407,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -49857,20 +49593,8 @@
    ]
   },
   "米克锁屏": {
-   "output": "modules/mksp.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "米克锁屏",
-    "url": "https://yfamilys.com/module/mksp.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "米克锁屏",
@@ -49878,9 +49602,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -50220,20 +49944,8 @@
    ]
   },
   "绘影字幕": {
-   "output": "modules/hyzm.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "绘影字幕",
-    "url": "https://yfamilys.com/module/hyzm.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "绘影字幕",
@@ -50241,9 +49953,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -50823,7 +50535,7 @@
      "author": "6otho / xream (Minis 转换)",
      "coverage": 11,
      "score": 14.1,
-     "error": "validate: /tmp/tmpv9wo8t2r.sgmodule:19: Panel 网络信息 𝕏 missing title="
+     "error": "validate: /tmp/tmplwecuydc.sgmodule:19: Panel 网络信息 𝕏 missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -50834,7 +50546,7 @@
      "author": "@keywos @xream https://t.me/zhetengsha",
      "coverage": 11,
      "score": 13.82,
-     "error": "validate: /tmp/tmpgld1z3c2.sgmodule:14: Panel {{{PANEL_NAME}}} missing title="
+     "error": "validate: /tmp/tmp9mulc1wo.sgmodule:14: Panel {{{PANEL_NAME}}} missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -50845,7 +50557,7 @@
      "author": "Rabbit-Spec",
      "coverage": 11,
      "score": 13.82,
-     "error": "validate: /tmp/tmp41oqiuoe.sgmodule:14: Panel {{{PANEL_NAME}}} missing title="
+     "error": "validate: /tmp/tmpjrqp0fvb.sgmodule:14: Panel {{{PANEL_NAME}}} missing title="
     }
    ]
   },
@@ -50861,7 +50573,7 @@
      "author": "@keywos @xream https://t.me/zhetengsha",
      "coverage": 11,
      "score": 13.94,
-     "error": "validate: /tmp/tmpzxiatn02.sgmodule:14: Panel {{{PANEL_NAME}}} missing title="
+     "error": "validate: /tmp/tmp66wujsu5.sgmodule:14: Panel {{{PANEL_NAME}}} missing title="
     }
    ]
   },
@@ -50877,7 +50589,7 @@
      "author": "@xream https://t.me/zhetengsha",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpceks7zcj.sgmodule:12: Panel 网络接口信息面板 missing title="
+     "error": "validate: /tmp/tmplhb8fn6p.sgmodule:12: Panel 网络接口信息面板 missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -50888,7 +50600,7 @@
      "author": "@xream https://t.me/zhetengsha",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp20j_arv4.sgmodule:12: Panel 网络接口信息面板 missing title="
+     "error": "validate: /tmp/tmp21f_79zh.sgmodule:12: Panel 网络接口信息面板 missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -50899,7 +50611,7 @@
      "author": "@xream https://t.me/zhetengsha",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmptrr0fx0i.sgmodule:12: Panel 网络接口信息面板 missing title="
+     "error": "validate: /tmp/tmpio53mda2.sgmodule:12: Panel 网络接口信息面板 missing title="
     }
    ]
   },
@@ -50915,7 +50627,7 @@
      "author": "ty7817",
      "coverage": 15,
      "score": 19.0,
-     "error": "validate: /tmp/tmp7rhb6opg.sgmodule:8: malformed placeholder (official form is {{{name}}}; profile/module.html)"
+     "error": "validate: /tmp/tmpr3r31uma.sgmodule:8: malformed placeholder (official form is {{{name}}}; profile/module.html)"
     }
    ]
   },
@@ -50931,7 +50643,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp8escl02n.sgmodule:10: Panel network-speed-panel missing title="
+     "error": "validate: /tmp/tmpfa1teltg.sgmodule:10: Panel network-speed-panel missing title="
     }
    ]
   },
@@ -50992,20 +50704,8 @@
    ]
   },
   "网速管家": {
-   "output": "modules/wsgj.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "网速管家",
-    "url": "https://yfamilys.com/module/wsgj.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "网速管家",
@@ -51013,9 +50713,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -51177,7 +50877,7 @@
      "author": "ZenmoFeiShi",
      "coverage": 73,
      "score": 65.12,
-     "error": "validate: /tmp/tmp0khvjk90.sgmodule:48: unknown rule type 'ip6-cidr' (rules/overview.html type index; Stash DST-PORT/NETWORK map to DEST-PORT/PROTOCOL)"
+     "error": "validate: /tmp/tmpp_d8qu2d.sgmodule:48: unknown rule type 'ip6-cidr' (rules/overview.html type index; Stash DST-PORT/NETWORK map to DEST-PORT/PROTOCOL)"
     },
     {
      "site": "ree.vki.im",
@@ -51773,7 +51473,7 @@
      "author": "anyehttp",
      "coverage": 15,
      "score": 18.85,
-     "error": "validate: /tmp/tmpmtd_55kw.sgmodule:12: cronexp '{{{定时查询}}}' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmpwn1zz56z.sgmodule:12: cronexp '{{{定时查询}}}' wants 5 or 6 fields (scripting/cron.html)"
     }
    ]
   },
@@ -52705,20 +52405,8 @@
    ]
   },
   "色采": {
-   "output": "modules/sc.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "色采",
-    "url": "https://yfamilys.com/module/sc.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "色采",
@@ -52726,9 +52414,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -52839,7 +52527,7 @@
      "author": "zqzess",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp3w8ec_sd.sgmodule:10: Panel 节假日倒计时 missing title="
+     "error": "validate: /tmp/tmply32pmos.sgmodule:10: Panel 节假日倒计时 missing title="
     }
    ]
   },
@@ -52871,7 +52559,7 @@
      "author": "v8.1",
      "coverage": 5,
      "score": 6.33,
-     "error": "validate: /tmp/tmp_msa99a6.sgmodule:10: Panel 节点测速推荐 missing title="
+     "error": "validate: /tmp/tmpnzms5zlo.sgmodule:10: Panel 节点测速推荐 missing title="
     }
    ]
   },
@@ -53172,20 +52860,8 @@
    ]
   },
   "莉景天气": {
-   "output": "modules/ljtq.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "莉景天气",
-    "url": "https://yfamilys.com/module/ljtq.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "莉景天气",
@@ -53193,9 +52869,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -53528,9 +53204,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -53613,8 +53289,20 @@
    ]
   },
   "薄荷壁纸": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/mint.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "薄荷壁纸",
+    "url": "https://yfamilys.com/module/mint.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "薄荷壁纸",
@@ -53622,9 +53310,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -53880,7 +53568,7 @@
      "author": "mickeu",
      "coverage": 7,
      "score": 8.99,
-     "error": "validate: /tmp/tmpls8vxjcy.sgmodule:8: RULE-SET wants exactly TYPE,VALUE,POLICY[,parameters] (quote values containing commas)"
+     "error": "validate: /tmp/tmp8kbdbt0e.sgmodule:8: RULE-SET wants exactly TYPE,VALUE,POLICY[,parameters] (quote values containing commas)"
     }
    ]
   },
@@ -54181,7 +53869,7 @@
      "author": "",
      "coverage": 1864,
      "score": 1770.8,
-     "error": "validate: /tmp/tmphfmcdkoh.sgmodule:861: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
+     "error": "validate: /tmp/tmp2fh6iguu.sgmodule:861: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
     }
    ]
   },
@@ -54197,7 +53885,7 @@
      "author": "",
      "coverage": 2509,
      "score": 2383.55,
-     "error": "validate: /tmp/tmpr8i8qy_h.sgmodule:1183: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
+     "error": "validate: /tmp/tmpjz1nd8m2.sgmodule:1183: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
     },
     {
      "site": "yfamilys.com",
@@ -54208,7 +53896,7 @@
      "author": "",
      "coverage": 8304,
      "score": 7888.8,
-     "error": "validate: /tmp/tmpku368ycd.sgmodule:5278: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
+     "error": "validate: /tmp/tmpzns7fckl.sgmodule:5278: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
     }
    ]
   },
@@ -54224,7 +53912,7 @@
      "author": "",
      "coverage": 15081,
      "score": 14326.95,
-     "error": "validate: /tmp/tmpmi1bfx9o.sgmodule:7: argument sponsorBlock default contains unquoted #"
+     "error": "validate: /tmp/tmplx51rjvr.sgmodule:7: argument sponsorBlock default contains unquoted #"
     }
    ]
   },
@@ -54273,20 +53961,8 @@
    ]
   },
   "表格大师": {
-   "output": "modules/bgds.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "表格大师",
-    "url": "https://yfamilys.com/module/bgds.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "表格大师",
@@ -54294,9 +53970,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -54368,8 +54044,20 @@
    ]
   },
   "视频剪辑神器": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/spjjsq.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "视频剪辑神器",
+    "url": "https://yfamilys.com/module/spjjsq.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "视频剪辑神器",
@@ -54377,15 +54065,27 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
   "视频编辑": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/spbj.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "视频编辑",
+    "url": "https://yfamilys.com/module/spbj.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "视频编辑",
@@ -54393,9 +54093,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -55581,8 +55281,20 @@
    ]
   },
   "趣铃": {
-   "winner": null,
-   "candidates": [
+   "output": "modules/quling.sgmodule",
+   "winner": {
+    "site": "yfamilys.com",
+    "name": "趣铃",
+    "url": "https://yfamilys.com/module/quling.module",
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
+   },
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
     {
      "site": "yfamilys.com",
      "name": "趣铃",
@@ -55590,9 +55302,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
     }
    ]
   },
@@ -55740,27 +55452,11 @@
    ]
   },
   "软眠眠": {
-   "winner": null,
-   "candidates": [
-    {
-     "site": "yfamilys.com",
-     "name": "软眠眠",
-     "url": "https://yfamilys.com/module/rsm.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": null,
-     "score": null,
-     "error": "fetch failed: HTTP Error 429: Too Many Requests"
-    }
-   ]
-  },
-  "轻图": {
-   "output": "modules/qingtu.sgmodule",
+   "output": "modules/rsm.sgmodule",
    "winner": {
     "site": "yfamilys.com",
-    "name": "轻图",
-    "url": "https://yfamilys.com/module/qingtu.module",
+    "name": "软眠眠",
+    "url": "https://yfamilys.com/module/rsm.module",
     "format": "shadowrocket",
     "updated": null,
     "author": "",
@@ -55772,14 +55468,30 @@
    "losers": [
     {
      "site": "yfamilys.com",
-     "name": "轻图",
-     "url": "https://yfamilys.com/module/qingtu.module",
+     "name": "软眠眠",
+     "url": "https://yfamilys.com/module/rsm.module",
      "format": "shadowrocket",
      "updated": null,
      "author": "",
      "coverage": 3,
      "score": 2.85,
      "error": null
+    }
+   ]
+  },
+  "轻图": {
+   "winner": null,
+   "candidates": [
+    {
+     "site": "yfamilys.com",
+     "name": "轻图",
+     "url": "https://yfamilys.com/module/qingtu.module",
+     "format": "shadowrocket",
+     "updated": null,
+     "author": "",
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -56364,20 +56076,8 @@
    ]
   },
   "配音": {
-   "output": "modules/peiyin.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "配音",
-    "url": "https://yfamilys.com/module/peiyin.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "配音",
@@ -56385,9 +56085,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -57050,20 +56750,8 @@
    ]
   },
   "钱迹": {
-   "output": "modules/qj.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "钱迹",
-    "url": "https://yfamilys.com/module/qj.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "钱迹",
@@ -57071,9 +56759,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -57212,20 +56900,8 @@
    ]
   },
   "长图拼接": {
-   "output": "modules/ctpj.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "长图拼接",
-    "url": "https://yfamilys.com/module/ctpj.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "长图拼接",
@@ -57233,9 +56909,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -57268,20 +56944,8 @@
    ]
   },
   "长相思": {
-   "output": "modules/cxs.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "长相思",
-    "url": "https://yfamilys.com/module/cxs.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "长相思",
@@ -57289,9 +56953,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -57628,7 +57292,7 @@
      "author": "Maasea",
      "coverage": 4,
      "score": 5.02,
-     "error": "validate: /tmp/tmpa49hmwi_.sgmodule:11: bad [Host] pattern '{{{请求域名}}}'"
+     "error": "validate: /tmp/tmp58q1js6f.sgmodule:11: bad [Host] pattern '{{{请求域名}}}'"
     }
    ]
   },
@@ -58135,7 +57799,7 @@
      "author": "cc63",
      "coverage": 10,
      "score": 12.58,
-     "error": "validate: /tmp/tmpjk6ypte7.sgmodule:11: Panel Sub-info missing title="
+     "error": "validate: /tmp/tmp2jsgrky1.sgmodule:11: Panel Sub-info missing title="
     }
    ]
   },
@@ -58151,7 +57815,7 @@
      "author": "cc63",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpckyzb9tq.sgmodule:11: Panel Sub-info missing title="
+     "error": "validate: /tmp/tmpwm4mxzck.sgmodule:11: Panel Sub-info missing title="
     }
    ]
   },
@@ -58167,7 +57831,7 @@
      "author": "cc63",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpwztobu84.sgmodule:11: Panel QiYou missing title="
+     "error": "validate: /tmp/tmpkn7dl839.sgmodule:11: Panel QiYou missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -58178,7 +57842,7 @@
      "author": "cc63",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpb7_g1xs6.sgmodule:11: Panel QiYou missing title="
+     "error": "validate: /tmp/tmp8h94iohr.sgmodule:11: Panel QiYou missing title="
     }
    ]
   },
@@ -58222,7 +57886,7 @@
      "author": "cc63",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpzxpac79k.sgmodule:10: Panel Speed missing title="
+     "error": "validate: /tmp/tmp484yck0o.sgmodule:10: Panel Speed missing title="
     }
    ]
   },
@@ -58797,20 +58461,8 @@
    ]
   },
   "饭橘减肥": {
-   "output": "modules/fanju.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "饭橘减肥",
-    "url": "https://yfamilys.com/module/fanju.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "饭橘减肥",
@@ -58818,9 +58470,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -58909,20 +58561,8 @@
    ]
   },
   "香哈菜谱大全": {
-   "output": "modules/cp.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "香哈菜谱大全",
-    "url": "https://yfamilys.com/module/cp.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 9,
-    "score": 8.55,
-    "error": null
-   },
-   "reason": "coverage 9, score 8.55 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "香哈菜谱大全",
@@ -58930,9 +58570,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 9,
-     "score": 8.55,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -59342,9 +58982,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 25,
-     "score": 23.75,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -59377,20 +59017,8 @@
    ]
   },
   "高级恋爱话术": {
-   "output": "modules/gjlahs.sgmodule",
-   "winner": {
-    "site": "yfamilys.com",
-    "name": "高级恋爱话术",
-    "url": "https://yfamilys.com/module/gjlahs.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
-   },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
+   "winner": null,
+   "candidates": [
     {
      "site": "yfamilys.com",
      "name": "高级恋爱话术",
@@ -59398,9 +59026,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -59800,9 +59428,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },

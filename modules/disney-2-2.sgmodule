@@ -1,8 +1,10 @@
-#!name=Disney Override
-#!desc=Override Disney
-#!category=影音
-#!author=Cyberenchanter
-#!arguments=policy:Proxy
+#!name=DisneyPlus
+#!desc=DisneyPlus Check
+#!category=网络隐私
+#!author=yxjxx
 
-[Rule]
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Disney/Disney.list,{{{policy}}}
+[Script]
+disney_check = type=generic, script-path=https://gist.githubusercontent.com/Hyseen/729fc4c3ac28c3f2e7c4a832d81780f3/raw/disney_check.js
+
+[Panel]
+disney_check = script-name=disney_check,title=Disney+ 解锁检测,style=alert,content=请刷新面板,update-interval=1800

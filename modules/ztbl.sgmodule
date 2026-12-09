@@ -1,0 +1,12 @@
+#!name=真题伴侣
+#!desc=真题伴侣解锁
+#!category=去广告
+#!author=89996462
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/Plugallery.png
+
+[Script]
+ztbl = type=http-response, pattern=http:\/\/newtest\.zoooy111\.com\/mobile\.php\/User\/index, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/ztbl.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% newtest.zoooy111.com

@@ -113,18 +113,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/1905movienetwork.sgmodule"
  },
  {
-  "file": "1blocker.sgmodule",
-  "name": "1blocker",
-  "desc": "1blocker会员解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/1blocker.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/1blocker.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/1blocker.sgmodule"
- },
- {
   "file": "21economicnet.sgmodule",
   "name": "21经济网",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -689,30 +677,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/agc.sgmodule"
  },
  {
-  "file": "agenda.sgmodule",
-  "name": "Agenda",
-  "desc": "Agenda解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/agenda.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/agenda.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/agenda.sgmodule"
- },
- {
-  "file": "ai.sgmodule",
-  "name": "AI换脸秀",
-  "desc": "AI换脸秀会员解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ai.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ai.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ai.sgmodule"
- },
- {
   "file": "ai_auto_node.sgmodule",
   "name": "AI 自动选节点",
   "desc": "把所有国外 AI（ChatGPT/Claude/Gemini/Copilot/Perplexity/Grok/Midjourney/Suno/Poe/HuggingFace/Mistral/Meta AI/Muse/Character.AI/Cursor/Runway/Stability/Cohere/Replicate/Ollama/ElevenLabs/Krea/Leonardo/Civitai/Luma/Pika/You/Phind/Notion 等）流量路由到你指定的代理组，由该组排除中国/香港节点并自动选最快节点；纯本地规则，零远程脚本、不上报、不联网；需在 Loon 主配置中定义一个排除中港节点的 url-test 策略组，并在「配置 → 插件」启用本插件时指定 policy=该组名（详见仓库 README 与 ai_auto_node_main_config.conf）",
@@ -788,8 +752,7 @@
   "source": "son.zhiaon.top",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aiqicha.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/aiqicha.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/aiqicha.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/aiqicha.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aiqicha.sgmodule"
  },
@@ -814,6 +777,18 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aisiassistant.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aisiassistant.sgmodule"
+ },
+ {
+  "file": "aisjs.sgmodule",
+  "name": "Al设计师",
+  "desc": "Al设计师解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aisjs.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/aisjs.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aisjs.sgmodule"
  },
  {
   "file": "aitongxiang.sgmodule",
@@ -1017,8 +992,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Amap.sgmodule",
    "qx": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/qx/Amap.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/Amap.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/Amap.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/Amap.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Amap.sgmodule"
  },
@@ -1328,18 +1302,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/AppStoreMonitor.sgmodule"
  },
  {
-  "file": "aptv.sgmodule",
-  "name": "APTV",
-  "desc": "APTV解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aptv.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/aptv.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aptv.sgmodule"
- },
- {
   "file": "ArchimedesFM.sgmodule",
   "name": "阿基米德 去广告",
   "desc": "阿基米德 去广告，共 4 条规则。（由 Stash 覆写转换，源版本 1.0.0，2026-11-15）",
@@ -1350,6 +1312,30 @@
    "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/ArchimedesFM.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ArchimedesFM.sgmodule"
+ },
+ {
+  "file": "artp.sgmodule",
+  "name": "傲软投屏",
+  "desc": "傲软投屏解锁会员",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/artp.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/artp.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/artp.sgmodule"
+ },
+ {
+  "file": "artwidget.sgmodule",
+  "name": "Art Widget",
+  "desc": "Art Widget解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/artwidget.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/artwidget.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/artwidget.sgmodule"
  },
  {
   "file": "asai-surge.sgmodule",
@@ -1372,6 +1358,30 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/asiainfotechnology.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/asiainfotechnology.sgmodule"
+ },
+ {
+  "file": "atc.sgmodule",
+  "name": "爱提词",
+  "desc": "爱提词解锁会员",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/atc.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/atc.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/atc.sgmodule"
+ },
+ {
+  "file": "atlcz.sgmodule",
+  "name": "凹凸啦查妆",
+  "desc": "凹凸啦查妆解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/atlcz.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/atlcz.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/atlcz.sgmodule"
  },
  {
   "file": "atoursplash.sgmodule",
@@ -1432,18 +1442,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/AutoHome_remove_ads.sgmodule"
  },
  {
-  "file": "axtq.sgmodule",
-  "name": "安心天气",
-  "desc": "安心天气解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/axtq.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/axtq.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/axtq.sgmodule"
- },
- {
   "file": "AxWorkSchedule_remove_ads.sgmodule",
   "name": "排班日历去广告",
   "desc": "移除开屏广告、横幅广告。",
@@ -1454,6 +1452,18 @@
    "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/AxWorkSchedule_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/AxWorkSchedule_remove_ads.sgmodule"
+ },
+ {
+  "file": "azj.sgmodule",
+  "name": "爱证件",
+  "desc": "爱证件解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/azj.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/azj.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/azj.sgmodule"
  },
  {
   "file": "b612.sgmodule",
@@ -1983,18 +1993,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bfs.sgmodule"
  },
  {
-  "file": "bgds.sgmodule",
-  "name": "表格大师",
-  "desc": "表格大师解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bgds.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/bgds.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bgds.sgmodule"
- },
- {
   "file": "bili-region.sgmodule",
   "name": "BILI自动地区",
   "desc": "哔哩哔哩, 港澳台番剧自动切换地区 & 显示豆瓣评分",
@@ -2286,8 +2284,8 @@
  },
  {
   "file": "bing-2-2.sgmodule",
-  "name": "必应@prod",
-  "desc": "必应@author=gsonhub @version=rmup",
+  "name": "Bing",
+  "desc": "Bing积分",
   "category": "功能增强",
   "source": "son.zhiaon.top",
   "formats": {
@@ -2297,8 +2295,8 @@
  },
  {
   "file": "bing-2.sgmodule",
-  "name": "Bing",
-  "desc": "Bing积分",
+  "name": "必应@prod",
+  "desc": "必应@author=gsonhub @version=rmup",
   "category": "功能增强",
   "source": "son.zhiaon.top",
   "formats": {
@@ -2335,7 +2333,8 @@
   "category": "奶思的模块",
   "source": "son.zhiaon.top",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/biquge.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/biquge.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/biquge.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/biquge.sgmodule"
  },
@@ -2638,18 +2637,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bshare.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bshare.sgmodule"
- },
- {
-  "file": "bsxm.sgmodule",
-  "name": "博商小麦",
-  "desc": "博商小麦解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bsxm.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/bsxm.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bsxm.sgmodule"
  },
  {
   "file": "btghomeinns.sgmodule",
@@ -2983,6 +2970,18 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cctvvideo.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cctvvideo.sgmodule"
+ },
+ {
+  "file": "cdzs.sgmodule",
+  "name": "充电助手",
+  "desc": "充电助手解锁会员",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cdzs.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/cdzs.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cdzs.sgmodule"
  },
  {
   "file": "ceb-sunshinehuilife.sgmodule",
@@ -3654,18 +3653,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/covid19.sgmodule"
  },
  {
-  "file": "cp.sgmodule",
-  "name": "香哈菜谱大全",
-  "desc": "菜谱大全&香哈菜谱解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cp.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/cp.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cp.sgmodule"
- },
- {
   "file": "craft.sgmodule",
   "name": "Craft",
   "desc": "Craft解锁会员",
@@ -3685,8 +3672,7 @@
   "source": "hub.kelee.one",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/CrazyRope_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/CrazyRope_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/CrazyRope_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/CrazyRope_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/CrazyRope_remove_ads.sgmodule"
  },
@@ -3749,18 +3735,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cstk.sgmodule"
  },
  {
-  "file": "ctpj.sgmodule",
-  "name": "长图拼接",
-  "desc": "长图拼接解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ctpj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ctpj.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ctpj.sgmodule"
- },
- {
   "file": "Ctrip.fmz200.sgmodule",
   "name": "携程旅行去广告",
   "desc": "携程 App 更新弹窗、开屏广告、瀑布流数据与小程序热门活动纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
@@ -3795,16 +3769,16 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cubox.sgmodule"
  },
  {
-  "file": "cxs.sgmodule",
-  "name": "长相思",
-  "desc": "长相思解锁会员",
+  "file": "czz.sgmodule",
+  "name": "查妆妆",
+  "desc": "查妆妆解锁",
   "category": "去广告",
   "source": "yfamilys.com",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cxs.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/cxs.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/czz.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/czz.module"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cxs.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/czz.sgmodule"
  },
  {
   "file": "dadariderversion.sgmodule",
@@ -3946,18 +3920,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Dayima_remove_ads.sgmodule"
  },
  {
-  "file": "dayone.sgmodule",
-  "name": "Day One",
-  "desc": "Day One解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dayone.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dayone.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dayone.sgmodule"
- },
- {
   "file": "daysmatter.sgmodule",
   "name": "倒数日",
   "desc": "通过panel显示节假日倒计时，节日当天早上有提醒。",
@@ -3991,28 +3953,16 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dcar.sgmodule"
  },
  {
-  "file": "dcgj.sgmodule",
-  "name": "电池管家",
-  "desc": "电池管家解锁",
+  "file": "dcxc.sgmodule",
+  "name": "多彩相册",
+  "desc": "多彩相册解锁",
   "category": "去广告",
   "source": "yfamilys.com",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dcgj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dcgj.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dcxc.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dcxc.module"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dcgj.sgmodule"
- },
- {
-  "file": "deepfaker.sgmodule",
-  "name": "DeepFaker换脸",
-  "desc": "DeepFaker换脸解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/deepfaker.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/deepfaker.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/deepfaker.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dcxc.sgmodule"
  },
  {
   "file": "demo-tpl.sgmodule",
@@ -4050,30 +4000,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DeWu.sgmodule"
  },
  {
-  "file": "dftz.sgmodule",
-  "name": "倒放挑战",
-  "desc": "倒放挑战解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dftz.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dftz.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dftz.sgmodule"
- },
- {
-  "file": "dgjsj.sgmodule",
-  "name": "电工计算器",
-  "desc": "电工计算器解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dgjsj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dgjsj.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dgjsj.sgmodule"
- },
- {
   "file": "dianebao.sgmodule",
   "name": "电E宝",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -4091,7 +4017,8 @@
   "category": "奶思的模块",
   "source": "son.zhiaon.top",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dianshijia.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dianshijia.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dianshijia.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dianshijia.sgmodule"
  },
@@ -4289,9 +4216,9 @@
  },
  {
   "file": "disney-2-2.sgmodule",
-  "name": "Disney Override",
-  "desc": "Override Disney",
-  "category": "影音",
+  "name": "DisneyPlus",
+  "desc": "DisneyPlus Check",
+  "category": "网络隐私",
   "source": "son.zhiaon.top",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/disney-2-2.sgmodule"
@@ -4300,9 +4227,9 @@
  },
  {
   "file": "disney-2.sgmodule",
-  "name": "DisneyPlus",
-  "desc": "DisneyPlus Check",
-  "category": "网络隐私",
+  "name": "Disney Override",
+  "desc": "Override Disney",
+  "category": "影音",
   "source": "son.zhiaon.top",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/disney-2.sgmodule"
@@ -4488,30 +4415,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dnsrefresh.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dnsrefresh.sgmodule"
- },
- {
-  "file": "doc.sgmodule",
-  "name": "WPS稻壳会员",
-  "desc": "稻壳会员解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/doc.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/doc.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/doc.sgmodule"
- },
- {
-  "file": "documents.sgmodule",
-  "name": "Documents",
-  "desc": "Documents解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/documents.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/documents.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/documents.sgmodule"
  },
  {
   "file": "doh.sgmodule",
@@ -4712,30 +4615,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dsbj.sgmodule"
  },
  {
-  "file": "dssy.sgmodule",
-  "name": "大神水印",
-  "desc": "大神水印解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dssy.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dssy.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dssy.sgmodule"
- },
- {
-  "file": "dsy.sgmodule",
-  "name": "倒数鸭",
-  "desc": "倒数鸭解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dsy.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dsy.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dsy.sgmodule"
- },
- {
   "file": "dual-ip.sgmodule",
   "name": "双出口 IP 面板",
   "desc": "双出口面板：分别显示两路出口的 IP、IPv4/IPv6、国家省市、运营商、ASN、时区与每路查询耗时，右上角可立即刷新。",
@@ -4748,12 +4627,13 @@
  },
  {
   "file": "dualsubs-2.sgmodule",
-  "name": "🍿️ DualSubs: 🎦 Streaming Media",
-  "desc": "(V0.7) 流媒体平台字幕增强及双语模块，如需恢复TV完整支持，请配合“ iRingo: 📺 TV app”使用",
+  "name": "🍿️ DualSubs: ▶️ YouTube",
+  "desc": "YouTube 增强及双语字幕(歌词)",
   "category": "功能增强",
-  "source": "son.zhiaon.top",
+  "source": "ddgksf2013.top",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dualsubs-2.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dualsubs-2.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/qx/dualsubs-2.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dualsubs-2.sgmodule"
  },
@@ -4840,13 +4720,12 @@
  },
  {
   "file": "dualsubs.sgmodule",
-  "name": "🍿️ DualSubs: ▶️ YouTube",
-  "desc": "YouTube 增强及双语字幕(歌词)",
+  "name": "🍿️ DualSubs: 🎦 Streaming Media",
+  "desc": "(V0.7) 流媒体平台字幕增强及双语模块，如需恢复TV完整支持，请配合“ iRingo: 📺 TV app”使用",
   "category": "功能增强",
-  "source": "ddgksf2013.top",
+  "source": "son.zhiaon.top",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dualsubs.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/qx/dualsubs.conf"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dualsubs.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dualsubs.sgmodule"
  },
@@ -4888,8 +4767,7 @@
   "source": "hub.kelee.one",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DuiTang_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/DuiTang_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/DuiTang_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/DuiTang_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DuiTang_remove_ads.sgmodule"
  },
@@ -4950,18 +4828,6 @@
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dygdj.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dygdj.sgmodule"
- },
- {
-  "file": "dzqj.sgmodule",
-  "name": "电子请柬制作",
-  "desc": "电子请柬制作解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dzqj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/dzqj.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dzqj.sgmodule"
  },
  {
   "file": "earthquake-alert.sgmodule",
@@ -5033,18 +4899,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/edaijia.sgmodule"
  },
  {
-  "file": "efekt.sgmodule",
-  "name": "EFEKT美易",
-  "desc": "EFEKT美易解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/efekt.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/efekt.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/efekt.sgmodule"
- },
- {
   "file": "egdd.sgmodule",
   "name": "儿哥点点",
   "desc": "儿歌点点会员",
@@ -5055,18 +4909,6 @@
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/egdd.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/egdd.sgmodule"
- },
- {
-  "file": "ego.sgmodule",
-  "name": "Ego Reader",
-  "desc": "Ego Reader解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ego.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ego.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ego.sgmodule"
  },
  {
   "file": "eleme.sgmodule",
@@ -5136,30 +4978,6 @@
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/emmo.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/emmo.sgmodule"
- },
- {
-  "file": "emote.sgmodule",
-  "name": "Emote",
-  "desc": "Emote解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/emote.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/emote.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/emote.sgmodule"
- },
- {
-  "file": "endel.sgmodule",
-  "name": "Endel",
-  "desc": "Endel解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/endel.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/endel.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/endel.sgmodule"
  },
  {
   "file": "endlessgoogle.sgmodule",
@@ -5274,18 +5092,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/facebook.sgmodule"
  },
  {
-  "file": "faintv.sgmodule",
-  "name": "Faintv",
-  "desc": "FainTV解锁会员去广告",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/faintv.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/faintv.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/faintv.sgmodule"
- },
- {
   "file": "FakeiOSAds.sgmodule",
   "name": "IOS伪装影视APP净化[墨鱼版]",
   "desc": "去广告配置（自用，持续更新...）",
@@ -5318,18 +5124,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/fandengreading.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/fandengreading.sgmodule"
- },
- {
-  "file": "fanju.sgmodule",
-  "name": "饭橘减肥",
-  "desc": "饭橘减肥解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/fanju.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/fanju.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/fanju.sgmodule"
  },
  {
   "file": "fanliwang.sgmodule",
@@ -5421,6 +5215,18 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/feimaoguanjia.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/feimaoguanjia.sgmodule"
+ },
+ {
+  "file": "fenbeiyi.sgmodule",
+  "name": "分贝仪",
+  "desc": "分贝仪解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/fenbeiyi.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/fenbeiyi.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/fenbeiyi.sgmodule"
  },
  {
   "file": "FenBi.sgmodule",
@@ -5620,30 +5426,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Floaty.sgmodule"
  },
  {
-  "file": "flomo.sgmodule",
-  "name": "Flomo",
-  "desc": "Flomo解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/flomo.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/flomo.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/flomo.sgmodule"
- },
- {
-  "file": "flowkey.sgmodule",
-  "name": "Flowkey钢琴",
-  "desc": "Flowkey钢琴解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/flowkey.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/flowkey.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/flowkey.sgmodule"
- },
- {
   "file": "FlyerTea_remove_ads.sgmodule",
   "name": "飞客去广告",
   "desc": "移除开屏广告、首页广告、板块广告、帖内广告和我的页面广告。",
@@ -5675,8 +5457,7 @@
   "source": "hub.kelee.one",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Foodie_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/Foodie_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/Foodie_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/Foodie_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Foodie_remove_ads.sgmodule"
  },
@@ -5974,18 +5755,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gasolinepricepanel.sgmodule"
  },
  {
-  "file": "gdrj.sgmodule",
-  "name": "工地记工",
-  "desc": "工地记工解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gdrj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/gdrj.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gdrj.sgmodule"
- },
- {
   "file": "general-mac-beta.sgmodule",
   "name": "🍟 Fries: 🌐 General Enhanced β",
   "desc": "(BETA) (🖥️ macOS版) 1.覆盖跳过代理部分段内容 2.添加返回真实IP段内容 3.添加不可MitM的域名，防止打断连接",
@@ -6216,18 +5985,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gitproxy.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gitproxy.sgmodule"
- },
- {
-  "file": "gjlahs.sgmodule",
-  "name": "高级恋爱话术",
-  "desc": "高级恋爱话术解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gjlahs.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/gjlahs.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gjlahs.sgmodule"
  },
  {
   "file": "GLaDOS.sgmodule",
@@ -6821,6 +6578,18 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/grow.sgmodule"
  },
  {
+  "file": "gsfc.sgmodule",
+  "name": "故事飞船",
+  "desc": "故事飞船解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gsfc.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/gsfc.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gsfc.sgmodule"
+ },
+ {
   "file": "gsonhub.sgmodule",
   "name": "gsonhub@prod的脚本v=egfr",
   "desc": "中国电信中国联通筋流量查询与监控v=egfr",
@@ -6887,6 +6656,18 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/guanyu.sgmodule"
  },
  {
+  "file": "guga.sgmodule",
+  "name": "GUGA一超级白板",
+  "desc": "GUGA一超级白板解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/guga.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/guga.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/guga.sgmodule"
+ },
+ {
   "file": "GuideRank_remove_ads.sgmodule",
   "name": "盖得排行去广告",
   "desc": "精简首页、移除分类横幅推广、单单返猜你喜欢和编辑精选，移除我的页面推广。",
@@ -6897,18 +6678,6 @@
    "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/GuideRank_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/GuideRank_remove_ads.sgmodule"
- },
- {
-  "file": "guitartuner.sgmodule",
-  "name": "GuitarTuner",
-  "desc": "GuitarTuner解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/guitartuner.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/guitartuner.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/guitartuner.sgmodule"
  },
  {
   "file": "guotaijunan.sgmodule",
@@ -7097,18 +6866,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/harness-enhance.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/harness-enhance.sgmodule"
- },
- {
-  "file": "hbgc.sgmodule",
-  "name": "海报工厂",
-  "desc": "海报工厂解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hbgc.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/hbgc.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hbgc.sgmodule"
  },
  {
   "file": "hbxw.sgmodule",
@@ -7331,28 +7088,16 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/HKDouYin_remove_ads.sgmodule"
  },
  {
-  "file": "hkzx.sgmodule",
-  "name": "慧考智学",
-  "desc": "慧考智学解锁",
+  "file": "hljx.sgmodule",
+  "name": "婚礼精选",
+  "desc": "婚礼精选解锁",
   "category": "去广告",
   "source": "yfamilys.com",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hkzx.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/hkzx.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hljx.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/hljx.module"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hkzx.sgmodule"
- },
- {
-  "file": "hlai.sgmodule",
-  "name": "换脸 AI黑科技",
-  "desc": "换脸 AI黑科技解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hlai.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/hlai.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hlai.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hljx.sgmodule"
  },
  {
   "file": "hlyl-surge.sgmodule",
@@ -7458,18 +7203,6 @@
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/hsfs.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hsfs.sgmodule"
- },
- {
-  "file": "htetyy.sgmodule",
-  "name": "海豚儿童英语",
-  "desc": "海豚儿童英语解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/htetyy.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/htetyy.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/htetyy.sgmodule"
  },
  {
   "file": "htjzb.sgmodule",
@@ -7581,8 +7314,7 @@
   "category": "奶思的模块",
   "source": "son.zhiaon.top",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/huangyouxiangji.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/huangyouxiangji.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/huangyouxiangji.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/huangyouxiangji.sgmodule"
  },
@@ -7780,18 +7512,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hx.sgmodule"
  },
  {
-  "file": "hxlx.sgmodule",
-  "name": "Lungy:呼吸练习",
-  "desc": "Lungy:呼吸练习解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hxlx.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/hxlx.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hxlx.sgmodule"
- },
- {
   "file": "hxxzj.sgmodule",
   "name": "呼吸 小组件",
   "desc": "呼吸 小组件解锁",
@@ -7828,16 +7548,16 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hyxc.sgmodule"
  },
  {
-  "file": "hyzm.sgmodule",
-  "name": "绘影字幕",
-  "desc": "绘影字幕解锁会员",
+  "file": "hzk.sgmodule",
+  "name": "汇中考",
+  "desc": "汇中考解锁会员",
   "category": "去广告",
   "source": "yfamilys.com",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hyzm.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/hyzm.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hzk.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/hzk.module"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hyzm.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hzk.sgmodule"
  },
  {
   "file": "i3.sgmodule",
@@ -7893,6 +7613,18 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/icloud-contacts-drop-nx-domains.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/icloud-contacts-drop-nx-domains.sgmodule"
+ },
+ {
+  "file": "iconkiller.sgmodule",
+  "name": "iconKiller",
+  "desc": "icon Killer解锁会员",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iconkiller.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/iconkiller.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iconkiller.sgmodule"
  },
  {
   "file": "iDailyAds.sgmodule",
@@ -8359,8 +8091,8 @@
  },
  {
   "file": "iringo-testflight-2-2.sgmodule",
-  "name": "TestFlight · 区域与通用应用（iRingo）",
-  "desc": "0.1.1 测试版。基于官方 NSRingo/TestFlight v3.4.0 脚本（由本仓库 raw 地址直供，规避 GitHub Releases 504 超时），解除 TestFlight 测试版 App 的国家或地区限制（默认 US），并开启 iOS / iPadOS / macOS 通用应用支持（Universal=true）；安装包域名 iosapps.itunes.apple.com 自动跳过代理直连下载。需脚本与 MITM 支持。",
+  "name": " iRingo: ✈ TestFlight",
+  "desc": "1.自定义TestFlight登录商店地区\\n2.多账户保存及切换(需配置BoxJs使用)\\n3.让通用应用在任意苹果处理器设备上可安装",
   "category": " iRingo",
   "source": "son.zhiaon.top",
   "formats": {
@@ -8370,8 +8102,8 @@
  },
  {
   "file": "iringo-testflight-2.sgmodule",
-  "name": " iRingo: ✈ TestFlight",
-  "desc": "1.自定义TestFlight登录商店地区\\n2.多账户保存及切换(需配置BoxJs使用)\\n3.让通用应用在任意苹果处理器设备上可安装",
+  "name": "TestFlight · 区域与通用应用（iRingo）",
+  "desc": "0.1.1 测试版。基于官方 NSRingo/TestFlight v3.4.0 脚本（由本仓库 raw 地址直供，规避 GitHub Releases 504 超时），解除 TestFlight 测试版 App 的国家或地区限制（默认 US），并开启 iOS / iPadOS / macOS 通用应用支持（Universal=true）；安装包域名 iosapps.itunes.apple.com 自动跳过代理直连下载。需脚本与 MITM 支持。",
   "category": " iRingo",
   "source": "son.zhiaon.top",
   "formats": {
@@ -8630,6 +8362,30 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jdsearch.sgmodule"
  },
  {
+  "file": "jfsp.sgmodule",
+  "name": "减脂食谱",
+  "desc": "减脂食谱解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jfsp.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/jfsp.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jfsp.sgmodule"
+ },
+ {
+  "file": "jgjsq.sgmodule",
+  "name": "建工计算器",
+  "desc": "建工计算器解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jgjsq.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/jgjsq.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jgjsq.sgmodule"
+ },
+ {
   "file": "jianxun.sgmodule",
   "name": "简讯",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -8849,30 +8605,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jiucaigongshe.sgmodule"
  },
  {
-  "file": "jjrj.sgmodule",
-  "name": "极简日记",
-  "desc": "极简日记解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jjrj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/jjrj.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jjrj.sgmodule"
- },
- {
-  "file": "jjyc.sgmodule",
-  "name": "尽简衣橱",
-  "desc": "尽简衣橱解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jjyc.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/jjyc.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jjyc.sgmodule"
- },
- {
   "file": "jkbd-noads.sgmodule",
   "name": "驾考宝典 去广告",
   "desc": "按驾考宝典官方《第三方SDK目录》里登记的广告 SDK 做域名拦截：穿山甲（头条广告）、百度联盟、优量汇（腾讯广告）、移动安全联盟监测，以及开屏广告域名 scs.kakamobi.cn。仅拦截广告素材与广告请求，不动题库、视频课、登录等业务域名。",
@@ -8990,18 +8722,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jybg.sgmodule"
  },
  {
-  "file": "jzdj.sgmodule",
-  "name": "九州短剧",
-  "desc": "九州短剧解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jzdj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/jzdj.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jzdj.sgmodule"
- },
- {
   "file": "kagi.sgmodule",
   "name": "Safari Kagi 搜尋",
   "desc": "替換搜尋 Ecosia 引擎為 Kagi。v20261104",
@@ -9013,6 +8733,18 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kagi.sgmodule"
  },
  {
+  "file": "kaipai.sgmodule",
+  "name": "开拍",
+  "desc": "开拍解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kaipai.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/kaipai.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kaipai.sgmodule"
+ },
+ {
   "file": "kandongfang.sgmodule",
   "name": "看东方（百视TV）",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -9022,6 +8754,17 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kandongfang.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kandongfang.sgmodule"
+ },
+ {
+  "file": "kanlixiang.sgmodule",
+  "name": "看理想",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "category": "奶思的模块",
+  "source": "son.zhiaon.top",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kanlixiang.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kanlixiang.sgmodule"
  },
  {
   "file": "kantianxia.sgmodule",
@@ -9095,18 +8838,6 @@
    "egern": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/egern/keepads.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/keepads.sgmodule"
- },
- {
-  "file": "kepai.sgmodule",
-  "name": "可拍",
-  "desc": "可拍解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kepai.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/kepai.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kepai.sgmodule"
  },
  {
   "file": "KGRing_remove_ads.sgmodule",
@@ -9188,18 +8919,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/klx-2.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/klx-2.sgmodule"
- },
- {
-  "file": "klx.sgmodule",
-  "name": "看理想",
-  "desc": "看理想解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/klx.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/klx.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/klx.sgmodule"
  },
  {
   "file": "km.sgmodule",
@@ -9534,6 +9253,18 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/laifeng.sgmodule"
  },
  {
+  "file": "laika.sgmodule",
+  "name": "徕卡水印相机",
+  "desc": "徕卡水印相机解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/laika.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/laika.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/laika.sgmodule"
+ },
+ {
   "file": "lakala.sgmodule",
   "name": "拉卡拉",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -9551,8 +9282,7 @@
   "category": "奶思的模块",
   "source": "son.zhiaon.top",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lanjiyin-2.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/lanjiyin-2.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lanjiyin-2.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lanjiyin-2.sgmodule"
  },
@@ -9599,18 +9329,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lccd-surge.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lccd-surge.sgmodule"
- },
- {
-  "file": "ldgdw.sgmodule",
-  "name": "律动鼓点舞",
-  "desc": "律动鼓点舞解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ldgdw.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ldgdw.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ldgdw.sgmodule"
  },
  {
   "file": "lebaochaowanguan.sgmodule",
@@ -9688,18 +9406,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lenovoprint.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lenovoprint.sgmodule"
- },
- {
-  "file": "lgtcq.sgmodule",
-  "name": "灵敢提词器",
-  "desc": "灵敢提词器解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lgtcq.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/lgtcq.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lgtcq.sgmodule"
  },
  {
   "file": "liangbulu.sgmodule",
@@ -9793,30 +9499,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lingclub.sgmodule"
  },
  {
-  "file": "lingokids.sgmodule",
-  "name": "Lingokids",
-  "desc": "Lingokids解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lingokids.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/lingokids.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lingokids.sgmodule"
- },
- {
-  "file": "lingvist.sgmodule",
-  "name": "Lingvist",
-  "desc": "Lingvist解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lingvist.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/lingvist.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lingvist.sgmodule"
- },
- {
   "file": "linkedin.sgmodule",
   "name": "LinkedIn",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -9872,18 +9554,6 @@
    "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/LiveLab_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/LiveLab_remove_ads.sgmodule"
- },
- {
-  "file": "ljtq.sgmodule",
-  "name": "莉景天气",
-  "desc": "莉景天气解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ljtq.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ljtq.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ljtq.sgmodule"
  },
  {
   "file": "lls.sgmodule",
@@ -10067,18 +9737,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lvtusuishenting.sgmodule"
  },
  {
-  "file": "ly.sgmodule",
-  "name": "来音智能陪练",
-  "desc": "来音智能陪练解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ly.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ly.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ly.sgmodule"
- },
- {
   "file": "lycos.sgmodule",
   "name": "Lycos",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -10088,18 +9746,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lycos.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lycos.sgmodule"
- },
- {
-  "file": "lyj.sgmodule",
-  "name": "录音机",
-  "desc": "录音机解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lyj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/lyj.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lyj.sgmodule"
  },
  {
   "file": "LZMH_remove_ads.sgmodule",
@@ -10341,18 +9987,6 @@
    "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/marki_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/marki_remove_ads.sgmodule"
- },
- {
-  "file": "mbdt.sgmodule",
-  "name": "目标地图",
-  "desc": "目标地图解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mbdt.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/mbdt.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mbdt.sgmodule"
  },
  {
   "file": "mcdonalds-token.sgmodule",
@@ -10785,6 +10419,18 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mimt-all-hostnames.sgmodule"
  },
  {
+  "file": "mindkit.sgmodule",
+  "name": "mindkit",
+  "desc": "mindkit解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mindkit.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/mindkit.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mindkit.sgmodule"
+ },
+ {
   "file": "mini-program-ddgksf2013.sgmodule",
   "name": "顺丰速运",
   "desc": "同时包含了一些其他的微信小程序去广告",
@@ -10817,6 +10463,18 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/miniwatts-realbattery.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/miniwatts-realbattery.sgmodule"
+ },
+ {
+  "file": "mint.sgmodule",
+  "name": "薄荷壁纸",
+  "desc": "薄荷壁纸解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mint.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/mint.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mint.sgmodule"
  },
  {
   "file": "missav.sgmodule",
@@ -10895,18 +10553,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mjtv.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mjtv.sgmodule"
- },
- {
-  "file": "mksp.sgmodule",
-  "name": "米克锁屏",
-  "desc": "米克锁屏解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mksp.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/mksp.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mksp.sgmodule"
  },
  {
   "file": "MKZ_remove_ads.sgmodule",
@@ -11145,18 +10791,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/moguzufang.sgmodule"
  },
  {
-  "file": "moji.sgmodule",
-  "name": "MOJi辞書",
-  "desc": "MOJi辞書解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/moji.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/moji.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/moji.sgmodule"
- },
- {
   "file": "mojiweather.sgmodule",
   "name": "墨迹天气",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -11341,18 +10975,6 @@
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/myfitnesspal.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/myfitnesspal.sgmodule"
- },
- {
-  "file": "myfyq.sgmodule",
-  "name": "猫语翻译器",
-  "desc": "猫语翻译器解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/myfyq.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/myfyq.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/myfyq.sgmodule"
  },
  {
   "file": "myplate.sgmodule",
@@ -11846,18 +11468,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/now.sgmodule"
  },
  {
-  "file": "nt.sgmodule",
-  "name": "乃糖小组件",
-  "desc": "乃糖小组件解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/nt.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/nt.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/nt.sgmodule"
- },
- {
   "file": "ntplay.sgmodule",
   "name": "NTPlay",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -11981,6 +11591,18 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/one.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/one.sgmodule"
+ },
+ {
+  "file": "onetodo.sgmodule",
+  "name": "OneTodo",
+  "desc": "OneTodo解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/onetodo.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/onetodo.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/onetodo.sgmodule"
  },
  {
   "file": "onstar.sgmodule",
@@ -12170,18 +11792,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pako-adblock.sgmodule"
  },
  {
-  "file": "panda.sgmodule",
-  "name": "Panda小组件",
-  "desc": "Panda桌面小组件解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/panda.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/panda.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/panda.sgmodule"
- },
- {
   "file": "PandaTV.sgmodule",
   "name": "PandaTV 解除区域限制",
   "desc": "PandaTV 补 Origin 头绕过区域校验；路由规则需填入实际策略组后启用。（由 Stash 覆写转换，源版本 1.0.0，2026-11-15）",
@@ -12262,18 +11872,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pconlinetech.sgmodule"
  },
  {
-  "file": "pdfviewer.sgmodule",
-  "name": "PDF Viewer",
-  "desc": "PDF Viewer解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pdfviewer.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/pdfviewer.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pdfviewer.sgmodule"
- },
- {
   "file": "peak.sgmodule",
   "name": "peak",
   "desc": "Peak解锁Pro",
@@ -12308,18 +11906,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pear.sgmodule"
  },
  {
-  "file": "peiyin.sgmodule",
-  "name": "配音",
-  "desc": "配音解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/peiyin.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/peiyin.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/peiyin.sgmodule"
- },
- {
   "file": "peiyinxiu.sgmodule",
   "name": "配音秀",
   "desc": "配音秀解锁会员",
@@ -12349,8 +11935,7 @@
   "category": "奶思的模块",
   "source": "son.zhiaon.top",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/peoplesdaily.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/peoplesdaily.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/peoplesdaily.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/peoplesdaily.sgmodule"
  },
@@ -12422,18 +12007,6 @@
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/photomath.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/photomath.sgmodule"
- },
- {
-  "file": "photoroom.sgmodule",
-  "name": "PhotoRoom",
-  "desc": "PhotoRoom解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/photoroom.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/photoroom.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/photoroom.sgmodule"
  },
  {
   "file": "photoshop.sgmodule",
@@ -12734,18 +12307,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pizzahut.sgmodule"
  },
  {
-  "file": "planny.sgmodule",
-  "name": "Planny",
-  "desc": "Planny会员解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/planny.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/planny.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/planny.sgmodule"
- },
- {
   "file": "PluginHub.sgmodule",
   "name": "适配可莉插件中心",
   "desc": "支持可莉插件中心的插件给Surge使用; 非Loon用户切勿反馈插件任何问题，尊重原创; 使用前请先添加ScriptHub模块. 插件中心网址 https://pluginhub.kelee.one",
@@ -12917,6 +12478,18 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/psbc.sgmodule"
  },
  {
+  "file": "pthcs.sgmodule",
+  "name": "普通话测试",
+  "desc": "普通话测试解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pthcs.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/pthcs.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pthcs.sgmodule"
+ },
+ {
   "file": "ptj.sgmodule",
   "name": "拼图酱",
   "desc": "拼图酱解锁会员",
@@ -13032,6 +12605,18 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Qbb_remove_ads.sgmodule"
  },
  {
+  "file": "qbbj.sgmodule",
+  "name": "千本笔记",
+  "desc": "千本笔记解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qbbj.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/qbbj.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qbbj.sgmodule"
+ },
+ {
   "file": "qidian.sgmodule",
   "name": "起点",
   "desc": "应用净化",
@@ -13101,18 +12686,6 @@
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/qimao.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qimao.sgmodule"
- },
- {
-  "file": "qingtu.sgmodule",
-  "name": "轻图",
-  "desc": "轻图解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qingtu.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/qingtu.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qingtu.sgmodule"
  },
  {
   "file": "qinlin.sgmodule",
@@ -13195,16 +12768,16 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qiyoushequ.sgmodule"
  },
  {
-  "file": "qj.sgmodule",
-  "name": "钱迹",
-  "desc": "钱迹解锁会员",
+  "file": "qlfxq.sgmodule",
+  "name": "情侣飞行棋",
+  "desc": "情侣飞行棋解锁",
   "category": "去广告",
   "source": "yfamilys.com",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/qj.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qlfxq.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/qlfxq.module"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qj.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qlfxq.sgmodule"
  },
  {
   "file": "qm.sgmodule",
@@ -13217,6 +12790,18 @@
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/qm.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qm.sgmodule"
+ },
+ {
+  "file": "qmxfs.sgmodule",
+  "name": "全民幸福社",
+  "desc": "全民幸福社解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qmxfs.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/qmxfs.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qmxfs.sgmodule"
  },
  {
   "file": "qnhb.sgmodule",
@@ -13436,6 +13021,18 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/quda.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/quda.sgmodule"
+ },
+ {
+  "file": "quling.sgmodule",
+  "name": "趣铃",
+  "desc": "趣铃解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/quling.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/quling.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/quling.sgmodule"
  },
  {
   "file": "qunar.sgmodule",
@@ -13843,18 +13440,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/routing-rules.sgmodule"
  },
  {
-  "file": "rq.sgmodule",
-  "name": "如期",
-  "desc": "如期会员解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/rq.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/rq.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/rq.sgmodule"
- },
- {
   "file": "RQrun_remove_ads.sgmodule",
   "name": "RQrun去广告",
   "desc": "移除开屏广告",
@@ -13865,6 +13450,18 @@
    "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/RQrun_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/RQrun_remove_ads.sgmodule"
+ },
+ {
+  "file": "rsm.sgmodule",
+  "name": "软眠眠",
+  "desc": "软眠眠解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/rsm.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/rsm.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/rsm.sgmodule"
  },
  {
   "file": "rss-reader.sgmodule",
@@ -13968,18 +13565,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sape.sgmodule"
  },
  {
-  "file": "sc.sgmodule",
-  "name": "色采",
-  "desc": "色采解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sc.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/sc.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sc.sgmodule"
- },
- {
   "file": "script-bench-surge.sgmodule",
   "name": "脚本性能测试",
   "desc": "和 Egern 对比脚本引擎：用快捷指令请求 http://example.com/bench/light 测每次调用的固定开销，/bench/heavy 测计算速度。测完关掉本模块。",
@@ -14039,18 +13624,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/seewowhiteboard5.sgmodule"
  },
  {
-  "file": "seven.sgmodule",
-  "name": "7分钟HIIT运动",
-  "desc": "7分钟HIIT运动解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/seven.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/seven.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/seven.sgmodule"
- },
- {
   "file": "SF-Express.sgmodule",
   "name": "顺丰速运 去广告",
   "desc": "顺丰速运首页推广卡片、积分商城、推荐流与模块化配置纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
@@ -14108,6 +13681,18 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sgsz.sgmodule"
  },
  {
+  "file": "sgx.sgmodule",
+  "name": "时光序",
+  "desc": "时光序解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sgx.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/sgx.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sgx.sgmodule"
+ },
+ {
   "file": "shadowlinkVPN.sgmodule",
   "name": "shadowlinkVPN",
   "desc": "ShadowLinkVPN解锁会员节点",
@@ -14163,6 +13748,18 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/shaoshupai.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/shaoshupai.sgmodule"
+ },
+ {
+  "file": "sharp.sgmodule",
+  "name": "Sharp Al",
+  "desc": "Sharp Al解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sharp.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/sharp.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sharp.sgmodule"
  },
  {
   "file": "shein-checkin.sgmodule",
@@ -14546,6 +14143,18 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/skbz.sgmodule"
  },
  {
+  "file": "sketchar.sgmodule",
+  "name": "Sketchar",
+  "desc": "Sketchar解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sketchar.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/sketchar.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sketchar.sgmodule"
+ },
+ {
   "file": "skip-proxy-2.sgmodule",
   "name": "SkipProxy",
   "desc": "跳过部分应用的代理检测，网上国网、多看阅读、建行生活等应用",
@@ -14623,6 +14232,18 @@
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/smallpdf.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/smallpdf.sgmodule"
+ },
+ {
+  "file": "smartai.sgmodule",
+  "name": "Smart Al",
+  "desc": "Smart Al解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/smartai.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/smartai.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/smartai.sgmodule"
  },
  {
   "file": "SmartLife_remove_ads.sgmodule",
@@ -14753,6 +14374,18 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/SnowCamera_remove_ads.sgmodule"
  },
  {
+  "file": "soda.sgmodule",
+  "name": "SODA相机",
+  "desc": "SODA相机解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/soda.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/soda.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/soda.sgmodule"
+ },
+ {
   "file": "Sofascore.sgmodule",
   "name": "Sofascore去广告",
   "desc": "移除信息流广告",
@@ -14787,18 +14420,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sogouinput.sgmodule"
  },
  {
-  "file": "sogreat.sgmodule",
-  "name": "You're So Great",
-  "desc": "You're So Great解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sogreat.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/sogreat.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sogreat.sgmodule"
- },
- {
   "file": "sohu.sgmodule",
   "name": "搜狐",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -14808,18 +14429,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sohu.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sohu.sgmodule"
- },
- {
-  "file": "sorted.sgmodule",
-  "name": "Sorted",
-  "desc": "Sorted日历解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sorted.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/sorted.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sorted.sgmodule"
  },
  {
   "file": "soudianchongdian.sgmodule",
@@ -14852,8 +14461,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Soul.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/stash/Soul.stoverride",
-   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/Soul.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/Soul.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/loon/Soul.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Soul.sgmodule"
  },
@@ -14882,6 +14490,30 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/soutushenqi.sgmodule"
  },
  {
+  "file": "spark.sgmodule",
+  "name": "Spark Mail",
+  "desc": "Spark Mail解锁会员",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/spark.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/spark.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/spark.sgmodule"
+ },
+ {
+  "file": "spbj.sgmodule",
+  "name": "视频编辑",
+  "desc": "视频编辑解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/spbj.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/spbj.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/spbj.sgmodule"
+ },
+ {
   "file": "spdbank.sgmodule",
   "name": "浦发银行",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -14902,6 +14534,18 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/speedtest.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/speedtest.sgmodule"
+ },
+ {
+  "file": "spjjsq.sgmodule",
+  "name": "视频剪辑神器",
+  "desc": "视频剪辑神器解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/spjjsq.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/spjjsq.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/spjjsq.sgmodule"
  },
  {
   "file": "SplashAdGuard.sgmodule",
@@ -16366,6 +16010,18 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/tonghuashun.sgmodule"
  },
  {
+  "file": "toonme.sgmodule",
+  "name": "ToonMe卡通头像",
+  "desc": "ToonMe卡通头像解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/toonme.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/toonme.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/toonme.sgmodule"
+ },
+ {
   "file": "top-widget.sgmodule",
   "name": "Top Widgets",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -16388,16 +16044,16 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/toplt.sgmodule"
  },
  {
-  "file": "touchretouch.sgmodule",
-  "name": "TouchRetouch",
-  "desc": "TouchRetouch解锁",
+  "file": "tpp.sgmodule",
+  "name": "淘票票评分",
+  "desc": "支付宝内淘票票显示豆瓣评分",
   "category": "去广告",
   "source": "yfamilys.com",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/touchretouch.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/touchretouch.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/tpp.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/tpp.module"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/touchretouch.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/tpp.sgmodule"
  },
  {
   "file": "trakt-zh-redirect.sgmodule",
@@ -16432,6 +16088,18 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/truthsocial.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/truthsocial.sgmodule"
+ },
+ {
+  "file": "ttd.sgmodule",
+  "name": "天天豆",
+  "desc": "天天豆解锁会员",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ttd.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ttd.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ttd.sgmodule"
  },
  {
   "file": "ttvoice.sgmodule",
@@ -16608,9 +16276,9 @@
  },
  {
   "file": "twitter-2-2.sgmodule",
-  "name": "Twitter(X)画质增强_优化版",
-  "desc": "图片自动最高画质+视频播放优化+连接加速，适配推特X策略组",
-  "category": "网络优化",
+  "name": "Twitter",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "category": "奶思的模块",
   "source": "son.zhiaon.top",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/twitter-2-2.sgmodule"
@@ -16619,9 +16287,9 @@
  },
  {
   "file": "twitter-2.sgmodule",
-  "name": "Twitter",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
-  "category": "奶思的模块",
+  "name": "Twitter(X)画质增强_优化版",
+  "desc": "图片自动最高画质+视频播放优化+连接加速，适配推特X策略组",
+  "category": "网络优化",
   "source": "son.zhiaon.top",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/twitter-2.sgmodule"
@@ -16996,9 +16664,9 @@
  },
  {
   "file": "vgtime-2-2.sgmodule",
-  "name": "vgTimeApp去广告",
-  "desc": "去开屏广告(需全新应用). 若要去新闻列表广告需要搭配广告联盟模块",
-  "category": "去广告",
+  "name": "vgTime",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "category": "奶思的模块",
   "source": "son.zhiaon.top",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/vgtime-2-2.sgmodule"
@@ -17007,9 +16675,9 @@
  },
  {
   "file": "vgtime-2.sgmodule",
-  "name": "vgTime",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
-  "category": "奶思的模块",
+  "name": "vgTimeApp去广告",
+  "desc": "去开屏广告(需全新应用). 若要去新闻列表广告需要搭配广告联盟模块",
+  "category": "去广告",
   "source": "son.zhiaon.top",
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/vgtime-2.sgmodule"
@@ -17748,6 +17416,18 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wncalendar.sgmodule"
  },
  {
+  "file": "wnyd.sgmodule",
+  "name": "万源阅读",
+  "desc": "万源阅读解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wnyd.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/wnyd.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wnyd.sgmodule"
+ },
+ {
   "file": "woaikacommunitymanager.sgmodule",
   "name": "我爱卡社区管家",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -17839,6 +17519,18 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/WPS_Documents_remove_ads.sgmodule"
  },
  {
+  "file": "wpzn.sgmodule",
+  "name": "物品指南",
+  "desc": "物品指南解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wpzn.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/wpzn.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wpzn.sgmodule"
+ },
+ {
   "file": "wscsds.sgmodule",
   "name": "网速测试大师",
   "desc": "网速测试大师解锁会员",
@@ -17849,18 +17541,6 @@
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/wscsds.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wscsds.sgmodule"
- },
- {
-  "file": "wsgj.sgmodule",
-  "name": "网速管家",
-  "desc": "网速管家解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wsgj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/wsgj.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wsgj.sgmodule"
  },
  {
   "file": "wukongremotecontrol.sgmodule",
@@ -17885,30 +17565,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wutacamera.sgmodule"
  },
  {
-  "file": "wxds.sgmodule",
-  "name": "微信读书免费卡解锁",
-  "desc": "微信读书无限卡解锁 version:6.0.1/5.4.3",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wxds.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/wxds.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wxds.sgmodule"
- },
- {
-  "file": "wxts.sgmodule",
-  "name": "微信听书",
-  "desc": "微信听书解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wxts.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/wxts.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wxts.sgmodule"
- },
- {
   "file": "wyy-surge.sgmodule",
   "name": "网易云svip会员（完全免费不要到处分享）",
   "desc": "共享网易云svip会员 完全免费不要到处分享 失效群内反馈频道",
@@ -17920,16 +17576,16 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wyy-surge.sgmodule"
  },
  {
-  "file": "xblxsx.sgmodule",
-  "name": "小伴龙学数学",
-  "desc": "小伴龙学数学解锁",
+  "file": "xbst.sgmodule",
+  "name": "小包搜题",
+  "desc": "小包搜题解锁",
   "category": "去广告",
   "source": "yfamilys.com",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xblxsx.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/xblxsx.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xbst.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/xbst.module"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xblxsx.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xbst.sgmodule"
  },
  {
   "file": "xcarauto.sgmodule",
@@ -18516,30 +18172,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xjsp.sgmodule"
  },
  {
-  "file": "xjzz.sgmodule",
-  "name": "小鸡专注",
-  "desc": "小鸡专注解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xjzz.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/xjzz.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xjzz.sgmodule"
- },
- {
-  "file": "xlsw.sgmodule",
-  "name": "小鹿声文",
-  "desc": "小鹿声文解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xlsw.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/xlsw.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xlsw.sgmodule"
- },
- {
   "file": "xmind.sgmodule",
   "name": "xmind思维导图",
   "desc": "解锁Xmind思维导图订阅到2030年",
@@ -18647,6 +18279,18 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xxlp.sgmodule"
  },
  {
+  "file": "xxyh.sgmodule",
+  "name": "小熊油耗",
+  "desc": "小熊油耗解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xxyh.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/xxyh.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xxyh.sgmodule"
+ },
+ {
   "file": "xxyq.sgmodule",
   "name": "小小优趣",
   "desc": "小小优趣解锁会员",
@@ -18671,28 +18315,16 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xyts.sgmodule"
  },
  {
-  "file": "xzj.sgmodule",
-  "name": "熊掌记",
-  "desc": "熊掌记解锁",
+  "file": "xzwsdt.sgmodule",
+  "name": "新知卫星地图",
+  "desc": "新知卫星地图解锁",
   "category": "去广告",
   "source": "yfamilys.com",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xzj.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/xzj.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xzwsdt.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/xzwsdt.module"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xzj.sgmodule"
- },
- {
-  "file": "xzjhz.sgmodule",
-  "name": "小组件盒子",
-  "desc": "小组件盒子解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xzjhz.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/xzjhz.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xzjhz.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xzwsdt.sgmodule"
  },
  {
   "file": "yahoo.sgmodule",
@@ -18728,30 +18360,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yaoyingmedical.sgmodule"
  },
  {
-  "file": "yase.sgmodule",
-  "name": "亚瑟浏览器",
-  "desc": "亚瑟浏览器解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yase.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/yase.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yase.sgmodule"
- },
- {
-  "file": "yczjz.sgmodule",
-  "name": "一寸证件照",
-  "desc": "一寸证件照解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yczjz.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/yczjz.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yczjz.sgmodule"
- },
- {
   "file": "ydcd.sgmodule",
   "name": "有道词典",
   "desc": "有道词典会员解锁",
@@ -18765,8 +18373,8 @@
  },
  {
   "file": "ydm-2.sgmodule",
-  "name": "ydm-淫荡猫",
-  "desc": "4.17最新版",
+  "name": "ydm",
+  "desc": "小火箭专用模块",
   "category": "去广告",
   "source": "son.zhiaon.top",
   "formats": {
@@ -18776,8 +18384,8 @@
  },
  {
   "file": "ydm.sgmodule",
-  "name": "ydm",
-  "desc": "小火箭专用模块",
+  "name": "ydm-淫荡猫",
+  "desc": "4.17最新版",
   "category": "去广告",
   "source": "son.zhiaon.top",
   "formats": {
@@ -19244,16 +18852,16 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yoyiinteractive.sgmodule"
  },
  {
-  "file": "ysyk.sgmodule",
-  "name": "一书一课",
-  "desc": "一书一课解锁会员",
+  "file": "yqqc.sgmodule",
+  "name": "一起欺词",
+  "desc": "一起欺词解锁",
   "category": "去广告",
   "source": "yfamilys.com",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ysyk.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ysyk.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yqqc.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/yqqc.module"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ysyk.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yqqc.sgmodule"
  },
  {
   "file": "ytnoproxy.sgmodule",
@@ -19287,18 +18895,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yuanjunetwork.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yuanjunetwork.sgmodule"
- },
- {
-  "file": "yuanqi.sgmodule",
-  "name": "元气桌面壁纸",
-  "desc": "元气桌面壁纸解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yuanqi.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/yuanqi.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yuanqi.sgmodule"
  },
  {
   "file": "YueDanBa_remove_ads.sgmodule",
@@ -19402,6 +18998,18 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yuxueyuan.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yuxueyuan.sgmodule"
+ },
+ {
+  "file": "ywnrj.sgmodule",
+  "name": "一万年日记",
+  "desc": "一万年日记解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ywnrj.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ywnrj.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ywnrj.sgmodule"
  },
  {
   "file": "ywqpy.sgmodule",
@@ -19913,18 +19521,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zjsg.sgmodule"
  },
  {
-  "file": "znz.sgmodule",
-  "name": "指南针GPS",
-  "desc": "指南针GPS解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/znz.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/znz.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/znz.sgmodule"
- },
- {
   "file": "zol.sgmodule",
   "name": "中关村在线",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -19948,16 +19544,16 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ZongHeng_remove_ads.sgmodule"
  },
  {
-  "file": "ztc.sgmodule",
-  "name": "字体册",
-  "desc": "字体册解锁会员",
+  "file": "ztbl.sgmodule",
+  "name": "真题伴侣",
+  "desc": "真题伴侣解锁",
   "category": "去广告",
   "source": "yfamilys.com",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ztc.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ztc.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ztbl.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/ztbl.module"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ztc.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ztbl.sgmodule"
  },
  {
   "file": "ZuiYou_remove_ads.sgmodule",
@@ -19978,8 +19574,7 @@
   "category": "会员解锁",
   "source": "son.zhiaon.top",
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zuotangall.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/zuotangall.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zuotangall.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zuotangall.sgmodule"
  },
@@ -19995,6 +19590,18 @@
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zuoyebang.sgmodule"
  },
  {
+  "file": "zxhdmx.sgmodule",
+  "name": "真心话大冒险",
+  "desc": "真心话大冒险解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zxhdmx.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/zxhdmx.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zxhdmx.sgmodule"
+ },
+ {
   "file": "zymk.sgmodule",
   "name": "知音漫客",
   "desc": "解锁知音漫客付费章节 (需登录)",
@@ -20005,5 +19612,17 @@
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/zymk.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zymk.sgmodule"
+ },
+ {
+  "file": "zztx.sgmodule",
+  "name": "杂志天下",
+  "desc": "杂志天下解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zztx.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/shadowrocket/zztx.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zztx.sgmodule"
  }
 ]

@@ -1,0 +1,12 @@
+#!name=普通话测试
+#!desc=普通话测试解锁
+#!category=去广告
+#!author=89996462
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/Plugallery.png
+
+[Script]
+hcreator = type=http-response, pattern=^http[s]?:\/\/api.hcreator.cn, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/hcreator.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.hcreator.cn
