@@ -3752,23 +3752,23 @@
 以下模块手工维护（`manual-modules.json` 保护，每日拉取不覆盖）：
 
 - **京东Cookie获取** (`JD-Cookie-Capture`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/JD-Cookie-Capture.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/JD-Cookie-Capture.sgmodule`
 - **网易云Cookie获取** (`Netease-Cookie`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Netease-Cookie.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Netease-Cookie.sgmodule`
 - **获取cookie&token合集** (`Wool-Cookies`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Wool-Cookies.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Wool-Cookies.sgmodule`
 - **内存流量Tailscale实时监控** (`MemoryTraffic`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/MemoryTraffic.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MemoryTraffic.sgmodule`
 - **适配可莉插件中心** (`PluginHub`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/PluginHub.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/PluginHub.sgmodule`
 - **Network Info Panel** (`Network-Info`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Network-Info.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Network-Info.sgmodule`
 - **回环地址直连** (`Loopback`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Loopback.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Loopback.sgmodule`
 - **Sub-Store(β)** (`Sub-Store`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Sub-Store.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Sub-Store.sgmodule`
 - **Exclude Reserved IP** (`Sukka-Exclude-Reserved-IP`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Sukka-Exclude-Reserved-IP.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Sukka-Exclude-Reserved-IP.sgmodule`
 
 ## 自动更新机制
 
