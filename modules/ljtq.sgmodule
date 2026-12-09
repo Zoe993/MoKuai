@@ -1,0 +1,12 @@
+#!name=莉景天气
+#!desc=莉景天气解锁会员
+#!category=去广告
+#!author=89996462
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/ljtq.png
+
+[Script]
+莉景天气 = type=http-response, pattern=^https:\/\/ljwapi\.baichuan\.tech, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/ljtq.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% ljwapi.baichuan.tech

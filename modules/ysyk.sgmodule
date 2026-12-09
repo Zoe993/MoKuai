@@ -1,0 +1,12 @@
+#!name=一书一课
+#!desc=一书一课解锁会员
+#!category=去广告
+#!author=89996462
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/ysyk.png
+
+[Script]
+一书一课 = type=http-response, pattern=^https:\/\/api\.chiyue365\.com, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/ysyk.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.chiyue365.com

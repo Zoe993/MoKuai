@@ -1,0 +1,13 @@
+#!name=WPS稻壳会员
+#!desc=稻壳会员解锁
+#!category=去广告
+#!author=yqc007
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/doc.png
+
+[Script]
+稻壳会员1 = type=http-response, pattern=^https?:\/\/account\.wps\.cn\/api\/v3\/mine\/vips, script-path=https://raw.githubusercontent.com/yqc007/QuantumultX/master/WPSDocerVIPuserCrack.js, requires-body=true
+稻壳会员2 = type=http-request, pattern=^https?:\/\/.+\.(docer.)?wps.cn\/(user\/v1\/vip|android\/mb\/buy|download\/v1\/ios|partner\/invoke\/usable|(api|rank)\/v1(\/mobile\/mb)?\/detail), script-path=https://raw.githubusercontent.com/yqc007/QuantumultX/master/WPSDocerVIPowerCrack.js, requires-body=false
+
+[MITM]
+hostname = %APPEND% *.docer.wps.cn, vipapi.wps.cn, account.wps.cn

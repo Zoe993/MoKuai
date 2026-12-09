@@ -1,0 +1,12 @@
+#!name=西窗烛
+#!desc=西窗烛会员解锁
+#!category=去广告
+#!author=ddgksf2013
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/xcz.png
+
+[Script]
+西窗烛 = type=http-response, pattern=https://lchttpapi.xczim.com/*, script-path=https://raw.githubusercontent.com/deezertidal/private/master/js-backup/Crack/xcz.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% lchttpapi.xczim.com

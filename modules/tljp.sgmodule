@@ -1,0 +1,12 @@
+#!name=套路键盘
+#!desc=套路键盘解锁
+#!category=去广告
+#!author=89996462
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/Plugallery.png
+
+[Script]
+tljp = type=http-response, pattern=^http[s]?:\/\/api.taolujianpan.com, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/tljp.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.taolujianpan.com

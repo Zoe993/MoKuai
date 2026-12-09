@@ -1,0 +1,12 @@
+#!name=Drafts
+#!desc=Drafts解锁会员
+#!category=去广告
+#!author=89996462
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/drafts.png
+
+[Script]
+Drafts = type=http-response, pattern=^https:\/\/backend\.getdrafts\.com\/api\/v1\/verification\/verify_receipt, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/Drafts.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% backend.getdrafts.com
