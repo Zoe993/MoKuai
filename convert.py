@@ -882,6 +882,24 @@ def write_modules_index(path="modules.json"):
     140+ requests made the page fail/slow on phones). Scans modules/ so
     hand-maintained modules are included too."""
     import urllib.parse
+    # source label per output file, from multisource winners
+    # (sources.json "site") and hand-maintained modules; shown on the
+    # surge模块 web page (Zoe 2026-12-09: every module notes its source)
+    source_by_file = {}
+    formats_by_file = {}
+    try:
+        with open("sources.json", encoding="utf-8") as fh:
+            for src in json.load(fh):
+                if src.get("output"):
+                    base = os.path.basename(src["output"])
+                    if src.get("site"):
+                        source_by_file[base] = src["site"]
+                    if src.get("formats"):
+                        formats_by_file[base] = src["formats"]
+    except (OSError, ValueError):
+        pass
+    for manual_path in load_manual():
+        source_by_file[os.path.basename(manual_path)] = "手工"
     items = []
     if os.path.isdir("modules"):
         for fn in sorted(os.listdir("modules"), key=str.lower):
@@ -912,6 +930,10 @@ def write_modules_index(path="modules.json"):
                 "name": name,
                 "desc": desc,
                 "category": category,
+                "source": source_by_file.get(fn, "Rule-Hub"),
+                "formats": formats_by_file.get(
+                    fn, {"surge": REPO_RAW + "modules/"
+                         + urllib.parse.quote(fn)}),
                 "url": REPO_RAW + "modules/" + urllib.parse.quote(fn),
             })
     with open(path, "w", encoding="utf-8") as fh:
