@@ -93,18 +93,18 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ad.sgmodule`
 - **快手联盟,优量汇,穿山甲「广告联盟」** (`快手联盟,优量汇,穿山甲「广告联盟」`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/adalliance.sgmodule`
-- **广告屏蔽** (`广告屏蔽`)
+- **AdBlock** (`AdBlock`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/adblock-2.sgmodule`
 - **广告屏蔽lite** (`广告屏蔽lite`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/adblock-lite.sgmodule`
-- **AdBlock** (`AdBlock`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/AdBlock.sgmodule`
+- **广告屏蔽** (`广告屏蔽`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/adblock.sgmodule`
 - **广告拦截整合版** (`AdBlock.Unified`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/AdBlock.Unified.sgmodule`
-- **毒奶特供(2026年12月01日更新)** (`百度搜索`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Adblock4limbo-2.sgmodule`
 - **毒奶特供(2026年12月01日更新)** (`毒奶特供(2026年12月01日更新)`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/adblock4limbo.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Adblock4limbo-2.sgmodule`
+- **毒奶特供(2026年12月01日更新)** (`百度搜索`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Adblock4limbo.sgmodule`
 - **AdGuard DNS** (`AdGuard DNS`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/adguard-dns.sgmodule`
 - **AdGuard Safari 扩展解锁** (`AdGuard Safari 扩展解锁`)
@@ -137,8 +137,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ai_auto_node.sgmodule`
 - **友邦** (`友邦`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aia.sgmodule`
-- **AI绘画** (`AI绘画`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aihh.sgmodule`
 - **爱回收** (`爱回收`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aihuishou-2.sgmodule`
 - **爱回收 去广告** (`AiHuiShou`)
@@ -153,10 +151,10 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/airchina.sgmodule`
 - **爱思助手** (`爱思助手`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aisiassistant.sgmodule`
-- **Al设计师** (`Al设计师`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aisjs.sgmodule`
 - **爱桐乡** (`爱桐乡`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aitongxiang.sgmodule`
+- **AI头像馆** (`AI头像馆`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aitxg.sgmodule`
 - **爱阅书香** (`爱阅书香`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aiyueshuxiang.sgmodule`
 - **Akamai** (`Akamai`)
@@ -247,18 +245,10 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/aptv.sgmodule`
 - **阿基米德 去广告** (`ArchimedesFM`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ArchimedesFM.sgmodule`
-- **傲软PDF编辑** (`傲软PDF编辑`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/arpdfbj.sgmodule`
-- **傲软投屏** (`傲软投屏`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/artp.sgmodule`
-- **Art Widget** (`Art Widget`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/artwidget.sgmodule`
 - **阿水ai签到** (`阿水ai签到`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/asai-surge.sgmodule`
 - **亚信科技** (`亚信科技`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/asiainfotechnology.sgmodule`
-- **爱提词** (`爱题词`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/atc.sgmodule`
 - **亚朵开屏** (`亚朵开屏`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/atoursplash.sgmodule`
 - **audiomack** (`audiomack`)
@@ -269,6 +259,8 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Auto_Join_TF.sgmodule`
 - **汽车之家去广告** (`汽车之家去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/AutoHome_remove_ads.sgmodule`
+- **安心天气** (`安心天气`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/axtq.sgmodule`
 - **排班日历去广告** (`排班日历去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/AxWorkSchedule_remove_ads.sgmodule`
 - **b612相机** (`b612相机`)
@@ -353,8 +345,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bdsp.sgmodule`
 - **bedtime fan** (`bedtime fan`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bedtime-fan.sgmodule`
-- **Beelinguapp** (`Beelinguapp`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/beelinguapp.sgmodule`
 - **北京首汽** (`北京首汽`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/beijingshouqi.sgmodule`
 - **贝壳找房** (`贝壳找房`)
@@ -365,6 +355,8 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bettykitchen.sgmodule`
 - **BingAI for Safari** (`BingAI for Safari`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bfs.sgmodule`
+- **表格大师** (`表格大师`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bgds.sgmodule`
 - **BILI自动地区** (`BILI自动地区`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bili-region.sgmodule`
 - **bilibili HD** (`bilibili HD`)
@@ -414,9 +406,9 @@
 - **币安** (`币安`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/binance.sgmodule`
 - **必应@prod** (`必应@prod`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bing-2.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bing-2-2.sgmodule`
 - **Bing** (`Bing`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bing-3.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bing-2.sgmodule`
 - **Bing CN to Google** (`Bing CN to Google`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/bing-cn-to-google.sgmodule`
 - **必应@${env}** (`必应@${env}`)
@@ -535,8 +527,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cctv.sgmodule`
 - **央视频** (`央视频`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cctvvideo.sgmodule`
-- **充电助手** (`充电助手`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cdzs.sgmodule`
 - **光大银行 阳光惠生活** (`光大银行 阳光惠生活`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ceb-sunshinehuilife.sgmodule`
 - **光大银行** (`光大银行`)
@@ -679,8 +669,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cubox.sgmodule`
 - **长相思** (`长相思`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/cxs.sgmodule`
-- **查妆妆** (`查妆妆`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/czz.sgmodule`
 - **达达骑士版** (`达达骑士版`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dadariderversion.sgmodule`
 - **大蓝鲸** (`大蓝鲸`)
@@ -695,8 +683,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dangdang.sgmodule`
 - **当当阅读** (`当当阅读`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dangdangreading.sgmodule`
-- **当燃** (`当燃`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dangran.sgmodule`
 - **到梦空间** (`到梦空间`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/daomengkongjian.sgmodule`
 - **darkroom** (`darkroom`)
@@ -717,14 +703,18 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dcar.sgmodule`
 - **电池管家** (`电池管家`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dcgj.sgmodule`
-- **叮叮水印相机** (`叮叮水印相机`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ddsyxj.sgmodule`
+- **DeepFaker换脸** (`DeepFaker换脸`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/deepfaker.sgmodule`
 - **开发示例@${env}** (`开发示例@${env}`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/demo-tpl.sgmodule`
 - **开发示例@prod** (`开发示例@prod`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/demo.sgmodule`
 - **得物去广告** (`得物去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DeWu.sgmodule`
+- **倒放挑战** (`倒放挑战`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dftz.sgmodule`
+- **电工计算器** (`电工计算器`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dgjsj.sgmodule`
 - **电E宝** (`电E宝`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dianebao.sgmodule`
 - **电视家** (`电视家`)
@@ -764,13 +754,13 @@
 - **外链中转页 · 自动直跳** (`外链中转页 · 自动直跳`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/direct-link.sgmodule`
 - **Disney Override** (`Disney Override`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/disney-2-2.sgmodule`
+- **DisneyPlus** (`DisneyPlus`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/disney-2.sgmodule`
 - **🍟 Fries: Disney+ β** (`🍟 Fries: Disney+ β`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/disney-beta.sgmodule`
 - **🍟 Fries: Disney+** (`🍟 Fries: Disney+`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/disney.sgmodule`
-- **DisneyPlus** (`DisneyPlus`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/disneyplus.sgmodule`
 - **DJ多多去广告** (`DjDuoDuo`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DjDuoDuo.sgmodule`
 - **DJ多多去广告** (`DJ多多去广告`)
@@ -829,8 +819,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Douyin_HK.sgmodule`
 - **斗鱼直播** (`斗鱼直播`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/douyulive.sgmodule`
-- **Drafts** (`Drafts`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/drafts.sgmodule`
 - **番茄小说去广告** (`番茄小说去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DragonRead.sgmodule`
 - **DREAME去广告** (`DREAME去广告`)
@@ -845,6 +833,8 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dsy.sgmodule`
 - **双出口 IP 面板** (`双出口 IP 面板`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dual-ip.sgmodule`
+- **🍿️ DualSubs: 🎦 Streaming Media** (`🍿️ DualSubs: 🎦 Streaming Media`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dualsubs-2.sgmodule`
 - **🍿️ DualSubs: TV & Fitness 兼容模式 β** (`🍿️ DualSubs: TV & Fitness 兼容模式 β`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dualsubs-apple-beta.sgmodule`
 - **🍿️ DualSubs: TV & Fitness 兼容模式** (`🍿️ DualSubs: TV & Fitness 兼容模式`)
@@ -859,13 +849,11 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dualsubs-universal-mitm.sgmodule`
 - **🍿️ DualSubs: ▶️ YouTube** (`🍿️ DualSubs: ▶️ YouTube`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dualsubs-youtube.sgmodule`
-- **🍿️ DualSubs: 🎦 Streaming Media** (`🍿️ DualSubs: 🎦 Streaming Media`)
+- **🍿️ DualSubs: ▶️ YouTube** (`DualSubs`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dualsubs.sgmodule`
 - **🍿️ DualSubs: 🎵 Spotify** (`🍿️ DualSubs: 🎵 Spotify`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DualSubs.Spotify.sgmodule`
 - **🍿️ DualSubs: ▶️ YouTube** (`DualSubs for YouTube`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DualSubs.YouTube-2.sgmodule`
-- **🍿️ DualSubs: ▶️ YouTube** (`DualSubs`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DualSubs.YouTube.sgmodule`
 - **堆糖去广告** (`堆糖去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/DuiTang_remove_ads.sgmodule`
@@ -875,10 +863,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/duoduoxiuyuanquan.sgmodule`
 - **多邻国解锁会员** (`Duolingo`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Duolingo.sgmodule`
-- **多漫** (`多漫`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/duoman.sgmodule`
-- **丁香医考** (`丁香医考`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dxyk.sgmodule`
 - **第一弹** (`第一弹`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/dyd.sgmodule`
 - **电音阁DJ解锁** (`电音阁DJ解锁`)
@@ -965,8 +949,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/feikechaguan.sgmodule`
 - **飞猫管家** (`飞猫管家`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/feimaoguanjia.sgmodule`
-- **分贝仪** (`分贝仪`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/fenbeiyi.sgmodule`
 - **粉笔 去广告** (`FenBi`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/FenBi.sgmodule`
 - **粉笔去广告** (`粉笔去广告`)
@@ -999,20 +981,16 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/FinanceNews_remove_ads.sgmodule`
 - **app防火墙** (`app防火墙`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/firewall.sgmodule`
-- **疯狂背单词** (`疯狂背单词`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/fkbdc.sgmodule`
 - **浮现 Floaty 解锁 Pro** (`Floaty`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Floaty.sgmodule`
 - **Flomo** (`Flomo`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/flomo.sgmodule`
+- **Flowkey钢琴** (`Flowkey钢琴`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/flowkey.sgmodule`
 - **飞客去广告** (`飞客去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/FlyerTea_remove_ads.sgmodule`
-- **FitnessView** (`FitnessView`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/fnv.sgmodule`
 - **Follow每日签到** (`Follow每日签到`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/FollowRSS_checkin.sgmodule`
-- **FoMz** (`FoMz`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/fomz.sgmodule`
 - **Foodie去广告** (`Foodie去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Foodie_remove_ads.sgmodule`
 - **Forward 订阅转发** (`Forward`)
@@ -1213,16 +1191,12 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gouwudang.sgmodule`
 - **勾正数据（GozenData）** (`勾正数据（GozenData）`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gozendata.sgmodule`
-- **过期啦** (`过期啦`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gql.sgmodule`
 - **grammarly** (`grammarly`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/grammarly.sgmodule`
 - **国双 (Gridsum)** (`国双 (Gridsum)`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gridsum.sgmodule`
 - **grow** (`grow`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/grow.sgmodule`
-- **古诗词大全** (`古诗词大全`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gscdq.sgmodule`
 - **gsonhub@prod的脚本v=egfr** (`gsonhub@prod的脚本v=egfr`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/gsonhub.sgmodule`
 - **挂号网（微医）** (`挂号网（微医）`)
@@ -1271,12 +1245,8 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/haoxingtizhongcheng.sgmodule`
 - **好游快爆** (`好游快爆`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/haoyoukuaibao.sgmodule`
-- **Happy:Days** (`Happy:Days`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/happydays.sgmodule`
 - **Harness Enhance** (`Harness Enhance`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/harness-enhance.sgmodule`
-- **汉堡儿童故事** (`汉堡儿童故事`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hbetgs.sgmodule`
 - **海报工厂** (`海报工厂`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hbgc.sgmodule`
 - **烘焙小屋** (`烘焙小屋`)
@@ -1321,8 +1291,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hkzx.sgmodule`
 - **换脸 AI黑科技** (`换脸 AI黑科技`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hlai.sgmodule`
-- **婚礼精选** (`婚礼精选`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hljx.sgmodule`
 - **活力伊利签到** (`活力伊利签到`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hlyl-surge.sgmodule`
 - **王者营地 去广告** (`HOK_GameHelper`)
@@ -1341,6 +1309,8 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hsbcselect.sgmodule`
 - **好事发生** (`好事发生`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hsfs.sgmodule`
+- **海豚儿童英语** (`海豚儿童英语`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/htetyy.sgmodule`
 - **海豚记账本** (`海豚记账本`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/htjzb.sgmodule`
 - **🍟 Fries: 🚫 Block HTTPDNS β** (`🍟 Fries: 🚫 Block HTTPDNS β`)
@@ -1367,8 +1337,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/huashengditie.sgmodule`
 - **华盛通** (`华盛通`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/huashengtong.sgmodule`
-- **画世界** (`画世界`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/huashijie.sgmodule`
 - **Huawei AspiegelBot** (`Huawei AspiegelBot`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/huaweiaspiegelbot.sgmodule`
 - **华为商城** (`华为商城`)
@@ -1407,8 +1375,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hyxc.sgmodule`
 - **绘影字幕** (`绘影字幕`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hyzm.sgmodule`
-- **汇中考** (`汇中考`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/hzk.sgmodule`
 - **i3** (`i3`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/i3.sgmodule`
 - **工商银行** (`工商银行`)
@@ -1419,8 +1385,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/icbcelifeminiprogram.sgmodule`
 - **iCloud Contacts Drop Non-Existent Domains** (`iCloud Contacts Drop Non-Existent Domains`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/icloud-contacts-drop-nx-domains.sgmodule`
-- **iconKiller** (`iconKiller`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iconkiller.sgmodule`
 - **iDaily净化[墨鱼版]** (`iDaily`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iDailyAds.sgmodule`
 - **凤凰新闻去广告** (`凤凰新闻去广告`)
@@ -1435,6 +1399,8 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ikuuu.sgmodule`
 - **i Love PDF** (`i Love PDF`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ilovepdf.sgmodule`
+- **imageX-Ai绘画** (`imageX-Ai绘画`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/imagex.sgmodule`
 - **小象超市去广告** (`小象超市去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iMaiCai_remove_ads.sgmodule`
 - **imChat test** (`imChat test`)
@@ -1500,9 +1466,9 @@
 - ** iRingo: ⭕ Siri** (` iRingo: ⭕ Siri`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iringo-siri.sgmodule`
 - **TestFlight · 区域与通用应用（iRingo）** (`TestFlight · 区域与通用应用（iRingo）`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iringo-testflight-2.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iringo-testflight-2-2.sgmodule`
 - ** iRingo: ✈ TestFlight** (` iRingo: ✈ TestFlight`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iringo-testflight.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iringo-testflight-2.sgmodule`
 - ** iRingo: 📺 TV app** (` iRingo: 📺 TV app`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iringo-tv.sgmodule`
 - ** iRingo: 🌤 WeatherKit (Rewrite)** (` iRingo: 🌤 WeatherKit (Rewrite)`)
@@ -1515,8 +1481,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iRingo.WeatherKit.sgmodule`
 - **iRingo: WeatherKit** (`iRingo_WeatherKit`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iRingo_WeatherKit.sgmodule`
-- **iScreen** (`iScreen`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/iscreen.sgmodule`
 - **IT之家去广告** (`IT之家去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/IThome_remove_ads.sgmodule`
 - **iTunes** (`iTunes`)
@@ -1585,6 +1549,8 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jinrongtoutiao.sgmodule`
 - **韭菜公社** (`韭菜公社`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jiucaigongshe.sgmodule`
+- **极简日记** (`极简日记`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jjrj.sgmodule`
 - **尽简衣橱** (`尽简衣橱`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jjyc.sgmodule`
 - **驾考宝典 去广告** (`驾考宝典 去广告`)
@@ -1611,10 +1577,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/jzdj.sgmodule`
 - **Safari Kagi 搜尋** (`Safari Kagi 搜尋`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kagi.sgmodule`
-- **开拍** (`开拍`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kaipai.sgmodule`
-- **开心拍** (`开心拍`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kaixinpai.sgmodule`
 - **看东方（百视TV）** (`看东方（百视TV）`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kandongfang.sgmodule`
 - **看天下** (`看天下`)
@@ -1649,8 +1611,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/klx.sgmodule`
 - **酷狗音乐热歌榜** (`酷狗音乐热歌榜`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/km.sgmodule`
-- **Koan 提问日记** (`Koan 提问日记`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/koan.sgmodule`
 - **KocoWidgets** (`KocoWidgets`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kocowidgets.sgmodule`
 - **KOOK去广告** (`KOOK去广告`)
@@ -1701,8 +1661,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Kwai.sgmodule`
 - **快影去广告** (`快影去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/KwaiVideoeditor_remove_ads.sgmodule`
-- **咖映** (`咖映`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ky.sgmodule`
 - **莱充** (`莱充`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/laichong.sgmodule`
 - **来电** (`来电`)
@@ -1721,6 +1679,8 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lantouzi.sgmodule`
 - **莱充充电签到** (`莱充充电签到`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lccd-surge.sgmodule`
+- **律动鼓点舞** (`律动鼓点舞`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ldgdw.sgmodule`
 - **乐堡潮玩馆小程序** (`乐堡潮玩馆小程序`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lebaochaowanguan.sgmodule`
 - **乐橙** (`乐橙`)
@@ -1737,14 +1697,10 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lenovoprint.sgmodule`
 - **灵敢提词器** (`灵敢提词器`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lgtcq.sgmodule`
-- **灵敢足迹** (`灵敢足迹`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lgzj.sgmodule`
 - **两步路** (`两步路`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/liangbulu.sgmodule`
 - **猎聘** (`猎聘`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/liepin.sgmodule`
-- **生活指数定时提醒** (`生活指数定时提醒`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lifeindex.sgmodule`
 - **Lifeviewer** (`Lifeviewer`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lifeviewer.sgmodule`
 - **lightroom** (`lightroom`)
@@ -1799,8 +1755,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/luolita.sgmodule`
 - **罗森点点** (`罗森点点`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/luosendiandian.sgmodule`
-- **lUV-万能小组件** (`lUV-万能小组件`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/luv.sgmodule`
 - **旅法师营地** (`旅法师营地`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lvfashiyingdi.sgmodule`
 - **旅途随身听** (`旅途随身听`)
@@ -1809,6 +1763,8 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ly.sgmodule`
 - **Lycos** (`Lycos`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lycos.sgmodule`
+- **录音机** (`录音机`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/lyj.sgmodule`
 - **联掌门户去广告** (`联掌门户去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/LZMH_remove_ads.sgmodule`
 - **m3u8** (`m3u8`)
@@ -1925,16 +1881,12 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/miHoYoBBS_remove_ads.sgmodule`
 - **MitM All Hostnames** (`MitM All Hostnames`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mimt-all-hostnames.sgmodule`
-- **mindkit** (`mindkit`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mindkit.sgmodule`
 - **顺丰速运** (`顺丰速运`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mini-program-ddgksf2013.sgmodule`
 - **App&小程序净化合集** (`App&小程序净化合集`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mini-program-fmz200.sgmodule`
 - **MiniWatts 真实电池** (`MiniWatts 真实电池`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/miniwatts-realbattery.sgmodule`
-- **薄荷壁纸** (`薄荷壁纸`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mint.sgmodule`
 - **AV去广告** (`AV去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/missav.sgmodule`
 - **MitM All** (`MitM All`)
@@ -1945,8 +1897,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mix-camera.sgmodule`
 - **MIX** (`MIX`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mix.sgmodule`
-- **梦剧场** (`梦剧场`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mjc.sgmodule`
 - **面具公社** (`面具公社`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mjgs.sgmodule`
 - **麦咭TV** (`麦咭TV`)
@@ -2005,24 +1955,18 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/molycam.sgmodule`
 - **Momo 每日簽到** (`Momo 每日簽到`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/momo-checkin.sgmodule`
-- **Mondly** (`Mondly`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mondly.sgmodule`
 - **MoneyThings** (`MoneyThings`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/moneythings.sgmodule`
 - **猫扑 (Mop)** (`猫扑 (Mop)`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mop.sgmodule`
 - **Moshi** (`Moshi`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/moshi-pro.sgmodule`
-- **Motivation** (`Motivation`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/motivation.sgmodule`
 - **摩托范去广告** (`摩托范去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/MotorFans_remove_ads.sgmodule`
 - **热映电影资讯** (`热映电影资讯`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/movie.sgmodule`
 - **美团买菜** (`美团买菜`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mtmaicai.sgmodule`
-- **猫头鹰文件** (`猫头鹰文件`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/mtywj.sgmodule`
 - **多平台签到** (`多平台签到`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/multi-platform-checkin.sgmodule`
 - **多重搜索** (`多重搜索`)
@@ -2143,8 +2087,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/omofun.sgmodule`
 - **ONE** (`ONE`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/one.sgmodule`
-- **OneTodo** (`OneTodo`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/onetodo.sgmodule`
 - **安吉星** (`安吉星`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/onstar.sgmodule`
 - **openai** (`openai`)
@@ -2199,8 +2141,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pdfviewer.sgmodule`
 - **peak** (`peak`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/peak.sgmodule`
-- **PeakVisor** (`PeakVisor`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/peakvisor.sgmodule`
 - **PeanutWiFi** (`PeanutWiFi`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/peanutwifi.sgmodule`
 - **Pear视频解析** (`Pear视频解析`)
@@ -2225,6 +2165,8 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/photoable.sgmodule`
 - **photomath** (`photomath`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/photomath.sgmodule`
+- **PhotoRoom** (`PhotoRoom`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/photoroom.sgmodule`
 - **photoshop Express** (`photoshop Express`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/photoshop.sgmodule`
 - **票根** (`票根`)
@@ -2317,12 +2259,14 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pudaxiben.sgmodule`
 - **朴朴超市** (`朴朴超市`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pupusupermarket.sgmodule`
+- **Pure记账** (`Pure记账`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pure.sgmodule`
 - **PushPlus微信推送广告** (`PushPlus微信推送广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/pushpluswechatpushad.sgmodule`
-- **Safari超级搜索** (`Safari超级搜索`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Q-Search-2.sgmodule`
 - **Q-Search** (`Q-Search`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/q-search.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Q-Search-2.sgmodule`
+- **Safari超级搜索** (`Safari超级搜索`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Q-Search.sgmodule`
 - **亲宝宝去广告** (`亲宝宝去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Qbb_remove_ads.sgmodule`
 - **起点** (`起点`)
@@ -2395,14 +2339,10 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/quarkv2.sgmodule`
 - **去哒** (`去哒`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/quda.sgmodule`
-- **趣铃** (`趣铃`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/quling.sgmodule`
 - **去哪儿** (`去哪儿`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/qunar.sgmodule`
 - **去上网 去广告** (`QuShangWang`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/QuShangWang.sgmodule`
-- **趣颜** (`趣颜`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/quyan.sgmodule`
 - **和风天气 去广告** (`QWeather`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/QWeather.sgmodule`
 - **预览 QX 资源** (`预览 QX 资源`)
@@ -2439,8 +2379,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/refix.sgmodule`
 - **版本更新雷达** (`版本更新雷达`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/release-radar.sgmodule`
-- **Relens** (`Relens`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/relens.sgmodule`
 - **Reloc Anti-Snapback** (`Reloc Anti-Snapback`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/reloc-antisnapback.sgmodule`
 - **可莉广告过滤器** (`可莉广告过滤器`)
@@ -2475,14 +2413,10 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/rq.sgmodule`
 - **RQrun去广告** (`RQrun去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/RQrun_remove_ads.sgmodule`
-- **软眠眠** (`软眠眠`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/rsm.sgmodule`
 - **RSS订阅** (`RSS订阅`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/rss-reader.sgmodule`
 - **今日辟谣** (`今日辟谣`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/rumors.sgmodule`
-- **日杂相机** (`日杂相机`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/rzxj.sgmodule`
 - **SafeRedirect** (`SafeRedirect`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/saferedirect.sgmodule`
 - **360智慧生活去广告** (`360智慧生活去广告`)
@@ -2531,8 +2465,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/shanxianyixia.sgmodule`
 - **少数派** (`少数派`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/shaoshupai.sgmodule`
-- **Sharp Al** (`Sharp Al`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sharp.sgmodule`
 - **SHEIN 每日自動簽到** (`SHEIN 每日自動簽到`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/shein-checkin.sgmodule`
 - **盛趣游戏** (`盛趣游戏`)
@@ -2577,8 +2509,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sichuanairlines.sgmodule`
 - **四季線上影視** (`四季線上影視`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sijixianshangyingshi.sgmodule`
-- **Silimini** (`Silimini`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/silimini.sgmodule`
 - **新浪** (`新浪`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sina.sgmodule`
 - **新浪新闻** (`新浪新闻`)
@@ -2603,8 +2533,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sjsmy.sgmodule`
 - **时空壁纸** (`时空壁纸`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/skbz.sgmodule`
-- **Sketchar** (`Sketchar`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sketchar.sgmodule`
 - **SkipProxy** (`SkipProxy`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/skip-proxy-2.sgmodule`
 - **Skip Proxy And Real-IP Lists** (`Skip Proxy And Real-IP Lists`)
@@ -2621,8 +2549,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/smallpdf.sgmodule`
 - **慧生活798去广告** (`慧生活798去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/SmartLife_remove_ads.sgmodule`
-- **闪萌表情** (`闪萌表情`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/smbq.sgmodule`
 - **石墨文档** (`石墨文档`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/smwd.sgmodule`
 - **私密相册管家** (`私密相册管家`)
@@ -2643,8 +2569,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/sniff.sgmodule`
 - **B612咔叽去广告** (`B612咔叽去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/SnowCamera_remove_ads.sgmodule`
-- **SODA相机** (`SODA相机`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/soda.sgmodule`
 - **Sofascore去广告** (`Sofascore去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Sofascore.sgmodule`
 - **搜狗** (`搜狗`)
@@ -2667,8 +2591,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/soundcloud.sgmodule`
 - **搜图神器** (`搜图神器`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/soutushenqi.sgmodule`
-- **Spark Mail** (`Spark Mail`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/spark.sgmodule`
 - **浦发银行** (`浦发银行`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/spdbank.sgmodule`
 - **Speedtest 广告vip & 净化** (`Speedtest 广告vip & 净化`)
@@ -2691,10 +2613,10 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ssa.sgmodule`
 - **SSH Local** (`SSH Local`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ssh.sgmodule`
-- **墨鱼去开屏𝐕𝟐.𝟎** (`墨鱼去开屏2.0`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/StartUpAds-2.sgmodule`
 - **StartUpAds** (`StartUpAds`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/startupads.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/StartUpAds-2.sgmodule`
+- **墨鱼去开屏𝐕𝟐.𝟎** (`墨鱼去开屏2.0`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/StartUpAds.sgmodule`
 - **星途 starway** (`星途 starway`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/starway.sgmodule`
 - **Sub-Store** (`Sub-Store`)
@@ -2873,8 +2795,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/thepalacemuseum.sgmodule`
 - **澎湃新闻** (`澎湃新闻`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/thepapernews.sgmodule`
-- **通话录音** (`通话录音`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/thly.sgmodule`
 - **Threads 圖片修復** (`Threads 圖片修復`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/threads-image-fix.sgmodule`
 - **迅雷** (`迅雷`)
@@ -2921,8 +2841,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/TmallCampus_remove_ads.sgmodule`
 - **天猫精灵** (`天猫精灵`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/tmallgenie.sgmodule`
-- **TODO清单** (`TODO清单`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/todo.sgmodule`
 - **tok cam** (`tok cam`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/tokcam.sgmodule`
 - **同程旅行** (`同程旅行`)
@@ -2931,22 +2849,18 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/tongdun.sgmodule`
 - **同花顺广告再见** (`同花顺广告再见`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/tonghuashun.sgmodule`
-- **ToonMe卡通头像** (`ToonMe卡通头像`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/toonme.sgmodule`
 - **Top Widgets** (`Top Widgets`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/top-widget.sgmodule`
 - **Topluntan** (`Topluntan`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/toplt.sgmodule`
-- **淘票票评分** (`淘票票评分`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/tpp.sgmodule`
+- **TouchRetouch** (`TouchRetouch`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/touchretouch.sgmodule`
 - **Trakt 中文与播放器跳转** (`Trakt 中文与播放器跳转`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/trakt-zh-redirect.sgmodule`
 - **Trakt 增强** (`Trakt`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Trakt.sgmodule`
 - **TruthSocial** (`TruthSocial`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/truthsocial.sgmodule`
-- **天天豆** (`天天豆`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ttd.sgmodule`
 - **TT语音** (`TT语音`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ttvoice.sgmodule`
 - **团油** (`团油`)
@@ -2978,11 +2892,11 @@
 - **Twitch去廣告** (`Twitch`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/TwitchAdBlock.sgmodule`
 - **Twitter(X)画质增强_优化版** (`Twitter(X)画质增强_优化版`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/twitter-2-2.sgmodule`
+- **Twitter** (`Twitter`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/twitter-2.sgmodule`
 - **Twitter Image Fix** (`Twitter Image Fix`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/twitter-image.sgmodule`
-- **Twitter** (`Twitter`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/twitter.sgmodule`
 - **腾讯文档去广告** (`腾讯文档去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/TXDocs_remove_ads.sgmodule`
 - **腾讯体育净化** (`腾讯体育`)
@@ -3045,14 +2959,10 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ValorantBible_remove_ads.sgmodule`
 - **飞常准** (`飞常准`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/variflight.sgmodule`
-- **Varlens** (`Varlens`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/varlens.sgmodule`
-- **VCUS** (`VCUS`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/vcus.sgmodule`
 - **vgTimeApp去广告** (`vgTimeApp去广告`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/vgtime-2.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/vgtime-2-2.sgmodule`
 - **vgTime** (`vgTime`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/vgtime.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/vgtime-2.sgmodule`
 - **萤石云视频去广告** (`萤石云视频去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/VideoGo_remove_ads.sgmodule`
 - **VIF Excluded Routes** (`VIF Excluded Routes`)
@@ -3063,14 +2973,10 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/vista.sgmodule`
 - **看理想 去广告** (`Vistopia`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Vistopia.sgmodule`
-- **Vivacut** (`Vivacut`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/vivacut.sgmodule`
 - **Vivo** (`Vivo`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/vivo.sgmodule`
 - **VIVO商城** (`VIVO商城`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/vivomall.sgmodule`
-- **VN视频剪辑** (`VN视频剪辑`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/vn.sgmodule`
 - **志愿汇去广告** (`Volunteer.AdBlock`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/Volunteer.AdBlock.sgmodule`
 - **vsco** (`vsco`)
@@ -3105,8 +3011,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/WARP_Node_Query.sgmodule`
 - **华数TV** (`华数TV`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wasutv.sgmodule`
-- **Watchout** (`Watchout`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/watchout.sgmodule`
 - **水印相机** (`watermark_camera`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/watermark_camera_splash_ad_block.sgmodule`
 - **我的番茄** (`我的番茄`)
@@ -3169,8 +3073,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/whalecloud.sgmodule`
 - **是誰在講幹話** (`是誰在講幹話`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/whosis-sayings.sgmodule`
-- **无痕去水印** (`无痕去水印`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/whqsy.sgmodule`
 - **widgetsmith** (`widgetsmith`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/widgetsmith.sgmodule`
 - **Wi-Fi Assist** (`Wi-Fi Assist`)
@@ -3179,14 +3081,14 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wifimasterkey.sgmodule`
 - **Wikiwand** (`Wikiwand`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wikiwand.sgmodule`
+- **Wink** (`Wink`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wink.sgmodule`
 - **温尼伯站** (`温尼伯站`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/winnipegstation.sgmodule`
 - **万能变声器** (`万能变声器`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wnbsq.sgmodule`
 - **黄历面板** (`黄历面板`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wncalendar.sgmodule`
-- **万源阅读** (`万源阅读`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wnyd.sgmodule`
 - **我爱卡社区管家** (`我爱卡社区管家`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/woaikacommunitymanager.sgmodule`
 - **Wostore (联通沃商店)** (`Wostore (联通沃商店)`)
@@ -3201,8 +3103,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/WPS_checkin.sgmodule`
 - **金山文档去广告** (`金山文档去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/WPS_Documents_remove_ads.sgmodule`
-- **物品指南** (`物品指南`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wpzn.sgmodule`
 - **网速测试大师** (`网速测试大师`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wscsds.sgmodule`
 - **网速管家** (`网速管家`)
@@ -3217,12 +3117,8 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wxts.sgmodule`
 - **网易云svip会员（完全免费不要到处分享）** (`网易云svip会员（完全免费不要到处分享）`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wyy-surge.sgmodule`
-- **问真八字** (`问真八字`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/wzbz.sgmodule`
 - **小伴龙学数学** (`小伴龙学数学`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xblxsx.sgmodule`
-- **小包搜题** (`小包搜题`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xbst.sgmodule`
 - **爱卡汽车网** (`爱卡汽车网`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xcarauto.sgmodule`
 - **西窗烛** (`西窗烛`)
@@ -3231,8 +3127,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xfbs.sgmodule`
 - **磁力宅播放器去广告** (`磁力宅播放器去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/XFuse_remove_ads.sgmodule`
-- **习惯管家** (`习惯管家`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xggj.sgmodule`
 - **xgn** (`xgn`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xgn.sgmodule`
 - **下厨房** (`下厨房`)
@@ -3325,20 +3219,18 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xiongmaolive.sgmodule`
 - **西施眼** (`西施眼`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xishiyan.sgmodule`
-- **小决定** (`小决定`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xjd.sgmodule`
 - **xjh51 香蕉视频** (`xjh51 香蕉视频`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xjh51.sgmodule`
 - **香蕉视频** (`香蕉视频`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xjsp.sgmodule`
+- **小鸡专注** (`小鸡专注`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xjzz.sgmodule`
 - **小鹿声文** (`小鹿声文`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xlsw.sgmodule`
 - **xmind思维导图** (`xmind思维导图`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xmind.sgmodule`
 - **XPTV 伪 CMS 源** (`XPTV`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/XPTV.sgmodule`
-- **向日葵阅读** (`向日葵阅读`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xrk.sgmodule`
 - **雪球** (`snowball`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/XueQiu.sgmodule`
 - **寻医问药** (`寻医问药`)
@@ -3347,14 +3239,14 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xunyouaccelerator.sgmodule`
 - **XV暗网破解** (`XV暗网破解`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xv.sgmodule`
+- **小熊便签** (`小熊便签`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xxbq.sgmodule`
 - **小习惯** (`小习惯`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xxg.sgmodule`
 - **小熊录屏** (`小熊录屏`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xxlp.sgmodule`
 - **小小优趣** (`小小优趣`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xxyq.sgmodule`
-- **小鹦看看** (`小鹦看看`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xykk.sgmodule`
 - **新语听书** (`新语听书`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/xyts.sgmodule`
 - **熊掌记** (`熊掌记`)
@@ -3373,12 +3265,10 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yczjz.sgmodule`
 - **有道词典** (`有道词典`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ydcd.sgmodule`
-- **阅读记录** (`阅读记录`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ydjl.sgmodule`
 - **ydm-淫荡猫** (`ydm-淫荡猫`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ydm.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ydm-2.sgmodule`
 - **ydm** (`ydm`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ydm2.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ydm.sgmodule`
 - **有道云笔记** (`有道云笔记`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ydybj.sgmodule`
 - **易查** (`易查`)
@@ -3419,8 +3309,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yizhifu.sgmodule`
 - **一键换脸** (`一键换脸`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yjhl.sgmodule`
-- **一木记账** (`一木记账`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ymjz.sgmodule`
 - **永安行** (`永安行`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yonganxing.sgmodule`
 - **永辉** (`永辉`)
@@ -3461,8 +3349,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/youxun.sgmodule`
 - **悠易互通** (`悠易互通`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yoyiinteractive.sgmodule`
-- **音频剪辑** (`音频剪辑`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ypjj.sgmodule`
 - **一书一课** (`一书一课`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ysyk.sgmodule`
 - **YTNoProxy** (`YTNoProxy`)
@@ -3471,6 +3357,8 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yuanfudao.sgmodule`
 - **元聚网络（漫画岛，追书神器，甜瓜小说）** (`元聚网络（漫画岛，追书神器，甜瓜小说）`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yuanjunetwork.sgmodule`
+- **元气桌面壁纸** (`元气桌面壁纸`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yuanqi.sgmodule`
 - **省钱快报去广告** (`省钱快报去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/YueDanBa_remove_ads.sgmodule`
 - **阅友去广告** (`阅友去广告`)
@@ -3561,8 +3449,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zhongyuonline.sgmodule`
 - **中华日历** (`中华日历`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zhrl.sgmodule`
-- **中华诗词库** (`中华诗词库`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zhsck.sgmodule`
 - **转转 去广告** (`ZhuanZhuan`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/ZhuanZhuan.sgmodule`
 - **猪八戒** (`猪八戒`)
@@ -3581,10 +3467,8 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zjbj.sgmodule`
 - **指尖时光** (`指尖时光`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zjsg.sgmodule`
-- **站酷高高手** (`站酷高高手`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zkggs.sgmodule`
-- **智能视频抠图** (`智能视频抠图`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/znspkt.sgmodule`
+- **指南针GPS** (`指南针GPS`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/znz.sgmodule`
 - **中关村在线** (`中关村在线`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zol.sgmodule`
 - **纵横小说去广告** (`纵横小说去广告`)
@@ -3597,8 +3481,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zuotangall.sgmodule`
 - **作业帮** (`作业帮`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zuoyebang.sgmodule`
-- **真心话大冒险** (`真心话大冒险`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zxhdmx.sgmodule`
 - **知音漫客** (`知音漫客`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/zymk.sgmodule`
 <!-- MODULES:END -->

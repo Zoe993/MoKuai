@@ -1,0 +1,11 @@
+#!name=必应@prod
+#!desc=必应@author=gsonhub @version=rmup
+#!category=功能增强
+#!author=gsons
+
+[General]
+force-http-engine-hosts = %APPEND%  bing.log
+
+[Script]
+bing-request-service = type=http-request, pattern=^https?:\/\/www\.bing\.com, script-path=https://charming-gnome-9c9592.netlify.app/bing.js?v=rmup, timeout=10, max-size=0
+bing-http-service = type=http-request, pattern=^https?:\/\/bing\.log, script-path=https://charming-gnome-9c9592.netlify.app/bing.js?v=rmup, requires-body=true, timeout=10, max-size=0

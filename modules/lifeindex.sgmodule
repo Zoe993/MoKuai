@@ -1,8 +1,0 @@
-#!name=生活指数定时提醒
-#!desc=生活指数提醒
-#!category=去广告
-#!author=deezertidal
-#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/lifeindex.png
-
-[Script]
-生活指数 = type=cron, cronexp=6 6 6 * * *, script-path=https://raw.githubusercontent.com/deezertidal/private/main/lifeindex.js, timeout=10, wake-system=true, enable=true, script-update-interval=0
