@@ -1,4 +1,4 @@
-# Stash-To-Surge
+# MoKuai（模块聚合）
 
 把 [your98k/Rule-Hub](https://github.com/your98k/Rule-Hub) `Stash/` 目录下的全部 Stash 覆写（.stoverride）自动转换成 Surge 模块（.sgmodule）。每天定时拉取上游：自动发现新增模块、重新转换全部模块，有变化才提交，不需要手工维护清单。`exclude.json` 里的模块（如 Stash 专有 DNS 策略 DNSLeakGuard 系列，Surge 无等价功能）自动发现时跳过，不纳入。
 
@@ -1673,8 +1673,6 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kaixinpai.sgmodule`
 - **看东方（百视TV）** (`看东方（百视TV）`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kandongfang.sgmodule`
-- **看理想** (`看理想`)
-  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kanlixiang.sgmodule`
 - **看天下** (`看天下`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kantianxia.sgmodule`
 - **快对答案** (`快对答案`)
@@ -1703,6 +1701,8 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/kjxyy.sgmodule`
 - **看理想VIP解锁** (`看理想VIP解锁`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/klx-2.sgmodule`
+- **看理想** (`看理想`)
+  `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/klx.sgmodule`
 - **酷狗音乐热歌榜** (`酷狗音乐热歌榜`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/km.sgmodule`
 - **Koan 提问日记** (`Koan 提问日记`)
@@ -3545,7 +3545,7 @@
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yonganxing.sgmodule`
 - **永辉** (`永辉`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/yonghui.sgmodule`
-- **有道云笔记去广告** (`有道云笔记去广告`)
+- **有道云笔记** (`有道云笔记`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/YoudaoNote_remove_ads.sgmodule`
 - **有道翻译官去广告** (`有道翻译官去广告`)
   `https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/modules/YoudaoTrans_remove_ads.sgmodule`
