@@ -929,6 +929,34 @@ def convert_candidate(c, text):
     return finalize(header, arguments, b, c), extras, coverage(b), ratio
 
 
+def header_date(text):
+    """#!date= from a module header, as ISO date or None."""
+    m = re.search(r"^#!date=(.+)$", text or "", re.M)
+    dt = parse_date(m.group(1)) if m else None
+    return dt.date().isoformat() if dt else None
+
+
+def github_commit_date(url):
+    """Last commit date of a raw.githubusercontent.com file, or None.
+
+    Real upstream time for winners whose catalog carries no date
+    (Rule-Hub, Thelongdarkorg, ddgksf2013/nutrepo GitHub links)."""
+    m = re.match(r"https://raw\.githubusercontent\.com/"
+                 r"([^/]+)/([^/]+)/([^/]+)/(.+)$", url or "")
+    if not m:
+        return None
+    owner, repo, branch, path = m.groups()
+    api = ("https://api.github.com/repos/%s/%s/commits?path=%s&sha=%s"
+           "&per_page=1" % (owner, repo,
+                            urllib.parse.quote(path), branch))
+    try:
+        data = json.loads(fetch(api))
+        dt = parse_date(data[0]["commit"]["committer"]["date"])
+        return dt.date().isoformat() if dt else None
+    except Exception:
+        return None
+
+
 def score(c, cov, ratio):
     updated = parse_date(c.get("updated"))
     bonus = 0.0
@@ -1113,6 +1141,17 @@ def main():
                     cand_c["score"] > originals[fmt][0]["score"]:
                 originals[fmt] = (cand_c, cand_raw)
         win_c = dict(win_c)
+        # 热度/更新时间 for the web page sorting (Zoe 2026-12-09).
+        # No source publishes download/view counts, so popularity is a
+        # reproducible proxy: how widely this kind is collected across
+        # the eight sources (distinct sites x100 + candidate versions).
+        sites_count = len({c["site"] for c, _ in entries})
+        win_c["sites_count"] = sites_count
+        win_c["candidates_count"] = len(entries)
+        win_c["popularity"] = sites_count * 100 + len(entries)
+        dt = parse_date(win_c.get("updated"))
+        win_c["updated_at"] = (dt.date().isoformat() if dt
+                               else header_date(result))
         win_c["originals"] = originals
         win_c["output"] = "modules/" + filename
         win_c["result"] = result
@@ -1157,6 +1196,10 @@ def main():
             "output": prev["output"], "result": content,
             "extras": {}, "originals": {},
             "prev_formats": prev.get("formats", {}),
+            "updated_at": prev.get("updated_at") or header_date(content),
+            "popularity": prev.get("popularity"),
+            "sites_count": prev.get("sites_count"),
+            "candidates_count": prev.get("candidates_count"),
             "coverage": 0, "score": 0})
         winner_kinds.add(prev["kind"])
         used_outputs.add(prev["output"])
@@ -1169,6 +1212,19 @@ def main():
                       "(transient fetch failure)", "losers": []}
     if preserved:
         print("preserved previous winners: %d" % preserved)
+
+    # Fill updated_at from GitHub commit history where the catalog
+    # gave no date; unknown stays None (never fabricated).
+    need_date = [w for w in winners if not w.get("updated_at")]
+    if need_date:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
+            for w, dt in zip(need_date,
+                             ex.map(lambda w: github_commit_date(w["url"]),
+                                    need_date)):
+                w["updated_at"] = dt
+        print("updated_at known: %d/%d"
+              % (sum(1 for w in winners if w.get("updated_at")),
+                 len(winners)))
 
     if len(winners) < 100:
         print("only %d winners; refusing to shrink repo" % len(winners),
@@ -1242,6 +1298,10 @@ def main():
 
     sources = [{"name": w["name"], "output": w["output"], "url": w["url"],
                 "site": w["site"], "kind": w["kind"],
+                "updated_at": w.get("updated_at"),
+                "popularity": w.get("popularity"),
+                "sites_count": w.get("sites_count"),
+                "candidates_count": w.get("candidates_count"),
                 "formats": w.get("formats", {})}
                for w in sorted(winners, key=lambda x: x["output"].lower())]
     with open("sources.json", "w", encoding="utf-8") as fh:
