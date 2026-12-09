@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Multi-source module pull + per-kind dedupe for Zoe993/Stash-To-Surge.
+"""Multi-source module pull + per-kind dedupe for Zoe993/MoKuai.
 
 Six sources (Zoe 2026-12-09: each kind keeps only the most complete,
 newest one across all sources):
@@ -1247,11 +1247,16 @@ def main():
         for fmt, url in w.get("prev_formats", {}).items():
             if fmt == "surge":
                 continue
-            rel = url[len(conv.REPO_RAW):] if url.startswith(
-                conv.REPO_RAW) else None
+            rel = None
+            for prefix in (conv.REPO_RAW,
+                           "https://raw.githubusercontent.com/"
+                           "Zoe993/Stash-To-Surge/main/"):
+                if url.startswith(prefix):
+                    rel = url[len(prefix):]
+                    break
             if rel and os.path.exists(rel):
                 keep_originals.add(rel)
-                w["formats"][fmt] = url
+                w["formats"][fmt] = conv.REPO_RAW + rel
         for fmt, (oc, raw) in w.get("originals", {}).items():
             directory = format_dirs.get(fmt)
             if not directory:
