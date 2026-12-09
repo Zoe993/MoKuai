@@ -20,7 +20,7 @@ jobs:
       - name: Pull eight sources, dedupe per kind, convert
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pip install pyyaml && python3 multisource.py
+        run: pip install pyyaml && python3 multisource.py legacy-outputs.json
       - name: Restore hand-maintained modules
         run: |
           # manual-modules.json lists files auto-conversion must never
@@ -43,7 +43,7 @@ jobs:
         run: python3 validate.py
       - name: Commit if changed
         run: |
-          git add modules/ loon/ stash/ qx/ shadowrocket/ egern/ scripts/ sources.json dedupe.json README.md exclude.json manual-modules.json modules.json convert.py validate.py multisource.py
+          git add modules/ loon/ stash/ qx/ shadowrocket/ egern/ scripts/ sources.json dedupe.json README.md exclude.json manual-modules.json modules.json convert.py validate.py multisource.py legacy-outputs.json
           if git diff --cached --quiet; then
             echo "No upstream changes."
             exit 0
