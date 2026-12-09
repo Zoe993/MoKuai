@@ -5,7 +5,7 @@
 #!system=ios
 
 [Header Rewrite]
-^https:\/\/kinta\.ma\/surge\/utils\/surge_check\/$ header-add X-Hiraku-Rewrite 1
+http-request ^https:\/\/kinta\.ma\/surge\/utils\/surge_check\/$ header-add X-Hiraku-Rewrite 1
 
 [Script]
 [Surge功能檢查]修改請求 = type=http-request, pattern=^https:\/\/kinta\.ma\/surge\/utils\/surge_check\/$, script-path=https://kinta.ma/surge/scripts/surge_check.js

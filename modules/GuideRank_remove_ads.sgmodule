@@ -6,6 +6,10 @@
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/GuideRank.png
 #!date=2026-10-02 13:57:49
 
+[Body Rewrite]
+http-response-jq ^https://zone\.guiderank-app\.com/guiderank-web/app/home/getHomePageV 'del(.data.countdownBanner, .data.newEvaluations, .data.freeToPayBannerPhotoUrl, .data.groupBuyingList, .data.multiCountdownBanner, .data.banners, .data.multiPlatformBanner, .data.specialSaleBannerPhotoUrl, .data.guide90Evaluation, .data.insurancePromotions)'
+http-response-jq ^https://zone\.guiderank-app\.com/guiderank-web/app/common/getInitData\.do 'del(.data.SpecialSalePageMidTabConfig)'
+
 [Map Local]
 ^https://zone\.guiderank-app\.com/guiderank-web/app/common/getWeworkPromotionInfoBySceneType data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://zone\.guiderank-app\.com/guiderank-web/app/popUpAdCollection/getActiveCollection\.do data-type=text data="{}" status-code=200 header="Content-Type: application/json"

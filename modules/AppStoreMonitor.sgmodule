@@ -6,6 +6,7 @@
 #!category=功能增强, 定时任务
 #!arguments=RunCron:0 9 * * *,app_ids:"",regions:"",bark_key:"",bark_group:"",bark_sound:system
 #!arguments-desc=RunCron: 监控定时参数，默认 0 9 * * *。 app_ids: AppStore AppID，默认 （空）。 regions: AppStore Region，默认 （空）。 bark_key: Bark Key，默认 （空）。 bark_group: Bark Group，默认 （空）。 bark_sound: Bark Sound，可选 system / alarm / anticipate / bell / birdsong / bloom / calypso / chime / choo / descent / electronic / fanfare / glass / gotosleep / healthnotification / horn / ladder / mailsent / minuet / multiwayinvitation / newmail / newsflash / noir / paymentsuccess / shake / sherwoodforest / silence / spell / suspense / telegraph / tiptoes / typewriters / update，默认 system。填错值会报错。
+# 转换说明：未被 ${args.} 引用的参数 app_ids/regions/bark_key/bark_group/bark_sound 已合成 argument= 传给脚本（Surge 不会自动传参）。
 
 [Script]
-AppStoreMonitor = type=cron,cronexp="{{{RunCron}}}",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/AppStoreMonitor.js,script-update-interval=86400
+AppStoreMonitor = type=cron,cronexp="{{{RunCron}}}",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/AppStoreMonitor.js,script-update-interval=86400,argument=app_ids={{{app_ids}}}&regions={{{regions}}}&bark_key={{{bark_key}}}&bark_group={{{bark_group}}}&bark_sound={{{bark_sound}}}

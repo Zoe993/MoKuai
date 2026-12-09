@@ -6,6 +6,9 @@
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/FC_Box.png
 #!date=2026-10-02 13:57:49
 
+[Body Rewrite]
+http-response-jq ^https://consumer\.fcbox\.com/v1/dynamicConfig/findTabbarConfig/mainPage$ 'del(.data.lifeService, .data.mall, .data.wash)'
+
 [Map Local]
 ^https://consumer\.fcbox\.com/fcboxactivityweb/api/v\d/clientPage/modulesAggregated\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://consumer\.fcbox\.com/fcboxactivityweb/api/v\d/clientPage/jinGangFirst\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"

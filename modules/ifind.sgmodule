@@ -14,7 +14,7 @@ DOMAIN-SUFFIX,ad.thsi.cn,REJECT
 ^https?:\/\/iphone\.ac\.qq\.com\/.*\/Support\/(getSystemConf|bootScreen) _ reject
 
 [Map Local]
-^https?:\/\/adm\.10jqka\.com\.cn\/interface\/ad\/recommend data-type=text data=" " status-code=200
+^https?:\/\/adm\.10jqka\.com\.cn\/interface\/ad\/recommend data-type=base64 data=IA== status-code=200
 ^https?:\/\/stat\.10jqka\.com\.cn\/q\?ld=mobile&id=ad data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

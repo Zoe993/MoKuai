@@ -13,7 +13,7 @@ DOMAIN-SUFFIX,intsig.net,DIRECT
 AND,((DOMAIN-SUFFIX,intsig.net),(PROTOCOL,QUIC)),REJECT
 
 [Script]
-camscanner-vip = type=http-response,pattern=^https://api(?:-cs)?\.intsig\.net/purchase/cs/query_property,requires-body=true,max-size=1048576,timeout=10,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/CamScanner.VIP.camscanner-vip.js,argument="{'enable':{{{enable}}},'expiry':{{{expiry}}},'quota':{{{quota}}},'verbose':{{{verbose}}}}"
+camscanner-vip = type=http-response,pattern=^https://api(?:-cs)?\.intsig\.net/purchase/cs/query_property,requires-body=true,max-size=1048576,timeout=10,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/CamScanner.VIP.camscanner-vip.js,argument='{"enable":{{{enable}}},"expiry":"{{{expiry}}}","quota":"{{{quota}}}","verbose":{{{verbose}}}}'
 
 [MITM]
 hostname = %APPEND% api.intsig.net, api-cs.intsig.net

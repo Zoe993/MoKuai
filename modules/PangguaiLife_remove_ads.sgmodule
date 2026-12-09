@@ -6,6 +6,10 @@
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PangguaiLife.png
 #!date=2026-10-02 13:57:49
 
+[Body Rewrite]
+http-response-jq ^https://userapi\.qiekj\.com/local-life/tab-order$ '.data = "[]"'
+http-response-jq ^https://userapi\.qiekj\.com/integralGoods/queryIntegralGoodsCategoryList$ '.data = "[]"'
+
 [Map Local]
 ^https://userapi\.qiekj\.com/slot/get$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://userapi\.qiekj\.com/appTitle/get$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"

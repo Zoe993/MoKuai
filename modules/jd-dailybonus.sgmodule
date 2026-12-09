@@ -6,7 +6,7 @@
 
 [Script]
 JD_DailyBonus.js = type=cron, cronexp=10 6 * * *, script-path=https://raw.githubusercontent.com/NobyDa/Script/master/JD-DailyBonus/JD_DailyBonus.js, script-update-interval=0
-JD_DailyBonus.js = type=http-request, pattern=https:\/\/api\.m\.jd\.com\/client\.action.*functionId=signBean(Index|GroupStageIndex), script-path=https://raw.githubusercontent.com/NobyDa/Script/master/JD-DailyBonus/JD_DailyBonus.js, max-size=0
+JD_DailyBonus.js_2 = type=http-request, pattern=https:\/\/api\.m\.jd\.com\/client\.action.*functionId=signBean(Index|GroupStageIndex), script-path=https://raw.githubusercontent.com/NobyDa/Script/master/JD-DailyBonus/JD_DailyBonus.js, max-size=0
 
 [MITM]
 hostname = %APPEND% api.m.jd.com

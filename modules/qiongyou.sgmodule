@@ -10,7 +10,7 @@
 ^https?:\/\/media\.qyer\.com\/ad\/ _ reject
 
 [Map Local]
-^https?:\/\/open\.qyer\.com\/qyer\/startpage\/ data-type=text data=" " status-code=200
+^https?:\/\/open\.qyer\.com\/qyer\/startpage\/ data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% open.qyer.com, media.qyer.com

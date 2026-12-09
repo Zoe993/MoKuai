@@ -6,7 +6,7 @@
 #!date=2026-11-11 21:17:23
 
 [Map Local]
-^https?:\/\/mrobot\.pconline\.com\.cn\/s-900\/onlineinfo\/cms\/launch data-type=text data=" " status-code=200
+^https?:\/\/mrobot\.pconline\.com\.cn\/s-900\/onlineinfo\/cms\/launch data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% mrobot.pconline.com.cn

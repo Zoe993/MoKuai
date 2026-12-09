@@ -1,12 +1,21 @@
-#!name=中羽在线
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
-#!category=奶思的模块
-#!author=奶思
-#!homepage=https://github.com/fmz200/wool_scripts
-#!date=2026-11-11 21:17:23
+#!name=中羽在线净化[墨鱼版]
+#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求
+#!category=去广告
+#!author=@ddgksf2013
+#!date=2026-08-18
+
+[Body Rewrite]
+http-response-jq ^https:\/\/app\.badmintoncn\.com\/mag\/operative\/v1\/ad\/listNotEndByPlace '.list=[]'
+http-response-jq ^https:\/\/app\.badmintoncn\.com\/mag\/info\/v\d+\/channel\/channelConfigById '.data.operative_config=((.data.operative_config // []) | map(select(._type!="pic_slide")))'
+http-response-jq ^https:\/\/app\.badmintoncn\.com\/mag\/info\/v\d+\/(?:channel|info)\/infoListByCatId '.list=((.list // []) | map(select(._type!="pic_ad")))'
+http-response-jq ^https:\/\/app\.badmintoncn\.com\/mag\/user\/v\d+\/user\/myCenter '.list=((.list // []) | map(select(.name!="中羽小店")) | map(if .title=="我的权益" then .items=((.items // []) | map(select(.title!="我的推广" and .title!="每日红包" and .title!="优惠券"))) else . end))'
+http-response-jq ^https:\/\/app\.badmintoncn\.com\/mag\/circle\/v\d+\/Circle\/circleRecommend '.tops=((.tops // []) | map(select(.name!="中羽商业街")))'
+http-response-jq ^https:\/\/app\.badmintoncn\.com\/mag\/operative\/v\d+\/assistant\/pullAssistantMsg '.list=((.list // []) | map(select((((.content | tostring) | contains("cbo_gg/count.php")) == false))))'
 
 [Map Local]
-^https?:\/\/app\.badmintoncn\.com\/mag\/operative\/v\d\/ad\/listNotEndByPlace\?place=first_page data-type=text data=" " status-code=200
+^https:\/\/app\.badmintoncn\.com\/mag\/config\/v\d+\/iframe\/iframeView\?id=13 data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/www\.badmintoncn\.com\/cboa\.php data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/pc-mon\.snssdk\.com\/monitor_pc\/collect\/api\/pc_log data-type=text data="" status-code=200 header="Content-Type: application/json"
 
 [MITM]
-hostname = %APPEND% app.badmintoncn.com
+hostname = %APPEND% app.badmintoncn.com, www.badmintoncn.com, pc-mon.snssdk.com

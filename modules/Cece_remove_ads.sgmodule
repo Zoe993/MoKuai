@@ -6,6 +6,12 @@
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Cece.png
 #!date=2026-10-02 13:57:49
 
+[Body Rewrite]
+http-response-jq ^https://api\.cece\.com/user/init\? 'del(.data.launch_img_url, .data.launch_goto_url)'
+http-response-jq ^https://api\.cece\.com/common/app/app_config\? 'del(.data.activity_list, .data.fortune_ab_config)'
+http-response-jq ^https://api\.cece\.com/chart/tools/home_10_tools\? '.data.tools |= map(del(.icon_tip_image))'
+http-response-jq ^https://api\.cece\.com/user/index/tab_list\? '.data.tabs |= map(select(.type != "shop"))'
+
 [Map Local]
 ^https://api\.cece\.com/user/index/banners\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.cece\.com/ask/ai_chat/popup\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
@@ -15,6 +21,7 @@
 ^https://api\.cece\.com/ask/ask/alert_minus\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.cece\.com/msgAsk/question/new_coupon_status\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.cece\.com/user/user/myPageBanner\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.cece\.com/live/user/coupon_tab\? data-type=base64 data=anNvbiIsICJ7XCJjb2RlXCI6MCxcIm1zZ1wiOlwiXCJ9IiwgMjAw status-code=200
 ^https://api\.cece\.com/live/recommend/new_user\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.cece\.com/chart/tools/get_search_recommend\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.cece\.com/user/rank/list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"

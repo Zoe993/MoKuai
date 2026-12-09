@@ -6,6 +6,9 @@
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Walmart.png
 #!date=2026-10-02 13:57:49
 
+[Body Rewrite]
+http-response-jq ^https://api-hyper\.walmartmobile\.cn/cms-web/frontapi/common/page/get\?.*&type=26$ '.data |= (.moduleList | map(select(.templateCode == "nav-bar-title" or .templateCode == "member-info" or .templateCode == "distribution-center" or .templateCode == "wallet" or .templateCode == "swiper" or .templateCode == "my-order")))'
+
 [Map Local]
 ^https://api-hyper\.walmartmobile\.cn/search/ad/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api-hyper\.walmartmobile\.cn/cms-web/frontapi/shadedWords/list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"

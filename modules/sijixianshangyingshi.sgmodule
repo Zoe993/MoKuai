@@ -6,7 +6,7 @@
 #!date=2026-11-11 21:17:23
 
 [Map Local]
-^https?:\/\/service\.4gtv\.tv\/4gtv\/Data\/(?>GetAD|ADLog) data-type=text data=" " status-code=200
+^https?:\/\/service\.4gtv\.tv\/4gtv\/Data\/(?>GetAD|ADLog) data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% service.4gtv.tv

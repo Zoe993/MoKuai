@@ -1,16 +1,14 @@
-#!name=Pinterest 去广告
-#!desc=移除 Pinterest 首页瀑布流与相关推荐中的推广条目，支持分区域开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-03）
-#!author=your98k
-#!homepage=https://github.com/your98k/Rule-Hub
-#!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/Pinterest.png
+#!name=Pinterest去广告
+#!desc=移除瀑布流、更多探索内容中的广告
 #!category=去广告
-#!arguments=filter_home_feed:true,filter_related_pins:true
-#!arguments-desc=filter_home_feed: 过滤首页瀑布流推广，true 开 / false 关。 filter_related_pins: 过滤相关推荐推广，true 开 / false 关。
-# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Pinterest.png
+#!date=2026-10-02 13:57:49
 
 [Body Rewrite]
-http-response-jq (?i)^https://api\.pinterest\.com/v\d/feeds/home/\? 'if ({{{filter_home_feed}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or (.is_promoted | tostring) != "true")) else . end'
-http-response-jq (?i)^https://api\.pinterest\.com/v\d/pins/\d+/related/modules/\? 'if ({{{filter_related_pins}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or (.is_promoted | tostring) != "true")) else . end'
+http-response-jq ^https://api\.pinterest\.com/v\d/feeds/home/\? '.data |= map(select(.is_promoted == false or .is_promoted == "false"))'
+http-response-jq ^https://api\.pinterest\.com/v\d/pins/\d+/related/modules/\? '.data |= map(select(.is_promoted == false or .is_promoted == "false"))'
 
 [MITM]
 hostname = %APPEND% api.pinterest.com

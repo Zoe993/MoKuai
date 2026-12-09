@@ -6,7 +6,7 @@
 #!category=去广告
 #!arguments=Cookie_V2EX:true,Task_V2EX:true,Cron_V2EX:0 0 9 * * *,policy:Proxy
 #!arguments-desc=Cookie_V2EX: [V2EX]每日签到Cookie，true 开 / false 关。 Task_V2EX: [V2EX]每日签到Task，true 开 / false 关。 Cron_V2EX: [V2EX]定时参数Cron，默认 0 0 9 * * *。 policy: 代理策略组（改成你配置里的代理策略组名），默认 Proxy。
-# 转换说明：原版规则使用 Surge 不认识的策略 PROXY（Stash 内置/自定义组名），已改为模块参数 policy，默认 Proxy，导入后可在模块参数里改成你配置的代理策略组名。 Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
+# 转换说明：原版规则使用 Surge 不认识的策略 PROXY（Stash 内置/自定义组名），已改为模块参数 policy，默认 Proxy，导入后可在模块参数里改成你配置的代理策略组名。 Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。 未被 ${args.} 引用的参数 Cookie_V2EX/Task_V2EX/Cron_V2EX 已合成 argument= 传给脚本（Surge 不会自动传参）。
 
 [Rule]
 DOMAIN-SUFFIX,v2ex.com,{{{policy}}}
@@ -19,7 +19,7 @@ DOMAIN-SUFFIX,v2ex.com,{{{policy}}}
 http-response ^https?://.*v2ex\.com/(?!.*(?:api|login|cdn-cgi|verify|auth|captch|\.(?:js|css|jpg|jpeg|png|webp|gif|zip|woff|woff2|m3u8|mp4|mov|m4v|avi|mkv|flv|rmvb|wmv|rm|asf|asx|mp3|json|ico|otf|ttf))) <head> '<head><style>.sidebar_units,.sidebar_compliance,ins.adsbygoogle,div[class^="wwads-"]{display:none!important}</style>'
 
 [Script]
-v2ex = type=http-request,pattern=^https?://www\.v2ex\.com/(mission|member).*$,timeout=10,script-path=https://raw.githubusercontent.com/curtinp118/Scripthub/main/scripts/v2ex/v2ex.js,script-update-interval=86400
+v2ex = type=http-request,pattern=^https?://www\.v2ex\.com/(mission|member).*$,timeout=10,script-path=https://raw.githubusercontent.com/curtinp118/Scripthub/main/scripts/v2ex/v2ex.js,script-update-interval=86400,argument=Cookie_V2EX={{{Cookie_V2EX}}}&Task_V2EX={{{Task_V2EX}}}&Cron_V2EX={{{Cron_V2EX}}}
 
 [MITM]
 hostname = %APPEND% *.v2ex.com, v2ex.com, pagead*.googlesyndication.com

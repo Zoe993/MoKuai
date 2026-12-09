@@ -14,6 +14,14 @@ DOMAIN, adlaunch.qtfm.cn, REJECT
 ^https://app\.qtfm\.cn/recommendapi/v\d/emotion$ _ reject
 ^https://search\.qtfm\.cn/v\d/keyword/default$ _ reject
 
+[Body Rewrite]
+http-response-jq ^https://app\.qtfm\.cn/m-bff/v\d/signin/show_homepage_icon$ '.data.display_icon = false'
+http-response-jq ^https://app\.qtfm\.cn/recommendapi/v\d/hotpage\? '.data.head |= map(select(.type == "IconGrid")) | .data.feeds |= map(select(.type == "Channel" or .type == "Radio" or .type == "ListenListChannel"))'
+http-response-jq ^https://app\.qtfm\.cn/m-bff/v\d/channel/\d{6}/playpage/\d{8} 'del(.data.related_recommend, .data.recommend_bar)'
+http-response-jq ^https://app\.qtfm\.cn/m-bff/v\d/mylistenpage 'del(.data.banner)'
+http-response-jq ^https://app\.qtfm\.cn/m-bff/v\d/subscribed_channels\? 'del(.data.recommends)'
+http-response-jq ^https://app\.qtfm\.cn/m-bff/v1/channelpage/\d+$ 'del(.data.vip_recommend, .data.recommend_delivery)'
+
 [Map Local]
 ^https://app\.qtfm\.cn/recommendapi/v8/ai_assistant_point$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://app\.qtfm\.cn/m-bff/v1/signin/show_homepage_icon$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"

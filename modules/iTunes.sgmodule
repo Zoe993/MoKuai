@@ -6,11 +6,12 @@
 #!category=解锁会员
 #!arguments=iTunes_chxm1023:false,iTunes_ddgksf2013:false,iTunes_Guding88:false
 #!arguments-desc=iTunes_chxm1023: iTunes-chxm1023，true 开 / false 关。 iTunes_ddgksf2013: iTunes-ddgksf2013，true 开 / false 关。 iTunes_Guding88: iTunes-Guding88，true 开 / false 关。
+# 转换说明：未被 ${args.} 引用的参数 iTunes_chxm1023/iTunes_ddgksf2013/iTunes_Guding88 已合成 argument= 传给脚本（Surge 不会自动传参）。
 
 [Script]
-iTunes = type=http-response,pattern=^https?://buy\.itunes\.apple\.com/verifyReceipt$,requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/iTunes.js,script-update-interval=86400
-iTunes_ddgksf2013 = type=http-response,pattern=^https?://buy\.itunes\.apple\.com/verifyReceipt$,requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/iTunes.ddgksf2013.js,script-update-interval=86400
-APPheji_iTunes = type=http-response,pattern=^https?://buy\.itunes\.apple\.com/verifyReceipt$,requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/APPheji_iTunes.js,script-update-interval=86400
+iTunes = type=http-response,pattern=^https?://buy\.itunes\.apple\.com/verifyReceipt$,requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/iTunes.js,script-update-interval=86400,argument=iTunes_chxm1023={{{iTunes_chxm1023}}}&iTunes_ddgksf2013={{{iTunes_ddgksf2013}}}&iTunes_Guding88={{{iTunes_Guding88}}}
+iTunes_ddgksf2013 = type=http-response,pattern=^https?://buy\.itunes\.apple\.com/verifyReceipt$,requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/iTunes.ddgksf2013.js,script-update-interval=86400,argument=iTunes_chxm1023={{{iTunes_chxm1023}}}&iTunes_ddgksf2013={{{iTunes_ddgksf2013}}}&iTunes_Guding88={{{iTunes_Guding88}}}
+APPheji_iTunes = type=http-response,pattern=^https?://buy\.itunes\.apple\.com/verifyReceipt$,requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/APPheji_iTunes.js,script-update-interval=86400,argument=iTunes_chxm1023={{{iTunes_chxm1023}}}&iTunes_ddgksf2013={{{iTunes_ddgksf2013}}}&iTunes_Guding88={{{iTunes_Guding88}}}
 
 [MITM]
 hostname = %APPEND% buy.itunes.apple.com

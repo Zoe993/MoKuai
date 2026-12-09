@@ -1,18 +1,21 @@
-#!name=下厨房
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
-#!category=奶思的模块
-#!author=奶思
-#!homepage=https://github.com/fmz200/wool_scripts
-#!date=2026-11-11 21:17:23
+#!name=下厨房去广告
+#!desc=移除开屏广告、页面推广及横幅，精简首页标签。
+#!category=去广告
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XiaChuFang.png
+#!date=2026-10-02 13:57:49
 
-[URL Rewrite]
-^https?:\/\/api\.xiachufang\.com\/v\d\/ad/ _ reject
+[Body Rewrite]
+http-response-jq ^https://api\.xiachufang\.com/v2/homepage/paged_waterfall_recommendations\.json$ 'del(.multiplex_cells[] | select(.recommendation_cell.impression_sensor_events[]?.properties.target_type? == "ad"))'
+http-response-jq ^https://api\.xiachufang\.com/v2/config/get\.json$ 'del(.content.recipe_ad, .content.splash_ad_req_time, .content.splash_sdk_ad_req_time, .content.splash_ad_lifecycle_interval, .content.waterfall_ad_feedback, .content.homepage_waterfall_test_ad_pos, .content.ad_app_look_around, .content.ad_sdk_text_removal_keywords)'
+http-response-jq ^https://api\.xiachufang\.com/v2/homepage/ranking_list/paged_homepage_ranking_list_section_v2\.json$ '.cells |= map(del(.side_slip_activity_cell, .dish_square_cell))'
 
 [Map Local]
-^https?:\/\/images\.cib\.com\.cn\/commons\/uploads\/commons\/[a-zA-Z0-9]{32}\.jpg\?ver=20221[1-2]{1} data-type=text data=" " status-code=200
-^https?:\/\/images\.cib\.com\.cn\/commons\/uploads\/commons\/[a-zA-Z0-9]{32}\.jpg\?ver=20230[1-9]{1} data-type=text data=" " status-code=200
-^http?:\/\/.*\.pglstatp-toutiao\.com data-type=text data=" " status-code=200
-^http:\/\/res1\.hubcloud\.com\.cn data-type=text data=" " status-code=200
+^https://api\.xiachufang\.com/v2/ad/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.xiachufang\.com/v2/account/feeds_v7\.json data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.xiachufang\.com/v2/homepage1810/init_page\.json data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.xiachufang\.com/v2/mark_mission/get_sticker_info\.json data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [MITM]
-hostname = %APPEND% *.pglstatp-toutiao.com, res1.hubcloud.com.cnhostname
+hostname = %APPEND% api.xiachufang.com

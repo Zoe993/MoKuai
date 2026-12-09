@@ -14,7 +14,7 @@ DOMAIN-SUFFIX,same.eastmoney.com,REJECT
 ^https?:\/\/emdcadvertise\.eastmoney\.com\/infoService\/v\d _ reject
 
 [Map Local]
-^https?:\/\/app\.ceair\.com\/customize\/security\/update data-type=text data=" " status-code=200
+^https?:\/\/app\.ceair\.com\/customize\/security\/update data-type=base64 data=IA== status-code=200
 ^https?:\/\/app\.ceair\.com\/customize\/main\/adScreen data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

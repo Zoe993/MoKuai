@@ -6,7 +6,7 @@
 #!date=2026-11-11 21:17:23
 
 [Map Local]
-^https?:\/\/mobile\.cebbank\.com\/cebclient\/ClientNoticeList data-type=text data=" " status-code=200
+^https?:\/\/mobile\.cebbank\.com\/cebclient\/ClientNoticeList data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% mobile.cebbank.com, yghsh.cebbank.com

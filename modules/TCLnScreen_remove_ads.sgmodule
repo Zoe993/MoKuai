@@ -6,6 +6,9 @@
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TCLnScreen.png
 #!date=2026-10-02 13:57:49
 
+[Body Rewrite]
+http-response-jq ^https://tcast-o\.api\.leiniao\.com/tcast/v\d/config/function\? '.data |= map(select(.module == "tools"))'
+
 [Map Local]
 ^https://tcast-o\.api\.leiniao\.com/tcast/ads/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://tcast-o\.api\.leiniao\.com/tcast/v\d/selection/banner$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"

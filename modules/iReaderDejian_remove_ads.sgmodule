@@ -10,6 +10,10 @@
 DOMAIN, smad.ms.zhangyue.net, REJECT
 DOMAIN, saad.ms.zhangyue.net, REJECT
 
+[Body Rewrite]
+http-response-jq ^https://dj\.palmestore\.com/zybk/api/powerup/userGroup\? 'del(.body.sevenDaysAd, .body.shortPlayShow, .body.sdkShortPlayAB)'
+http-response-jq ^https://dj\.palmestore\.com/zybk/api/search/index\? 'del(.body.keywords)'
+
 [Map Local]
 ^https://dj\.palmestore\.com/djad/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://dj\.palmestore\.com/zybk/api/ad/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"

@@ -6,7 +6,7 @@
 #!date=2026-11-11 21:17:23
 
 [Map Local]
-^https?:\/\/openapi\.boc\.cn\/unlogin\/app\/cbsp\/query_ad_list data-type=text data=" " status-code=200
+^https?:\/\/openapi\.boc\.cn\/unlogin\/app\/cbsp\/query_ad_list data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% openapi.boc.cn

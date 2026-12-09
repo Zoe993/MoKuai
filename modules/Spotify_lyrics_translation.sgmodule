@@ -9,11 +9,11 @@
 [Script]
 Spotify_response = type=http-response, pattern=^https?://api\.spotify\.com/v1/tracks\?, script-path=https://kelee.one/Resource/JavaScript/Spotify/Spotify_response.js, requires-body=true
 Spotify_request = type=http-request, pattern=^https?://spclient\.wg\.spotify\.com/color-lyrics/v2/track/(.+)\?(.*)format=json, script-path=https://kelee.one/Resource/JavaScript/Spotify/Spotify_request.js, requires-body=true
-Spotify_request_2 = type=http-request, pattern=^https?://spclient\.wg\.spotify\.com/color-lyrics/v2/track/\w+\?(.*), script-path=https://kelee.one/Resource/JavaScript/Spotify/Spotify_request.js, requires-body=true
+Spotify_request_2 = type=http-request, pattern=^https?://spclient\.wg\.spotify\.com/color-lyrics/v2/track/\w+\?(.*), script-path=https://kelee.one/Resource/JavaScript/Spotify/Spotify_request.js, requires-body=true, binary-body-mode=true
 Translate_response = type=http-response, pattern=^https?://spclient\.wg\.spotify\.com/color-lyrics/v2/track/(.+)\?(.*)format=json(.*)subtype=Translate, script-path=https://kelee.one/Resource/JavaScript/Spotify/Translate_response.js, requires-body=true
-Translate_response_2 = type=http-response, pattern=^https?://spclient\.wg\.spotify\.com/color-lyrics/v2/track/\w+\?(.*)subtype=Translate, script-path=https://kelee.one/Resource/JavaScript/Spotify/Translate_response.js, requires-body=true
+Translate_response_2 = type=http-response, pattern=^https?://spclient\.wg\.spotify\.com/color-lyrics/v2/track/\w+\?(.*)subtype=Translate, script-path=https://kelee.one/Resource/JavaScript/Spotify/Translate_response.js, requires-body=true, binary-body-mode=true
 External_Lyrics_response = type=http-response, pattern=^https?://spclient\.wg\.spotify\.com/color-lyrics/v2/track/(.+)\?(.*)format=json(.*)subtype=External, script-path=https://kelee.one/Resource/JavaScript/Spotify/External_Lyrics_response.js, requires-body=true
-External_Lyrics_response_2 = type=http-response, pattern=^https?://spclient\.wg\.spotify\.com/color-lyrics/v2/track/\w+\?(.*)subtype=External, script-path=https://kelee.one/Resource/JavaScript/Spotify/External_Lyrics_response.js, requires-body=true
+External_Lyrics_response_2 = type=http-response, pattern=^https?://spclient\.wg\.spotify\.com/color-lyrics/v2/track/\w+\?(.*)subtype=External, script-path=https://kelee.one/Resource/JavaScript/Spotify/External_Lyrics_response.js, requires-body=true, binary-body-mode=true
 
 [MITM]
 hostname = %APPEND% api.spotify.com, spclient.wg.spotify.com

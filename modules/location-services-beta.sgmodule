@@ -5,9 +5,9 @@
 
 [Script]
 Location_Services.beta = type=http-request, pattern=^https?:\/\/gspe\d*-ssl\.ls\.apple\.com(\/pep\/gcc), script-path=https://raw.githubusercontent.com/NSRingo/MapKit/main/archive/js/Location_Services.beta.js, requires-body=false, binary-body-mode=false, argument=GeoCountryCode=US, max-size=0, script-update-interval=0
-Location_Services.beta = type=http-request, pattern=^https?:\/\/configuration\.ls\.apple\.com(\/config\/defaults\?).*, script-path=https://raw.githubusercontent.com/NSRingo/MapKit/main/archive/js/Location_Services.beta.js, requires-body=false, binary-body-mode=false, max-size=0, script-update-interval=0
-Location_Services.beta = type=http-response, pattern=^https?:\/\/configuration\.ls\.apple\.com(\/config\/defaults\?).*, script-path=https://raw.githubusercontent.com/NSRingo/MapKit/main/archive/js/Location_Services.beta.js, requires-body=true, binary-body-mode=false, argument=EnableAlberta=false&GEOAddressCorrectionEnabled=true&LocalitiesAndLandmarksSupported=true&PedestrianAREnabled=true&ShouldEnableLagunaBeach=true, max-size=0, script-update-interval=0
-Location_Services.beta = type=http-request, pattern=^https?:\/\/dispatcher\.is\.autonavi\.com(\/dispatcher), script-path=https://raw.githubusercontent.com/NSRingo/MapKit/main/archive/js/Location_Services.beta.js, requires-body=true, binary-body-mode=true, max-size=0, script-update-interval=0
+Location_Services.beta_2 = type=http-request, pattern=^https?:\/\/configuration\.ls\.apple\.com(\/config\/defaults\?).*, script-path=https://raw.githubusercontent.com/NSRingo/MapKit/main/archive/js/Location_Services.beta.js, requires-body=false, binary-body-mode=false, max-size=0, script-update-interval=0
+Location_Services.beta_3 = type=http-response, pattern=^https?:\/\/configuration\.ls\.apple\.com(\/config\/defaults\?).*, script-path=https://raw.githubusercontent.com/NSRingo/MapKit/main/archive/js/Location_Services.beta.js, requires-body=true, binary-body-mode=false, argument=EnableAlberta=false&GEOAddressCorrectionEnabled=true&LocalitiesAndLandmarksSupported=true&PedestrianAREnabled=true&ShouldEnableLagunaBeach=true, max-size=0, script-update-interval=0
+Location_Services.beta_4 = type=http-request, pattern=^https?:\/\/dispatcher\.is\.autonavi\.com(\/dispatcher), script-path=https://raw.githubusercontent.com/NSRingo/MapKit/main/archive/js/Location_Services.beta.js, requires-body=true, binary-body-mode=true, max-size=0, script-update-interval=0
 
 [MITM]
 hostname = %APPEND% configuration.ls.apple.com, gspe1-ssl.ls.apple.com, dispatcher.is.autonavi.com

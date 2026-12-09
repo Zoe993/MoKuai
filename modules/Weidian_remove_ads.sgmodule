@@ -20,8 +20,8 @@
 ^https://thor\.weidian\.com/ares/collect\.recommendShop/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
-getAppConfig = type=http-response, pattern=^https://thor\.weidian\.com/appconf/getAppConfig/, script-path=https://kelee.one/Resource/JavaScript/Weidian/getAppConfig.js, requires-body=true
-wallet = type=http-response, pattern=^https://thor\.weidian\.com/wgs/wallet\.query\.order\.entrance/, script-path=https://kelee.one/Resource/JavaScript/Weidian/wallet.js, requires-body=true
+getAppConfig = type=http-response, pattern=^https://thor\.weidian\.com/appconf/getAppConfig/, script-path=https://kelee.one/Resource/JavaScript/Weidian/getAppConfig.js, requires-body=true, binary-body-mode=true
+wallet = type=http-response, pattern=^https://thor\.weidian\.com/wgs/wallet\.query\.order\.entrance/, script-path=https://kelee.one/Resource/JavaScript/Weidian/wallet.js, requires-body=true, binary-body-mode=true
 
 [MITM]
 hostname = %APPEND% thor.weidian.com

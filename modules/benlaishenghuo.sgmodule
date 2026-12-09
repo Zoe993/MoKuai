@@ -6,7 +6,7 @@
 #!date=2026-11-11 21:17:23
 
 [Map Local]
-^https?:\/\/img0[1-9]{1}\.benlailife\.com\/AppHomePageImage\/upload\/files\/.*.jpg data-type=text data=" " status-code=200
+^https?:\/\/img0[1-9]{1}\.benlailife\.com\/AppHomePageImage\/upload\/files\/.*.jpg data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% img0*.benlailife.com

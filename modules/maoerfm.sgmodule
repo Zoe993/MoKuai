@@ -1,12 +1,27 @@
-#!name=猫耳FM
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
-#!category=奶思的模块
-#!author=奶思
-#!homepage=https://github.com/fmz200/wool_scripts
-#!date=2026-11-11 21:17:23
+#!name=猫耳FM去广告
+#!desc=移除开屏广告、青少年模式弹窗、首页顶部入口，替换底栏的直播入口为发现入口。
+#!category=去广告
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CatEarFM.png
+#!date=2026-10-02 13:57:49
 
-[URL Rewrite]
-^https?:\/\/app\.missevan\.com\/site\/launch\? _ reject
+[Body Rewrite]
+http-response-jq ^https://app\.missevan\.com/site/launch\? 'del(.info.splash, .info.splash_ready)'
+http-response-jq ^https://app\.missevan\.com/site/config$ 'del(.info.tab_bar_live, ["0"], .info.enable_tab_bar_live_notice, .false, .info.teenager_popup_mode, ["0"])'
+http-response-jq ^https://app\.missevan\.com/site/config$ 'del(.info.httpdns, .info.homepage_top_task_button)'
+http-response-jq ^https://app\.missevan\.com/site/config$ '.info.cronet |= (fromjson | .quic=false | tojson)'
+http-response-jq ^https://app\.missevan\.com/site/tabs\? '.info.tabs |= map(select(.title as $t | ["直播", "发现", "广播剧", "听书", "分类"] | index($t) != null))'
+http-response-jq ^https://app\.missevan\.com/site/icons\? '.info.icons |= map(select(.title as $t | $t == "直播" or $t == "必听剧" or $t == "免费榜" or $t == "夜猫子" or $t == "启动音"))'
+http-response-jq ^https://app\.missevan\.com/discovery/list$ '.info |= map(map(select(.title != "免流服务")))'
+http-response-jq ^https://app\.missevan\.com/site/get-top$ 'del(.info.search_words)'
+
+[Map Local]
+^https://data\.missevan\.com/site/ad-track$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://app\.missevan\.com/x/recommend/get-popup$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://fm\.missevan\.com/api/v2/meta/banner$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://fm\.missevan\.com/api/v2/recommended/top\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://fm\.missevan\.com/api/v2/chatroom/sound/recommend\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [MITM]
-hostname = %APPEND% app.missevan.com
+hostname = %APPEND% app.missevan.com, data.missevan.com, fm.missevan.com

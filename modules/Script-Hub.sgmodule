@@ -11,10 +11,10 @@
 DOMAIN, scripthub.vercel.app,{{{policy}}}
 
 [Script]
-script_hub = type=http-request, pattern=^https?://script\.hub/($|edit/|reload), script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-hub.js, requires-body=true
-Rewrite_Parser = type=http-request, pattern=^https?://script\.hub/file/_start_/.+type=(?:qx-rewrite|surge-module|loon-plugin|all-module), script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js, requires-body=true
-rule_parser = type=http-request, pattern=^https?://script\.hub/file/_start_/.+type=rule-set, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/rule-parser.js, requires-body=true
-script_converter = type=http-request, pattern=^https?://script\.hub/convert/, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-converter.js, requires-body=true
+script_hub = type=http-request, pattern=^https?://script\.hub/($|edit/|reload), script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-hub.js, requires-body=true, timeout=300
+Rewrite_Parser = type=http-request, pattern=^https?://script\.hub/file/_start_/.+type=(?:qx-rewrite|surge-module|loon-plugin|all-module), script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js, requires-body=true, timeout=300
+rule_parser = type=http-request, pattern=^https?://script\.hub/file/_start_/.+type=rule-set, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/rule-parser.js, requires-body=true, timeout=300
+script_converter = type=http-request, pattern=^https?://script\.hub/convert/, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-converter.js, requires-body=true, timeout=300
 
 [MITM]
 hostname = %APPEND% script.hub, *.script.hub

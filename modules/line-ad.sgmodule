@@ -5,7 +5,7 @@
 #!system=ios
 
 [Rule]
-URL-REGEX,^https:\/\/a\.line\.me\/er\/la(ss|dg)\/v1\/event\/image,REJECT-TINYGIF
+URL-REGEX,^https:\/\/a\.line\.me\/er\/la(ss|dg)\/v1\/event\/image,REJECT
 URL-REGEX,^https:\/\/sch\.line\.me\/api\/v1\/ads$,REJECT
 
 [MITM]

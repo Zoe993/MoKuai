@@ -11,7 +11,7 @@
 
 [Script]
 vistopia-no-ads = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/home/header-new(\?|$),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-no-ads.js,script-update-interval=86400
-vistopia-no-ads = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/other/config(\?|$),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-no-ads.js,script-update-interval=86400
+vistopia-no-ads_2 = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/other/config(\?|$),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-no-ads.js,script-update-interval=86400
 vistopia-video-compat = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/(reader/(section-detail|detail)|user/home|vip/buy-list|services/play-token(?!\?library_article_id=)),requires-body=true,max-size=8388608,timeout=15,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-video-compat.js,script-update-interval=86400
 vistopia-vip-page = type=http-response,pattern=^https?://shop\.vistopia\.com\.cn/vip_rights(?:\?|$),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-vip-page.js,script-update-interval=86400
 vistopia-download-unlock = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/(services/articles-play-token(\?|$)|content/batch(\?|$)),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-download-unlock.js,script-update-interval=86400

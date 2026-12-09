@@ -10,7 +10,7 @@ DOMAIN-SUFFIX,bu01.zybang.com,REJECT
 DOMAIN-SUFFIX,bu02.zybang.com,REJECT
 
 [Map Local]
-^https?:\/\/(syh|www)\.zybang\.com\/adx\/ data-type=text data=" " status-code=200
+^https?:\/\/(syh|www)\.zybang\.com\/adx\/ data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% syh.zybang.com, www.zybang.com

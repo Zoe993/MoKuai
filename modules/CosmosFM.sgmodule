@@ -1,15 +1,19 @@
-#!name=小宇宙
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
-#!category=奶思的模块
-#!author=奶思
-#!homepage=https://github.com/fmz200/wool_scripts
-#!date=2026-11-11 21:17:23
+#!name=小宇宙去广告
+#!desc=移除开屏广告、搜索框推荐词和AI总结。
+#!category=去广告
+#!author=wish
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CosmosPodcast.png
+#!date=2026-10-02 13:57:49
+
+[Body Rewrite]
+http-response-jq ^https://api\.xiaoyuzhoufm\.com/v1/discovery-feed/list '.data |= map(select(.type != "DISCOVERY_HEADER" and .type != "DISCOVERY_BANNER"))'
 
 [Map Local]
-^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/flash data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/ai data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/search\/get data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/category data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://api\.xiaoyuzhoufm\.com/v\d/flash data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.xiaoyuzhoufm\.com/v\d/ai data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.xiaoyuzhoufm\.com/v\d/search/get data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?://api\.xiaoyuzhoufm\.com/v\d/category data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [MITM]
 hostname = %APPEND% api.xiaoyuzhoufm.com

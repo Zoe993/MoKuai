@@ -7,5 +7,8 @@
 #!date=2026-10-02 13:57:49
 #!arguments=token:"", cookie:"", cron:"0 1 * * *"
 
+[Script]
+FollowRSS_checkin = type=cron, cronexp="{{{cron}}}", script-path=https://kelee.one/Resource/JavaScript/FollowRSS/FollowRSS_checkin.js, argument=token={{{token}}}&cookie={{{cookie}}}, timeout=120
+
 [MITM]
 hostname = %APPEND% api.follow.is

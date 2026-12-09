@@ -9,7 +9,7 @@
 ^https?:\/\/cdn\.cmgadx\.com\/sdk\/pool\/\w+\.json _ reject
 
 [Map Local]
-^https?:\/\/cdn\.cmgadx\.com\/sdk\/pool\/m8uTS50pt3DC0Xd6\.json data-type=text data=" " status-code=200
+^https?:\/\/cdn\.cmgadx\.com\/sdk\/pool\/m8uTS50pt3DC0Xd6\.json data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% cdn.cmgadx.com

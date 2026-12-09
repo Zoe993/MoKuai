@@ -6,6 +6,9 @@
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Yitian.png
 #!date=2026-10-02 13:57:49
 
+[Body Rewrite]
+http-response-jq ^https://(m2u-api\.getkwai|api-m2u\.kuaishou)\.com/api-server/api/v1/system/configs\? 'del(.data.shouldUseLMAdFirst, .data.incentiveCfgList)'
+
 [Map Local]
 ^https://(m2u-api\.getkwai|api-m2u\.kuaishou)\.com/api-server/api/v1/ad/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://(m2u-api\.getkwai|api-m2u\.kuaishou)\.com/api-server/api/v4/op/actPositions\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"

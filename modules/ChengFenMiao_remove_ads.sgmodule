@@ -6,6 +6,9 @@
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ChengFenMiao.png
 #!date=2026-10-02 13:57:49
 
+[Body Rewrite]
+http-response-jq ^https://app\.chengfenmiao\.com/helper/setting\? 'del(.detail_buy_sites, .bottom_sites)'
+
 [Map Local]
 ^https://app\.chengfenmiao\.com/Listing/LiveHots\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://app\.chengfenmiao\.com/helper/VersionCheck\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"

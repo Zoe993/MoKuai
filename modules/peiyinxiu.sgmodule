@@ -1,12 +1,19 @@
-#!name=配音秀
-#!desc=配音秀解锁会员
+#!name=配音秀去广告
+#!desc=移除开屏广告、弹窗、横幅、各类关注推荐。
 #!category=去广告
-#!author=lutqhysky
-#!homepage=https://yfamilys.com
-#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/peiyinxiu.png
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DubbingShow.png
+#!date=2026-10-02 13:57:49
+
+[Body Rewrite]
+http-response-jq ^https://iosapi\.peiyinxiu\.com/Api/live/LiveList 'del(.data.banners)'
+http-response-jq ^https://iosapi\.peiyinxiu\.com/api/live/FollowList 'del(.obj.data)'
+http-response-jq ^https://iosapi\.peiyinxiu\.com/Api/Friend/GetRecommendUsers 'del(.obj.data)'
+http-response-jq ^https://iosapi\.peiyinxiu\.com/api/Union/HomeData 'del(.obj.data)'
 
 [Script]
-配音秀 = type=http-response, pattern=^https?:\/\/iosapi.peiyinxiu.com, script-path=https://raw.githubusercontent.com/lutqhysky/quantumultx/mylove/peiyinxiu/Script/peiyinxiu.js, requires-body=true
+DubbingShow_remove_ads = type=http-response, pattern=^https://iosapi\.peiyinxiu\.com/Api/Film/GetConfigValue, script-path=https://kelee.one/Resource/JavaScript/DubbingShow/DubbingShow_remove_ads.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% iosapi.peiyinxiu.com

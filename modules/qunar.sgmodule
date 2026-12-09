@@ -9,7 +9,7 @@
 ^https?:\/\/client\.qunar\.com\/pitcher-proxy\?qrt=p_splashAd _ reject
 
 [Map Local]
-^https?:\/\/qde\.qunar\.com\/preload data-type=text data=" " status-code=200
+^https?:\/\/qde\.qunar\.com\/preload data-type=base64 data=IA== status-code=200
 ^https?:\/\/homefront\.qunar\.com\/front\/splash\/ad data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

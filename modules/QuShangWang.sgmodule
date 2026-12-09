@@ -5,7 +5,10 @@
 #!category=去广告
 #!arguments=skip_splash:true,spoof_size:400-600,block_mode:"REJECT,pre-matching",stats_action:DIRECT
 #!arguments-desc=skip_splash: 跳过开屏广告，true 开 / false 关。 spoof_size: 开屏响应大小范围，可选 400-600（400-600 字节（实测有效，推荐）） / <600（小于 600 字节（会误拦初始化响应，可能起不来）） / <900（小于 900 字节（误伤更多，仅排查用）），默认 400-600。填错值会报错。 block_mode: 广告域名拦截方式，可选 REJECT,pre-matching（建连前拦截（推荐）） / REJECT（建连后拦截（可看连接记录）） / REJECT-DROP（静默丢弃），默认 REJECT,pre-matching。填错值会报错。 stats_action: 统计埋点，可选 DIRECT（不拦截（只去广告）） / REJECT,pre-matching（一并拦截），默认 DIRECT。填错值会报错。
-# 转换说明：脚本 qd-skip-splash 原为内嵌 payload，已抽取托管到本仓库 scripts/QuShangWang.qd-skip-splash.js 并引用。 http.force-http-engine 无 Surge 等价转换，已跳过。
+# 转换说明：脚本 qd-skip-splash 原为内嵌 payload，已抽取托管到本仓库 scripts/QuShangWang.qd-skip-splash.js 并引用。 http.force-http-engine 转为 [General] force-http-engine-hosts（%APPEND% 追加）。
+
+[General]
+force-http-engine-hosts = %APPEND% qudaapi.8quan.com:80
 
 [Rule]
 DOMAIN-SUFFIX,shanghailingye.cn,{{{block_mode}}}
@@ -86,7 +89,7 @@ DOMAIN,apmplus.volces.com,{{{stats_action}}}
 DOMAIN,mssdk.volces.com,{{{stats_action}}}
 
 [Script]
-qd-skip-splash = type=http-response,pattern=^http://qudaapi\.8quan\.com/index\.php,requires-body=true,max-size=2097152,timeout=3,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/QuShangWang.qd-skip-splash.js,argument="{'skip':{{{skip_splash}}},'size':{{{spoof_size}}}}"
+qd-skip-splash = type=http-response,pattern=^http://qudaapi\.8quan\.com/index\.php,requires-body=true,max-size=2097152,timeout=3,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/QuShangWang.qd-skip-splash.js,argument='{"skip":{{{skip_splash}}},"size":"{{{spoof_size}}}"}'
 
 [MITM]
 hostname = %APPEND% *.8quan.com, *.yedone.com

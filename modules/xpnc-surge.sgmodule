@@ -1,0 +1,10 @@
+#!name=兴攀农场签到
+#!desc=微信公众号搜索兴攀农场订小程序 自动完成签到任务   群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share
+#!category=暗夜
+#!author=anyehttp
+#!arguments=arg_755852f5:0 9 * * *
+#!arguments-desc=定时签到：自定义Cron表达式，禁用输入 # 。\n\n禁用获取CK，禁用MITM输入 # 。
+
+[Script]
+兴攀农场签到 = type=cron, cronexp={{{arg_755852f5}}}, script-path=https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/xpnc.js, timeout=120, script-update-interval=0
+兴攀农场Cookie = type=http-request, pattern=^https:\/\/p\.xpfarm\.cn\/treemp\/user\.PersonalCenter\/getInfo, script-path=https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/xpnc-Cookie.js

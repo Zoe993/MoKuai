@@ -6,9 +6,14 @@
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/FenBi.png
 #!date=2026-10-02 13:57:49
 
+[Body Rewrite]
+http-response-jq ^https://hera-webapp\.fenbi\.com/(iphone|ipad)/recommend/info\? 'del(.data.rollingBanner)'
+http-response-jq ^https://ke\.fenbi\.com/(iphone|ipad)/v3/apps/config\? 'del(.data.bottomIconInfos.position.iconDefaultUrl, .data.bottomIconInfos.position.iconSelectedUrl, .data.bottomIconInfos.position.nightModeIconDefaultUrl, .data.bottomIconInfos.position.nightModeIconSelectedUrl)'
+
 [Map Local]
 ^https://keapi\.fenbi\.com/app/(iphone|ipad)/position_resource/get_banners\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://market-api\.fenbi\.com/(iphone|ipad)/v1/assistant/info\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://keapi\.fenbi\.com/app/(iphone|ipad)/position_resource/get_home_banners\?.*position_resource_type=1 data-type=base64 data=anNvbiIsICJ7XCJjb2RlXCI6MSxcIm1zZ1wiOlwiXCIsXCJkYXRhXCI6e1wicG9zaXRpb25SZXNvdXJjZVR5cGVcIjoxLFwicGF5bG9hZFwiOntcIml0ZW1zXCI6W3tcImlkXCI6MTc4NjgsXCJjb3Vyc2VTZXRJZFwiOjIsXCJjb250ZW50XCI6XCLlprnlrZDlm75cIixcImltYWdlVXJsXCI6XCJodHRwczovL2kuaW0uZ2UvMjAyNS8xMS8yNC80RHJWcDAubW0ucG5nXCIsXCJ1cmxcIjpcIm51bGxcIixcInJlZGlyZWN0VHlwZVwiOjEsXCJvcmRpbmFsXCI6OCxcImNyZWF0ZWRUaW1lXCI6MTc0Njc5OTE0NDM4MyxcInN0YXJ0VGltZVwiOjE3NTk4NTAxNzEwMDAsXCJlbmRUaW1lXCI6NDA3MDg4MDAwMDAwMCxcInR5cGVcIjowLFwiYml6VHlwZVwiOjR9XSxcImNvdW50XCI6MX19fSIsIDIwMA== status-code=200
 ^https://keapi\.fenbi\.com/app/(iphone|ipad)/position_resource/get_home_banners\?.*position_resource_type=2 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://keapi\.fenbi\.com/app/iphone/\w+/reddot\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://ke\.fenbi\.com/(iphone|ipad)/v3/timetable/today_with_public_episodes\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"

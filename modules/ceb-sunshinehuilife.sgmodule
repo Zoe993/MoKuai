@@ -9,7 +9,7 @@
 DOMAIN-KEYWORD,talk.bz.getui.com,REJECT
 
 [Map Local]
-^https?:\/\/yghsh\.cebbank\.com\/static\/picture\/.*.jpg data-type=text data=" " status-code=200
+^https?:\/\/yghsh\.cebbank\.com\/static\/picture\/.*.jpg data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% yghsh.cebbank.com

@@ -6,6 +6,9 @@
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SmartLife.png
 #!date=2026-10-02 13:57:49
 
+[Body Rewrite]
+http-response-jq ^https://i\.ilife798\.com/api/v\d/acc/login$ 'del(.data.ar, .data.showAd)'
+
 [Map Local]
 ^https://i\.ilife798\.com/api/v\d/acc/score/mission-lst$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://i\.ilife798\.com/api/v\d/ep/lst-simple\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"

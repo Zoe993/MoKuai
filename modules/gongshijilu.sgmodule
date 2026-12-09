@@ -10,7 +10,7 @@
 ^https?:\/\/open\.e\.kuaishou\.com\/rest\/e\/v3\/open\/univ _ reject
 
 [Map Local]
-^https?:\/\/yun\.tuitiger\.com\/mami-media data-type=text data=" " status-code=200
+^https?:\/\/yun\.tuitiger\.com\/mami-media data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% yun.tuitiger.com, mi.gdt.qq.com, open.e.kuaishou.com

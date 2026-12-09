@@ -1,0 +1,10 @@
+#!name=News+
+#!desc=适用于Apple News的分流模块
+#!category=实用工具
+#!author=cc63
+#!arguments=arg_eddd2139:""
+#!arguments-desc=🔔提示：必须填写一个已经存在的策略组
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/cc63/Surge/main/Module/AppleNews.list,{{{arg_eddd2139}}},extended-matching
+DOMAIN,gateway.icloud.com,{{{arg_eddd2139}}},extended-matching

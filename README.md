@@ -69,6 +69,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/58auto.sgmodule`
 - **58同城** (`58同城`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/58tongcheng.sgmodule`
+- **5EPlay去广告** (`5EPlay去广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/5EPlay_remove_ads.sgmodule`
 - **含羞草去广告 & 视频解锁** (`含羞草去广告 & 视频解锁`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/6lpu5.sgmodule`
 - **7动** (`7动`)
@@ -139,10 +141,10 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aia.sgmodule`
 - **AI绘画** (`AI绘画`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aihh.sgmodule`
-- **爱回收** (`爱回收`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aihuishou-2.sgmodule`
 - **爱回收 去广告** (`AiHuiShou`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AiHuiShou.sgmodule`
+- **爱回收净化[墨鱼版]** (`爱回收`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AiHuiShouAds.sgmodule`
 - **爱美剧** (`爱美剧`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aimeiju.sgmodule`
 - **爱拍** (`爱拍`)
@@ -181,6 +183,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Alipan.sgmodule`
 - **阿里云盘签到** (`阿里云盘签到`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aliyunpancheckin.sgmodule`
+- **AD ByeBye+ 2.x** (`AD ByeBye+ 2.x`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/all-in-one-2-x.sgmodule`
 - **🚫AD ByeBye 1.x** (`🚫AD ByeBye 1.x`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/all-in-one.sgmodule`
 - **All about AI** (`All about AI`)
@@ -191,7 +195,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aloha.sgmodule`
 - **高德地图推广过滤（测试版）** (`高德地图推广过滤（测试版）`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/amap-adblock-2.sgmodule`
-- **高德地图净化[墨鱼版]** (`高德地图`)
+- **高德地图去广告** (`高德地图去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Amap.sgmodule`
 - **Amazon** (`Amazon`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/amazon.sgmodule`
@@ -208,6 +212,8 @@
 - **API余额总览** (`API余额总览`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/api-balance-overview.sgmodule`
 - **国内App去广告综合包_增强版** (`国内App去广告综合包_增强版`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/app-2.sgmodule`
+- **AppRemoveAds** (`AppRemoveAds`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/app.sgmodule`
 - ** Apple 分流** (` Apple 分流`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/apple-list.sgmodule`
@@ -243,6 +249,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/appso.sgmodule`
 - **App Store降价提醒** (`App Store降价提醒`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/appstore-price-alert.sgmodule`
+- **AppStore价格监控** (`AppStore价格监控`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/appstore.sgmodule`
 - **AppStore Monitor** (`AppStoreMonitor`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AppStoreMonitor.sgmodule`
 - **APTV** (`APTV`)
@@ -259,6 +267,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/asai-surge.sgmodule`
 - **亚信科技** (`亚信科技`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/asiainfotechnology.sgmodule`
+- **🍟 Fries: 🌐 ASN China** (`🍟 Fries: 🌐 ASN China`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/asn-china.sgmodule`
 - **爱提词** (`爱题词`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/atc.sgmodule`
 - **凹凸啦查妆** (`凹凸啦查妆`)
@@ -285,6 +295,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/babytree.sgmodule`
 - **宝宝树孕育去广告** (`宝宝树孕育去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BabyTree_remove_ads.sgmodule`
+- **🐻 巴哈姆特 [签到]** (`🐻 巴哈姆特 [签到]`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bahamutdailybonus.sgmodule`
 - **百词斩** (`百词斩`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/baicizhan.sgmodule`
 - **Baidu 首页** (`Baidu 首页`)
@@ -303,7 +315,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/baiducloud.sgmodule`
 - **百度输入法** (`百度输入法`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/baiduinputmethod.sgmodule`
-- **百度地图** (`百度地图`)
+- **百度地图去广告** (`百度地图去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduMap.sgmodule`
 - **百度网盘** (`百度网盘`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduNetDisk.sgmodule`
@@ -311,9 +323,9 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduPhoto_remove_ads.sgmodule`
 - **百度网页去广告** (`百度网页去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduSearchWebpage_remove_ads.sgmodule`
-- **百度贴吧去广告** (`BaiduTieba`)
+- **百度贴吧去广告** (`百度贴吧去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduTieba.sgmodule`
-- **百度翻译** (`百度翻译`)
+- **百度翻译去广告** (`百度翻译去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/baidutranslation.sgmodule`
 - **百度文库 去广告** (`BaiduWenku`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduWenku.sgmodule`
@@ -365,7 +377,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/beelinguapp.sgmodule`
 - **北京首汽** (`北京首汽`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/beijingshouqi.sgmodule`
-- **贝壳找房** (`贝壳找房`)
+- **贝壳找房去广告** (`贝壳找房去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/beikezhaofang.sgmodule`
 - **本来生活** (`本来生活`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/benlaishenghuo.sgmodule`
@@ -375,6 +387,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bfs.sgmodule`
 - **表格大师** (`表格大师`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bgds.sgmodule`
+- **B站签到** (`B站签到`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bili-checkin.sgmodule`
 - **BILI自动地区** (`BILI自动地区`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bili-region.sgmodule`
 - **bilibili HD** (`bilibili HD`)
@@ -413,8 +427,12 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Bilibili_CC.sgmodule`
 - **哔哩哔哩广告净化[残缺版]** (`哔哩哔哩Lite`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliBiliAdsLite.sgmodule`
-- **哔哩哔哩漫画** (`哔哩哔哩漫画`)
+- **哔哩哔哩漫画净化[墨鱼版]** (`哔哩哔哩漫画`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibilicomics.sgmodule`
+- **🐻 哔哩哔哩漫画 [签到]** (`🐻 哔哩哔哩漫画 [签到]`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliComicsDailyBonus.sgmodule`
+- **🐻 哔哩哔哩漫画 [积分抢购]** (`🐻 哔哩哔哩漫画 [积分抢购]`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliComicsExchangePoints.sgmodule`
 - **🪐 Biliverse: ⚙️ Enhanced · 原生参数版** (`Biliverse.Enhanced.Native`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Biliverse.Enhanced.Native.sgmodule`
 - **📺 BiliBili: 🔀 Redirect · 原生参数版** (`Biliverse.Redirect.Native`)
@@ -577,18 +595,18 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/chatgpt-3.sgmodule`
 - **FutaDNS 檢查面板** (`FutaDNS 檢查面板`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/check-futadns.sgmodule`
-- **车来了** (`车来了`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/chelaile-2.sgmodule`
 - **车来了 去广告** (`CheLaiLe`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CheLaiLe.sgmodule`
+- **车来了去广告** (`车来了去广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Chelaile_remove_ads.sgmodule`
 - **成分喵去广告** (`成分喵去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ChengFenMiao_remove_ads.sgmodule`
 - **奇瑞汽车** (`奇瑞汽车`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/cheryauto.sgmodule`
 - **chic** (`chic`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/chic.sgmodule`
-- **中国广电** (`中国广电`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/chinabroadcastingnetwork.sgmodule`
+- **中国广电净化[墨鱼版]** (`中国广电`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ChinaBroadAds.sgmodule`
 - **中国广电 去广告** (`ChinaBroadnet`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ChinaBroadnet.sgmodule`
 - **中信银行** (`中信银行`)
@@ -607,7 +625,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/chinamerchantssecurities.sgmodule`
 - **民生银行** (`民生银行`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/chinaminshengbank.sgmodule`
-- **中国移动 去广告** (`ChinaMobile`)
+- **中国移动净化[墨鱼版]** (`中国移动`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ChinaMobile.sgmodule`
 - **中国移动云盘** (`中国移动云盘`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/chinamobileclouddrive.sgmodule`
@@ -663,7 +681,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CoolApk.AdBlock.sgmodule`
 - **会声会影** (`会声会影`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/corelvideostudio.sgmodule`
-- **小宇宙** (`小宇宙`)
+- **小宇宙去广告** (`小宇宙去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CosmosFM.sgmodule`
 - **COVID-19面板 @zqzess** (`COVID-19面板 @zqzess`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/covid19.sgmodule`
@@ -691,6 +709,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Ctrip.fmz200.sgmodule`
 - **携程** (`携程`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ctrip.sgmodule`
+- **🐻 携程旅行 [签到]** (`🐻 携程旅行 [签到]`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ctripdailybonus.sgmodule`
 - **Cubox** (`Cubox`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/cubox.sgmodule`
 - **Currency** (`Currency`)
@@ -703,10 +723,10 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dadariderversion.sgmodule`
 - **大蓝鲸** (`大蓝鲸`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dalanjing.sgmodule`
-- **大麦** (`大麦`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/damai-2.sgmodule`
 - **大麦 去广告** (`DaMai`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DaMai.sgmodule`
+- **大麦净化[墨鱼版]** (`大麦`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DaMaiAds.sgmodule`
 - **蛋啵** (`蛋啵`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/danbo.sgmodule`
 - **当当网** (`当当网`)
@@ -777,10 +797,10 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DigitalHeartbeat_remove_ads.sgmodule`
 - **盯盯拍** (`盯盯拍`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dingdingpai.sgmodule`
-- **叮咚买菜** (`叮咚买菜`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dingdongmaicai-2.sgmodule`
 - **叮咚买菜 去广告** (`DingDongMaiCai`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DingDongMaiCai.sgmodule`
+- **叮咚买菜去广告** (`叮咚买菜去广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DingdongMaicai_remove_ads.sgmodule`
 - **钉钉** (`钉钉`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dingtalk.sgmodule`
 - **丁香医生** (`丁香医生`)
@@ -797,6 +817,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/disney-beta.sgmodule`
 - **🍟 Fries: Disney+** (`🍟 Fries: Disney+`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/disney.sgmodule`
+- **Disney+评分** (`Disney+评分`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/disneyrating.sgmodule`
 - **DJ多多去广告** (`DjDuoDuo`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DjDuoDuo.sgmodule`
 - **DJ多多去广告** (`DJ多多去广告`)
@@ -885,7 +907,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dualsubs-spotify-transcripts-beta.sgmodule`
 - **🍿️ DualSubs: 🎵 Spotify Transcripts** (`🍿️ DualSubs: 🎵 Spotify Transcripts`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dualsubs-spotify-transcripts.sgmodule`
-- **🍿️ DualSubs: 🎦 Universal 🔓** (`🍿️ DualSubs: 🎦 Universal 🔓`)
+- **🍿️ DualSubs: 🔣 Universal** (`🍿️ DualSubs: 🔣 Universal`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dualsubs-universal-mitm.sgmodule`
 - **🍿️ DualSubs: ▶️ YouTube** (`🍿️ DualSubs: ▶️ YouTube`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dualsubs-youtube.sgmodule`
@@ -1049,7 +1071,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Foodie_remove_ads.sgmodule`
 - **Forward 订阅转发** (`Forward`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Forward.sgmodule`
-- **盒马** (`盒马`)
+- **盒马去广告** (`盒马去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Freshippo.sgmodule`
 - **🍟 Fries: 🔓 MitM** (`🍟 Fries: 🔓 MitM`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-mitm.sgmodule`
@@ -1241,6 +1263,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/google-simplify-url.sgmodule`
 - **Google** (`Google`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Google.sgmodule`
+- **Google人机验证** (`Google人机验证`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/googlecaptcha-2.sgmodule`
 - **Google人机** (`Google人机`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GoogleCAPTCHA.sgmodule`
 - **GoogleCN2COM** (`GoogleCN2COM`)
@@ -1273,6 +1297,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/guangzhoururalcommercialbank.sgmodule`
 - **冠寓** (`冠寓`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/guanyu.sgmodule`
+- **瓜子净化[墨鱼版]** (`瓜子影视`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GuaZiVideoAds.sgmodule`
 - **GUGA一超级白板** (`GUGA一超级白板`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/guga.sgmodule`
 - **盖得排行去广告** (`盖得排行去广告`)
@@ -1417,7 +1443,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huaweistore.sgmodule`
 - **花小猪** (`花小猪`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huaxiaozhu.sgmodule`
-- **华住会** (`华住会`)
+- **华住会去广告** (`华住会去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huazhuclub.sgmodule`
 - **互传** (`互传`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huchuan.sgmodule`
@@ -1495,6 +1521,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ins.sgmodule`
 - **insav** (`insav`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/insav-tv.sgmodule`
+- **Instagram** (`Instagram`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/instagram-self.sgmodule`
 - **invideo** (`invideo`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/invideo.sgmodule`
 - **IP-Check** (`IP-Check`)
@@ -1529,6 +1557,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/IQIYI.sgmodule`
 - **爱奇艺体育 去广告** (`IQIYI_Ssports`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/IQIYI_Ssports.sgmodule`
+- **🐻 爱奇艺 [会员签到]** (`🐻 爱奇艺 [会员签到]`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iqiyidailybonus.sgmodule`
 - **掌阅去广告** (`掌阅去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iReader_remove_ads.sgmodule`
 - **天气预报去广告** (`天气预报去广告`)
@@ -1541,6 +1571,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-maps.sgmodule`
 - ** iRingo: 📰 News** (` iRingo: 📰 News`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-news.sgmodule`
+- **Siri 与聚焦搜索（iRingo）** (`Siri 与聚焦搜索（iRingo）`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-siri-spotlight.sgmodule`
 - ** iRingo: ⭕ Siri** (` iRingo: ⭕ Siri`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-siri.sgmodule`
 - ** iRingo: ✈ TestFlight** (` iRingo: ✈ TestFlight`)
@@ -1551,13 +1583,15 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-tv.sgmodule`
 - ** iRingo: 🌤 WeatherKit (Rewrite)** (` iRingo: 🌤 WeatherKit (Rewrite)`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-weatherkit-rewrite.sgmodule`
+- **天气 · 美标 AQI（iRingo）** (`天气 · 美标 AQI（iRingo）`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-weatherkit-us.sgmodule`
 - ** iRingo: 📍 Location** (`iRingo.Location.Native`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iRingo.Location.Native-2.sgmodule`
 - ** iRingo: 📍 Location** (` iRingo: 📍 Location`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iRingo.Location.Native.sgmodule`
 - ** iRingo: 🌤 WeatherKit** (`WeatherKit`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iRingo.WeatherKit.sgmodule`
-- **iRingo: WeatherKit** (`iRingo_WeatherKit`)
+- ** iRingo: 🌤 WeatherKit** (` iRingo: 🌤 WeatherKit`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iRingo_WeatherKit.sgmodule`
 - **iScreen** (`iScreen`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iscreen.sgmodule`
@@ -1591,6 +1625,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jdreading.sgmodule`
 - **JD搜索广告再见** (`JD搜索广告再见`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jdsearch.sgmodule`
+- **京东外卖去广告** (`京东外卖去广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/JDWaimai_remove_ads.sgmodule`
 - **减脂食谱** (`减脂食谱`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jfsp.sgmodule`
 - **建工计算器** (`建工计算器`)
@@ -1731,6 +1767,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kuaikan.sgmodule`
 - **快看漫画去广告** (`快看漫画去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/KuaiKanComic_remove_ads.sgmodule`
+- **🐻 快看漫画 [签到]** (`🐻 快看漫画 [签到]`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/KuaiKanComicsDailyBonus.sgmodule`
 - **快乐广播** (`快乐广播`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kuaileguangbo.sgmodule`
 - **kuaishou Rewrite** (`kuaishou Rewrite`)
@@ -1753,7 +1791,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/KuwoMusic.sgmodule`
 - **酷我会员** (`酷我会员`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kuwovip.sgmodule`
-- **快手 去广告** (`Kwai`)
+- **快手去广告** (`快手去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Kwai.sgmodule`
 - **快影去广告** (`快影去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/KwaiVideoeditor_remove_ads.sgmodule`
@@ -1909,7 +1947,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MangoTV.sgmodule`
 - **漫画人** (`漫画人`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/manhuaren.sgmodule`
-- **猫耳FM** (`猫耳FM`)
+- **猫耳FM去广告** (`猫耳FM去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/maoerfm.sgmodule`
 - **猫眼票房与影讯** (`猫眼票房与影讯`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/maoyan-2.sgmodule`
@@ -1939,6 +1977,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/meipian.sgmodule`
 - **每日精选** (`每日精选`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/meirijingxuan.sgmodule`
+- **每日赛车去广告** (`每日赛车去广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MeiRiSaiChe_remove_ads.sgmodule`
 - **每日优鲜** (`每日优鲜`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/meiriyouxian.sgmodule`
 - **美食杰去广告** (`美食杰去广告`)
@@ -1947,7 +1987,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/meistertask.sgmodule`
 - **美团 & 美团外卖** (`美团 & 美团外卖`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/meituan-meituanwaimai.sgmodule`
-- **美团** (`MeiTuan`)
+- **美团App 12.67.403** (`美团`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MeiTuan.sgmodule`
 - **美团充电宝小程序** (`美团充电宝小程序`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/meituanpowerbank.sgmodule`
@@ -2033,6 +2073,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-2.sgmodule`
 - **节假日信息** (`节假日信息`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-20.sgmodule`
+- **蛋蛋不语VIP解锁** (`蛋蛋不语VIP解锁`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-21.sgmodule`
 - **Apple证书屏蔽验证** (`Apple证书屏蔽验证`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-22.sgmodule`
 - **Cloudflare 一键优选（预览版）** (`Cloudflare 一键优选（预览版）`)
@@ -2159,8 +2201,12 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/netinfo.sgmodule`
 - **网络防火墙** (`网络防火墙`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/networkfirewall.sgmodule`
+- **New Bing for other browsers** (`New Bing for other browsers`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/newbing.sgmodule`
 - **New Relic** (`New Relic`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/newrelic.sgmodule`
+- **News+** (`News+`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/news.sgmodule`
 - **NFC门禁卡公交卡** (`NFC门禁卡公交卡`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/nfc.sgmodule`
 - **Nicegram** (`Nicegram`)
@@ -2179,6 +2225,12 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/nmiserviceplatform.sgmodule`
 - **NobyDa** (`NobyDa`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/nobyda.sgmodule`
+- **节点检测工具** (`节点检测工具`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Node_detection_tool.sgmodule`
+- **代理链路检测** (`代理链路检测`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/NodeLinkCheck.sgmodule`
+- **NodeSeek签到** (`NodeSeek签到`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/nodeseek-checkin.sgmodule`
 - **NodeSeek & DeepFlood** (`NodeSeek`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/NodeSeek.sgmodule`
 - **Notability** (`Notability`)
@@ -2215,6 +2267,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/onetodo.sgmodule`
 - **安吉星** (`安吉星`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/onstar.sgmodule`
+- **行者户外去广告** (`行者户外去广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/OnTheWay_remove_ads.sgmodule`
 - **openai** (`openai`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/openai.sgmodule`
 - **OpenCat 自訂模型** (`OpenCat 自訂模型`)
@@ -2277,7 +2331,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pear.sgmodule`
 - **配音** (`配音`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/peiyin.sgmodule`
-- **配音秀** (`配音秀`)
+- **配音秀去广告** (`配音秀去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/peiyinxiu.sgmodule`
 - **人民网** (`人民网`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/peopledaily.sgmodule`
@@ -2285,7 +2339,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/peoplesdaily.sgmodule`
 - **Percento** (`Percento`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/percento.sgmodule`
-- **完美世界电竞** (`完美世界电竞`)
+- **完美世界电竞去广告** (`完美世界电竞去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/perfectworldesports.sgmodule`
 - **凤凰新媒体** (`凤凰新媒体`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/phoenixnewmedia.sgmodule`
@@ -2317,7 +2371,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pikpak.sgmodule`
 - **pillow** (`pillow`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pillow.sgmodule`
-- **拼多多去广告** (`拼多多去广告`)
+- **拼多多去广告与界面极致精简** (`拼多多去广告与界面极致精简`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/PinDuoDuo.sgmodule`
 - **平安白云@${env}** (`平安白云@${env}`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pingan-tpl.sgmodule`
@@ -2337,7 +2391,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pingme-auto.sgmodule`
 - **PingMe 签到整合版** (`PingMe 签到整合版`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pingme.sgmodule`
-- **Pinterest 去广告** (`Pinterest`)
+- **Pinterest去广告** (`Pinterest去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Pinterest.sgmodule`
 - **皮皮搞笑** (`皮皮搞笑`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pipigaoxiao.sgmodule`
@@ -2405,7 +2459,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qbbj.sgmodule`
 - **起点** (`起点`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qidian.sgmodule`
-- **起点读书** (`起点读书`)
+- **起点读书去广告** (`起点读书去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qidianreading.sgmodule`
 - **起伏** (`起伏`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qifu.sgmodule`
@@ -2793,8 +2847,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/StartUpAds.sgmodule`
 - **星途 starway** (`星途 starway`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/starway.sgmodule`
-- **Sub-Store** (`Sub-Store`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Stash.sgmodule`
+- **Steampy监控-自动下单** (`Steampy监控-自动下单`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/steampy-surge.sgmodule`
 - **面板-流媒体检测** (`面板-流媒体检测`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/stream-test.sgmodule`
 - **流媒体解锁** (`流媒体解锁`)
@@ -2805,6 +2859,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/styleart.sgmodule`
 - **Sub-Sync 订阅同步** (`Sub-Sync 订阅同步`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sub-sync.sgmodule`
+- **Sub-Store** (`Sub-Store`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/substore-2.sgmodule`
 - **苏打校园APP** (`苏打校园APP`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sudaxiaoyuanapp.sgmodule`
 - **苏e行** (`苏e行`)
@@ -2837,6 +2893,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-takeover-mode-proxy-vif.sgmodule`
 - **内存** (`内存`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surgemonitor.sgmodule`
+- **智慧苏州去广告** (`智慧苏州去广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SuZhouCitizenCard_remove_ads.sgmodule`
 - **苏周到** (`苏周到`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/suzhoudao.sgmodule`
 - **switch游戏价格监控 @zqzess** (`switch游戏价格监控 @zqzess`)
@@ -2867,8 +2925,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TaobaoTravel_remove_ads.sgmodule`
 - **淘票票 去广告** (`TaoPiaoPiao`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TaoPiaoPiao.sgmodule`
-- **淘票票去广告** (`淘票票去广告`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Taopiaopiao_remove_ads.sgmodule`
+- **淘票票净化[墨鱼版]** (`淘票票`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TaoPiaoPiaoAds.sgmodule`
 - **淘淘阅读** (`淘淘阅读`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/taotaoreading.sgmodule`
 - **淘淘搜** (`淘淘搜`)
@@ -2993,7 +3051,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tianshanyuntv.sgmodule`
 - **天神** (`天神`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tianshen.sgmodule`
-- **天天基金** (`天天基金`)
+- **天天基金** (`tiantianjijin`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tiantianfund.sgmodule`
 - **天天看看** (`天天看看`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tiantiankankan.sgmodule`
@@ -3119,6 +3177,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/unionpaycloudpay.sgmodule`
 - **Unity Ads** (`Unity Ads`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/unityads.sgmodule`
+- **知识星球去水印** (`知识星球去水印`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/UnnooQuan_remove_watermark.sgmodule`
 - **Urban Airship** (`Urban Airship`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/urbanairship.sgmodule`
 - **URIs** (`URIs`)
@@ -3155,6 +3215,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vgtime-2.sgmodule`
 - **萤石云视频去广告** (`萤石云视频去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VideoGo_remove_ads.sgmodule`
+- **VidHub替换user-agent** (`VidHub替换user-agent`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vidhub-user-agent.sgmodule`
 - **VIF Excluded Routes** (`VIF Excluded Routes`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vif.sgmodule`
 - **唯品会** (`唯品会`)
@@ -3223,7 +3285,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/webadblock.sgmodule`
 - **WebPage** (`WebPage`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WebPage.sgmodule`
-- **WeChat** (`WeChat`)
+- **微信** (`微信`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechat-2.sgmodule`
 - **微信图片外链修复** (`微信图片外链修复`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechat-image-hotlink-fix.sgmodule`
@@ -3259,6 +3321,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Weidian_remove_ads.sgmodule`
 - **威锋净化[墨鱼版]** (`威锋`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiFengAds.sgmodule`
+- **微脉圈去广告** (`微脉圈去广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Weimai_remove_ads.sgmodule`
 - **微信阅读精简** (`微信阅读精简`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/weread.sgmodule`
 - **WeTalk 自动助手** (`WeTalk 自动助手`)
@@ -3343,7 +3407,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xggj.sgmodule`
 - **xgn** (`xgn`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xgn.sgmodule`
-- **下厨房** (`下厨房`)
+- **下厨房去广告** (`下厨房去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xiachufang.sgmodule`
 - **厦门航空** (`厦门航空`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xiamenairlines.sgmodule`
@@ -3363,7 +3427,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xiaocanbawangcan.sgmodule`
 - **小电充电** (`小电充电`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xiaodianchongdian.sgmodule`
-- **小黑盒 去广告** (`XiaoHeiHe`)
+- **小黑盒去广告** (`小黑盒去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XiaoHeiHe.sgmodule`
 - **小合拓展** (`小合拓展`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xiaohetuozhan.sgmodule`
@@ -3449,11 +3513,13 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xmind.sgmodule`
 - **熊猫睡眠** (`熊猫睡眠`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xmsm.sgmodule`
+- **兴攀农场签到** (`兴攀农场签到`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xpnc-surge.sgmodule`
 - **XPTV 伪 CMS 源** (`XPTV`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XPTV.sgmodule`
 - **向日葵阅读** (`向日葵阅读`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xrk.sgmodule`
-- **雪球** (`snowball`)
+- **雪球去广告** (`雪球去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XueQiu.sgmodule`
 - **寻医问药** (`寻医问药`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xunyiwenyao.sgmodule`
@@ -3529,7 +3595,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yitao.sgmodule`
 - **一甜相机去广告** (`一甜相机去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Yitian_remove_ads.sgmodule`
-- **易校园** (`易校园`)
+- **易校园去广告** (`易校园去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yixiaoyuan.sgmodule`
 - **一言** (`一言`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yiyan.sgmodule`
@@ -3631,6 +3697,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YYVoiceTool_remove_ads.sgmodule`
 - **柚子轻断食** (`柚子轻断食`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yzqds.sgmodule`
+- **ZAKER去广告** (`ZAKER去广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ZAKER_remove_ads.sgmodule`
 - **ZAKER新闻** (`ZAKER新闻`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zakernews.sgmodule`
 - **斑马海报** (`斑马海报`)
@@ -3659,6 +3727,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zhengqizhushou.sgmodule`
 - **直播吧 · 广告域名补充** (`直播吧 · 广告域名补充`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zhibo8-adblock-lite.sgmodule`
+- **直播吧去广告** (`直播吧去广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Zhibo8_remove_ads.sgmodule`
 - **指点天下** (`指点天下`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zhidiantianxia.sgmodule`
 - **职工普惠** (`职工普惠`)
@@ -3681,7 +3751,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zhongbangbank.sgmodule`
 - **中关村** (`中关村`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zhongguancun.sgmodule`
-- **中华万年历** (`中华万年历`)
+- **中华万年历去广告** (`中华万年历去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zhonghuawannianli.sgmodule`
 - **中通快递** (`中通快递`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zhongtongexpress.sgmodule`
@@ -3689,13 +3759,13 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zhongyouhaokeestation.sgmodule`
 - **中油优途** (`中油优途`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zhongyouyoutu.sgmodule`
-- **中羽在线** (`中羽在线`)
+- **中羽在线净化[墨鱼版]** (`中羽在线`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zhongyuonline.sgmodule`
 - **中华日历** (`中华日历`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zhrl.sgmodule`
 - **中华诗词库** (`中华诗词库`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zhsck.sgmodule`
-- **转转 去广告** (`ZhuanZhuan`)
+- **转转净化[墨鱼版]** (`转转`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ZhuanZhuan.sgmodule`
 - **猪八戒** (`猪八戒`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zhubajie.sgmodule`

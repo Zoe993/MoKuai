@@ -6,7 +6,10 @@
 #!category=功能增强
 #!arguments=tgapp:Telegram,open_mode:redirect,proxy_policy:Telegram
 #!arguments-desc=tgapp: 跳转至对应客户端，可选 Telegram / Swiftgram / Nagram / Turrit / iMe / Nicegram / Lingogram，默认 Telegram。填错值会报错。 open_mode: 打开方式，可选 redirect（直接跳转（307）） / page（兼容打开页（点击按钮）），默认 redirect。填错值会报错。 proxy_policy: 代理指向的策略，默认 Telegram。
-# 转换说明：参数 proxy_policy 默认值 PROXY 是 Stash 内置策略（Surge 无此策略），已改为 Telegram，导入后可在模块参数里改成你配置的代理策略组名。 原版 3 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 脚本 Telegram.Redirect 原为内嵌 payload，已抽取托管到本仓库 scripts/Telegram.Telegram.Redirect.js 并引用。 http.force-http-engine 无 Surge 等价转换，已跳过。
+# 转换说明：参数 proxy_policy 默认值 PROXY 是 Stash 内置策略（Surge 无此策略），已改为 Telegram，导入后可在模块参数里改成你配置的代理策略组名。 原版 3 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 脚本 Telegram.Redirect 原为内嵌 payload，已抽取托管到本仓库 scripts/Telegram.Telegram.Redirect.js 并引用。 http.force-http-engine 转为 [General] force-http-engine-hosts（%APPEND% 追加）。
+
+[General]
+force-http-engine-hosts = %APPEND% t.me:80, t.me:443, telegram.me:80, telegram.me:443, telegram.dog:80, telegram.dog:443
 
 [Rule]
 AND,((DOMAIN,t.me),(PROTOCOL,QUIC)),REJECT
@@ -21,7 +24,7 @@ DOMAIN-SUFFIX,nicegram.cloud,{{{proxy_policy}}}
 DOMAIN-SUFFIX,intentchat.app,{{{proxy_policy}}}
 
 [Script]
-Telegram.Redirect = type=http-request,pattern=^https?://(?i:t\.me|telegram\.me|telegram\.dog)(?::(?:80|443))?(?:/|\?|$),timeout=5,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/Telegram.Telegram.Redirect.js,argument="{'tgapp':{{{tgapp}}},'open_mode':{{{open_mode}}}}"
+Telegram.Redirect = type=http-request,pattern=^https?://(?i:t\.me|telegram\.me|telegram\.dog)(?::(?:80|443))?(?:/|\?|$),timeout=5,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/Telegram.Telegram.Redirect.js,argument='{"tgapp":"{{{tgapp}}}","open_mode":"{{{open_mode}}}"}'
 
 [MITM]
 hostname = %APPEND% t.me, telegram.me, telegram.dog

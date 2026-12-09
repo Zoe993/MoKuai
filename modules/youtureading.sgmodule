@@ -17,7 +17,7 @@
 ^https?:\/\/img\.allahall\.com\/img\/59\/6a13a75dfe46ebfdac96bd27ef098885\.jpg _ reject
 
 [Map Local]
-^https?:\/\/app\.zhoudamozi\.com\/ad\/.+ data-type=text data=" " status-code=200
+^https?:\/\/app\.zhoudamozi\.com\/ad\/.+ data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% img.dailmo.com, img.allahall.com, app.zhoudamozi.com

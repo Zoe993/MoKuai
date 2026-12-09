@@ -6,7 +6,7 @@
 #!date=2026-11-11 21:17:23
 
 [Map Local]
-^https?:\/\/dl\.app\.gtja\.com\/dzswem\/kvController data-type=text data=" " status-code=200
+^https?:\/\/dl\.app\.gtja\.com\/dzswem\/kvController data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% dl.app.gtja.com, dl*.app.gtja.com

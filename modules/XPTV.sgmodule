@@ -6,14 +6,14 @@
 
 [Script]
 xptv-spider = type=http-request,pattern=^https?://ykusu\.ykusu/(.*)/provide/vod,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xptv-spider.js,script-update-interval=86400
-xptv-spider = type=http-request,pattern=^https?://ykusu\.ykusu/getJSON/(.*).json,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xptv-spider.js,script-update-interval=86400
+xptv-spider_2 = type=http-request,pattern=^https?://ykusu\.ykusu/getJSON/(.*).json,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xptv-spider.js,script-update-interval=86400
 xptv-misc = type=http-response,pattern=^https://tencent-1257389134\.cos\.ap-nanjing\.myqcloud\.com\.qqhd\.net/fangdao\.php,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xptv-misc.js,script-update-interval=86400
-xptv-misc = type=http-request,pattern=^https://api\.emasmr\.com.*mp4,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xptv-misc.js,script-update-interval=86400
-xptv-misc = type=http-response,pattern=^https?://hd\.suxun\.site/api\.php/provide/vod(.*)&ids,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xptv-misc.js,script-update-interval=86400
-xptv-misc = type=http-request,pattern=^https?://ppvod01\.blbtgg\.com.*(ts|m3u8),timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xptv-misc.js,script-update-interval=86400
-xptv-misc = type=http-response,pattern=^https?://vipcj\.timizy\.top/api\.php/provide/vod/from/mgtv(.*)&ids,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xptv-misc.js,script-update-interval=86400
-xptv-misc = type=http-response,pattern=^https?://dsakf23665\.com/api\.php/provide/vod(.*)&ids,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xptv-misc.js,script-update-interval=86400
-xptv-misc = type=http-response,pattern=^https://42\.157\.129\.29:2222/.*\.png,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xptv-misc.js,script-update-interval=86400
+xptv-misc_2 = type=http-request,pattern=^https://api\.emasmr\.com.*mp4,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xptv-misc.js,script-update-interval=86400
+xptv-misc_3 = type=http-response,pattern=^https?://hd\.suxun\.site/api\.php/provide/vod(.*)&ids,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xptv-misc.js,script-update-interval=86400
+xptv-misc_4 = type=http-request,pattern=^https?://ppvod01\.blbtgg\.com.*(ts|m3u8),timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xptv-misc.js,script-update-interval=86400
+xptv-misc_5 = type=http-response,pattern=^https?://vipcj\.timizy\.top/api\.php/provide/vod/from/mgtv(.*)&ids,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xptv-misc.js,script-update-interval=86400
+xptv-misc_6 = type=http-response,pattern=^https?://dsakf23665\.com/api\.php/provide/vod(.*)&ids,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xptv-misc.js,script-update-interval=86400
+xptv-misc_7 = type=http-response,pattern=^https://42\.157\.129\.29:2222/.*\.png,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/xptv-misc.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% ykusu.ykusu, tencent-1257389134.cos.ap-nanjing.myqcloud.com.qqhd.net, api.emasmr.com, ppvod01.blbtgg.com, vipcj.timizy.top, 42.157.129.29:2222

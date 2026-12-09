@@ -9,7 +9,7 @@
 ^https?:\/\/smkmp\.96225\.com\/smkcenter\/ad/ _ reject
 
 [Map Local]
-^https?:\/\/ads\.iconntech\.com\/resource-delivery\/*\/.*.(jpg|png) data-type=text data=" " status-code=200
+^https?:\/\/ads\.iconntech\.com\/resource-delivery\/*\/.*.(jpg|png) data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% ads.iconntech.com, smkmp.96225.com

@@ -6,4 +6,4 @@
 #!date=2024-10-15 00:00:00
 
 [General]
-skip-proxy = 127.0.0.1, 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, 100.64.0.0/10, 17.0.0.0/8, localhost, *.local, passenger.t3go.cn, seed-sequoia.siri.apple.com, sequoia.apple.com
+skip-proxy = %APPEND% 127.0.0.1, 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, 100.64.0.0/10, 17.0.0.0/8, localhost, *.local, passenger.t3go.cn, seed-sequoia.siri.apple.com, sequoia.apple.com

@@ -1,0 +1,18 @@
+#!name=Instagram
+#!desc=固定云端订阅，自有可审计 Instagram 增强版：清理 Web Feed、探索页和 Reels 中的明确广告对象，并拦截真机验证的 netseer 网络关联辅助探测。原生 iOS App 主链路因证书钉扎无法解密，不强行 MITM。不含第三方脚本。
+#!category=海外净化
+#!author=mulanshan
+#!date=2026-11-27
+#!system=ios
+#!requirement=CORE_VERSION>=20 && SYSTEM = 'iOS'
+#!arguments=arg_f68c4753:false
+#!arguments-desc=- 调试参数：[true, false]\n\n可工作范围：对 www.instagram.com 的 api/graphql、graphql/query、feed、discover、clips 响应做广告节点清理（浏览器访问）。原生 App 的 i.instagram.com 因证书钉扎无法 MITM；规则层只拦截同时带 netseer-ipaddr-assoc 标记且属于 fbcdn.net 的已验证辅助探测主机。
+
+[Rule]
+AND,((DOMAIN-KEYWORD,netseer-ipaddr-assoc), (DOMAIN-SUFFIX,fbcdn.net)),REJECT
+
+[Script]
+instagram.self.web.response = type=http-response, pattern=^https:\/\/www\.instagram\.com\/(?:api\/graphql\/?|graphql\/query\/?|api\/v1\/(?:feed\/|discover\/|clips\/)).*$, script-path=https://raw.githubusercontent.com/mulanshan/surge/surge-self-v2026.11.25/rewrite/Surge/scripts/instagram/instagram-self.response.js?v=20261125-1, requires-body=true, argument={\"debug\":{{{arg_f68c4753}}}}, debug={{{arg_f68c4753}}}, max-size=6291456
+
+[MITM]
+hostname = %APPEND% www.instagram.com

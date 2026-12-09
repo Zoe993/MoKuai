@@ -8,7 +8,8 @@
 #!arguments=CaptureCookie:false, AK:"", SK:"", DAY:"1", MAX_RETRIES:"5", CRONEXP:"0 8 * * *"
 
 [Script]
-WPS_checkin = type=http-request, pattern=^https://moapi\.wps\.cn/app/ios/v1/app$, script-path=https://kelee.one/Resource/JavaScript/WPS/WPS_checkin.js, requires-body=true
+WPS_checkin = type=http-request, pattern=^https://moapi\.wps\.cn/app/ios/v1/app$, script-path=https://kelee.one/Resource/JavaScript/WPS/WPS_checkin.js, requires-body=true, enable={{{CaptureCookie}}},argument=DAY={{{DAY}}}
+WPS_checkin_2 = type=cron, cronexp="{{{CRONEXP}}}", script-path=https://kelee.one/Resource/JavaScript/WPS/WPS_checkin.js, argument=AK={{{AK}}}&SK={{{SK}}}&MAX_RETRIES={{{MAX_RETRIES}}}, timeout=120
 
 [MITM]
 hostname = %APPEND% moapi.wps.cn

@@ -12,5 +12,8 @@
 ^https?:\/\/cgate\.zhaopin\.com\/campusbusiness\/.*getAdvertisement _ reject
 ^https?:\/\/cgate\.zhaopin\.com\/bdp\/tips-calc\/getSchoolHomePageTips _ reject
 
+[Body Rewrite]
+http-response-jq ^https?:\/\/cgate\.zhaopin\.com\/bdp\/my\/homepageMainModule 'del(.data.commercialModule, .data.commercialModuleV5, .data.vipModule, .data.vipModuleCardNew)'
+
 [MITM]
 hostname = %APPEND% cgate.zhaopin.com

@@ -4,7 +4,7 @@
 #!author=ppproxy
 
 [Rule]
-URL-REGEX,^https?:\/\/api\.m\.jd.com\/client\.action\?functionId=start,REJECT-TINYGIF
+URL-REGEX,^https?:\/\/api\.m\.jd.com\/client\.action\?functionId=start,REJECT
 
 [URL Rewrite]
 ^https?:\/\/c\.minisplat\.cn _ reject

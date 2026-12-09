@@ -13,7 +13,9 @@ DOMAIN,tether.edge.apple,REJECT
 
 [Script]
 response_bundle = type=http-response, pattern=^https?:\/\/weatherkit\.apple\.com\/api\/v1\/availability\/, script-path=https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/response.bundle.js, requires-body=true
-request_bundle = type=http-request, pattern=^https?:\/\/weatherkit\.apple\.com\/api\/v1\/airQualityScale\/, script-path=https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js, requires-body=true
+request_bundle = type=http-response, pattern=^https?:\/\/weatherkit\.apple\.com\/api\/v1\/airQualityScale\/, script-path=https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js
+request_bundle_2 = type=http-request, pattern=^https?:\/\/weatherkit\.apple\.com\/api\/v1\/weatherAlerts\?[^#]*&ids=[^&#]*-[0-9]{9}(?:&|$), script-path=https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js, requires-body=true
+request_bundle_3 = type=http-request, pattern=^https?:\/\/weatherkit\.apple\.com\/api\/v1\/weatherAlerts\?[^#]*&ids=-?[0-9]+(?:\.[0-9]+)?,-?[0-9]+(?:\.[0-9]+)?(?:&|$), script-path=https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js, requires-body=true
 response_bundle_2 = type=http-response, pattern=^https?:\/\/weatherkit\.apple\.com\/api\/v2\/weather\/, script-path=https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/response.bundle.js, requires-body=true
 
 [MITM]

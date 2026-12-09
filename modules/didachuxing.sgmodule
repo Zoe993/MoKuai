@@ -12,7 +12,7 @@
 [Map Local]
 ^https?:\/\/adx-cn\.anythinktech\.com\/bid data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/capis(-?\w*)?\.didapinche\.com\/publish\/api\/upgrade data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/www\.didapinche\.com\/app\/adstat\/ data-type=text data=" " status-code=200
+^https?:\/\/www\.didapinche\.com\/app\/adstat\/ data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% capis*.didapinche.com, adx-cn.anythinktech.com, www.didapinche.com

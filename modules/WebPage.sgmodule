@@ -39,12 +39,12 @@ webpage_hanime = type=http-response,pattern=^https://hanime1\.me/(?!(favicon|css
 webpage_ehentai = type=http-response,pattern=^https://e-hentai\.org/g/,requires-body=true,script-path=https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/webpage.ehentai.js,script-update-interval=86400
 baiduNoRedirect = type=http-request,pattern=^https://boxer\.baidu\.com/scheme\?scheme,timeout=10,script-path=https://rucu6.pages.dev/Scripts/baidu/baiduNoRedirect.js,script-update-interval=86400
 myblockads = type=http-response,pattern=^https://www\.(?:hgeme|xn--wcv59z)\.com/,requires-body=true,timeout=10,script-path=https://rucu6.pages.dev/Scripts/webpage/myblockads.js,script-update-interval=86400
-myblockads = type=http-response,pattern=^https://(?:yhg007\.com|[a-z]{8}\.111107\d\.xyz)/hash/(?:[a-fA-F0-9]{40}|[A-Z2-7]{32})\.html,requires-body=true,timeout=10,script-path=https://rucu6.pages.dev/Scripts/webpage/myblockads.js,script-update-interval=86400
-myblockads = type=http-response,pattern=^https://(?:yhg007\.com|[a-z]{8}\.111107\d\.xyz)/search-[^/]+\.html,requires-body=true,timeout=10,script-path=https://rucu6.pages.dev/Scripts/webpage/myblockads.js,script-update-interval=86400
-myblockads = type=http-response,pattern=^https://(?:18hlw\.com|8olbt\.imsatcmn\.cc)/,requires-body=true,timeout=10,script-path=https://rucu6.pages.dev/Scripts/webpage/myblockads.js,script-update-interval=86400
-myblockads = type=http-response,pattern=^https://javranking\.cc/(?:zh-hans|en)/,requires-body=true,script-path=https://rucu6.pages.dev/Scripts/webpage/myblockads.js,script-update-interval=86400
+myblockads_2 = type=http-response,pattern=^https://(?:yhg007\.com|[a-z]{8}\.111107\d\.xyz)/hash/(?:[a-fA-F0-9]{40}|[A-Z2-7]{32})\.html,requires-body=true,timeout=10,script-path=https://rucu6.pages.dev/Scripts/webpage/myblockads.js,script-update-interval=86400
+myblockads_3 = type=http-response,pattern=^https://(?:yhg007\.com|[a-z]{8}\.111107\d\.xyz)/search-[^/]+\.html,requires-body=true,timeout=10,script-path=https://rucu6.pages.dev/Scripts/webpage/myblockads.js,script-update-interval=86400
+myblockads_4 = type=http-response,pattern=^https://(?:18hlw\.com|8olbt\.imsatcmn\.cc)/,requires-body=true,timeout=10,script-path=https://rucu6.pages.dev/Scripts/webpage/myblockads.js,script-update-interval=86400
+myblockads_5 = type=http-response,pattern=^https://javranking\.cc/(?:zh-hans|en)/,requires-body=true,script-path=https://rucu6.pages.dev/Scripts/webpage/myblockads.js,script-update-interval=86400
 hanime = type=http-response,pattern=^https://hanime1\.me/(?!(favicon|css|js|cdn-cgi|load)),requires-body=true,timeout=10,script-path=https://rucu6.pages.dev/Scripts/webpage/hanime.js,script-update-interval=86400
-myblockads = type=http-response,pattern=^https://javdb\.com/(?!over18\?),requires-body=true,timeout=10,script-path=https://rucu6.pages.dev/Scripts/webpage/myblockads.js,script-update-interval=86400
+myblockads_6 = type=http-response,pattern=^https://javdb\.com/(?!over18\?),requires-body=true,timeout=10,script-path=https://rucu6.pages.dev/Scripts/webpage/myblockads.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% asserts.avple.tv, e-hentai.org, exhentai.org, *.pornhub.com, boxer.baidu.com, m.baidu.com, www.baidu.com, zhidao.baidu.com, www.hgeme.com, www.xn--wcv59z.com, yhg007.com, *.111107?.xyz, 18hlw.com, 8olbt.imsatcmn.cc, javranking.cc, hanime1.me, javdb.com, missav.ai, missav.fans, missav.ws, d.xyz

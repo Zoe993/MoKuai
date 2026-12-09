@@ -14,7 +14,7 @@ AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
 [Header Rewrite]
-^https:\/\/(?:[\w-]+\.)*googlevideo\.com(?::443)?\/ header-replace Alt-Svc clear
+http-request ^https:\/\/(?:[\w-]+\.)*googlevideo\.com(?::443)?\/ header-replace Alt-Svc clear
 
 [Script]
 YT台词语言 = type=http-request, pattern=^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$, script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js, timeout=10, argument=translation_enabled={{{translation_enabled}}}&translation_target={{{translation_target}}}, script-update-interval=86400

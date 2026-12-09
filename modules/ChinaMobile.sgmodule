@@ -1,29 +1,28 @@
-#!name=中国移动 去广告
-#!desc=中国移动首页、通信、搜索与我的页模块定制化净化及签到小组件 Cookie 获取，支持多开关，需 MitM。（由 Stash 覆写转换）
-#!author=your98k
-#!homepage=https://github.com/your98k/Rule-Hub
-#!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/ChinaMobile.png
-#!category=去广告, 功能增强
-#!arguments=BottomClean:true,SearchPageClean:true,HomeBasicClean:true,HideTopFamily:false,HideTopAge:false,HideTopPhone:false,HideTopNearby:false,HideTopAI:false,HideTopEnterprise:false,CommunicationAdClean:true,MineClean:true,ServicePageClean:true,HideMyCheckIn:false,HideMyMarketing:false,HideMyServices:false,HideMyFamilyCube:false,HideMyDevicesCube:false,HideMyMiniProgram:false,HideMyDigitalHuman:false,HideMySelections:false,HideMyGroup:false,HideMyRingtone:false,HideMyCloudDrive:false,HideMyToolbox:false,HideMyLifeServices:false,CMCC_Cookie:false
-#!arguments-desc=BottomClean: [底栏] 隐藏-AI灵犀，true 开 / false 关。 SearchPageClean: [搜索] 页面净化，true 开 / false 关。 HomeBasicClean: [首页] 基础净化，true 开 / false 关。 HideTopFamily: [首页] 隐藏-爱家，true 开 / false 关。 HideTopAge: [首页] 隐藏-网龄，true 开 / false 关。 HideTopPhone: [首页] 隐藏-手机，true 开 / false 关。 HideTopNearby: [首页] 隐藏-附近厅，true 开 / false 关。 HideTopAI: [首页] 隐藏-AI尝鲜，true 开 / false 关。 HideTopEnterprise: [首页] 隐藏-政企，true 开 / false 关。 CommunicationAdClean: [通信] 页面净化，true 开 / false 关。 MineClean: [我的] 基础净化，true 开 / false 关。 ServicePageClean: [我的] 我的服务-广告净化，true 开 / false 关。 HideMyCheckIn: [我的] 隐藏-签到浮窗，true 开 / false 关。 HideMyMarketing: [我的] 隐藏-营销区域，true 开 / false 关。 HideMyServices: [我的] 隐藏-我的服务，true 开 / false 关。 HideMyFamilyCube: [我的] 隐藏-我的家庭，true 开 / false 关。 HideMyDevicesCube: [我的] 隐藏-我的设备，true 开 / false 关。 HideMyMiniProgram: [我的] 隐藏-我的账户，true 开 / false 关。 HideMyDigitalHuman: [我的] 隐藏-AI智能助理，true 开 / false 关。 HideMySelections: [我的] 隐藏-我的优选，true 开 / false 关。 HideMyGroup: [我的] 隐藏-我的集团，true 开 / false 关。 HideMyRingtone: [我的] 隐藏-我的彩铃，true 开 / false 关。 HideMyCloudDrive: [我的] 隐藏-我的云盘，true 开 / false 关。 HideMyToolbox: [我的] 隐藏-百宝箱，true 开 / false 关。 HideMyLifeServices: [我的] 隐藏-生活服务，true 开 / false 关。 CMCC_Cookie: [小组件]获取Cookie，true 开 / false 关。
-# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
-
-[Map Local]
-^https?://(?:client\.app\.coc|app)\.10086\.cn/biz-orange/DN/(?:explorePage/getAdverList|init/startInit|emotionMarket)(?:\?|$) data-type=text data="" status-code=404
-^https?://client\.app\.coc\.10086\.cn/biz-orange/(?:DN/(?:dropsAdverService/getDropsAdverNew|homepagePopup/getSortInfo|toast/getToastRule)|DH/toast/august/getToast|DA/liveSuspension/getPageCode)(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+#!name=中国移动净化[墨鱼版]
+#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求
+#!category=去广告
+#!author=@ddgksf2013
+#!date=2026-12-04
 
 [Body Rewrite]
-http-response-jq ^https://ad\.mcloud\.139\.com/advertapi/adv-filter/adv-filter/AdInfoFilter/getAdInfos(?:\?|$) 'if type == "object" then .body = [] else . end'
+http-response-jq ^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos 'if (.body? | type) == "array" then .body |= map(select(.adPosId != 66283)) else . end'
+http-response-jq ^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/floor\/banner 'if (.list? | type) == "array" then .list = [] else . end'
+http-response-jq ^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/cornerContentQuery 'if (.list? | type) == "array" then .list |= map(select(((.angularContent? | type) == "string" and .angularContent != "") | not)) else . end'
 
 [Script]
-ChinaMobile_ads = type=http-response,pattern=^https://client\.app\.coc\.10086\.cn/biz-orange/DN/(?:homePage/getTopAreaList|multipleInterfaces/aggregationData|init/getNavigation|bottomNavigationService/getNavigationInfo)(?:\?.*)?$,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js,script-update-interval=86400,argument="{{{{HomeBasicClean}}},{{{HideTopFamily}}},{{{HideTopAge}}},{{{HideTopPhone}}},{{{HideTopNearby}}},{{{HideTopAI}}},{{{HideTopEnterprise}}},{{{BottomClean}}}}"
-ChinaMobile_ads = type=http-response,pattern=^https://(?:client\.app\.coc\.10086\.cn/biz-orange/DN/searchWord/getSearchWordInfo|h\.app\.coc\.10086\.cn/ngpsie/psieapi/psiesearchsdkserver/search/homePage/(?:searchIndex|mobilePreferenceInfo))(?:\?.*)?$,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js,script-update-interval=86400,argument={{{{SearchPageClean}}}}
-ChinaMobile_ads = type=http-response,pattern=^https://client\.app\.coc\.10086\.cn/biz-orange/DN/call/cson/nativeCallAct/queryPrompt(?:\?.*)?$,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js,script-update-interval=86400,argument={{{{CommunicationAdClean}}}}
-ChinaMobile_ads = type=http-response,pattern=^https://(?:client\.app\.coc\.10086\.cn/biz-orange/DN/myPageNew/getMyPageNew|(?:client\.app\.coc\.10086\.cn|h\.app\.coc\.10086\.cn)/biz-orange/DA/baseServiceFunction/getAdverList)(?:\?.*)?$,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js,script-update-interval=86400,argument="{{{{MineClean}}},{{{HideMyCheckIn}}},{{{HideMyMarketing}}},{{{HideMyServices}}},{{{HideMyFamilyCube}}},{{{HideMyDevicesCube}}},{{{HideMyMiniProgram}}},{{{HideMyDigitalHuman}}},{{{HideMySelections}}},{{{HideMyGroup}}},{{{HideMyRingtone}}},{{{HideMyCloudDrive}}},{{{HideMyToolbox}}},{{{HideMyLifeServices}}},{{{ServicePageClean}}}}"
-ChinaMobile_ads = type=http-response,pattern=^https://(?:(?:h\.app\.coc\.10086\.cn/biz-orange/DH/(?:message_query/message/query/list|myCardVoucher/getBannerList)|app\.10086\.cn/biz-orange/DA/commonBoard/getCommonBoard)(?:\?.*)?|(touch\.10086\.cn/i/v1/cust/(?:aiMainQry|iopBatchQry)/[^?]+(?:\?.*)?))$,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js,script-update-interval=86400
-cmcc = type=http-request,pattern=^https://client\.app\.coc\.10086\.cn/biz-orange/[LD]N/uam(onekey|randcode)login/autoLogin,requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/cmcc.js,script-update-interval=86400
-cmcc = type=http-request,pattern=^https://clientaccess\.10086\.cn/biz-orange/BN/scoreQueryService/getScoreQuery,requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/cmcc.js,script-update-interval=86400
-cmcc = type=http-request,pattern=^https://h5\.bj\.10086\.cn/ActSignIn2023/doPrize,requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/cmcc.js,script-update-interval=86400
+chinamobile_ads = type=http-request, pattern=^https:\/\/ddgksf2013\.top\/__qx_chinamobile_blank__\/(aigou|entertainment)(\?|$), script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
+chinamobile_ads_2 = type=http-request, pattern=^https:\/\/dev\.coc\.10086\.cn\/coc3\/canvas\/rightsmarket-h5-canvas\/online\/home\?([^#]*&)?channelCode=P00000008211(&|$), script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
+chinamobile_ads_3 = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
+chinamobile_ads_4 = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/bottomNavigationService\/getNavigationInfo, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
+chinamobile_ads_5 = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/getNavigation, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
+chinamobile_ads_6 = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/homePage\/getTopAreaList, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
+chinamobile_ads_7 = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/myPageNew\/getMyPageNew, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
+chinamobile_ads_8 = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/mypage\/getMyPageWaterFall, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
+chinamobile_ads_9 = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/multipleInterfaces\/aggregationData, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
+chinamobile_ads_10 = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/homepagePopup\/getSortInfo, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
+chinamobile_ads_11 = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/dropsAdverService\/getDropsAdverNew, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
+chinamobile_ads_12 = type=http-response, pattern=^https:\/\/apm\.app\.coc\.10086\.cn\/biz-orange\/DN\/titleBar\/getMetaverse, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
+chinamobile_ads_13 = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/explorePage\/getAdverListNew, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% client.app.coc.10086.cn, h.app.coc.10086.cn, app.10086.cn, touch.10086.cn, ad.mcloud.139.com, 10086.cn, clientaccess.10086.cn, h5.bj.10086.cn
+hostname = %APPEND% client.app.coc.10086.cn, apm.app.coc.10086.cn, ad.mcloud.139.com, fintech.12580life.com, ddgksf2013.top, dev.coc.10086.cn

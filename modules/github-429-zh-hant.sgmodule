@@ -6,7 +6,7 @@
 #!version=v1.0.0
 
 [Header Rewrite]
-^https://.*\.githubusercontent\.com/ header-replace Accept-Language zh-Hant
+http-request ^https://.*\.githubusercontent\.com/ header-replace Accept-Language zh-Hant
 
 [MITM]
 hostname = %APPEND% *.githubusercontent.com

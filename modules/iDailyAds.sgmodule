@@ -4,6 +4,9 @@
 #!author=@ddgksf2013
 #!date=2026-01-16
 
+[Body Rewrite]
+http-response-jq ^https?:\/\/app-cdn\.2q10\.com\/app\/\w+\/honored 'del(.apps,.grids,.banner_popups,.badge,.banner)'
+
 [Map Local]
 ^https?:\/\/idaily-cdn\.idailycdn\.com\/api\/(intro) data-type=text data="" status-code=200 header="Content-Type: application/json"
 ^https?:\/\/icity-pres\.2q10\.com\/api\/v\d\/idly\/common\/launching data-type=text data="" status-code=200 header="Content-Type: application/json"

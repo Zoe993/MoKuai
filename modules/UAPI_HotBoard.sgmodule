@@ -6,6 +6,7 @@
 #!category=定时任务
 #!arguments=uapi_cron:0 9 * * *,uapi_type:"",uapi_top:"",uapi_api:""
 #!arguments-desc=uapi_cron: 定时参数，默认 0 9 * * *。 uapi_type: 热榜平台，默认 （空）。 uapi_top: 榜单条数，默认 （空）。 uapi_api: UAPI Token，默认 （空）。
+# 转换说明：未被 ${args.} 引用的参数 uapi_type/uapi_top/uapi_api 已合成 argument= 传给脚本（Surge 不会自动传参）。
 
 [Script]
-UAPI_hotboard = type=cron,cronexp="{{{uapi_cron}}}",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/UAPI.hotboard.js,script-update-interval=86400
+UAPI_hotboard = type=cron,cronexp="{{{uapi_cron}}}",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/UAPI.hotboard.js,script-update-interval=86400,argument=uapi_type={{{uapi_type}}}&uapi_top={{{uapi_top}}}&uapi_api={{{uapi_api}}}

@@ -9,6 +9,10 @@
 [Rule]
 DOMAIN, saad.ms.zhangyue.net, REJECT
 
+[Body Rewrite]
+http-response-jq ^https://(webboot\.zhangyue\.com|ih2\.ireader\.com)/zybook4/iphone/u/p/api\.php\? 'del(.Splash)'
+http-response-jq ^https://(webboot\.zhangyue\.com|ih2\.ireader\.com)/bookstore/read/visual/channel/list\? '.body.list |= map(select(.id | contains("ad_") | not))'
+
 [Map Local]
 ^https://(webboot\.zhangyue\.com|ih2\.ireader\.com)/zyapi/bookstore/ad/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://(webboot\.zhangyue\.com|ih2\.ireader\.com)/bookstore/ad/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"

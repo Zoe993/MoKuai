@@ -6,7 +6,7 @@
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/AppleWeather.png
 #!date=2026-10-02 13:57:49
 #!system=ios
-#!arguments=Storage:"Argument", LogLevel:"WARN"
+#!arguments=Weather_Provider:"ColorfulClouds", NextHour_Provider:"ColorfulClouds", AirQuality_Calculate_Algorithm:"EU_EAQI", API_ColorfulClouds_Token:"", API_QWeather_Host:"devapi.qweather.com", API_QWeather_Token:"", API_WAQI_Token:"", Storage:"Argument", LogLevel:"WARN"
 
 [Rule]
 DOMAIN, weather-analytics-events.apple.com, REJECT-DROP
@@ -15,8 +15,8 @@ DOMAIN-SUFFIX, tthr.apple.com, REJECT-DROP
 AND, ((OR, ((IP-ASN, 714, no-resolve), (IP-ASN, 6185, no-resolve))), (PROTOCOL, QUIC)), REJECT-DROP
 
 [Script]
-response_bundle_js_Weather_Provider_NextHour_Provider_AirQuality_Calculate_Algorithm_API_ColorfulClouds_Token_API_QWeather_Host_API_QWeather_Token_API_WAQI = type=http-response, pattern=^https?://weatherkit\.apple\.com/api/v1/availability/, script-path=https://github.com/NSRingo/WeatherKit/releases/download/v3.1.0/response.bundle.js", {${Weather.Provider}, ${NextHour.Provider}, ${AirQuality.Calculate.Algorithm}, ${API.ColorfulClouds.Token}, ${API.QWeather.Host}, ${API.QWeather.Token}, ${API.WAQI.Token}, ${Storage}, ${LogLevel}}, requires-body=true
-response_bundle_js_Weather_Provider_NextHour_Provider_AirQuality_Calculate_Algorithm_API_ColorfulClouds_Token_API_QWeather_Host_API_QWeather_Token_API_WAQI_2 = type=http-response, pattern=^https?://weatherkit\.apple\.com/api/v2/weather/, script-path=https://github.com/NSRingo/WeatherKit/releases/download/v3.1.0/response.bundle.js", {${Weather.Provider}, ${NextHour.Provider}, ${AirQuality.Calculate.Algorithm}, ${API.ColorfulClouds.Token}, ${API.QWeather.Host}, ${API.QWeather.Token}, ${API.WAQI.Token}, ${Storage}, ${LogLevel}}, requires-body=true
+response_bundle = type=http-response, pattern=^https?://weatherkit\.apple\.com/api/v1/availability/, script-path=https://github.com/NSRingo/WeatherKit/releases/download/v3.1.0/response.bundle.js, requires-body=true, argument=Weather_Provider={{{Weather_Provider}}}&NextHour_Provider={{{NextHour_Provider}}}&AirQuality_Calculate_Algorithm={{{AirQuality_Calculate_Algorithm}}}&API_ColorfulClouds_Token={{{API_ColorfulClouds_Token}}}&API_QWeather_Host={{{API_QWeather_Host}}}&API_QWeather_Token={{{API_QWeather_Token}}}&API_WAQI_Token={{{API_WAQI_Token}}}&Storage={{{Storage}}}&LogLevel={{{LogLevel}}}
+response_bundle_2 = type=http-response, pattern=^https?://weatherkit\.apple\.com/api/v2/weather/, script-path=https://github.com/NSRingo/WeatherKit/releases/download/v3.1.0/response.bundle.js, requires-body=true, binary-body-mode=true, argument=Weather_Provider={{{Weather_Provider}}}&NextHour_Provider={{{NextHour_Provider}}}&AirQuality_Calculate_Algorithm={{{AirQuality_Calculate_Algorithm}}}&API_ColorfulClouds_Token={{{API_ColorfulClouds_Token}}}&API_QWeather_Host={{{API_QWeather_Host}}}&API_QWeather_Token={{{API_QWeather_Token}}}&API_WAQI_Token={{{API_WAQI_Token}}}&Storage={{{Storage}}}&LogLevel={{{LogLevel}}}
 
 [MITM]
 hostname = %APPEND% weatherkit.apple.com

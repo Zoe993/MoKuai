@@ -1,0 +1,14 @@
+#!name=智慧苏州去广告
+#!desc=移除开屏广告、横幅，移除信息流推广。
+#!category=去广告
+#!author=xream[https://github.com/xream]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SuZhouCitizenCard.png
+#!date=2026-10-02 13:57:49
+
+[Map Local]
+^https?://newapp2\.szsmk\.com/app/config/queryMainAd data-type=base64 data=anNvbiIsICJ7XCJtZXNzYWdlXCI6XCLmk43kvZzmiJDlip9cIixcIm1haW5fYWRfbGlzdFwiOltdLFwiY29kZVwiOlwiMDAwMDAwXCJ9 status-code=200
+^https?://newapp2\.szsmk\.com/app/config/(queryCarousel|queryRecommendation)/ data-type=base64 data=anNvbiIsICJ7XCJjb2RlXCI6XCIwMDAwMDBcIixcIm1lc3NhZ2VcIjpcIuaTjeS9nOaIkOWKn1wiLFwibGlzdFwiOltdfQ== status-code=200
+
+[MITM]
+hostname = %APPEND% newapp2.szsmk.com

@@ -6,7 +6,7 @@
 #!date=2026-11-11 21:17:23
 
 [Map Local]
-^https?:\/\/preprod\.cdzghome\.com:8100\/banner\/bootUp data-type=text data=" " status-code=200
+^https?:\/\/preprod\.cdzghome\.com:8100\/banner\/bootUp data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% preprod.cdzghome.com

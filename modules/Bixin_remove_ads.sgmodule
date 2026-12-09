@@ -10,16 +10,22 @@
 ^https://web\.hibixin\.com/user-recall/signModal$ _ reject
 ^https://web-bxyuer\.bixin\.cn/yuer-ads\? _ reject
 
+[Body Rewrite]
+http-response-jq ^https://api\.hibixin\.com/biggie/home/v\d/query/biggie$ '.result.list |= map(select(has("bannerList") and .bannerList == null))'
+http-response-jq ^https://api\.hibixin\.com/resource/v\d/common/tab$ '.result |= map(select(.type != "activityCenter"))'
+
 [Map Local]
 ^https://api\.hibixin\.com/config/v\d/common/popup$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://gateway\.hibixin\.com/resource/v\d/rec/card/query$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.hibixin\.com/msg/user/friends/trends/top$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://gateway\.xxqapp\.cn/live/pendant/index/items$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.xxqapp\.cn/banner/list/\d$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.hibixin\.com/content/v\d/home/page/list$ data-type=base64 data=anNvbiIsICJ7XCJjb2RlXCI6XCI4MDAwXCIsXCJtc2dcIjpcIlNVQ0NFU1NcIixcInN1Y2Nlc3NcIjp0cnVlfSIsIDIwMA== status-code=200
 ^https://api\.hibixin\.com/resource/v\d/discovery/entrance/activity$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://gateway\.hibixin\.com/config/search/qryConfigPart$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://gateway\.xxqapp\.cn/live/flow/pendant/meta$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://gateway\.bxyuer\.com/official/room/tab/pop$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gateway\.xxqapp\.cn/living/room/fetch/recommend-follow-list$ data-type=base64 data=anNvbiIsICJ7XCJjb2RlXCI6XCI4MDAwXCIsXCJtc2dcIjpcIlNVQ0NFU1NcIixcInN1Y2Nlc3NcIjp0cnVlfSIsIDIwMA== status-code=200
 ^https://api\.hibixin\.com/biggie/query/skill/detail/relateRecommendBiggieV\d$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]

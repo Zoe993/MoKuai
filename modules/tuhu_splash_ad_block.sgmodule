@@ -9,5 +9,8 @@
 [Rule]
 AND,((DOMAIN,gateway.tuhu.cn),(PROTOCOL,QUIC)),REJECT
 
+[Body Rewrite]
+http-response-jq ^https?://gateway\.tuhu\.cn/mkt/mkt-scene-marketing-service/api/scene/queryScheme(?:\?.*)?$ '. as $o | try (if ((.data.pageId? // "") == "/launch") then (.data.moduleActionList = [] | .data.dsl = null) else . end) catch $o'
+
 [MITM]
 hostname = %APPEND% gateway.tuhu.cn

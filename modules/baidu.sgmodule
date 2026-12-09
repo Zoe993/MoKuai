@@ -168,7 +168,7 @@ DOMAIN,hmma.baidu.com,REJECT
 [Map Local]
 ^https?:\/\/fcvbjbcebos\.baidu\.com\/.+?\.mp4 data-type=tiny-gif status-code=200
 ^https?:\/\/api\d\.tuisong\.baidu\.com data-type=tiny-gif status-code=200
-^https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/guanggao\/ data-type=text data=" " status-code=200
+^https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/guanggao\/ data-type=base64 data=IA== status-code=200
 ^https?:\/\/[\s\S]*\.baidu\.com/.*?ad[xs]\.php data-type=tiny-gif status-code=200
 ^https?:\/\/t\d{2}\.baidu\.com data-type=tiny-gif status-code=200
 ^https?:\/\/sa\d\.tuisong\.baidu\.com data-type=tiny-gif status-code=200

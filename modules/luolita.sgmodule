@@ -4,10 +4,11 @@
 #!author=Yu9191 Rewrite
 #!homepage=https://github.com/Yu9191/Rewrite
 #!icon=https://raw.githubusercontent.com/Yu9191/Rewrite/refs/heads/main/luolita/modules/luolita.png
+#!arguments=arg_307ac59f:info, arg_aa109d29:lenna, scheme:none, URL:default, arg_7d618c45:no
 #!arguments-desc=去广告与完整视频解锁默认常开，无需设置。\n日志级别: off / error / warn / info(默认) / debug / all\n播放器: lenna / SenPlayer / SenPlayer-dl / Infuse / Fileball / VidHub / IINA / Alook / VLC / KMPlayer / NPlayer / Safari\n自定义scheme: 填写后覆盖播放器，例如 myplayer://play?url= ；留默认 none 表示不启用\nURL编码: yes / no / default(默认)\n播放器跳转: yes / no(默认)
 
 [Script]
-luolita API = type=http-response, pattern=^https?:\/\/api2\.vhmqswjb\.cc\/api\/, script-path=https://raw.githubusercontent.com/Yu9191/Rewrite/refs/heads/main/luolita/dist/luolita.js, requires-body=true, timeout=20, argument=logLevel={{{日志级别}}}&player={{{播放器}}}&scheme={{{自定义scheme}}}&encode={{{URL编码}}}&jump={{{播放器跳转}}}, max-size=-1
+luolita API = type=http-response, pattern=^https?:\/\/api2\.vhmqswjb\.cc\/api\/, script-path=https://raw.githubusercontent.com/Yu9191/Rewrite/refs/heads/main/luolita/dist/luolita.js, requires-body=true, timeout=20, argument=logLevel={{{arg_307ac59f}}}&player={{{arg_aa109d29}}}&scheme={{{scheme}}}&encode={{{URL}}}&jump={{{arg_7d618c45}}}, max-size=-1
 
 [MITM]
 hostname = %APPEND% api2.vhmqswjb.cc

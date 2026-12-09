@@ -60,11 +60,11 @@
 ^(http|https):\/\/(www.)?zbrushcn.com/ https://pixologic.com/ 302
 
 [Header Rewrite]
-^*.bdimg.com header-del Referer
-^*.qpic.cn header-del Referer
-^*.ph.126.net header-del Referer
-^*.zhimg.com header-del Referer
-^*.cnbetacdn.com header-del Referer
-^*.zhiding.cn header-del Referer
-^*.c114.com.cn header-del Referer
-^https?://www.biquge.com.tw header-del Cookie
+http-request ^https?://[^/]*\.\.bdimg\.com header-del Referer
+http-request ^https?://[^/]*\.\.qpic\.cn header-del Referer
+http-request ^https?://[^/]*\.\.ph\.126\.net header-del Referer
+http-request ^https?://[^/]*\.\.zhimg\.com header-del Referer
+http-request ^https?://[^/]*\.\.cnbetacdn\.com header-del Referer
+http-request ^https?://[^/]*\.\.zhiding\.cn header-del Referer
+http-request ^https?://[^/]*\.\.c114\.com\.cn header-del Referer
+http-request ^https?://www.biquge.com.tw header-del Cookie

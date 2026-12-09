@@ -8,8 +8,8 @@
 [Map Local]
 ^https?:\/\/c\.zhangle\.com\/pic\/mktg\/diversity\/.+\.jpg$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/live\.inst-service\.htsc\.com\/live data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/geetest\.htsc\.com:8888\/pre_get_token data-type=text data=" " status-code=200
-^https?:\/\/119\.29\.29\.\d+\/d data-type=text data=" " status-code=200
+^https?:\/\/geetest\.htsc\.com:8888\/pre_get_token data-type=base64 data=IA== status-code=200
+^https?:\/\/119\.29\.29\.\d+\/d data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% c.zhangle.com, live.inst-service.htsc.com, geetest.htsc.com, 119.29.29.*

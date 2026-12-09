@@ -466,7 +466,7 @@
 ^https?:\/\/api\.videozhishi\.com\/api\/getAdvertising _ reject
 ^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkad\.php _ reject
 ^https?:\/\/wbapp\.uve\.weibo\.com\/wbapplua\/wbpullad\.lua _ reject
-^https?:\/\/sdkapp\.uve\.weibo\.com/\interface\/sdk\/actionad\.php _ reject
+^https?:\/\/sdkapp\.uve\.weibo\.com/interface\/sdk\/actionad\.php _ reject
 ^https?:\/\/tqt\.weibo\.cn\/api\/advert\/ _ reject
 ^https?:\/\/s1\.api\.tv\.itc\.cn\/v4\/mobile\/control\/switch\.json _ reject
 ^https?:\/\/www\.shihuo\.cn\/app3\/saveAppInfo _ reject

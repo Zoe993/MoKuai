@@ -1,12 +1,16 @@
-#!name=完美世界电竞
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
-#!category=奶思的模块
-#!author=奶思
-#!homepage=https://github.com/fmz200/wool_scripts
-#!date=2026-11-11 21:17:23
+#!name=完美世界电竞去广告
+#!desc=移除开屏广告，精简搜索页。
+#!category=去广告
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PerfectWorldEsport.png
+#!date=2026-10-02 13:57:49
 
-[URL Rewrite]
-^https?:\/\/api\.wmpvp\.com\/api\/v\d\/config\/promote _ reject
+[Body Rewrite]
+http-response-jq ^https://api\.wmpvp\.com/api/v1/config/promote$ 'del(.data.ad)'
+
+[Map Local]
+^https://appactivity\.wmpvp\.com/hotsearch/all\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [MITM]
-hostname = %APPEND% api.wmpvp.com
+hostname = %APPEND% api.wmpvp.com, appactivity.wmpvp.com

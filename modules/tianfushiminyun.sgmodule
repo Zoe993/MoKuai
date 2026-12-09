@@ -6,7 +6,7 @@
 #!date=2026-11-11 21:17:23
 
 [Map Local]
-^https?:\/\/tfsmy\.chengdu\.gov\.cn\/api\/v5\/core\/version data-type=text data=" " status-code=200
+^https?:\/\/tfsmy\.chengdu\.gov\.cn\/api\/v5\/core\/version data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% tfsmy.chengdu.gov.cn, tft-app.cdtft.cn

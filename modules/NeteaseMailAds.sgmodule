@@ -4,6 +4,10 @@
 #!author=@ddgksf2013
 #!date=2025-05-25
 
+[Body Rewrite]
+http-response-jq ^https?:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/page\/.*conf\.do '.data |= del(.masterLoginGuideList, .masterOperatorList, .functionOperatorInfoList, .memberOperator, .activityTabInfoList, .extList)'
+http-response-jq ^https?:\/\/mail\.163\.com\/fgw\/mailsrv-webrobot\/.*user\/info '.result |= del(.assistantInfo, .quotaData)'
+
 [Map Local]
 ^https?:\/\/dashi\.163\.com\/task-center-api\/fapi\/task data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https?:\/\/appconf\.mail\.163\.com\/mmad\/master\/get\.do data-type=text data="" status-code=200 header="Content-Type: application/json"

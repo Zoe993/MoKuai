@@ -29,7 +29,7 @@ DOMAIN-SUFFIX,sdapprecv.app.cntvwb.cn,REJECT
 DOMAIN-SUFFIX,vdapprecv.app.cntvwb.cn,REJECT
 
 [Map Local]
-^https?:\/\/www\.cntv\.cn\/nettv\/adp\/ data-type=text data=" " status-code=200
+^https?:\/\/www\.cntv\.cn\/nettv\/adp\/ data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% www.cntv.cn

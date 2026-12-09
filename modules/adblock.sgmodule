@@ -56,8 +56,8 @@ URL-REGEX,"^https:\/\/apiwz\.midukanshu\.com\/advert\/getPopup$",REJECT
 URL-REGEX,"^https:\/\/apiwz\.midukanshu\.com\/advert\/treasureInfo$",REJECT
 URL-REGEX,"^https:\/\/apiwz\.midukanshu\.com\/config\/getAds$",REJECT
 DOMAIN,bid.adview.cn,REJECT
-URL-REGEX,"https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=start$",REJECT-TINYGIF
-URL-REGEX,"^http:\/\/.*\.cp31\.ott\.cibntv\.net\/youku\/",REJECT-TINYGIF
+URL-REGEX,"https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=start$",REJECT
+URL-REGEX,"^http:\/\/.*\.cp31\.ott\.cibntv\.net\/youku\/",REJECT
 DOMAIN,optimus-ads.amap.com,REJECT
 URL-REGEX,"^https:\/\/www\.google\.com\.hk\/ads",REJECT
 DOMAIN,stats.g.doubleclick.net,REJECT

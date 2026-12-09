@@ -1,34 +1,34 @@
-#!name=转转 去广告
-#!desc=转转遥测上报拦截，及开屏、首页、搜索、信息流与个人中心广告纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
-#!author=your98k
-#!homepage=https://github.com/your98k/Rule-Hub
-#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ZhuanZhuan.png
+#!name=转转净化[墨鱼版]
+#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求
 #!category=去广告
-#!arguments=clean_home_splash:true,clean_feed_search:true,clean_mine_config:true
-#!arguments-desc=clean_home_splash: 净化开屏、弹窗与首页推广位，true 开 / false 关。 clean_feed_search: 净化信息流、精选与搜索热词，true 开 / false 关。 clean_mine_config: 精简我的页模块、钱包与配置红点，true 开 / false 关。
-# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
-
-[Map Local]
-^https://app\.zhuanzhuan\.com/zz/v\d/zzlogic/report(?:dautracking|VariousData|PushChannelStatus|tabclick) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://lego(?:-tech)?\.zhuanzhuan\.com/(?:v1/coke(?:-tech)?|page/mark(?:-p-tech)?) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://(?:sentry\.zhuanzhuan\.com/api/\d+/envelope/|wkdcm1\.tingyun\.com/(?:initMobileApp|getTaskDefs|reportSpanData)|wkrt\.tingyun\.com/getMobileRedirectHost) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+#!author=@ddgksf2013
+#!date=2026-08-24
 
 [Body Rewrite]
-http-response-jq ^https://app\.zhuanzhuan\.com/(?:zz/v\d/zzlogic/getOpenScreen|api/ptlogic/getnewcomerzoneentry) 'if ({{{clean_home_splash}}} and type == "object") then .respData = null else . end'
-http-response-jq ^https://app\.zhuanzhuan\.com/zzopen/popwindow/getallpopwin 'if ({{{clean_home_splash}}} and type == "object" and (.respData | type) == "object") then .respData |= (.popWindow = null | .bottomFloat = null | .bubbleGuide = null | .topOperation = null | .topOperationIsOther = false) else . end'
-http-response-jq ^https://app\.zhuanzhuan\.com/api/zzlogic/cbchomepage 'if ({{{clean_home_splash}}} and type == "object" and (.respData | type) == "object") then .respData |= (.topActBanner = null | .leftPendant = {} | .operationCardArea = null | .horizontalCard = null | .newUserArea = null | .redInfoBanner = null) else . end'
-http-response-jq ^https://app\.zhuanzhuan\.com/zzopen/zzbmlogic/queryFrontPageWindowInfo 'if ({{{clean_home_splash}}} and type == "object" and (.respData | type) == "object") then .respData |= (.popupInfo = {} | .operatingInfo = [] | .rightBanner = null | (if (.bannerInfo | type) == "object" then .bannerInfo.data = [] else . end) | (if (.topAtmosphereV2 | type) == "object" then .topAtmosphereV2.carouselList = [] else . end)) else . end'
-http-response-jq ^https://app\.zhuanzhuan\.com/zz/v\d/zzinfoshow/getfeedflowinfo 'if ({{{clean_feed_search}}} and type == "object" and (.respData | type) == "object") then .respData.infoData = (if (.respData.infoData | type) == "array" then (.respData.infoData | map(select(type != "object" or .type? != 29))) else [] end) else . end'
-http-response-jq ^https://app\.zhuanzhuan\.com/zz/v\d/zzinfoshow/getchoicegoodsinfos 'if ({{{clean_feed_search}}} and type == "object" and (.respData | type) == "object") then .respData.infoData = [] else . end'
-http-response-jq ^https://app\.zhuanzhuan\.com/zzopen/zzbmlogic/getSearchHomePageConfig 'if ({{{clean_feed_search}}} and type == "object" and (.respData | type) == "object") then .respData |= (.searchWords = [] | .hotBrands = [] | .hotSearch = [] | .hotOrder = []) else . end'
-http-response-jq ^https://app\.zhuanzhuan\.com/zz/transfer/getsearchword 'if ({{{clean_feed_search}}} and type == "object" and (.respData | type) == "object" and (.respData.recommendword | type) == "object") then .respData.recommendword.data = [] else . end'
-http-response-jq ^https://app\.zhuanzhuan\.com/zz/transfer/getsearchconfigdata 'if ({{{clean_feed_search}}} and type == "object" and (.respData | type) == "object") then .respData |= (.goods = [] | .officialCheckMindWordConfig = {}) else . end'
-http-response-jq ^https://app\.zhuanzhuan\.com/api/zzlogic/getShowCaseWords 'if ({{{clean_feed_search}}} and type == "object" and (.respData | type) == "object") then .respData.showCaseData = [] else . end'
-http-response-jq ^https://app\.zhuanzhuan\.com/zzx/transfer/getConfigInfo 'if ({{{clean_mine_config}}} and type == "object" and (.respData | type) == "object") then .respData |= (.zzReport = {} | .questionnairePop = []) else . end'
-http-response-jq ^https://app\.zhuanzhuan\.com/zzopen/ptuserlogic/getmymien '["3cInvest","quzuji","financial","fenqishagncheng","dianyuanzhaomu","offlStore","equity"] as $drop_tools | if ({{{clean_mine_config}}} and type == "object" and (.respData | type) == "object") then .respData |= (.bmNewInfo = null | .activityField = null | .miniActivityField = null | .memberCenter = null | .displayChoiceGoodsFeed = 0 | (if (.walletArea | type) == "object" then .walletArea.cardItems = (if (.walletArea.cardItems | type) == "array" then (.walletArea.cardItems | map(select(type == "object" and .tokenId? == "balance"))) else [] end) else . end) | .toolbarArea = (if (.toolbarArea | type) == "array" then (.toolbarArea | map(select(type != "object" or ((.tokenId? // "") as $t | ($drop_tools | index($t)) == null)))) else [] end)) else . end'
-http-response-jq ^https://app\.zhuanzhuan\.com/zz/v\d/zzusercenter/myprofilevariouscardsv2 'if ({{{clean_mine_config}}} and type == "object" and (.respData | type) == "object") then .respData.cardList = [] else . end'
-http-response-jq ^https://app\.zhuanzhuan\.com/zz/v\d/corecyclelogic/getredpointconfig 'if ({{{clean_mine_config}}} and type == "object" and (.respData | type) == "object") then .respData |= (.showFlag = 0 | .picture = "") else . end'
-http-response-jq ^https://app\.zhuanzhuan\.com/zz/v\d/zzlogic/tabredpoint 'if ({{{clean_mine_config}}} and type == "object") then .respData = {} else . end'
+http-response-jq ^https:\/\/app\.zhuanzhuan\.com\/zz\/v\d\/zzlogic\/getOpenScreen '.respData=null'
+http-response-jq ^https:\/\/app\.zhuanzhuan\.com\/zzopen\/popwindow\/getallpopwin '.respData.popWindow=null | .respData.bottomFloat=null | .respData.bubbleGuide=null | .respData.topOperation=null | .respData.topOperationIsOther=false'
+http-response-jq ^https:\/\/app\.zhuanzhuan\.com\/api\/zzlogic\/cbchomepage '.respData.topActBanner=null | .respData.leftPendant={} | .respData.operationCardArea=null | .respData.horizontalCard=null | .respData.newUserArea=null | .respData.redInfoBanner=null'
+http-response-jq ^https:\/\/app\.zhuanzhuan\.com\/zzopen\/zzbmlogic\/queryFrontPageWindowInfo '.respData.bannerInfo.data=[] | .respData.popupInfo={} | .respData.operatingInfo=[] | .respData.rightBanner=null | .respData.topAtmosphereV2.carouselList=[]'
+http-response-jq ^https:\/\/app\.zhuanzhuan\.com\/zz\/v\d\/zzinfoshow\/getfeedflowinfo '.respData.infoData=((.respData.infoData // []) | map(select(.type!=29)))'
+http-response-jq ^https:\/\/app\.zhuanzhuan\.com\/api\/ptlogic\/getnewcomerzoneentry '.respData=null'
+http-response-jq ^https:\/\/app\.zhuanzhuan\.com\/zzopen\/zzbmlogic\/getSearchHomePageConfig '.respData.searchWords=[] | .respData.hotBrands=[] | .respData.hotSearch=[] | .respData.hotOrder=[]'
+http-response-jq ^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getsearchword '.respData.recommendword.data=[]'
+http-response-jq ^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getsearchconfigdata '.respData.goods=[] | .respData.officialCheckMindWordConfig={}'
+http-response-jq ^https:\/\/app\.zhuanzhuan\.com\/api\/zzlogic\/getShowCaseWords '.respData.showCaseData=[]'
+http-response-jq ^https:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo '.respData.zzReport={} | .respData.questionnairePop=[]'
+http-response-jq ^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ptuserlogic\/getmymien '.respData.bmNewInfo=null | .respData.activityField=null | .respData.miniActivityField=null | .respData.memberCenter=null | .respData.displayChoiceGoodsFeed=0 | .respData.walletArea.cardItems=((.respData.walletArea.cardItems // []) | map(select(.tokenId=="balance"))) | .respData.toolbarArea=((.respData.toolbarArea // []) | map(select(.tokenId!="3cInvest" and .tokenId!="quzuji" and .tokenId!="financial" and .tokenId!="fenqishagncheng" and .tokenId!="dianyuanzhaomu" and .tokenId!="offlStore" and .tokenId!="equity")))'
+http-response-jq ^https:\/\/app\.zhuanzhuan\.com\/zz\/v\d\/zzusercenter\/myprofilevariouscardsv2 '.respData.cardList=[]'
+http-response-jq ^https:\/\/app\.zhuanzhuan\.com\/zz\/v\d\/zzinfoshow\/getchoicegoodsinfos '.respData.infoData=[]'
+http-response-jq ^https:\/\/app\.zhuanzhuan\.com\/zz\/v\d\/corecyclelogic\/getredpointconfig '.respData.showFlag=0 | .respData.picture=""'
+http-response-jq ^https:\/\/app\.zhuanzhuan\.com\/zz\/v\d\/zzlogic\/tabredpoint '.respData={}'
+
+[Map Local]
+^https:\/\/app\.zhuanzhuan\.com\/zz\/v\d\/zzlogic\/(?:reportdautracking|reportVariousData|reportPushChannelStatus|reporttabclick) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/lego\.zhuanzhuan\.com\/(?:v1\/coke|page\/mark) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/lego-tech\.zhuanzhuan\.com\/(?:v1\/coke-tech|page\/mark-p-tech) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/sentry\.zhuanzhuan\.com\/api\/\d+\/envelope\/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/wkdcm1\.tingyun\.com\/(?:initMobileApp|getTaskDefs|reportSpanData) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/wkrt\.tingyun\.com\/getMobileRedirectHost data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [MITM]
 hostname = %APPEND% app.zhuanzhuan.com, lego.zhuanzhuan.com, lego-tech.zhuanzhuan.com, sentry.zhuanzhuan.com, wkdcm1.tingyun.com, wkrt.tingyun.com

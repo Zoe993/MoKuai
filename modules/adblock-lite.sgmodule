@@ -8,8 +8,8 @@ force-http-engine-hosts = %APPEND% *.cp31.ott.cibntv.net
 
 [Rule]
 DOMAIN-SUFFIX,mobads.baidu.com,REJECT
-URL-REGEX,https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=start$,REJECT-TINYGIF
-URL-REGEX,^http:\/\/.*\.cp31\.ott\.cibntv\.net\/youku\/,REJECT-TINYGIF
+URL-REGEX,https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=start$,REJECT
+URL-REGEX,^http:\/\/.*\.cp31\.ott\.cibntv\.net\/youku\/,REJECT
 DOMAIN,optimus-ads.amap.com,REJECT
 URL-REGEX,^https:\/\/www\.google\.com\.hk\/ads,REJECT
 DOMAIN,stats.g.doubleclick.net,REJECT

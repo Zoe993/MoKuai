@@ -9,6 +9,9 @@
 [Rule]
 DOMAIN, adui.tg.meitu.com, REJECT
 
+[Body Rewrite]
+http-response-jq ^https://api\.meiyan\.com/operation/get_config\.json\? 'del(.response.time_limit, .response.bubble, .response.person_center)'
+
 [Map Local]
 ^https://api\.meiyan\.com/operation/home_banner\.json\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.meiyan\.com/vip/permission_update_popup\.json\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"

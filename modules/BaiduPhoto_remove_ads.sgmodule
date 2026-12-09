@@ -6,6 +6,9 @@
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BaiduPhoto.png
 #!date=2026-10-02 13:57:49
 
+[Body Rewrite]
+http-response-jq ^https://mbd\.baidu\.com/ccs/v1/start/confsync\? 'del(.data.service.config.advertisement, .data.service.config.youa.pm_config_ad)'
+
 [Map Local]
 ^https://pan\.baidu\.com/act/api/conf\?.*conf_key=youa_core_config_ios data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://pan\.baidu\.com/youai/material/v1/getbynavid\?.*nav_id=1 data-type=text data="{}" status-code=200 header="Content-Type: application/json"

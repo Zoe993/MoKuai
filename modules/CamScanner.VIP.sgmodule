@@ -1,11 +1,35 @@
 #!name=扫描全能王
-#!desc=解锁扫描全能王
-#!category=会员解锁
-#!author=NobyDa
-#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/cs.png
+#!desc=固定云端订阅，自有可审计扫描全能王专用模块：只处理第一方开屏、活动弹窗、运营位和广告采集接口，兼容 camscanner 与 intsig 双 API 主机。通用广告网络由基础去广告模块负责。
+#!category=国内净化
+#!author=mulanshan
+#!date=2026-11-13
+#!system=ios
+#!requirement=CORE_VERSION>=20 && SYSTEM = 'iOS'
+#!arguments=arg_d3587bb1:true, arg_f68c4753:false
+#!arguments-desc=- 清理明确广告：[true, false]，默认 true；清理第一方开屏(get_startpic)、广告配置与功能活动弹窗\n- 调试参数：[true, false]\n\n范围：只处理扫描全能王 / CamScanner 的广告、活动弹窗、运营位、广告配置和统计采集。保留账号、云同步、OCR、PDF 转换、购买校验和主业务接口；不修改 purchase/cs/query_property 等会员状态接口。
+
+[Rule]
+DOMAIN,ad.intsig.net,REJECT
+DOMAIN,ads.intsig.net,REJECT
+DOMAIN,adstat.intsig.net,REJECT
+DOMAIN,log.intsig.net,REJECT
+DOMAIN,track.intsig.net,REJECT
+DOMAIN,tracking.intsig.net,REJECT
+DOMAIN,analytics.intsig.net,REJECT
+DOMAIN,stat.intsig.net,REJECT
+DOMAIN,stats.intsig.net,REJECT
+DOMAIN,event.intsig.net,REJECT
+DOMAIN,events.intsig.net,REJECT
+DOMAIN,crash.intsig.net,REJECT
+DOMAIN,apm-collector-uc.intsig.net,REJECT
+DOMAIN,sentry.intsig.net,REJECT
+DOMAIN,data.camscanner.com,REJECT
+
+[Map Local]
+^https?:\/\/(?:open\.camscanner\.com|api(?:-cs)?\.intsig\.net)\/+sync\/upload_ad_record(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-扫描全能王 = type=http-response, pattern=https:\/\/(api|api-cs)\.intsig\.net\/purchase\/cs\/query_property\?, script-path=https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/CamScanner.js, requires-body=true
+camscanner.self.response = type=http-response, pattern=^https?:\/\/(?:open\.camscanner\.com|api(?:-cs)?\.intsig\.net)\/+(?:sync\/(?:get_ad_(?:data|control|cfg)|get_page_cfg(?:_v2)?|get_new_func_popup_cfg)|user\/cs\/operating\/app\/get_startpic)(?:\?.*)?$, script-path=https://raw.githubusercontent.com/mulanshan/surge/surge-self-v2026.11.25/rewrite/Surge/scripts/camscanner/camscanner-self.response.js?v=20261125-1, requires-body=true, argument={\"cleanAds\":{{{arg_d3587bb1}}},\"debug\":{{{arg_f68c4753}}}}, debug={{{arg_f68c4753}}}, max-size=2097152
 
 [MITM]
-hostname = %APPEND% ap*.intsig.net
+hostname = %APPEND% open.camscanner.com, api.intsig.net, api-cs.intsig.net

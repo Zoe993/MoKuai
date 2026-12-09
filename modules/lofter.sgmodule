@@ -6,9 +6,9 @@
 #!date=2026-11-11 21:17:23
 
 [Map Local]
-^https?:\/\/ad\.lofter.com\/v1\.1\/yitou\/madr data-type=text data=" " status-code=200
-^https?:\/\/images\.pinduoduo\.com\/marketing\_api data-type=text data=" " status-code=200
-^https?:\/\/lofter\.lf127\.net\/ad\-material data-type=text data=" " status-code=200
+^https?:\/\/ad\.lofter.com\/v1\.1\/yitou\/madr data-type=base64 data=IA== status-code=200
+^https?:\/\/images\.pinduoduo\.com\/marketing\_api data-type=base64 data=IA== status-code=200
+^https?:\/\/lofter\.lf127\.net\/ad\-material data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% ad.lofter.com, images.pinduoduo.com, lofter.lf127.net

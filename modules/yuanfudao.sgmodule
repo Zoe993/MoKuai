@@ -6,7 +6,7 @@
 #!date=2026-11-11 21:17:23
 
 [Map Local]
-^https?:\/\/xyst\.yuanfudao\.com\/iphone\/splashesV\d data-type=text data=" " status-code=200
+^https?:\/\/xyst\.yuanfudao\.com\/iphone\/splashesV\d data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% xyst.yuanfudao.com

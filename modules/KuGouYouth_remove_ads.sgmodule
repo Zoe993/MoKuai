@@ -6,6 +6,9 @@
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KuGouYouth.png
 #!date=2026-10-02 13:57:49
 
+[Body Rewrite]
+http-response-jq ^https://gateway\.kugou\.com/youth/v1/yueku/tab\? '.data.responses |= map(select(.module == "new_song_publish" or .module == "song_rank"))'
+
 [Map Local]
 ^https://gateway\.kugou\.com/ads\.service/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://gateway\.kugou\.com/youth/v1/start_img/last\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"

@@ -4,10 +4,10 @@
 #!author=NobyDa
 
 [Rule]
-DOMAIN,googleads.g.doubleclick.net,REJECT-TINYGIF
-DOMAIN,www.19831110.com,REJECT-TINYGIF
-AND,((USER-AGENT,%E8%8D%9F%E8%81%9A%E5%8A%A8%E6%BC%AB*), (URL-REGEX,\/ad)),REJECT-TINYGIF
-DOMAIN-SUFFIX,admobile.top,REJECT-TINYGIF
+DOMAIN,googleads.g.doubleclick.net,REJECT
+DOMAIN,www.19831110.com,REJECT
+AND,((USER-AGENT,%E8%8D%9F%E8%81%9A%E5%8A%A8%E6%BC%AB*), (URL-REGEX,\/ad)),REJECT
+DOMAIN-SUFFIX,admobile.top,REJECT
 
 [URL Rewrite]
 ^https?:\/\/os8\.pw\/(adConfigs|appConfiguration\/getAd) _ reject

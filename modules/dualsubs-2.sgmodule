@@ -11,16 +11,17 @@
 ^https?:\/\/([\w-]+)\.googlevideo\.com\/initplayback(\?.*oad=.+)$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
-request_bundle = type=http-request, pattern=^https?:\/\/(www|m|tv)\.youtube\.com\/youtubei\/v1\/player(\?.+)?$, script-path=https://github.com/DualSubs/YouTube/releases/download/v1.6.0/request.bundle.js, requires-body=true
+api = type=http-request, pattern=^https:\/\/dualsubs\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$, script-path=https://github.com/NSNanoCat/PreferencePanes/releases/download/v1.3.1/api.js, requires-body=true
+request_bundle = type=http-response, pattern=^https?:\/\/(www|m|tv)\.youtube\.com\/youtubei\/v1\/player(\?.+)?$, script-path=https://github.com/DualSubs/YouTube/releases/download/v1.6.0/request.bundle.js, requires-body=true
 response_bundle = type=http-response, pattern=^https?:\/\/(www|m|tv)\.youtube\.com\/youtubei\/v1\/player(\?.+)?$, script-path=https://github.com/DualSubs/YouTube/releases/download/v1.6.0/response.bundle.js, requires-body=true
-request_bundle_2 = type=http-request, pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(\?.+)?$, script-path=https://github.com/DualSubs/YouTube/releases/download/v1.6.0/request.bundle.js, requires-body=true
+request_bundle_2 = type=http-response, pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(\?.+)?$, script-path=https://github.com/DualSubs/YouTube/releases/download/v1.6.0/request.bundle.js, requires-body=true
 response_bundle_2 = type=http-response, pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(\?.+)?$, script-path=https://github.com/DualSubs/YouTube/releases/download/v1.6.0/response.bundle.js, requires-body=true
 response_bundle_3 = type=http-response, pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/get_watch(\?.+)?$, script-path=https://github.com/DualSubs/YouTube/releases/download/v1.6.0/response.bundle.js, requires-body=true
-request_bundle_3 = type=http-request, pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext, script-path=https://github.com/DualSubs/YouTube/releases/download/v1.6.0/request.bundle.js, requires-body=true
+request_bundle_3 = type=http-response, pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext, script-path=https://github.com/DualSubs/YouTube/releases/download/v1.6.0/request.bundle.js
 Composite_Subtitles_response_bundle = type=http-response, pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext\?(.*)subtype=(Official|External), script-path=https://github.com/DualSubs/Universal/releases/latest/download/Composite.Subtitles.response.bundle.js, requires-body=true
 Translate_response_bundle = type=http-response, pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext\?(.*)subtype=Translate, script-path=https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js, requires-body=true
-request_bundle_4 = type=http-request, pattern=^https?:\/\/music\.youtube\.com\/youtubei\/v1\/browse(\?.+)?$, script-path=https://github.com/DualSubs/YouTube/releases/download/v1.6.0/request.bundle.js, requires-body=true
-request_bundle_5 = type=http-request, pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/browse(\?.+)?$, script-path=https://github.com/DualSubs/YouTube/releases/download/v1.6.0/request.bundle.js, requires-body=true
+request_bundle_4 = type=http-response, pattern=^https?:\/\/music\.youtube\.com\/youtubei\/v1\/browse(\?.+)?$, script-path=https://github.com/DualSubs/YouTube/releases/download/v1.6.0/request.bundle.js, requires-body=true
+request_bundle_5 = type=http-response, pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/browse(\?.+)?$, script-path=https://github.com/DualSubs/YouTube/releases/download/v1.6.0/request.bundle.js, requires-body=true
 Translate_response_bundle_2 = type=http-response, pattern=^https?:\/\/music\.youtube\.com\/youtubei\/v1\/browse\?(.*)subtype=Translate, script-path=https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js, requires-body=true
 Translate_response_bundle_3 = type=http-response, pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/browse\?(.*)subtype=Translate, script-path=https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js, requires-body=true
 

@@ -35,9 +35,9 @@ DOMAIN-SUFFIX,888.tv.sohu.com,REJECT
 ^https?:\/\/pic\.k\.sohu\.com\/img\d\/wb\/tj\/ _ reject
 
 [Map Local]
-^https?:\/\/api\.k\.sohu\.com\/api\/news\/adsense data-type=text data=" " status-code=200
-^https?:\/\/pic\.k\.sohu\.com\/img8\/wb\/tj\/ data-type=text data=" " status-code=200
-^https?:\/\/s1\.api\.tv\.itc\.cn\/v4\/mobile\/control\/switch\.json data-type=text data=" " status-code=200
+^https?:\/\/api\.k\.sohu\.com\/api\/news\/adsense data-type=base64 data=IA== status-code=200
+^https?:\/\/pic\.k\.sohu\.com\/img8\/wb\/tj\/ data-type=base64 data=IA== status-code=200
+^https?:\/\/s1\.api\.tv\.itc\.cn\/v4\/mobile\/control\/switch\.json data-type=base64 data=IA== status-code=200
 ^https?:\/\/agn\.aty\.sohu\.com\/m? data-type=tiny-gif status-code=200
 ^https?:\/\/api\.k\.sohu\.com\/api\/channel\/ad\/ data-type=tiny-gif status-code=200
 ^https?:\/\/hui\.sohu\.com\/predownload2\/? data-type=tiny-gif status-code=200

@@ -9,6 +9,9 @@
 [Rule]
 DOMAIN, api-ad-product.huxiu.com, REJECT
 
+[Body Rewrite]
+http-response-jq ^https://api-ms-feed\.huxiu\.com/v1/media/recommend$ 'del(.data.live)'
+
 [Map Local]
 ^https://api-ms-config\.huxiu\.com/v1/adConfig$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api-web-feed\.huxiu\.com/v1/index/recommendContentsNew$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"

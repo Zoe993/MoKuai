@@ -1,16 +1,26 @@
 #!name=天天基金
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
-#!category=奶思的模块
-#!author=奶思
-#!homepage=https://github.com/fmz200/wool_scripts
-#!date=2026-11-11 21:17:23
+#!desc=拦截天天基金 App 开屏广告（清空 GetAppStartImg + 删除首页顶部运营模块 HeadSudokuProduct（彻底消除推广 banner 槽位）+ 移除 TopImgAd/HomePopupAd + 精确拦截开屏素材图）；自托管脚本经 jsdelivr 分发、可逐行审计、不上报；需开启 MITM 并信任证书；规则更新 2026-10-25 10:00
+#!category=去广告
+#!author=FFDNS[https://github.com/Thelongdarkorg/loon-plugins]
+#!icon=https://raw.githubusercontent.com/Thelongdarkorg/loon-plugins/main/icons/tiantianjijin.jpg
+#!date=2026-10-25 10:00
 
-[URL Rewrite]
-^https?:\/\/appactive\.1234567\.com\.cn\/AppoperationApi\/OperationService\/GetAppStartImg _ reject
+[Rule]
+AND,((DOMAIN,j5.dfcfw.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,appactive.1234567.com.cn),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,appconfig2.1234567.com.cn),(PROTOCOL,QUIC)),REJECT
 
-[Map Local]
-^https?:\/\/j5\.dfcfw\.com\/WG\/conf\/202[0-9]{5}/.*.(jpg|png) data-type=text data=" " status-code=200
-^https?:\/\/j5\.dfcfw\.com\/WG\/appconf\/202[0-9]{5}/.*.(jpg|png) data-type=text data=" " status-code=200
+[Header Rewrite]
+http-response ^https?:\/\/appconfig2\.1234567\.com\.cn\/config\/GetAppHome(?:\?.*)?$ header-del Content-MD5
+http-response ^https?:\/\/appconfig2\.1234567\.com\.cn\/config\/GetAppHome(?:\?.*)?$ header-del ETag
+http-response ^https?:\/\/appconfig2\.1234567\.com\.cn\/config\/GetAppHome(?:\?.*)?$ header-del Last-Modified
+
+[Body Rewrite]
+http-response-jq ^https?:\/\/appactive\.1234567\.com\.cn\/AppoperationApi\/OperationService\/GetAppStartImg '.datas = []'
+http-response-jq ^https?:\/\/appconfig2\.1234567\.com\.cn\/config\/GetAppHome(?:\?.*)?$ '. as $o | try ((.datas.SpecialModules |= map(select((.ModuldType? // 0) != 94 and (.ModuldType? // 0) != 85005))) | (.datas.Modules |= map(select((.ModuleCode? // "") != "HeadSudokuProduct")))) catch $o'
+
+[Script]
+tt_splash_1x1 = type=http-request, pattern=^https?:\/\/j5\.dfcfw\.com\/WG\/conf\/, script-path=https://cdn.jsdelivr.net/gh/Thelongdarkorg/loon-plugins@4208a50239b4d6bf3467db401613c918fbba0ae8/scripts/tt_splash_1x1.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% j5.dfcfw.com, appactive.1234567.com.cn
+hostname = %APPEND% j5.dfcfw.com, appactive.1234567.com.cn, appconfig2.1234567.com.cn

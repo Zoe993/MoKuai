@@ -18,9 +18,9 @@ AND,((DOMAIN-SUFFIX,duolingo.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,duolingo.cn),(PROTOCOL,QUIC)),REJECT
 
 [Script]
-duolingo-max = type=http-response,pattern=^https?://(?:ios-api-[a-z0-9-]+|api[0-9]+)\.duolingo\.c(?:n|om)/2023-05-23/(?:batch|users/[^/?#]+)(?:[?#]|$),requires-body=true,max-size=8388608,timeout=20,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/Duolingo.duolingo-max.js,argument="{'xp_boost':{{{xp_boost}}},'multiplier':{{{multiplier}}},'unlock_all':{{{unlock_all}}},'debug':{{{debug}}}}"
-duolingo-timer = type=http-response,pattern=^https?://(?:ios-api-[a-z0-9-]+|api[0-9]+)\.duolingo\.c(?:n|om)/.*/live-ops-challenges,requires-body=true,max-size=2097152,timeout=20,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/Duolingo.duolingo-timer.js,argument="{'timer_switch':{{{timer_switch}}},'timer_mins':{{{timer_mins}}},'debug':{{{debug}}}}"
-duolingo-clear = type=http-response,pattern=^https?://(?:ios-api-[a-z0-9-]+|api[0-9]+|stories)\.duolingo\.c(?:n|om)/(?:.*/sessions|api2/stories),requires-body=true,max-size=4194304,timeout=20,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/Duolingo.duolingo-clear.js,argument="{'instant_clear':{{{instant_clear}}},'debug':{{{debug}}}}"
+duolingo-max = type=http-response,pattern=^https?://(?:ios-api-[a-z0-9-]+|api[0-9]+)\.duolingo\.c(?:n|om)/2023-05-23/(?:batch|users/[^/?#]+)(?:[?#]|$),requires-body=true,max-size=8388608,timeout=20,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/Duolingo.duolingo-max.js,argument='{"xp_boost":{{{xp_boost}}},"multiplier":"{{{multiplier}}}","unlock_all":{{{unlock_all}}},"debug":{{{debug}}}}'
+duolingo-timer = type=http-response,pattern=^https?://(?:ios-api-[a-z0-9-]+|api[0-9]+)\.duolingo\.c(?:n|om)/.*/live-ops-challenges,requires-body=true,max-size=2097152,timeout=20,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/Duolingo.duolingo-timer.js,argument='{"timer_switch":{{{timer_switch}}},"timer_mins":{{{timer_mins}}},"debug":{{{debug}}}}'
+duolingo-clear = type=http-response,pattern=^https?://(?:ios-api-[a-z0-9-]+|api[0-9]+|stories)\.duolingo\.c(?:n|om)/(?:.*/sessions|api2/stories),requires-body=true,max-size=4194304,timeout=20,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/Duolingo.duolingo-clear.js,argument='{"instant_clear":{{{instant_clear}}},"debug":{{{debug}}}}'
 
 [MITM]
 hostname = %APPEND% ios-api-*.duolingo.com, ios-api-*.duolingo.cn

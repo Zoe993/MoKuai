@@ -6,7 +6,7 @@
 #!date=2026-11-11 21:17:23
 
 [Map Local]
-^https?:\/\/ossgw.alicdn.com\/creatives-assets\/image\/ data-type=text data=" " status-code=200
+^https?:\/\/ossgw.alicdn.com\/creatives-assets\/image\/ data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% ossgw.alicdn.com, zconfig.alibabausercontent.com

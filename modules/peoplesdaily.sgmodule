@@ -10,7 +10,7 @@
 ^https?:\/\/stat\.peopleapp\.com\/ _ reject
 
 [Map Local]
-^https?:\/\/adstatic\.peopleapp\.com\/upload\/AppLoad\/.*.(jpg|png) data-type=text data=" " status-code=200
+^https?:\/\/adstatic\.peopleapp\.com\/upload\/AppLoad\/.*.(jpg|png) data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% app.peopleapp.com, stat.peopleapp.com, adstatic.peopleapp.com

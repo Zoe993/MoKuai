@@ -6,8 +6,8 @@
 #!date=2026-11-11 21:17:23
 
 [Map Local]
-^https?:\/\/easyreadfs\.nosdn\.127\.net\/ad-material\/ data-type=text data=" " status-code=200
-^https?:\/\/p\.du\.163\.com\/ad\/ data-type=text data=" " status-code=200
+^https?:\/\/easyreadfs\.nosdn\.127\.net\/ad-material\/ data-type=base64 data=IA== status-code=200
+^https?:\/\/p\.du\.163\.com\/ad\/ data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% easyreadfs.nosdn.127.net, p.du.163.com
