@@ -1129,6 +1129,47 @@ def main():
             "losers": losers,
         }
 
+    # Preserve previous winners whose kind produced no eligible
+    # candidate this run (e.g. yfamilys throttling GitHub egress):
+    # a transient fetch failure must not delete published modules.
+    try:
+        prev_sources = json.load(open("sources.json", encoding="utf-8"))
+    except (OSError, ValueError):
+        prev_sources = []
+    winner_kinds = {w["kind"] for w in winners}
+    used_outputs = {w["output"] for w in winners}
+    preserved = 0
+    for prev in prev_sources:
+        if prev.get("kind") in winner_kinds \
+                or prev.get("output") in used_outputs \
+                or prev.get("output") in manual:
+            continue
+        try:
+            with open(prev["output"], encoding="utf-8") as fh:
+                content = fh.read()
+        except OSError:
+            continue
+        if validate_text(content):
+            continue
+        winners.append({
+            "name": prev["name"], "site": prev["site"],
+            "url": prev["url"], "kind": prev["kind"],
+            "output": prev["output"], "result": content,
+            "extras": {}, "originals": {},
+            "prev_formats": prev.get("formats", {}),
+            "coverage": 0, "score": 0})
+        winner_kinds.add(prev["kind"])
+        used_outputs.add(prev["output"])
+        preserved += 1
+        dedupe[prev["kind"]] = {
+            "output": prev["output"],
+            "winner": {"site": prev["site"], "name": prev["name"],
+                       "url": prev["url"], "preserved": True},
+            "reason": "preserved: no eligible candidate this run "
+                      "(transient fetch failure)", "losers": []}
+    if preserved:
+        print("preserved previous winners: %d" % preserved)
+
     if len(winners) < 100:
         print("only %d winners; refusing to shrink repo" % len(winners),
               file=sys.stderr)
@@ -1147,6 +1188,14 @@ def main():
         all_extras.update(w["extras"])
         stem = os.path.splitext(os.path.basename(w["output"]))[0]
         w["formats"] = {"surge": conv.REPO_RAW + w["output"]}
+        for fmt, url in w.get("prev_formats", {}).items():
+            if fmt == "surge":
+                continue
+            rel = url[len(conv.REPO_RAW):] if url.startswith(
+                conv.REPO_RAW) else None
+            if rel and os.path.exists(rel):
+                keep_originals.add(rel)
+                w["formats"][fmt] = url
         for fmt, (oc, raw) in w.get("originals", {}).items():
             directory = format_dirs.get(fmt)
             if not directory:
