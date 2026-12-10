@@ -35,6 +35,20 @@ jobs:
           for path in paths + ["manual-modules.json"]:
               subprocess.run(["git", "checkout", "HEAD", "--", path], check=False)
           PY
+      - name: Sync modules from Zoe's own repos
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          for item in json.load(open("own-repos.json", encoding="utf-8")):
+              url = "https://raw.githubusercontent.com/Zoe993/%s/main/%s" % (item["repo"], item["path"])
+              try:
+                  data = urllib.request.urlopen(url, timeout=30).read()
+                  if data.strip():
+                      open(item["out"], "wb").write(data)
+                      print("synced", item["out"])
+              except Exception as e:
+                  print("skip", item["out"], e)
+          PY
       - name: Regenerate modules.json index
         run: python3 convert.py --index
       - name: Validate module syntax (strict, Surge official grammar)
@@ -43,7 +57,7 @@ jobs:
         run: python3 validate.py
       - name: Commit if changed
         run: |
-          git add modules/ loon/ stash/ qx/ shadowrocket/ egern/ scripts/ sources.json dedupe.json README.md exclude.json manual-modules.json modules.json convert.py validate.py multisource.py legacy-outputs.json stats.json
+          git add modules/ loon/ stash/ qx/ shadowrocket/ egern/ scripts/ sources.json dedupe.json README.md exclude.json manual-modules.json modules.json convert.py validate.py multisource.py legacy-outputs.json stats.json own-repos.json
           if git diff --cached --quiet; then
             echo "No upstream changes."
             exit 0
