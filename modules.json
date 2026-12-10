@@ -18399,10 +18399,10 @@
  {
   "file": "PinDuoDuo.sgmodule",
   "name": "拼多多去广告与界面极致精简",
-  "desc": "拼多多去广告与界面精简。v14：加了个去广告开关（个人中心 → 服务区最后一个「去广告设置」）。",
+  "desc": "拼多多去广告与界面精简。v15：去广告设置加了顶部横栏开关（个人中心 → 服务区最后一个「去广告设置」）。",
   "category": "去广告",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "popularity": 507,
   "sites_count": 5,
   "candidates_count": 7,
@@ -25139,17 +25139,16 @@
  },
  {
   "file": "vscopro.sgmodule",
-  "name": "vsco",
-  "desc": "vsco解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "updated_at": null,
+  "name": "VSCO",
+  "desc": "VSCO解锁Pro",
+  "category": "会员解锁",
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-11-10",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vscopro.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vscopro.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vscopro.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vscopro.sgmodule"
  },
@@ -25729,8 +25728,7 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WeiBo.lpx",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WeiBo.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/WeiBo.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule"
  },

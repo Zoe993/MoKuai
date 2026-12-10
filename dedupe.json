@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T00:58:18.764651+00:00",
+ "generated": "2026-12-10T04:29:21.204855+00:00",
  "site_candidate_counts": {
   "Rule-Hub": 135,
   "ddgksf2013.top": 81,
@@ -899,10 +899,10 @@
     "updated": "2026-12-09T01:29:28Z",
     "author": "bunizao",
     "coverage": 860,
-    "score": 1118.0,
+    "score": 1116.57,
     "error": null
    },
-   "reason": "coverage 860, score 1118.00 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 860, score 1116.57 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -912,7 +912,7 @@
      "updated": "2026-12-09T01:29:28Z",
      "author": "bunizao",
      "coverage": 860,
-     "score": 1118.0,
+     "score": 1116.57,
      "error": null
     }
    ]
@@ -927,10 +927,10 @@
     "updated": "2026-12-09T01:29:28Z",
     "author": "@hututu0 & Everyone in the community",
     "coverage": 365,
-    "score": 473.08,
+    "score": 472.47,
     "error": null
    },
-   "reason": "coverage 365, score 473.08 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 365, score 472.47 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -940,7 +940,7 @@
      "updated": "2026-12-09T01:29:28Z",
      "author": "@hututu0 & Everyone in the community",
      "coverage": 365,
-     "score": 473.08,
+     "score": 472.47,
      "error": null
     }
    ]
@@ -999,10 +999,10 @@
     "updated": "2026-11-28T01:10:55Z",
     "author": "chxm1023 (Minis 转换)",
     "coverage": 3,
-    "score": 3.85,
+    "score": 3.84,
     "error": null
    },
-   "reason": "coverage 3, score 3.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 3, score 3.84 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -1012,7 +1012,7 @@
      "updated": "2026-11-28T01:10:55Z",
      "author": "chxm1023 (Minis 转换)",
      "coverage": 3,
-     "score": 3.85,
+     "score": 3.84,
      "error": null
     }
    ]
@@ -1418,10 +1418,10 @@
     "updated": "2026-11-11T01:15:57Z",
     "author": "ppproxy",
     "coverage": 8,
-    "score": 10.05,
+    "score": 10.04,
     "error": null
    },
-   "reason": "coverage 8, score 10.05 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 8, score 10.04 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -1431,7 +1431,7 @@
      "updated": "2026-11-11T01:15:57Z",
      "author": "ppproxy",
      "coverage": 8,
-     "score": 10.05,
+     "score": 10.04,
      "error": null
     }
    ]
@@ -1681,10 +1681,10 @@
     "updated": "2026-11-14T01:47:25Z",
     "author": "NSRingo",
     "coverage": 7,
-    "score": 8.83,
+    "score": 8.82,
     "error": null
    },
-   "reason": "coverage 7, score 8.83 (recency+format adjusted); 13 candidate(s) across 1 source(s)",
+   "reason": "coverage 7, score 8.82 (recency+format adjusted); 13 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -1694,7 +1694,7 @@
      "updated": "2026-11-14T01:47:25Z",
      "author": "NSRingo",
      "coverage": 7,
-     "score": 8.83,
+     "score": 8.82,
      "error": null
     },
     {
@@ -1705,7 +1705,7 @@
      "updated": "2026-11-14T01:47:24Z",
      "author": "NSRingo",
      "coverage": 7,
-     "score": 8.83,
+     "score": 8.82,
      "error": null
     },
     {
@@ -1716,7 +1716,7 @@
      "updated": "2026-11-14T01:47:24Z",
      "author": "NSRingo",
      "coverage": 7,
-     "score": 8.83,
+     "score": 8.82,
      "error": null
     },
     {
@@ -1727,7 +1727,7 @@
      "updated": "2026-11-14T01:47:23Z",
      "author": "NSRingo",
      "coverage": 7,
-     "score": 8.83,
+     "score": 8.82,
      "error": null
     },
     {
@@ -1738,7 +1738,7 @@
      "updated": "2026-11-14T01:47:22Z",
      "author": "NSRingo",
      "coverage": 7,
-     "score": 8.83,
+     "score": 8.82,
      "error": null
     },
     {
@@ -1749,7 +1749,7 @@
      "updated": "2026-11-14T01:47:22Z",
      "author": "NSRingo",
      "coverage": 7,
-     "score": 8.83,
+     "score": 8.82,
      "error": null
     },
     {
@@ -1760,7 +1760,7 @@
      "updated": "2026-11-14T01:47:21Z",
      "author": "NSRingo",
      "coverage": 7,
-     "score": 8.83,
+     "score": 8.82,
      "error": null
     },
     {
@@ -1771,7 +1771,7 @@
      "updated": "2026-11-14T01:47:20Z",
      "author": "NSRingo",
      "coverage": 7,
-     "score": 8.83,
+     "score": 8.82,
      "error": null
     },
     {
@@ -1782,7 +1782,7 @@
      "updated": "2026-11-14T01:47:19Z",
      "author": "NSRingo",
      "coverage": 7,
-     "score": 8.83,
+     "score": 8.82,
      "error": null
     },
     {
@@ -1793,7 +1793,7 @@
      "updated": "2026-11-14T01:47:18Z",
      "author": "NSRingo",
      "coverage": 7,
-     "score": 8.83,
+     "score": 8.82,
      "error": null
     },
     {
@@ -1804,7 +1804,7 @@
      "updated": "2026-11-14T01:47:18Z",
      "author": "NSRingo",
      "coverage": 7,
-     "score": 8.83,
+     "score": 8.82,
      "error": null
     },
     {
@@ -1815,7 +1815,7 @@
      "updated": "2026-11-14T01:47:17Z",
      "author": "NSRingo",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     },
     {
@@ -1826,7 +1826,7 @@
      "updated": "2026-11-14T01:47:17Z",
      "author": "NSRingo",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     }
    ]
@@ -1925,10 +1925,10 @@
     "updated": "2026-11-28T01:10:55Z",
     "author": "未提供（Minis 转换）",
     "coverage": 12,
-    "score": 15.39,
+    "score": 15.37,
     "error": null
    },
-   "reason": "coverage 12, score 15.39 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 12, score 15.37 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -1938,7 +1938,7 @@
      "updated": "2026-11-28T01:10:55Z",
      "author": "未提供（Minis 转换）",
      "coverage": 12,
-     "score": 15.39,
+     "score": 15.37,
      "error": null
     }
    ]
@@ -2174,7 +2174,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpgmvfbqm_.sgmodule:11: Panel Gofans missing title="
+     "error": "validate: /tmp/tmpgmnpf32a.sgmodule:11: Panel Gofans missing title="
     },
     {
      "site": "yfamilys.com",
@@ -2335,7 +2335,7 @@
      "author": "Aoang",
      "coverage": 79,
      "score": 99.17,
-     "error": "validate: /tmp/tmp83jgrt2w.sgmodule:62: [Host] value 'erver:119.29.29.29' is not an IP, alias, server: or script:"
+     "error": "validate: /tmp/tmp7tbeclqi.sgmodule:62: [Host] value 'erver:119.29.29.29' is not an IP, alias, server: or script:"
     }
    ]
   },
@@ -2614,7 +2614,7 @@
      "author": "BlackSpacee",
      "coverage": 3,
      "score": 3.77,
-     "error": "validate: /tmp/tmpjsiy4_xm.sgmodule:5: argument SSID default has unbalanced quote"
+     "error": "validate: /tmp/tmpoxqe3nay.sgmodule:5: argument SSID default has unbalanced quote"
     }
    ]
   },
@@ -2986,10 +2986,10 @@
     "updated": "2026-11-14T01:46:15Z",
     "author": "ClydeTime[https://github.com/ClydeTime],VirgilClyne[https://github.com/VirgilClyne],app2smile[https://github.com/app2smi",
     "coverage": 56,
-    "score": 70.62,
+    "score": 70.54,
     "error": null
    },
-   "reason": "coverage 56, score 70.62 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 56, score 70.54 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -2999,7 +2999,7 @@
      "updated": "2026-11-14T01:46:15Z",
      "author": "ClydeTime[https://github.com/ClydeTime],VirgilClyne[https://github.com/VirgilClyne],app2smile[https://github.com/app2smi",
      "coverage": 56,
-     "score": 70.62,
+     "score": 70.54,
      "error": null
     }
    ]
@@ -3042,10 +3042,10 @@
     "updated": "2026-11-14T02:08:12Z",
     "author": "VirgilClyne[https://github.com/VirgilClyne]",
     "coverage": 56,
-    "score": 70.62,
+    "score": 70.54,
     "error": null
    },
-   "reason": "coverage 56, score 70.62 (recency+format adjusted); 6 candidate(s) across 2 source(s)",
+   "reason": "coverage 56, score 70.54 (recency+format adjusted); 6 candidate(s) across 2 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -3055,7 +3055,7 @@
      "updated": "2026-11-14T02:08:12Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 56,
-     "score": 70.62,
+     "score": 70.54,
      "error": null
     },
     {
@@ -3534,7 +3534,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp289a1qw0.sgmodule:10: Panel bb100 missing title="
+     "error": "validate: /tmp/tmp897w62hx.sgmodule:10: Panel bb100 missing title="
     }
    ]
   },
@@ -3548,10 +3548,10 @@
     "updated": "2026-11-11T01:15:35Z",
     "author": "yxjxx",
     "coverage": 6,
-    "score": 7.54,
+    "score": 7.53,
     "error": null
    },
-   "reason": "coverage 6, score 7.54 (recency+format adjusted); 2 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.53 (recency+format adjusted); 2 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -3572,7 +3572,7 @@
      "updated": "2026-11-11T01:15:35Z",
      "author": "yxjxx",
      "coverage": 6,
-     "score": 7.54,
+     "score": 7.53,
      "error": null
     }
    ]
@@ -4046,10 +4046,10 @@
     "updated": "2026-12-09T01:29:37Z",
     "author": "ChavyLeung",
     "coverage": 4,
-    "score": 5.2,
+    "score": 5.19,
     "error": null
    },
-   "reason": "coverage 4, score 5.20 (recency+format adjusted); 9 candidate(s) across 5 source(s)",
+   "reason": "coverage 4, score 5.19 (recency+format adjusted); 9 candidate(s) across 5 source(s)",
    "losers": [
     {
      "site": "ddgksf2013.top",
@@ -4070,7 +4070,7 @@
      "updated": "2026-12-09T01:29:37Z",
      "author": "ChavyLeung",
      "coverage": 4,
-     "score": 5.2,
+     "score": 5.19,
      "error": null
     },
     {
@@ -4164,7 +4164,7 @@
      "author": "yxjxx",
      "coverage": 3,
      "score": 3.77,
-     "error": "validate: /tmp/tmpdheyeeg8.sgmodule:7: cronexp '“0' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmp_72rtnoi.sgmodule:7: cronexp '“0' wants 5 or 6 fields (scripting/cron.html)"
     }
    ]
   },
@@ -4262,10 +4262,10 @@
     "updated": "2026-12-09T03:40:16Z",
     "author": "zhiaon",
     "coverage": 16,
-    "score": 20.8,
+    "score": 20.77,
     "error": null
    },
-   "reason": "coverage 16, score 20.80 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 16, score 20.77 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -4275,7 +4275,7 @@
      "updated": "2026-12-09T03:40:16Z",
      "author": "zhiaon",
      "coverage": 16,
-     "score": 20.8,
+     "score": 20.77,
      "error": null
     }
    ]
@@ -4465,7 +4465,7 @@
      "author": "yxjxx",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpwovqe727.sgmodule:11: Panel captureMode missing title="
+     "error": "validate: /tmp/tmpvttn72zc.sgmodule:11: Panel captureMode missing title="
     }
    ]
   },
@@ -4642,8 +4642,8 @@
      "updated": "2026-11-14T01:46:46Z",
      "author": "keywos wuhu_zz 整点猫咪",
      "coverage": 5,
-     "score": 6.31,
-     "error": "validate: /tmp/tmpa1whba44.sgmodule:10: Panel CFGPT missing title="
+     "score": 6.3,
+     "error": "validate: /tmp/tmp8kw3psu3.sgmodule:10: Panel CFGPT missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -4654,7 +4654,7 @@
      "author": "keywos wuhu_zz 整点猫咪",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp_g335m1o.sgmodule:10: Panel CFGPT missing title="
+     "error": "validate: /tmp/tmpf2lv1hid.sgmodule:10: Panel CFGPT missing title="
     }
    ]
   },
@@ -4670,7 +4670,7 @@
      "author": "zhiaon",
      "coverage": 5,
      "score": 6.5,
-     "error": "validate: /tmp/tmpsjadtdak.sgmodule:14: Panel update-interval '{{{arg_3f5cb2d1}}}' is not seconds"
+     "error": "validate: /tmp/tmpj9qwhn56.sgmodule:14: Panel update-interval '{{{arg_3f5cb2d1}}}' is not seconds"
     }
    ]
   },
@@ -5308,7 +5308,7 @@
      "author": "@xream https://t.me/zhetengsha",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpd7tt67ad.sgmodule:5: argument ICON_COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpe7dxj9d2.sgmodule:5: argument ICON_COLOR default contains unquoted #"
     }
    ]
   },
@@ -5322,10 +5322,10 @@
     "updated": "2026-11-11T01:17:01Z",
     "author": "奶思",
     "coverage": 11,
-    "score": 13.82,
+    "score": 13.81,
     "error": null
    },
-   "reason": "coverage 11, score 13.82 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 11, score 13.81 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -5335,7 +5335,7 @@
      "updated": "2026-11-11T01:17:01Z",
      "author": "奶思",
      "coverage": 11,
-     "score": 13.82,
+     "score": 13.81,
      "error": null
     }
    ]
@@ -5430,7 +5430,7 @@
      "author": "",
      "coverage": 3,
      "score": 2.85,
-     "error": "validate: /tmp/tmpo6j7kvlv.sgmodule:9: bad MITM hostname 'pre.dailyyoga.com/h2oapi/user/getUserDetail'"
+     "error": "validate: /tmp/tmpge4vm83m.sgmodule:9: bad MITM hostname 'pre.dailyyoga.com/h2oapi/user/getUserDetail'"
     }
    ]
   },
@@ -5837,7 +5837,7 @@
      "author": "blankmagic",
      "coverage": 12,
      "score": 15.08,
-     "error": "validate: /tmp/tmp1d45qln1.sgmodule:15: [Host] script:Dnspod has no type=dns script (profile verification fails)"
+     "error": "validate: /tmp/tmp7wffe7rk.sgmodule:15: [Host] script:Dnspod has no type=dns script (profile verification fails)"
     }
    ]
   },
@@ -6236,10 +6236,10 @@
     "updated": "2026-11-14T01:46:30Z",
     "author": "VirgilClyne",
     "coverage": 12,
-    "score": 15.13,
+    "score": 15.12,
     "error": null
    },
-   "reason": "coverage 12, score 15.13 (recency+format adjusted); 8 candidate(s) across 2 source(s)",
+   "reason": "coverage 12, score 15.12 (recency+format adjusted); 8 candidate(s) across 2 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -6249,7 +6249,7 @@
      "updated": "2026-11-14T02:08:09Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 8,
-     "score": 10.09,
+     "score": 10.08,
      "error": null
     },
     {
@@ -6271,7 +6271,7 @@
      "updated": "2026-11-14T01:46:30Z",
      "author": "VirgilClyne",
      "coverage": 12,
-     "score": 15.13,
+     "score": 15.12,
      "error": null
     },
     {
@@ -6341,10 +6341,10 @@
     "updated": "2026-11-14T02:08:08Z",
     "author": "VirgilClyne[https://github.com/VirgilClyne]",
     "coverage": 26,
-    "score": 32.79,
+    "score": 32.75,
     "error": null
    },
-   "reason": "coverage 26, score 32.79 (recency+format adjusted); 6 candidate(s) across 2 source(s)",
+   "reason": "coverage 26, score 32.75 (recency+format adjusted); 6 candidate(s) across 2 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -6354,7 +6354,7 @@
      "updated": "2026-11-14T02:08:08Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 26,
-     "score": 32.79,
+     "score": 32.75,
      "error": null
     },
     {
@@ -6424,10 +6424,10 @@
     "updated": "2026-11-14T01:46:34Z",
     "author": "VirgilClyne",
     "coverage": 6,
-    "score": 7.57,
+    "score": 7.56,
     "error": null
    },
-   "reason": "coverage 6, score 7.57 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.56 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -6437,7 +6437,7 @@
      "updated": "2026-11-14T01:46:34Z",
      "author": "VirgilClyne",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     }
    ]
@@ -6452,10 +6452,10 @@
     "updated": "2026-11-14T01:46:33Z",
     "author": "VirgilClyne",
     "coverage": 6,
-    "score": 7.57,
+    "score": 7.56,
     "error": null
    },
-   "reason": "coverage 6, score 7.57 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.56 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -6465,7 +6465,7 @@
      "updated": "2026-11-14T01:46:33Z",
      "author": "VirgilClyne",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     }
    ]
@@ -6480,10 +6480,10 @@
     "updated": "2026-11-14T01:46:39Z",
     "author": "VirgilClyne",
     "coverage": 178,
-    "score": 224.48,
+    "score": 224.22,
     "error": null
    },
-   "reason": "coverage 178, score 224.48 (recency+format adjusted); 2 candidate(s) across 1 source(s)",
+   "reason": "coverage 178, score 224.22 (recency+format adjusted); 2 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -6493,7 +6493,7 @@
      "updated": "2026-11-14T01:46:39Z",
      "author": "VirgilClyne",
      "coverage": 178,
-     "score": 224.48,
+     "score": 224.22,
      "error": null
     },
     {
@@ -6519,10 +6519,10 @@
     "updated": "2026-11-14T01:46:36Z",
     "author": "VirgilClyne",
     "coverage": 9,
-    "score": 11.35,
+    "score": 11.34,
     "error": null
    },
-   "reason": "coverage 9, score 11.35 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 9, score 11.34 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -6532,7 +6532,7 @@
      "updated": "2026-11-14T01:46:36Z",
      "author": "VirgilClyne",
      "coverage": 9,
-     "score": 11.35,
+     "score": 11.34,
      "error": null
     }
    ]
@@ -6547,10 +6547,10 @@
     "updated": "2026-11-14T01:46:35Z",
     "author": "VirgilClyne",
     "coverage": 9,
-    "score": 11.35,
+    "score": 11.34,
     "error": null
    },
-   "reason": "coverage 9, score 11.35 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 9, score 11.34 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -6560,7 +6560,7 @@
      "updated": "2026-11-14T01:46:35Z",
      "author": "VirgilClyne",
      "coverage": 9,
-     "score": 11.35,
+     "score": 11.34,
      "error": null
     }
    ]
@@ -6575,10 +6575,10 @@
     "updated": "2026-11-14T02:08:07Z",
     "author": "VirgilClyne[https://github.com/VirgilClyne]",
     "coverage": 401,
-    "score": 505.7,
+    "score": 505.12,
     "error": null
    },
-   "reason": "coverage 401, score 505.70 (recency+format adjusted); 2 candidate(s) across 1 source(s)",
+   "reason": "coverage 401, score 505.12 (recency+format adjusted); 2 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -6588,7 +6588,7 @@
      "updated": "2026-11-14T02:08:07Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 401,
-     "score": 505.7,
+     "score": 505.12,
      "error": null
     },
     {
@@ -6614,10 +6614,10 @@
     "updated": "2026-11-14T02:08:06Z",
     "author": "VirgilClyne[https://github.com/VirgilClyne]",
     "coverage": 42,
-    "score": 52.97,
+    "score": 52.91,
     "error": null
    },
-   "reason": "coverage 42, score 52.97 (recency+format adjusted); 2 candidate(s) across 1 source(s)",
+   "reason": "coverage 42, score 52.91 (recency+format adjusted); 2 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -6627,7 +6627,7 @@
      "updated": "2026-11-14T02:08:06Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 42,
-     "score": 52.97,
+     "score": 52.91,
      "error": null
     },
     {
@@ -6887,10 +6887,10 @@
     "updated": "2026-11-14T01:47:40Z",
     "author": "NSRingo",
     "coverage": 27,
-    "score": 34.05,
+    "score": 34.01,
     "error": null
    },
-   "reason": "coverage 27, score 34.05 (recency+format adjusted); 3 candidate(s) across 1 source(s)",
+   "reason": "coverage 27, score 34.01 (recency+format adjusted); 3 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -6900,7 +6900,7 @@
      "updated": "2026-11-14T01:47:40Z",
      "author": "NSRingo",
      "coverage": 27,
-     "score": 34.05,
+     "score": 34.01,
      "error": null
     },
     {
@@ -6911,7 +6911,7 @@
      "updated": "2026-11-14T01:47:39Z",
      "author": "NSRingo",
      "coverage": 27,
-     "score": 34.05,
+     "score": 34.01,
      "error": null
     },
     {
@@ -6922,7 +6922,7 @@
      "updated": "2026-11-14T01:47:39Z",
      "author": "NSRingo",
      "coverage": 27,
-     "score": 34.05,
+     "score": 34.01,
      "error": null
     }
    ]
@@ -6937,10 +6937,10 @@
     "updated": "2026-11-14T01:47:35Z",
     "author": "NSRingo",
     "coverage": 10,
-    "score": 12.61,
+    "score": 12.6,
     "error": null
    },
-   "reason": "coverage 10, score 12.61 (recency+format adjusted); 9 candidate(s) across 1 source(s)",
+   "reason": "coverage 10, score 12.60 (recency+format adjusted); 9 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -6950,7 +6950,7 @@
      "updated": "2026-11-14T01:47:35Z",
      "author": "NSRingo",
      "coverage": 10,
-     "score": 12.61,
+     "score": 12.6,
      "error": null
     },
     {
@@ -6961,7 +6961,7 @@
      "updated": "2026-11-14T01:47:34Z",
      "author": "NSRingo",
      "coverage": 10,
-     "score": 12.61,
+     "score": 12.6,
      "error": null
     },
     {
@@ -6972,7 +6972,7 @@
      "updated": "2026-11-14T01:47:33Z",
      "author": "NSRingo",
      "coverage": 10,
-     "score": 12.61,
+     "score": 12.6,
      "error": null
     },
     {
@@ -6983,7 +6983,7 @@
      "updated": "2026-11-14T01:47:33Z",
      "author": "NSRingo",
      "coverage": 10,
-     "score": 12.61,
+     "score": 12.6,
      "error": null
     },
     {
@@ -6994,7 +6994,7 @@
      "updated": "2026-11-14T01:47:32Z",
      "author": "NSRingo",
      "coverage": 10,
-     "score": 12.61,
+     "score": 12.6,
      "error": null
     },
     {
@@ -7005,7 +7005,7 @@
      "updated": "2026-11-14T01:47:32Z",
      "author": "NSRingo",
      "coverage": 10,
-     "score": 12.61,
+     "score": 12.6,
      "error": null
     },
     {
@@ -7016,7 +7016,7 @@
      "updated": "2026-11-14T01:47:31Z",
      "author": "NSRingo",
      "coverage": 10,
-     "score": 12.61,
+     "score": 12.6,
      "error": null
     },
     {
@@ -7027,7 +7027,7 @@
      "updated": "2026-11-14T01:47:28Z",
      "author": "NSRingo",
      "coverage": 9,
-     "score": 11.35,
+     "score": 11.34,
      "error": null
     },
     {
@@ -7038,7 +7038,7 @@
      "updated": "2026-11-14T01:47:27Z",
      "author": "NSRingo",
      "coverage": 9,
-     "score": 11.35,
+     "score": 11.34,
      "error": null
     }
    ]
@@ -7053,10 +7053,10 @@
     "updated": "2026-11-14T01:47:29Z",
     "author": "NSRingo",
     "coverage": 12,
-    "score": 15.13,
+    "score": 15.12,
     "error": null
    },
-   "reason": "coverage 12, score 15.13 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 12, score 15.12 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -7066,7 +7066,7 @@
      "updated": "2026-11-14T01:47:29Z",
      "author": "NSRingo",
      "coverage": 12,
-     "score": 15.13,
+     "score": 15.12,
      "error": null
     }
    ]
@@ -7081,10 +7081,10 @@
     "updated": "2026-11-14T01:47:29Z",
     "author": "NSRingo",
     "coverage": 12,
-    "score": 15.13,
+    "score": 15.12,
     "error": null
    },
-   "reason": "coverage 12, score 15.13 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 12, score 15.12 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -7094,7 +7094,7 @@
      "updated": "2026-11-14T01:47:29Z",
      "author": "NSRingo",
      "coverage": 12,
-     "score": 15.13,
+     "score": 15.12,
      "error": null
     }
    ]
@@ -7109,10 +7109,10 @@
     "updated": "2026-11-14T01:47:30Z",
     "author": "NSRingo",
     "coverage": 12,
-    "score": 15.13,
+    "score": 15.12,
     "error": null
    },
-   "reason": "coverage 12, score 15.13 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 12, score 15.12 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -7122,7 +7122,7 @@
      "updated": "2026-11-14T01:47:30Z",
      "author": "NSRingo",
      "coverage": 12,
-     "score": 15.13,
+     "score": 15.12,
      "error": null
     }
    ]
@@ -7461,10 +7461,10 @@
     "updated": "2026-11-14T01:57:14Z",
     "author": "Jsforbaby",
     "coverage": 6,
-    "score": 7.57,
+    "score": 7.56,
     "error": null
    },
-   "reason": "coverage 6, score 7.57 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.56 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -7474,7 +7474,7 @@
      "updated": "2026-11-14T01:57:14Z",
      "author": "Jsforbaby",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     }
    ]
@@ -7651,10 +7651,10 @@
     "updated": "2026-12-09T01:29:29Z",
     "author": "@hututu0",
     "coverage": 6,
-    "score": 7.8,
+    "score": 7.79,
     "error": null
    },
-   "reason": "coverage 6, score 7.80 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.79 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -7664,7 +7664,7 @@
      "updated": "2026-12-09T01:29:29Z",
      "author": "@hututu0",
      "coverage": 6,
-     "score": 7.8,
+     "score": 7.79,
      "error": null
     }
    ]
@@ -7731,7 +7731,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmppfedx0gg.sgmodule:6: argument iconColor default contains unquoted #"
+     "error": "validate: /tmp/tmp4s282xm6.sgmodule:6: argument iconColor default contains unquoted #"
     },
     {
      "site": "son.zhiaon.top",
@@ -7742,7 +7742,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmprqpcqa_t.sgmodule:5: argument COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpkmdqrnz2.sgmodule:5: argument COLOR default contains unquoted #"
     }
    ]
   },
@@ -7890,10 +7890,10 @@
     "updated": "2026-11-14T01:47:50Z",
     "author": "VirgilClyne",
     "coverage": 932,
-    "score": 1175.34,
+    "score": 1173.99,
     "error": null
    },
-   "reason": "coverage 932, score 1175.34 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 932, score 1173.99 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -7903,7 +7903,7 @@
      "updated": "2026-11-14T01:47:50Z",
      "author": "VirgilClyne",
      "coverage": 932,
-     "score": 1175.34,
+     "score": 1173.99,
      "error": null
     }
    ]
@@ -7918,10 +7918,10 @@
     "updated": "2026-11-14T01:47:58Z",
     "author": "VirgilClyne",
     "coverage": 188,
-    "score": 237.09,
+    "score": 236.81,
     "error": null
    },
-   "reason": "coverage 188, score 237.09 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 188, score 236.81 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -7931,7 +7931,7 @@
      "updated": "2026-11-14T01:47:58Z",
      "author": "VirgilClyne",
      "coverage": 188,
-     "score": 237.09,
+     "score": 236.81,
      "error": null
     }
    ]
@@ -7946,10 +7946,10 @@
     "updated": "2026-11-14T01:47:57Z",
     "author": "VirgilClyne",
     "coverage": 188,
-    "score": 237.09,
+    "score": 236.81,
     "error": null
    },
-   "reason": "coverage 188, score 237.09 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 188, score 236.81 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -7959,7 +7959,7 @@
      "updated": "2026-11-14T01:47:57Z",
      "author": "VirgilClyne",
      "coverage": 188,
-     "score": 237.09,
+     "score": 236.81,
      "error": null
     }
    ]
@@ -7974,10 +7974,10 @@
     "updated": "2026-11-14T01:47:53Z",
     "author": "VirgilClyne",
     "coverage": 6,
-    "score": 7.57,
+    "score": 7.56,
     "error": null
    },
-   "reason": "coverage 6, score 7.57 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.56 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -7987,7 +7987,7 @@
      "updated": "2026-11-14T01:47:53Z",
      "author": "VirgilClyne",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     }
    ]
@@ -8002,10 +8002,10 @@
     "updated": "2026-11-14T01:47:53Z",
     "author": "VirgilClyne",
     "coverage": 7,
-    "score": 8.83,
+    "score": 8.82,
     "error": null
    },
-   "reason": "coverage 7, score 8.83 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 7, score 8.82 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -8015,7 +8015,7 @@
      "updated": "2026-11-14T01:47:53Z",
      "author": "VirgilClyne",
      "coverage": 7,
-     "score": 8.83,
+     "score": 8.82,
      "error": null
     }
    ]
@@ -8031,8 +8031,8 @@
      "updated": "2026-11-14T01:47:52Z",
      "author": "VirgilClyne",
      "coverage": 227,
-     "score": 286.27,
-     "error": "validate: /tmp/tmp7r02ssl7.sgmodule:13: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
+     "score": 285.94,
+     "error": "validate: /tmp/tmpki7zvvlr.sgmodule:13: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
     }
    ]
   },
@@ -8075,8 +8075,8 @@
      "updated": "2026-11-14T01:47:51Z",
      "author": "VirgilClyne",
      "coverage": 255,
-     "score": 321.58,
-     "error": "validate: /tmp/tmpjes8b5hj.sgmodule:13: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
+     "score": 321.21,
+     "error": "validate: /tmp/tmp100h6ez5.sgmodule:13: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
     }
    ]
   },
@@ -8179,10 +8179,10 @@
     "updated": "2026-11-14T01:47:58Z",
     "author": "VirgilClyne",
     "coverage": 12,
-    "score": 15.13,
+    "score": 15.12,
     "error": null
    },
-   "reason": "coverage 12, score 15.13 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 12, score 15.12 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -8192,7 +8192,7 @@
      "updated": "2026-11-14T01:47:58Z",
      "author": "VirgilClyne",
      "coverage": 12,
-     "score": 15.13,
+     "score": 15.12,
      "error": null
     }
    ]
@@ -8209,7 +8209,7 @@
      "author": "VirgilClyne & R·E",
      "coverage": 2,
      "score": 2.52,
-     "error": "validate: /tmp/tmpddxzn4qs.sgmodule:8: Panel script-name '☁ WARP Panel' has no matching [Script] entry"
+     "error": "validate: /tmp/tmpvm9z7j0d.sgmodule:8: Panel script-name '☁ WARP Panel' has no matching [Script] entry"
     }
    ]
   },
@@ -8223,10 +8223,10 @@
     "updated": "2026-11-14T01:47:48Z",
     "author": "VirgilClyne",
     "coverage": 12,
-    "score": 15.13,
+    "score": 15.12,
     "error": null
    },
-   "reason": "coverage 12, score 15.13 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 12, score 15.12 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -8236,7 +8236,7 @@
      "updated": "2026-11-14T01:47:48Z",
      "author": "VirgilClyne",
      "coverage": 12,
-     "score": 15.13,
+     "score": 15.12,
      "error": null
     }
    ]
@@ -8251,10 +8251,10 @@
     "updated": "2026-11-14T01:47:47Z",
     "author": "VirgilClyne",
     "coverage": 12,
-    "score": 15.13,
+    "score": 15.12,
     "error": null
    },
-   "reason": "coverage 12, score 15.13 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 12, score 15.12 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -8264,7 +8264,7 @@
      "updated": "2026-11-14T01:47:47Z",
      "author": "VirgilClyne",
      "coverage": 12,
-     "score": 15.13,
+     "score": 15.12,
      "error": null
     }
    ]
@@ -8449,7 +8449,7 @@
      "author": "gys619",
      "coverage": 412,
      "score": 517.21,
-     "error": "validate: /tmp/tmpt6bvs6ox.sgmodule:147: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
+     "error": "validate: /tmp/tmpxyjw0jji.sgmodule:147: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
     }
    ]
   },
@@ -8463,10 +8463,10 @@
     "updated": "2026-11-14T01:46:42Z",
     "author": "FoKit",
     "coverage": 12,
-    "score": 15.13,
+    "score": 15.12,
     "error": null
    },
-   "reason": "coverage 12, score 15.13 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 12, score 15.12 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -8476,7 +8476,7 @@
      "updated": "2026-11-14T01:46:42Z",
      "author": "FoKit",
      "coverage": 12,
-     "score": 15.13,
+     "score": 15.12,
      "error": null
     }
    ]
@@ -9869,7 +9869,7 @@
      "author": "可莉🅥",
      "coverage": 4,
      "score": 4.58,
-     "error": "validate: /tmp/tmpw208we4z.sgmodule:10: unbalanced quotes"
+     "error": "validate: /tmp/tmpq35_tax5.sgmodule:10: unbalanced quotes"
     }
    ]
   },
@@ -9963,7 +9963,7 @@
      "author": "zqzess",
      "coverage": 35,
      "score": 43.94,
-     "error": "validate: /tmp/tmp2d2nyz7a.sgmodule:16: Panel 节点选择 missing title="
+     "error": "validate: /tmp/tmpuvbucj98.sgmodule:16: Panel 节点选择 missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -9974,7 +9974,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpdgmt_5gz.sgmodule:5: argument COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmp0gaw_xkz.sgmodule:5: argument COLOR default contains unquoted #"
     }
    ]
   },
@@ -10183,10 +10183,10 @@
     "updated": "2026-11-14T01:48:10Z",
     "author": "androidcn",
     "coverage": 6,
-    "score": 7.57,
+    "score": 7.56,
     "error": null
    },
-   "reason": "coverage 6, score 7.57 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.56 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -10196,7 +10196,7 @@
      "updated": "2026-11-14T01:48:10Z",
      "author": "androidcn",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     }
    ]
@@ -10967,7 +10967,7 @@
      "author": "@MCdasheng",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpanvq4_ky.sgmodule:10: Panel ipInfo missing title="
+     "error": "validate: /tmp/tmpozmpztmt.sgmodule:10: Panel ipInfo missing title="
     }
    ]
   },
@@ -11011,7 +11011,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp8_4t159z.sgmodule:10: Panel ip-info-panel missing title="
+     "error": "validate: /tmp/tmpmi7jb_mk.sgmodule:10: Panel ip-info-panel missing title="
     }
    ]
   },
@@ -11049,7 +11049,7 @@
      "updated": "2026-11-14T01:48:55Z",
      "author": "vfelix7",
      "coverage": 5,
-     "score": 6.31,
+     "score": 6.3,
      "error": null
     }
    ]
@@ -11092,10 +11092,10 @@
     "updated": "2026-11-14T01:48:54Z",
     "author": "vfelix7",
     "coverage": 5,
-    "score": 6.31,
+    "score": 6.3,
     "error": null
    },
-   "reason": "coverage 5, score 6.31 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 5, score 6.30 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -11105,7 +11105,7 @@
      "updated": "2026-11-14T01:48:54Z",
      "author": "vfelix7",
      "coverage": 5,
-     "score": 6.31,
+     "score": 6.3,
      "error": null
     }
    ]
@@ -11264,10 +11264,10 @@
     "updated": "2026-11-14T01:47:15Z",
     "author": "VirgilClyne[https://github.com/VirgilClyne]",
     "coverage": 12,
-    "score": 15.13,
+    "score": 15.12,
     "error": null
    },
-   "reason": "coverage 12, score 15.13 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 12, score 15.12 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -11277,7 +11277,7 @@
      "updated": "2026-11-14T01:47:15Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 12,
-     "score": 15.13,
+     "score": 15.12,
      "error": null
     }
    ]
@@ -11292,10 +11292,10 @@
     "updated": "2026-11-14T02:08:02Z",
     "author": "VirgilClyne[https://github.com/VirgilClyne]",
     "coverage": 24,
-    "score": 30.27,
+    "score": 30.23,
     "error": null
    },
-   "reason": "coverage 24, score 30.27 (recency+format adjusted); 6 candidate(s) across 2 source(s)",
+   "reason": "coverage 24, score 30.23 (recency+format adjusted); 6 candidate(s) across 2 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -11305,7 +11305,7 @@
      "updated": "2026-11-14T02:08:02Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 24,
-     "score": 30.27,
+     "score": 30.23,
      "error": null
     },
     {
@@ -11375,10 +11375,10 @@
     "updated": "2026-11-14T02:08:04Z",
     "author": "VirgilClyne[https://github.com/VirgilClyne]",
     "coverage": 11,
-    "score": 13.87,
+    "score": 13.86,
     "error": null
    },
-   "reason": "coverage 11, score 13.87 (recency+format adjusted); 6 candidate(s) across 2 source(s)",
+   "reason": "coverage 11, score 13.86 (recency+format adjusted); 6 candidate(s) across 2 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -11388,7 +11388,7 @@
      "updated": "2026-11-14T02:08:04Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 11,
-     "score": 13.87,
+     "score": 13.86,
      "error": null
     },
     {
@@ -11458,10 +11458,10 @@
     "updated": "2026-11-14T02:08:00Z",
     "author": "VirgilClyne[https://github.com/VirgilClyne]",
     "coverage": 21,
-    "score": 26.48,
+    "score": 26.45,
     "error": null
    },
-   "reason": "coverage 21, score 26.48 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 21, score 26.45 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -11471,7 +11471,7 @@
      "updated": "2026-11-14T02:08:00Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 21,
-     "score": 26.48,
+     "score": 26.45,
      "error": null
     }
    ]
@@ -11486,10 +11486,10 @@
     "updated": "2026-11-14T01:47:37Z",
     "author": "VirgilClyne[https://github.com/VirgilClyne]",
     "coverage": 27,
-    "score": 34.05,
+    "score": 34.01,
     "error": null
    },
-   "reason": "coverage 27, score 34.05 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 27, score 34.01 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -11499,7 +11499,7 @@
      "updated": "2026-11-14T01:47:37Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 27,
-     "score": 34.05,
+     "score": 34.01,
      "error": null
     }
    ]
@@ -11514,10 +11514,10 @@
     "updated": "2026-11-14T01:47:37Z",
     "author": "VirgilClyne[https://github.com/VirgilClyne]",
     "coverage": 34,
-    "score": 42.88,
+    "score": 42.83,
     "error": null
    },
-   "reason": "coverage 34, score 42.88 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 34, score 42.83 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -11527,7 +11527,7 @@
      "updated": "2026-11-14T01:47:37Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 34,
-     "score": 42.88,
+     "score": 42.83,
      "error": null
     }
    ]
@@ -11542,10 +11542,10 @@
     "updated": "2026-11-14T01:47:36Z",
     "author": "VirgilClyne[https://github.com/VirgilClyne]",
     "coverage": 31,
-    "score": 39.09,
+    "score": 39.05,
     "error": null
    },
-   "reason": "coverage 31, score 39.09 (recency+format adjusted); 2 candidate(s) across 1 source(s)",
+   "reason": "coverage 31, score 39.05 (recency+format adjusted); 2 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -11555,7 +11555,7 @@
      "updated": "2026-11-14T01:47:36Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 31,
-     "score": 39.09,
+     "score": 39.05,
      "error": null
     },
     {
@@ -11566,7 +11566,7 @@
      "updated": "2026-11-14T01:47:35Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 30,
-     "score": 37.83,
+     "score": 37.79,
      "error": null
     }
    ]
@@ -11581,10 +11581,10 @@
     "updated": "2026-11-14T02:08:05Z",
     "author": "VirgilClyne[https://github.com/VirgilClyne]",
     "coverage": 7,
-    "score": 8.83,
+    "score": 8.82,
     "error": null
    },
-   "reason": "coverage 7, score 8.83 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 7, score 8.82 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -11594,7 +11594,7 @@
      "updated": "2026-11-14T02:08:05Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 7,
-     "score": 8.83,
+     "score": 8.82,
      "error": null
     }
    ]
@@ -11609,10 +11609,10 @@
     "updated": "2026-11-14T02:08:03Z",
     "author": "VirgilClyne[https://github.com/VirgilClyne]",
     "coverage": 14,
-    "score": 17.66,
+    "score": 17.64,
     "error": null
    },
-   "reason": "coverage 14, score 17.66 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 14, score 17.64 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -11622,7 +11622,7 @@
      "updated": "2026-11-14T02:08:03Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne]",
      "coverage": 14,
-     "score": 17.66,
+     "score": 17.64,
      "error": null
     }
    ]
@@ -11637,10 +11637,10 @@
     "updated": "2026-11-14T02:07:59Z",
     "author": "VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM",
     "coverage": 19,
-    "score": 23.96,
+    "score": 23.93,
     "error": null
    },
-   "reason": "coverage 19, score 23.96 (recency+format adjusted); 7 candidate(s) across 3 source(s)",
+   "reason": "coverage 19, score 23.93 (recency+format adjusted); 7 candidate(s) across 3 source(s)",
    "losers": [
     {
      "site": "Rule-Hub",
@@ -11661,7 +11661,7 @@
      "updated": "2026-11-14T02:07:59Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM",
      "coverage": 19,
-     "score": 23.96,
+     "score": 23.93,
      "error": null
     },
     {
@@ -11731,10 +11731,10 @@
     "updated": "2026-11-14T01:47:41Z",
     "author": "VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM",
     "coverage": 12,
-    "score": 15.13,
+    "score": 15.12,
     "error": null
    },
-   "reason": "coverage 12, score 15.13 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 12, score 15.12 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -11744,7 +11744,7 @@
      "updated": "2026-11-14T01:47:41Z",
      "author": "VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM",
      "coverage": 12,
-     "score": 15.13,
+     "score": 15.12,
      "error": null
     }
    ]
@@ -12451,10 +12451,10 @@
     "updated": "2026-11-11T01:18:46Z",
     "author": "yxjxx",
     "coverage": 9,
-    "score": 11.31,
+    "score": 11.3,
     "error": null
    },
-   "reason": "coverage 9, score 11.31 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 9, score 11.30 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -12464,7 +12464,7 @@
      "updated": "2026-11-11T01:18:46Z",
      "author": "yxjxx",
      "coverage": 9,
-     "score": 11.31,
+     "score": 11.3,
      "error": null
     }
    ]
@@ -13496,10 +13496,10 @@
     "updated": "2026-11-14T01:47:11Z",
     "author": "NSRingo",
     "coverage": 12,
-    "score": 15.13,
+    "score": 15.12,
     "error": null
    },
-   "reason": "coverage 12, score 15.13 (recency+format adjusted); 2 candidate(s) across 1 source(s)",
+   "reason": "coverage 12, score 15.12 (recency+format adjusted); 2 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -13509,7 +13509,7 @@
      "updated": "2026-11-14T01:47:12Z",
      "author": "NSRingo",
      "coverage": 9,
-     "score": 11.35,
+     "score": 11.34,
      "error": null
     },
     {
@@ -13520,7 +13520,7 @@
      "updated": "2026-11-14T01:47:11Z",
      "author": "NSRingo",
      "coverage": 12,
-     "score": 15.13,
+     "score": 15.12,
      "error": null
     }
    ]
@@ -13872,7 +13872,7 @@
      "author": "FFDNS",
      "coverage": 32,
      "score": 30.4,
-     "error": "validate: /tmp/tmpxq4jhtqc.sgmodule:19: Map Local data-type=text requires data="
+     "error": "validate: /tmp/tmp3fl0j7_f.sgmodule:19: Map Local data-type=text requires data="
     }
    ]
   },
@@ -13944,7 +13944,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpw755havn.sgmodule:7: argument icolor default contains unquoted #"
+     "error": "validate: /tmp/tmp3_q2b3lq.sgmodule:7: argument icolor default contains unquoted #"
     }
    ]
   },
@@ -13959,8 +13959,8 @@
      "updated": "2026-11-14T01:46:47Z",
      "author": "IBL3ND",
      "coverage": 5,
-     "score": 6.31,
-     "error": "validate: /tmp/tmp_oj5xmwx.sgmodule:10: Panel NetSpeed missing title="
+     "score": 6.3,
+     "error": "validate: /tmp/tmpysjydl5h.sgmodule:10: Panel NetSpeed missing title="
     }
    ]
   },
@@ -14908,10 +14908,10 @@
     "updated": "2026-11-28T01:10:56Z",
     "author": "未提供（Minis 转换）",
     "coverage": 16,
-    "score": 20.52,
+    "score": 20.49,
     "error": null
    },
-   "reason": "coverage 16, score 20.52 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 16, score 20.49 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -14921,7 +14921,7 @@
      "updated": "2026-11-28T01:10:56Z",
      "author": "未提供（Minis 转换）",
      "coverage": 16,
-     "score": 20.52,
+     "score": 20.49,
      "error": null
     }
    ]
@@ -14988,7 +14988,7 @@
      "author": "yxjxx",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpr3x0u8ls.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
+     "error": "validate: /tmp/tmpfv_57uqa.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
     }
    ]
   },
@@ -15384,7 +15384,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpdc5f9vte.sgmodule:6: argument icolor default contains unquoted #"
+     "error": "validate: /tmp/tmpyc3buuhj.sgmodule:6: argument icolor default contains unquoted #"
     }
    ]
   },
@@ -16620,10 +16620,10 @@
     "updated": "2026-11-11T01:15:57Z",
     "author": "blackmatrix7",
     "coverage": 20,
-    "score": 25.14,
+    "score": 25.11,
     "error": null
    },
-   "reason": "coverage 20, score 25.14 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 20, score 25.11 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -16633,7 +16633,7 @@
      "updated": "2026-11-11T01:15:57Z",
      "author": "blackmatrix7",
      "coverage": 20,
-     "score": 25.14,
+     "score": 25.11,
      "error": null
     }
    ]
@@ -16951,8 +16951,8 @@
      "updated": "2026-12-09T01:29:29Z",
      "author": "bunizao",
      "coverage": 638,
-     "score": 829.4,
-     "error": "validate: /tmp/tmp0uve3q_8.sgmodule:63: URL Rewrite pattern regex does not compile (ICU): look-behind requires fixed-width pattern in '(?<=(carrier|account|sys|sim)_region=)cn'"
+     "score": 828.34,
+     "error": "validate: /tmp/tmpvjsot8nh.sgmodule:63: URL Rewrite pattern regex does not compile (ICU): look-behind requires fixed-width pattern in '(?<=(carrier|account|sys|sim)_region=)cn'"
     }
    ]
   },
@@ -17052,7 +17052,7 @@
      "author": "001,mieq",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpwhc7mt7v.sgmodule:13: Panel ruleMatchingTime missing title="
+     "error": "validate: /tmp/tmpecab1vf9.sgmodule:13: Panel ruleMatchingTime missing title="
     }
    ]
   },
@@ -17178,10 +17178,10 @@
     "updated": "2026-11-14T01:48:15Z",
     "author": "androidcn",
     "coverage": 14,
-    "score": 17.66,
+    "score": 17.64,
     "error": null
    },
-   "reason": "coverage 14, score 17.66 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 14, score 17.64 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -17191,7 +17191,7 @@
      "updated": "2026-11-14T01:48:15Z",
      "author": "androidcn",
      "coverage": 14,
-     "score": 17.66,
+     "score": 17.64,
      "error": null
     }
    ]
@@ -17306,10 +17306,10 @@
     "updated": "2026-11-14T01:48:35Z",
     "author": "@小白脸 @xream @keywos @ckyb",
     "coverage": 13,
-    "score": 16.39,
+    "score": 16.38,
     "error": null
    },
-   "reason": "coverage 13, score 16.39 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 13, score 16.38 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -17319,7 +17319,7 @@
      "updated": "2026-11-14T01:48:35Z",
      "author": "@小白脸 @xream @keywos @ckyb",
      "coverage": 13,
-     "score": 16.39,
+     "score": 16.38,
      "error": null
     }
    ]
@@ -17782,7 +17782,7 @@
      "author": "mickeu",
      "coverage": 9,
      "score": 11.69,
-     "error": "validate: /tmp/tmp2efpsroi.sgmodule:14: unknown Panel parameter 'title-color' (tools/panel.html)"
+     "error": "validate: /tmp/tmp0pr9chgr.sgmodule:14: unknown Panel parameter 'title-color' (tools/panel.html)"
     }
    ]
   },
@@ -17920,7 +17920,7 @@
      "updated": "2026-11-28T01:10:56Z",
      "author": "6otho, app2smile, 001ProMax (Minis 转换)",
      "coverage": 13,
-     "score": 16.67,
+     "score": 16.65,
      "error": null
     },
     {
@@ -18029,10 +18029,10 @@
     "updated": "2026-12-09T01:29:29Z",
     "author": "@app2smile",
     "coverage": 6,
-    "score": 7.8,
+    "score": 7.79,
     "error": null
    },
-   "reason": "coverage 6, score 7.80 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.79 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -18042,7 +18042,7 @@
      "updated": "2026-12-09T01:29:29Z",
      "author": "@app2smile",
      "coverage": 6,
-     "score": 7.8,
+     "score": 7.79,
      "error": null
     }
    ]
@@ -18057,10 +18057,10 @@
     "updated": "2026-11-11T01:16:29Z",
     "author": "ppproxy",
     "coverage": 6,
-    "score": 7.54,
+    "score": 7.53,
     "error": null
    },
-   "reason": "coverage 6, score 7.54 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.53 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -18070,7 +18070,7 @@
      "updated": "2026-11-11T01:16:29Z",
      "author": "ppproxy",
      "coverage": 6,
-     "score": 7.54,
+     "score": 7.53,
      "error": null
     }
    ]
@@ -18291,10 +18291,10 @@
     "updated": "2026-12-09T01:29:37Z",
     "author": "tickmao",
     "coverage": 12,
-    "score": 15.6,
+    "score": 15.58,
     "error": null
    },
-   "reason": "coverage 12, score 15.60 (recency+format adjusted); 10 candidate(s) across 5 source(s)",
+   "reason": "coverage 12, score 15.58 (recency+format adjusted); 10 candidate(s) across 5 source(s)",
    "losers": [
     {
      "site": "ddgksf2013.top",
@@ -18315,7 +18315,7 @@
      "updated": "2026-12-09T01:29:37Z",
      "author": "tickmao",
      "coverage": 12,
-     "score": 15.6,
+     "score": 15.58,
      "error": null
     },
     {
@@ -18448,7 +18448,7 @@
      "author": "BlackSpacee",
      "coverage": 20,
      "score": 25.11,
-     "error": "validate: /tmp/tmppjuc6_92.sgmodule:12: bad [Host] pattern 'RULE-SET:https://ruleset.skk.moe/Modules/Rules/sukka_local_dns_mapping/alibaba.conf'"
+     "error": "validate: /tmp/tmpofi8l_n4.sgmodule:12: bad [Host] pattern 'RULE-SET:https://ruleset.skk.moe/Modules/Rules/sukka_local_dns_mapping/alibaba.conf'"
     }
    ]
   },
@@ -18464,7 +18464,7 @@
      "author": "zqzess",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpu4lwjrbo.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
+     "error": "validate: /tmp/tmptqcc_b4c.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -18475,7 +18475,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpvvnylmx2.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
+     "error": "validate: /tmp/tmpr0xwacqh.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
     }
    ]
   },
@@ -18799,7 +18799,7 @@
      "author": "ty7817",
      "coverage": 26,
      "score": 32.9,
-     "error": "validate: /tmp/tmp0afs4ldf.sgmodule:7: malformed placeholder (official form is {{{name}}}; profile/module.html)"
+     "error": "validate: /tmp/tmp6o009n67.sgmodule:7: malformed placeholder (official form is {{{name}}}; profile/module.html)"
     }
    ]
   },
@@ -19207,7 +19207,7 @@
      "author": "ty7817",
      "coverage": 38,
      "score": 48.09,
-     "error": "validate: /tmp/tmpkb25hf8g.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
+     "error": "validate: /tmp/tmp8fq2cxyd.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
     }
    ]
   },
@@ -19223,7 +19223,7 @@
      "author": "ty7817",
      "coverage": 73,
      "score": 92.38,
-     "error": "validate: /tmp/tmp9nd9hsdq.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
+     "error": "validate: /tmp/tmpm2uy1nmi.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
     }
    ]
   },
@@ -19552,10 +19552,27 @@
     "site": "yfamilys.com",
     "name": "tenpercent",
     "url": "https://yfamilys.com/module/tenpercent.module",
-    "preserved": true
+    "format": "shadowrocket",
+    "updated": null,
+    "author": "",
+    "coverage": 3,
+    "score": 2.85,
+    "error": null
    },
-   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
-   "losers": []
+   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "losers": [
+    {
+     "site": "yfamilys.com",
+     "name": "tenpercent",
+     "url": "https://yfamilys.com/module/tenpercent.module",
+     "format": "shadowrocket",
+     "updated": null,
+     "author": "",
+     "coverage": 3,
+     "score": 2.85,
+     "error": null
+    }
+   ]
   },
   "terabox": {
    "output": "modules/TeraBox_remove_ads.sgmodule",
@@ -19748,7 +19765,7 @@
      "author": "zhiaon",
      "coverage": 3,
      "score": 3.84,
-     "error": "validate: /tmp/tmphywaqah1.sgmodule:10: bad cronexp step in '*/{{{interval_minutes}}}'"
+     "error": "validate: /tmp/tmpagsxsp4o.sgmodule:10: bad cronexp step in '*/{{{interval_minutes}}}'"
     }
    ]
   },
@@ -20004,7 +20021,7 @@
      "author": "Tartarus2014",
      "coverage": 11,
      "score": 13.81,
-     "error": "validate: /tmp/tmp1kn3dph9.sgmodule:7: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpm25lb743.sgmodule:7: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -20020,7 +20037,7 @@
      "author": "Tartarus2014",
      "coverage": 11,
      "score": 13.81,
-     "error": "validate: /tmp/tmpm9drz_3p.sgmodule:7: replacement 'KR' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmplsvas_6y.sgmodule:7: replacement 'KR' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -20036,7 +20053,7 @@
      "author": "Tartarus2014",
      "coverage": 11,
      "score": 13.81,
-     "error": "validate: /tmp/tmpu7ctv31g.sgmodule:7: replacement 'TW' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmptczsjov2.sgmodule:7: replacement 'TW' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -20052,7 +20069,7 @@
      "author": "Tartarus2014",
      "coverage": 11,
      "score": 13.81,
-     "error": "validate: /tmp/tmpj1rn53_q.sgmodule:7: replacement 'UK' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmp75l5_txn.sgmodule:7: replacement 'UK' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -20068,7 +20085,7 @@
      "author": "ppproxy",
      "coverage": 10,
      "score": 12.55,
-     "error": "validate: /tmp/tmp7iu45ghp.sgmodule:8: replacement 'KR' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmp_w4avarx.sgmodule:8: replacement 'KR' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -20083,8 +20100,8 @@
      "updated": "2026-12-09T01:29:30Z",
      "author": "bunizao",
      "coverage": 8,
-     "score": 10.4,
-     "error": "validate: /tmp/tmp_9k0dru3.sgmodule:7: replacement 'TW' is not an http/https/ws URL (http/url-rewrite.html)"
+     "score": 10.39,
+     "error": "validate: /tmp/tmpkcc6y_9b.sgmodule:7: replacement 'TW' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -20100,7 +20117,7 @@
      "author": "Siriusrry",
      "coverage": 12,
      "score": 15.19,
-     "error": "validate: /tmp/tmpn7pqgtam.sgmodule:11: replacement 'US' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpe4syb0fg.sgmodule:11: replacement 'US' is not an http/https/ws URL (http/url-rewrite.html)"
     },
     {
      "site": "son.zhiaon.top",
@@ -20111,7 +20128,7 @@
      "author": "Tartarus2014",
      "coverage": 11,
      "score": 13.81,
-     "error": "validate: /tmp/tmp7tplnk6_.sgmodule:7: replacement 'US' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmptim232j5.sgmodule:7: replacement 'US' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -20298,10 +20315,10 @@
     "updated": "2026-11-28T01:10:57Z",
     "author": "6otho (Minis 转换)",
     "coverage": 3,
-    "score": 3.85,
+    "score": 3.84,
     "error": null
    },
-   "reason": "coverage 3, score 3.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 3, score 3.84 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -20311,7 +20328,7 @@
      "updated": "2026-11-28T01:10:57Z",
      "author": "6otho (Minis 转换)",
      "coverage": 3,
-     "score": 3.85,
+     "score": 3.84,
      "error": null
     }
    ]
@@ -20328,7 +20345,7 @@
      "author": "@xream @key",
      "coverage": 8,
      "score": 10.04,
-     "error": "validate: /tmp/tmpw1wvnoqt.sgmodule:6: argument color default contains unquoted #"
+     "error": "validate: /tmp/tmpldgfjg_5.sgmodule:6: argument color default contains unquoted #"
     }
    ]
   },
@@ -20343,8 +20360,8 @@
      "updated": "2026-12-09T01:29:29Z",
      "author": "@hututu0 & @bunizao",
      "coverage": 34,
-     "score": 41.44,
-     "error": "validate: /tmp/tmp_nsa14ps.sgmodule:26: bad MITM hostname '{{{H_CARROTWEATHER}}}carrotweather.herokuapp.com'"
+     "score": 41.38,
+     "error": "validate: /tmp/tmp3h_0fonk.sgmodule:26: bad MITM hostname '{{{H_CARROTWEATHER}}}carrotweather.herokuapp.com'"
     }
    ]
   },
@@ -20616,8 +20633,8 @@
      "updated": "2026-12-09T01:29:30Z",
      "author": "bunizao",
      "coverage": 23,
-     "score": 29.9,
-     "error": "validate: /tmp/tmpcts2nqa5.sgmodule:14: Panel update-interval '-1' is not seconds"
+     "score": 29.86,
+     "error": "validate: /tmp/tmp4_is0a04.sgmodule:14: Panel update-interval '-1' is not seconds"
     }
    ]
   },
@@ -21636,17 +21653,17 @@
   "vsco": {
    "output": "modules/vscopro.sgmodule",
    "winner": {
-    "site": "yfamilys.com",
-    "name": "vsco",
-    "url": "https://yfamilys.com/module/vsco.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 6,
-    "score": 5.7,
+    "site": "son.zhiaon.top",
+    "name": "VSCO",
+    "url": "https://son.zhiaon.top/m/vscopro.sgmodule",
+    "format": "surge",
+    "updated": "2026-11-10T10:46:36Z",
+    "author": "chxm1023",
+    "coverage": 3,
+    "score": 3.77,
     "error": null
    },
-   "reason": "coverage 6, score 5.70 (recency+format adjusted); 2 candidate(s) across 2 source(s)",
+   "reason": "coverage 3, score 3.77 (recency+format adjusted); 2 candidate(s) across 2 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -21666,9 +21683,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 6,
-     "score": 5.7,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -21717,7 +21734,7 @@
      "updated": "2026-11-14T01:48:06Z",
      "author": "suiyuran",
      "coverage": 12,
-     "score": 15.13,
+     "score": 15.12,
      "error": null
     },
     {
@@ -21728,7 +21745,7 @@
      "updated": "2026-11-14T01:48:05Z",
      "author": "suiyuran",
      "coverage": 12,
-     "score": 15.13,
+     "score": 15.12,
      "error": null
     }
    ]
@@ -22123,10 +22140,10 @@
     "updated": "2026-11-28T01:10:57Z",
     "author": "6otho (Minis 转换)",
     "coverage": 15,
-    "score": 19.23,
+    "score": 19.21,
     "error": null
    },
-   "reason": "coverage 15, score 19.23 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 15, score 19.21 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -22136,7 +22153,7 @@
      "updated": "2026-11-28T01:10:57Z",
      "author": "6otho (Minis 转换)",
      "coverage": 15,
-     "score": 19.23,
+     "score": 19.21,
      "error": null
     }
    ]
@@ -22175,27 +22192,10 @@
     "site": "yfamilys.com",
     "name": "widgetsmith",
     "url": "https://yfamilys.com/module/widgetsmith.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "widgetsmith",
-     "url": "https://yfamilys.com/module/widgetsmith.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "wifiassist": {
    "output": "modules/wifi-assist.sgmodule",
@@ -22298,27 +22298,10 @@
     "site": "yfamilys.com",
     "name": "workout for women",
     "url": "https://yfamilys.com/module/wfw.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "workout for women",
-     "url": "https://yfamilys.com/module/wfw.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "wostore联通沃商店": {
    "output": "modules/wostore.sgmodule",
@@ -22833,10 +22816,10 @@
     "updated": "2026-11-28T01:10:58Z",
     "author": "devchristian1337 (Minis 转换)",
     "coverage": 30,
-    "score": 38.47,
+    "score": 38.42,
     "error": null
    },
-   "reason": "coverage 30, score 38.47 (recency+format adjusted); 11 candidate(s) across 6 source(s)",
+   "reason": "coverage 30, score 38.42 (recency+format adjusted); 11 candidate(s) across 6 source(s)",
    "losers": [
     {
      "site": "Rule-Hub",
@@ -22879,7 +22862,7 @@
      "updated": "2026-11-28T01:10:58Z",
      "author": "devchristian1337 (Minis 转换)",
      "coverage": 30,
-     "score": 38.47,
+     "score": 38.42,
      "error": null
     },
     {
@@ -23084,7 +23067,7 @@
      "author": "nuvora-f44c84",
      "coverage": 5,
      "score": 6.33,
-     "error": "validate: /tmp/tmpc0l66yev.sgmodule:14: Panel update-interval '{{{interval}}}' is not seconds"
+     "error": "validate: /tmp/tmpdzatbc8d.sgmodule:14: Panel update-interval '{{{interval}}}' is not seconds"
     }
    ]
   },
@@ -23100,7 +23083,7 @@
      "author": "ppproxy",
      "coverage": 18,
      "score": 22.62,
-     "error": "validate: /tmp/tmp2n42h5z1.sgmodule:22: replacement 'citer=A' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmp3grgrnla.sgmodule:22: replacement 'citer=A' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -23435,7 +23418,7 @@
      "author": "Cyberenchanter",
      "coverage": 13,
      "score": 16.45,
-     "error": "validate: /tmp/tmp7ihusfm7.sgmodule:21: bad MITM hostname 'www.zhihu.com zhuanlan.zhihu.com'"
+     "error": "validate: /tmp/tmpn3ebfncu.sgmodule:21: bad MITM hostname 'www.zhihu.com zhuanlan.zhihu.com'"
     }
    ]
   },
@@ -23955,10 +23938,10 @@
     "updated": "2026-11-14T01:48:06Z",
     "author": "@leiyiyan",
     "coverage": 6,
-    "score": 7.57,
+    "score": 7.56,
     "error": null
    },
-   "reason": "coverage 6, score 7.57 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.56 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -23968,7 +23951,7 @@
      "updated": "2026-11-14T01:48:06Z",
      "author": "@leiyiyan",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     }
    ]
@@ -24084,8 +24067,8 @@
      "updated": "2026-11-14T01:48:57Z",
      "author": "vfelix7",
      "coverage": 5,
-     "score": 6.31,
-     "error": "validate: /tmp/tmpsjfou2j3.sgmodule:10: Panel 世界杯赛程 missing title="
+     "score": 6.3,
+     "error": "validate: /tmp/tmpvz6yijr_.sgmodule:10: Panel 世界杯赛程 missing title="
     }
    ]
   },
@@ -26013,10 +25996,10 @@
     "updated": "2026-11-14T01:46:43Z",
     "author": "FoKit",
     "coverage": 6,
-    "score": 7.57,
+    "score": 7.56,
     "error": null
    },
-   "reason": "coverage 6, score 7.57 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.56 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -26026,7 +26009,7 @@
      "updated": "2026-11-14T01:46:43Z",
      "author": "FoKit",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     }
    ]
@@ -26595,7 +26578,7 @@
      "author": "许舟",
      "coverage": 5,
      "score": 6.4,
-     "error": "validate: /tmp/tmp0g90kn5w.sgmodule:13: Panel 今日入账 missing title="
+     "error": "validate: /tmp/tmpipdm2j4q.sgmodule:13: Panel 今日入账 missing title="
     }
    ]
   },
@@ -26622,8 +26605,8 @@
      "updated": "2026-11-14T01:46:53Z",
      "author": "IBL3ND",
      "coverage": 5,
-     "score": 6.31,
-     "error": "validate: /tmp/tmpii6y6gd2.sgmodule:13: Panel 天气 missing title="
+     "score": 6.3,
+     "error": "validate: /tmp/tmpaa3ua2q5.sgmodule:13: Panel 天气 missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -26828,8 +26811,8 @@
      "updated": "2026-11-14T01:46:52Z",
      "author": "IBL3ND",
      "coverage": 5,
-     "score": 6.31,
-     "error": "validate: /tmp/tmpk2vxqvoa.sgmodule:11: Panel 今日黄历 missing title="
+     "score": 6.3,
+     "error": "validate: /tmp/tmpssq1480o.sgmodule:11: Panel 今日黄历 missing title="
     }
    ]
   },
@@ -27549,7 +27532,7 @@
      "author": "ty7817",
      "coverage": 194,
      "score": 245.5,
-     "error": "validate: /tmp/tmp4dbdjyr9.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
+     "error": "validate: /tmp/tmpbmhhoet9.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
     }
    ]
   },
@@ -28302,8 +28285,8 @@
      "updated": "2026-11-14T01:46:49Z",
      "author": "IBL3ND",
      "coverage": 5,
-     "score": 6.31,
-     "error": "validate: /tmp/tmpk166q85m.sgmodule:11: Panel crypto missing title="
+     "score": 6.3,
+     "error": "validate: /tmp/tmp22jk3ci8.sgmodule:11: Panel crypto missing title="
     }
    ]
   },
@@ -30053,10 +30036,10 @@
     "updated": "2026-11-14T02:08:11Z",
     "author": "ClydeTime[https://github.com/ClydeTime],VirgilClyne[https://github.com/VirgilClyne],app2smile[https://github.com/app2smi",
     "coverage": 66,
-    "score": 83.23,
+    "score": 83.14,
     "error": null
    },
-   "reason": "coverage 66, score 83.23 (recency+format adjusted); 27 candidate(s) across 6 source(s)",
+   "reason": "coverage 66, score 83.14 (recency+format adjusted); 27 candidate(s) across 6 source(s)",
    "losers": [
     {
      "site": "Rule-Hub",
@@ -30110,7 +30093,7 @@
      "updated": "2026-11-14T02:08:11Z",
      "author": "ClydeTime[https://github.com/ClydeTime],VirgilClyne[https://github.com/VirgilClyne],app2smile[https://github.com/app2smi",
      "coverage": 66,
-     "score": 83.23,
+     "score": 83.14,
      "error": null
     },
     {
@@ -30121,7 +30104,7 @@
      "updated": "2026-11-14T01:48:23Z",
      "author": "app2smile",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     },
     {
@@ -30423,10 +30406,10 @@
     "updated": "2026-11-11T01:17:01Z",
     "author": "zqzess",
     "coverage": 47,
-    "score": 59.07,
+    "score": 59.0,
     "error": null
    },
-   "reason": "coverage 47, score 59.07 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 47, score 59.00 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -30436,7 +30419,7 @@
      "updated": "2026-11-11T01:17:01Z",
      "author": "zqzess",
      "coverage": 47,
-     "score": 59.07,
+     "score": 59.0,
      "error": null
     }
    ]
@@ -32495,10 +32478,10 @@
     "updated": "2026-11-14T01:48:14Z",
     "author": "androidcn",
     "coverage": 6,
-    "score": 7.57,
+    "score": 7.56,
     "error": null
    },
-   "reason": "coverage 6, score 7.57 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.56 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -32508,7 +32491,7 @@
      "updated": "2026-11-14T01:48:14Z",
      "author": "androidcn",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     }
    ]
@@ -33022,7 +33005,7 @@
      "author": "奶思",
      "coverage": 34,
      "score": 44.2,
-     "error": "validate: /tmp/tmp6z6ak4aj.sgmodule:12: DOMAIN-SUFFIX value '-normal-lq.zijieapi.com' is not a hostname"
+     "error": "validate: /tmp/tmpjxfe94xa.sgmodule:12: DOMAIN-SUFFIX value '-normal-lq.zijieapi.com' is not a hostname"
     }
    ]
   },
@@ -33289,7 +33272,7 @@
      "updated": "2026-11-14T01:46:48Z",
      "author": "IBL3ND",
      "coverage": 5,
-     "score": 6.31,
+     "score": 6.3,
      "error": null
     }
    ]
@@ -34349,7 +34332,7 @@
      "updated": "2026-11-28T01:10:57Z",
      "author": "未注明 (Minis 转换)",
      "coverage": 49,
-     "score": 62.83,
+     "score": 62.75,
      "error": null
     },
     {
@@ -35682,10 +35665,10 @@
     "updated": "2026-11-14T01:48:02Z",
     "author": "@Fokit",
     "coverage": 6,
-    "score": 7.57,
+    "score": 7.56,
     "error": null
    },
-   "reason": "coverage 6, score 7.57 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.56 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -35695,7 +35678,7 @@
      "updated": "2026-11-14T01:48:02Z",
      "author": "@Fokit",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     }
    ]
@@ -35829,7 +35812,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpsiks1ps9.sgmodule:11: Panel 当前汇率 missing title="
+     "error": "validate: /tmp/tmpr1rnl_ga.sgmodule:11: Panel 当前汇率 missing title="
     }
    ]
   },
@@ -35993,10 +35976,10 @@
     "updated": "2026-12-09T01:29:28Z",
     "author": "bunizao",
     "coverage": 6,
-    "score": 7.8,
+    "score": 7.79,
     "error": null
    },
-   "reason": "coverage 6, score 7.80 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.79 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -36006,7 +35989,7 @@
      "updated": "2026-12-09T01:29:28Z",
      "author": "bunizao",
      "coverage": 6,
-     "score": 7.8,
+     "score": 7.79,
      "error": null
     }
    ]
@@ -36232,10 +36215,10 @@
     "updated": "2026-11-14T01:48:08Z",
     "author": "@Fokit",
     "coverage": 6,
-    "score": 7.57,
+    "score": 7.56,
     "error": null
    },
-   "reason": "coverage 6, score 7.57 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.56 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -36245,7 +36228,7 @@
      "updated": "2026-11-14T01:48:08Z",
      "author": "@Fokit",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     }
    ]
@@ -36744,9 +36727,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 12,
-     "score": 11.4,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -37923,7 +37906,7 @@
      "author": "mickeu",
      "coverage": 14,
      "score": 17.86,
-     "error": "validate: /tmp/tmpruf28eta.sgmodule:5: argument CRON_SCRIPT_NAME default contains unquoted #"
+     "error": "validate: /tmp/tmpotufmbd2.sgmodule:5: argument CRON_SCRIPT_NAME default contains unquoted #"
     },
     {
      "site": "son.zhiaon.top",
@@ -37934,7 +37917,7 @@
      "author": "BlackSpacee",
      "coverage": 14,
      "score": 17.58,
-     "error": "validate: /tmp/tmpraupj7rj.sgmodule:5: argument CRON_SCRIPT_NAME default contains unquoted #"
+     "error": "validate: /tmp/tmphxr0zntx.sgmodule:5: argument CRON_SCRIPT_NAME default contains unquoted #"
     }
    ]
   },
@@ -37950,7 +37933,7 @@
      "author": "mickeu",
      "coverage": 18,
      "score": 23.37,
-     "error": "validate: /tmp/tmp683k_b2t.sgmodule:5: argument ICON_COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpykwem8o_.sgmodule:5: argument ICON_COLOR default contains unquoted #"
     }
    ]
   },
@@ -38049,8 +38032,8 @@
      "updated": "2026-11-11T01:17:33Z",
      "author": "funnyzak",
      "coverage": 6,
-     "score": 7.54,
-     "error": "validate: /tmp/tmpcf2kqdlc.sgmodule:8: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
+     "score": 7.53,
+     "error": "validate: /tmp/tmpz26g1dks.sgmodule:8: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
     },
     {
      "site": "son.zhiaon.top",
@@ -38061,7 +38044,7 @@
      "author": "blankmagic",
      "coverage": 8,
      "score": 10.04,
-     "error": "validate: /tmp/tmpvbqp18e8.sgmodule:8: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpcpenhbts.sgmodule:8: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -38262,7 +38245,7 @@
     "name": "拼多多去广告与界面极致精简",
     "url": "https://son.zhiaon.top/m/pddpure.sgmodule",
     "format": "surge",
-    "updated": "2026-12-09T15:00:50Z",
+    "updated": "2026-12-10T03:12:56Z",
     "author": "Hey-sayiwanna",
     "coverage": 98,
     "score": 127.4,
@@ -38297,7 +38280,7 @@
      "name": "拼多多去广告与界面极致精简",
      "url": "https://son.zhiaon.top/m/pddpure.sgmodule",
      "format": "surge",
-     "updated": "2026-12-09T15:00:50Z",
+     "updated": "2026-12-10T03:12:56Z",
      "author": "Hey-sayiwanna",
      "coverage": 98,
      "score": 127.4,
@@ -38537,10 +38520,10 @@
     "updated": "2026-11-14T01:48:12Z",
     "author": "@Fokit",
     "coverage": 6,
-    "score": 7.57,
+    "score": 7.56,
     "error": null
    },
-   "reason": "coverage 6, score 7.57 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.56 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -38550,7 +38533,7 @@
      "updated": "2026-11-14T01:48:12Z",
      "author": "@Fokit",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     }
    ]
@@ -39327,7 +39310,7 @@
      "author": "可莉🅥",
      "coverage": 12,
      "score": 13.06,
-     "error": "validate: /tmp/tmpgw5jrpt3.sgmodule:11: PROTOCOL value 'STUN' not in ['HTTP', 'HTTPS', 'QUIC', 'TCP', 'UDP']"
+     "error": "validate: /tmp/tmp2vcu6hf5.sgmodule:11: PROTOCOL value 'STUN' not in ['HTTP', 'HTTPS', 'QUIC', 'TCP', 'UDP']"
     }
    ]
   },
@@ -40655,7 +40638,7 @@
      "author": "@hututu0",
      "coverage": 1,
      "score": 1.3,
-     "error": "validate: /tmp/tmpynsfax62.sgmodule:7: [General] line wants key = value"
+     "error": "validate: /tmp/tmpxd3k5wi5.sgmodule:7: [General] line wants key = value"
     }
    ]
   },
@@ -40765,8 +40748,8 @@
      "updated": "2026-11-14T01:46:51Z",
      "author": "IBL3ND",
      "coverage": 5,
-     "score": 6.31,
-     "error": "validate: /tmp/tmpunootfkv.sgmodule:12: Panel 订阅流量 missing title="
+     "score": 6.3,
+     "error": "validate: /tmp/tmpsf0zhq4j.sgmodule:12: Panel 订阅流量 missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -40777,7 +40760,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpeodphdk_.sgmodule:5: argument COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmphmsi0g5i.sgmodule:5: argument COLOR default contains unquoted #"
     }
    ]
   },
@@ -40793,7 +40776,7 @@
      "author": "Rabbit-Spec",
      "coverage": 20,
      "score": 25.11,
-     "error": "validate: /tmp/tmp5h9wk613.sgmodule:5: argument COLOR_1 default contains unquoted #"
+     "error": "validate: /tmp/tmpgcpdqd41.sgmodule:5: argument COLOR_1 default contains unquoted #"
     }
    ]
   },
@@ -40809,7 +40792,7 @@
      "author": "mickeu",
      "coverage": 5,
      "score": 6.38,
-     "error": "validate: /tmp/tmpi68dap5t.sgmodule:12: Panel 机场订阅 missing title="
+     "error": "validate: /tmp/tmpstcy586s.sgmodule:12: Panel 机场订阅 missing title="
     }
    ]
   },
@@ -42069,7 +42052,7 @@
      "updated": "2026-11-14T01:48:55Z",
      "author": "vfelix7",
      "coverage": 5,
-     "score": 6.31,
+     "score": 6.3,
      "error": null
     }
    ]
@@ -42114,7 +42097,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmponsbl86o.sgmodule:11: Panel update-interval '{{{UPDATE_INTERVAL}}}' is not seconds"
+     "error": "validate: /tmp/tmpa0f7185m.sgmodule:11: Panel update-interval '{{{UPDATE_INTERVAL}}}' is not seconds"
     },
     {
      "site": "son.zhiaon.top",
@@ -42125,7 +42108,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp2zuf8giy.sgmodule:5: argument COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpdlzk36gs.sgmodule:5: argument COLOR default contains unquoted #"
     }
    ]
   },
@@ -42141,7 +42124,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp_x423817.sgmodule:6: argument COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpjbsn433u.sgmodule:6: argument COLOR default contains unquoted #"
     },
     {
      "site": "son.zhiaon.top",
@@ -42152,7 +42135,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp0uhoycue.sgmodule:10: Panel Stream-All-Lite missing title="
+     "error": "validate: /tmp/tmphua0p7__.sgmodule:10: Panel Stream-All-Lite missing title="
     }
    ]
   },
@@ -42224,7 +42207,7 @@
      "author": "zqzess",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpaoqu7v6c.sgmodule:10: Panel TrafficStatistics missing title="
+     "error": "validate: /tmp/tmp7y46n8sd.sgmodule:10: Panel TrafficStatistics missing title="
     }
    ]
   },
@@ -42240,7 +42223,7 @@
      "author": "完整版 v3.1",
      "coverage": 5,
      "score": 6.33,
-     "error": "validate: /tmp/tmp6gj_jfr5.sgmodule:11: Panel 流量统计 missing title="
+     "error": "validate: /tmp/tmpdzjx9_ti.sgmodule:11: Panel 流量统计 missing title="
     }
    ]
   },
@@ -42388,10 +42371,10 @@
     "updated": "2026-11-14T01:58:30Z",
     "author": "Yu9191 Rewrite",
     "coverage": 6,
-    "score": 7.57,
+    "score": 7.56,
     "error": null
    },
-   "reason": "coverage 6, score 7.57 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.56 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -42401,7 +42384,7 @@
      "updated": "2026-11-14T01:58:30Z",
      "author": "Yu9191 Rewrite",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     }
    ]
@@ -43423,7 +43406,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmppswj705j.sgmodule:11: Panel 热映电影 missing title="
+     "error": "validate: /tmp/tmpjtrddvmf.sgmodule:11: Panel 热映电影 missing title="
     }
    ]
   },
@@ -44793,7 +44776,7 @@
      "updated": "2026-11-11T01:17:33Z",
      "author": "zqzess",
      "coverage": 63,
-     "score": 79.18,
+     "score": 79.09,
      "error": null
     },
     {
@@ -47914,10 +47897,10 @@
     "updated": "2026-11-14T01:46:51Z",
     "author": "IBL3ND",
     "coverage": 5,
-    "score": 6.31,
+    "score": 6.3,
     "error": null
    },
-   "reason": "coverage 5, score 6.31 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 5, score 6.30 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -47927,7 +47910,7 @@
      "updated": "2026-11-14T01:46:51Z",
      "author": "IBL3ND",
      "coverage": 5,
-     "score": 6.31,
+     "score": 6.3,
      "error": null
     }
    ]
@@ -47943,8 +47926,8 @@
      "updated": "2026-11-28T01:10:56Z",
      "author": "6otho / xream (Minis 转换)",
      "coverage": 11,
-     "score": 14.1,
-     "error": "validate: /tmp/tmp1y0fpv3l.sgmodule:19: Panel 网络信息 𝕏 missing title="
+     "score": 14.09,
+     "error": "validate: /tmp/tmpynmp12i6.sgmodule:19: Panel 网络信息 𝕏 missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -47955,7 +47938,7 @@
      "author": "@keywos @xream https://t.me/zhetengsha",
      "coverage": 11,
      "score": 13.81,
-     "error": "validate: /tmp/tmp_fi4oh5d.sgmodule:5: argument ICON_COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpp_ilij5e.sgmodule:5: argument ICON_COLOR default contains unquoted #"
     },
     {
      "site": "son.zhiaon.top",
@@ -47966,7 +47949,7 @@
      "author": "Rabbit-Spec",
      "coverage": 11,
      "score": 13.81,
-     "error": "validate: /tmp/tmp_rqulhym.sgmodule:5: argument ICON_COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpoh82gv99.sgmodule:5: argument ICON_COLOR default contains unquoted #"
     }
    ]
   },
@@ -47982,7 +47965,7 @@
      "author": "@keywos @xream https://t.me/zhetengsha",
      "coverage": 11,
      "score": 13.92,
-     "error": "validate: /tmp/tmpb6mr81yi.sgmodule:5: argument ICON_COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmp2mdinrgd.sgmodule:5: argument ICON_COLOR default contains unquoted #"
     }
    ]
   },
@@ -47998,7 +47981,7 @@
      "author": "@xream https://t.me/zhetengsha",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpbot1he9w.sgmodule:5: argument ICON_COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpxmj9sz4x.sgmodule:5: argument ICON_COLOR default contains unquoted #"
     },
     {
      "site": "son.zhiaon.top",
@@ -48009,7 +47992,7 @@
      "author": "@xream https://t.me/zhetengsha",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpgn49j2r5.sgmodule:12: Panel 网络接口信息面板 missing title="
+     "error": "validate: /tmp/tmpad7lwxz7.sgmodule:12: Panel 网络接口信息面板 missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -48020,7 +48003,7 @@
      "author": "@xream https://t.me/zhetengsha",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpmhvyjc2t.sgmodule:12: Panel 网络接口信息面板 missing title="
+     "error": "validate: /tmp/tmp3tmuef7j.sgmodule:12: Panel 网络接口信息面板 missing title="
     }
    ]
   },
@@ -48036,7 +48019,7 @@
      "author": "ty7817",
      "coverage": 15,
      "score": 18.98,
-     "error": "validate: /tmp/tmph2rwbgx4.sgmodule:7: malformed placeholder (official form is {{{name}}}; profile/module.html)"
+     "error": "validate: /tmp/tmpcqmudlvm.sgmodule:7: malformed placeholder (official form is {{{name}}}; profile/module.html)"
     }
    ]
   },
@@ -48052,7 +48035,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpt0tvccri.sgmodule:10: Panel network-speed-panel missing title="
+     "error": "validate: /tmp/tmp7zg1cy94.sgmodule:10: Panel network-speed-panel missing title="
     }
    ]
   },
@@ -48843,7 +48826,7 @@
      "author": "anyehttp",
      "coverage": 15,
      "score": 18.83,
-     "error": "validate: /tmp/tmpiqlvrnfw.sgmodule:18: Panel 10010v4-panel missing title="
+     "error": "validate: /tmp/tmphm0gy8zl.sgmodule:18: Panel 10010v4-panel missing title="
     }
    ]
   },
@@ -49237,10 +49220,10 @@
     "updated": "2026-11-11T01:16:29Z",
     "author": "gsons",
     "coverage": 13,
-    "score": 16.34,
+    "score": 16.32,
     "error": null
    },
-   "reason": "coverage 13, score 16.34 (recency+format adjusted); 2 candidate(s) across 1 source(s)",
+   "reason": "coverage 13, score 16.32 (recency+format adjusted); 2 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -49250,7 +49233,7 @@
      "updated": "2026-11-11T01:16:29Z",
      "author": "gsons",
      "coverage": 13,
-     "score": 16.34,
+     "score": 16.32,
      "error": null
     },
     {
@@ -49858,7 +49841,7 @@
      "author": "zqzess",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpiblqwb_y.sgmodule:10: Panel 节假日倒计时 missing title="
+     "error": "validate: /tmp/tmpb68cb0p6.sgmodule:10: Panel 节假日倒计时 missing title="
     }
    ]
   },
@@ -49902,7 +49885,7 @@
      "author": "v8.1",
      "coverage": 5,
      "score": 6.33,
-     "error": "validate: /tmp/tmpsx_n3cmc.sgmodule:10: Panel 节点测速推荐 missing title="
+     "error": "validate: /tmp/tmps0aatpkb.sgmodule:10: Panel 节点测速推荐 missing title="
     }
    ]
   },
@@ -51185,7 +51168,7 @@
      "author": "",
      "coverage": 1864,
      "score": 1770.8,
-     "error": "validate: /tmp/tmparvsn0zx.sgmodule:861: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
+     "error": "validate: /tmp/tmp6gg0ydqy.sgmodule:861: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
     }
    ]
   },
@@ -51201,7 +51184,7 @@
      "author": "",
      "coverage": 2509,
      "score": 2383.55,
-     "error": "validate: /tmp/tmplddy667b.sgmodule:1183: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
+     "error": "validate: /tmp/tmpmzelezmo.sgmodule:1183: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
     },
     {
      "site": "yfamilys.com",
@@ -51212,7 +51195,7 @@
      "author": "",
      "coverage": 8304,
      "score": 7888.8,
-     "error": "validate: /tmp/tmpcofguhtj.sgmodule:5278: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
+     "error": "validate: /tmp/tmpte_t9jbd.sgmodule:5278: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
     }
    ]
   },
@@ -51228,7 +51211,7 @@
      "author": "",
      "coverage": 15081,
      "score": 14326.95,
-     "error": "validate: /tmp/tmpom9p0ut8.sgmodule:7: argument sponsorBlock default contains unquoted #"
+     "error": "validate: /tmp/tmpmsmna992.sgmodule:7: argument sponsorBlock default contains unquoted #"
     }
    ]
   },
@@ -51995,10 +51978,10 @@
     "updated": "2026-11-11T01:17:01Z",
     "author": "奶思",
     "coverage": 6,
-    "score": 7.54,
+    "score": 7.53,
     "error": null
    },
-   "reason": "coverage 6, score 7.54 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.53 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -52008,7 +51991,7 @@
      "updated": "2026-11-11T01:17:01Z",
      "author": "奶思",
      "coverage": 6,
-     "score": 7.54,
+     "score": 7.53,
      "error": null
     }
    ]
@@ -52107,10 +52090,10 @@
     "updated": "2026-11-14T01:48:26Z",
     "author": "app2smile",
     "coverage": 7,
-    "score": 8.83,
+    "score": 8.82,
     "error": null
    },
-   "reason": "coverage 7, score 8.83 (recency+format adjusted); 6 candidate(s) across 2 source(s)",
+   "reason": "coverage 7, score 8.82 (recency+format adjusted); 6 candidate(s) across 2 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -52120,7 +52103,7 @@
      "updated": "2026-11-14T01:48:26Z",
      "author": "app2smile",
      "coverage": 7,
-     "score": 8.83,
+     "score": 8.82,
      "error": null
     },
     {
@@ -52690,10 +52673,10 @@
     "updated": "2026-11-14T01:48:09Z",
     "author": "androidcn",
     "coverage": 6,
-    "score": 7.57,
+    "score": 7.56,
     "error": null
    },
-   "reason": "coverage 6, score 7.57 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.56 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -52703,7 +52686,7 @@
      "updated": "2026-11-14T01:48:09Z",
      "author": "androidcn",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     }
    ]
@@ -53066,7 +53049,7 @@
      "updated": "2026-11-14T01:48:17Z",
      "author": "@Fokit",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     }
    ]
@@ -53549,10 +53532,10 @@
     "updated": "2026-11-14T01:57:09Z",
     "author": "bb",
     "coverage": 154,
-    "score": 194.21,
+    "score": 193.99,
     "error": null
    },
-   "reason": "coverage 154, score 194.21 (recency+format adjusted); 4 candidate(s) across 3 source(s)",
+   "reason": "coverage 154, score 193.99 (recency+format adjusted); 4 candidate(s) across 3 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -53573,7 +53556,7 @@
      "updated": "2026-11-14T01:57:09Z",
      "author": "bb",
      "coverage": 154,
-     "score": 194.21,
+     "score": 193.99,
      "error": null
     },
     {
@@ -54253,7 +54236,7 @@
      "updated": "2026-11-14T01:48:09Z",
      "author": "androidcn",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     },
     {
@@ -54370,7 +54353,7 @@
      "author": "Maasea",
      "coverage": 4,
      "score": 5.02,
-     "error": "validate: /tmp/tmp4v0nhjvh.sgmodule:12: bad [Host] pattern '{{{arg_0fe3029e}}}'"
+     "error": "validate: /tmp/tmpsb_b330o.sgmodule:12: bad [Host] pattern '{{{arg_0fe3029e}}}'"
     }
    ]
   },
@@ -54860,7 +54843,7 @@
      "author": "cc63",
      "coverage": 10,
      "score": 12.57,
-     "error": "validate: /tmp/tmp0now3_6j.sgmodule:11: Panel Sub-info missing title="
+     "error": "validate: /tmp/tmph112qbqr.sgmodule:11: Panel Sub-info missing title="
     }
    ]
   },
@@ -54876,7 +54859,7 @@
      "author": "cc63",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmptjbb_cse.sgmodule:12: Panel Sub-info missing title="
+     "error": "validate: /tmp/tmpn24a1_em.sgmodule:12: Panel Sub-info missing title="
     }
    ]
   },
@@ -54892,7 +54875,7 @@
      "author": "cc63",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp9pfs2z8g.sgmodule:12: Panel QiYou missing title="
+     "error": "validate: /tmp/tmpmsn0m1m_.sgmodule:12: Panel QiYou missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -54903,7 +54886,7 @@
      "author": "cc63",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmptz9kec1g.sgmodule:12: Panel QiYou missing title="
+     "error": "validate: /tmp/tmpg6eb4l9z.sgmodule:12: Panel QiYou missing title="
     }
    ]
   },
@@ -54947,7 +54930,7 @@
      "author": "cc63",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp5n8qveso.sgmodule:10: Panel Speed missing title="
+     "error": "validate: /tmp/tmp2mktvapt.sgmodule:10: Panel Speed missing title="
     }
    ]
   },
@@ -55945,7 +55928,7 @@
      "updated": "2026-12-09T01:29:30Z",
      "author": "bunizao",
      "coverage": 17,
-     "score": 19.64,
+     "score": 19.62,
      "error": null
     },
     {
@@ -56429,10 +56412,10 @@
     "updated": "2026-11-14T01:57:11Z",
     "author": "Yu9191 Rewrite",
     "coverage": 6,
-    "score": 7.57,
+    "score": 7.56,
     "error": null
    },
-   "reason": "coverage 6, score 7.57 (recency+format adjusted); 2 candidate(s) across 1 source(s)",
+   "reason": "coverage 6, score 7.56 (recency+format adjusted); 2 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -56442,7 +56425,7 @@
      "updated": "2026-11-14T01:57:11Z",
      "author": "Yu9191 Rewrite",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     },
     {
@@ -56453,7 +56436,7 @@
      "updated": "2026-11-14T01:57:11Z",
      "author": "Yu9191 Rewrite",
      "coverage": 6,
-     "score": 7.57,
+     "score": 7.56,
      "error": null
     }
    ]
@@ -56468,10 +56451,10 @@
     "updated": "2026-11-28T01:10:56Z",
     "author": "怎么肥事 (Minis 转换)",
     "coverage": 8,
-    "score": 10.26,
+    "score": 10.25,
     "error": null
    },
-   "reason": "coverage 8, score 10.26 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
+   "reason": "coverage 8, score 10.25 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -56481,7 +56464,7 @@
      "updated": "2026-11-28T01:10:56Z",
      "author": "怎么肥事 (Minis 转换)",
      "coverage": 8,
-     "score": 10.26,
+     "score": 10.25,
      "error": null
     }
    ]

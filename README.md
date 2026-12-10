@@ -3235,7 +3235,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vn.sgmodule`
 - **志愿汇去广告** (`Volunteer.AdBlock`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Volunteer.AdBlock.sgmodule`
-- **vsco** (`vsco`)
+- **VSCO** (`VSCO`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vscopro.sgmodule`
 - **VVebo** (`VVebo`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VVebo.sgmodule`
