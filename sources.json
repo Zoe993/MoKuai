@@ -23868,8 +23868,7 @@
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatadblock.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wechatadblock.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx"
   }
  },
  {

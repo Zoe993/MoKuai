@@ -16592,6 +16592,21 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mxbc.sgmodule"
  },
  {
+  "file": "MyBlockAds.sgmodule",
+  "name": "MyBlockAds",
+  "desc": "多应用去广告与反追踪规则合集，含广告域拦截、mock 模拟、响应清洗与脚本净化，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
+  "category": "去广告",
+  "source": "手工",
+  "updated_at": null,
+  "popularity": null,
+  "sites_count": null,
+  "candidates_count": null,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MyBlockAds.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MyBlockAds.sgmodule"
+ },
+ {
   "file": "mycookie.sgmodule",
   "name": "自用cookie",
   "desc": "个人自用cookie合集",
@@ -25634,8 +25649,7 @@
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatadblock.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wechatadblock.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatadblock.sgmodule"
  },
