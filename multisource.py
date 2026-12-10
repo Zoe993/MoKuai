@@ -1624,6 +1624,14 @@ def main():
         return 1
 
     os.makedirs("modules", exist_ok=True)
+    # Snapshot current module contents so stats.json can report how many
+    # modules this sync actually added/changed (web page "今日更新 N 个",
+    # Zoe 2026-12-10). updated_at is the upstream date, not the sync date.
+    prev_hashes = {}
+    for fn in os.listdir("modules"):
+        if fn.endswith(".sgmodule"):
+            with open(os.path.join("modules", fn), "rb") as fh:
+                prev_hashes[fn] = hashlib.sha256(fh.read()).hexdigest()
     all_extras = {}
     format_dirs = {"loon": "loon", "stash": "stash", "qx": "qx",
                    "shadowrocket": "shadowrocket", "egern": "egern"}
@@ -1713,6 +1721,23 @@ def main():
     if os.path.exists("README.md"):
         conv.update_readme("README.md", sources)
     conv.write_modules_index()
+    changed = 0
+    total = 0
+    for fn in os.listdir("modules"):
+        if not fn.endswith(".sgmodule"):
+            continue
+        total += 1
+        with open(os.path.join("modules", fn), "rb") as fh:
+            if prev_hashes.get(fn) != hashlib.sha256(fh.read()).hexdigest():
+                changed += 1
+    beijing = datetime.timezone(datetime.timedelta(hours=8))
+    with open("stats.json", "w", encoding="utf-8") as fh:
+        json.dump({"date": datetime.datetime.now(beijing).date().isoformat(),
+                   "updated": changed, "total": total},
+                  fh, ensure_ascii=False)
+        fh.write("\n")
+    print("stats: %d modules added/changed this sync, %d total"
+          % (changed, total))
     by_site = {}
     for w in winners:
         by_site[w["site"]] = by_site.get(w["site"], 0) + 1
