@@ -43,7 +43,7 @@ jobs:
         run: python3 validate.py
       - name: Commit if changed
         run: |
-          git add modules/ loon/ stash/ qx/ shadowrocket/ egern/ scripts/ sources.json dedupe.json README.md exclude.json manual-modules.json modules.json convert.py validate.py multisource.py legacy-outputs.json
+          git add modules/ loon/ stash/ qx/ shadowrocket/ egern/ scripts/ sources.json dedupe.json README.md exclude.json manual-modules.json modules.json convert.py validate.py multisource.py legacy-outputs.json stats.json
           if git diff --cached --quiet; then
             echo "No upstream changes."
             exit 0
