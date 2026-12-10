@@ -23943,8 +23943,7 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WeiBo.lpx",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WeiBo.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/WeiBo.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride"
   }
  },
  {

@@ -12434,7 +12434,7 @@
   "file": "JD-Cookie-Capture.sgmodule",
   "name": "京东Cookie获取",
   "desc": "拦截京东请求，获取 pt_key/pt_pin，通知显示，复制发给助手。只读 Cookie，不改请求、不做签到。",
-  "category": "功能增强",
+  "category": "其他",
   "source": "手工",
   "updated_at": null,
   "popularity": null,
@@ -16795,7 +16795,7 @@
   "file": "Netease-Cookie.sgmodule",
   "name": "网易云Cookie获取",
   "desc": "拦截网易云请求，获取含 MUSIC_U 的 Cookie，通知显示，去日志/BoxJS 复制。只读 Cookie，不改请求、不做签到。",
-  "category": "功能增强",
+  "category": "其他",
   "source": "手工",
   "updated_at": null,
   "popularity": null,
@@ -25744,8 +25744,7 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WeiBo.lpx",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WeiBo.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/WeiBo.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule"
  },
