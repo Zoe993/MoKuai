@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T00:36:37.788262+00:00",
+ "generated": "2026-12-10T00:38:41.007773+00:00",
  "site_candidate_counts": {
   "Rule-Hub": 136,
   "ddgksf2013.top": 81,
@@ -2197,7 +2197,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpplviorzy.sgmodule:11: Panel Gofans missing title="
+     "error": "validate: /tmp/tmpzdp8dlyi.sgmodule:11: Panel Gofans missing title="
     },
     {
      "site": "yfamilys.com",
@@ -2358,7 +2358,7 @@
      "author": "Aoang",
      "coverage": 79,
      "score": 99.17,
-     "error": "validate: /tmp/tmple22eb7h.sgmodule:62: [Host] value 'erver:119.29.29.29' is not an IP, alias, server: or script:"
+     "error": "validate: /tmp/tmp5kqvpg7b.sgmodule:62: [Host] value 'erver:119.29.29.29' is not an IP, alias, server: or script:"
     }
    ]
   },
@@ -2637,7 +2637,7 @@
      "author": "BlackSpacee",
      "coverage": 3,
      "score": 3.77,
-     "error": "validate: /tmp/tmpl9pa5zyh.sgmodule:5: argument SSID default has unbalanced quote"
+     "error": "validate: /tmp/tmpeuadq48j.sgmodule:5: argument SSID default has unbalanced quote"
     }
    ]
   },
@@ -3557,7 +3557,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp2ixksp22.sgmodule:10: Panel bb100 missing title="
+     "error": "validate: /tmp/tmpgwq65vfe.sgmodule:10: Panel bb100 missing title="
     }
    ]
   },
@@ -4187,7 +4187,7 @@
      "author": "yxjxx",
      "coverage": 3,
      "score": 3.77,
-     "error": "validate: /tmp/tmphx7qz7ug.sgmodule:7: cronexp '“0' wants 5 or 6 fields (scripting/cron.html)"
+     "error": "validate: /tmp/tmpl5r19kmq.sgmodule:7: cronexp '“0' wants 5 or 6 fields (scripting/cron.html)"
     }
    ]
   },
@@ -4488,7 +4488,7 @@
      "author": "yxjxx",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmplz00a6bm.sgmodule:11: Panel captureMode missing title="
+     "error": "validate: /tmp/tmp9egnjehv.sgmodule:11: Panel captureMode missing title="
     }
    ]
   },
@@ -4554,27 +4554,10 @@
     "site": "yfamilys.com",
     "name": "CEO周课",
     "url": "https://yfamilys.com/module/ceo.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "CEO周课",
-     "url": "https://yfamilys.com/module/ceo.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "cfip优选工具": {
    "output": "modules/cf-ip-optimizer.sgmodule",
@@ -4683,7 +4666,7 @@
      "author": "keywos wuhu_zz 整点猫咪",
      "coverage": 5,
      "score": 6.31,
-     "error": "validate: /tmp/tmprabuyzbt.sgmodule:10: Panel CFGPT missing title="
+     "error": "validate: /tmp/tmptimzj7sc.sgmodule:10: Panel CFGPT missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -4694,7 +4677,7 @@
      "author": "keywos wuhu_zz 整点猫咪",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpn31lw8ky.sgmodule:10: Panel CFGPT missing title="
+     "error": "validate: /tmp/tmpgfvezg89.sgmodule:10: Panel CFGPT missing title="
     }
    ]
   },
@@ -4710,7 +4693,7 @@
      "author": "zhiaon",
      "coverage": 5,
      "score": 6.5,
-     "error": "validate: /tmp/tmphfrq3yb2.sgmodule:14: Panel update-interval '{{{arg_3f5cb2d1}}}' is not seconds"
+     "error": "validate: /tmp/tmp5abq2zpz.sgmodule:14: Panel update-interval '{{{arg_3f5cb2d1}}}' is not seconds"
     }
    ]
   },
@@ -5348,7 +5331,7 @@
      "author": "@xream https://t.me/zhetengsha",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpqf9j91qt.sgmodule:5: argument ICON_COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmp3s1y5zjd.sgmodule:5: argument ICON_COLOR default contains unquoted #"
     }
    ]
   },
@@ -5470,7 +5453,7 @@
      "author": "",
      "coverage": 3,
      "score": 2.85,
-     "error": "validate: /tmp/tmp816k5bxv.sgmodule:9: bad MITM hostname 'pre.dailyyoga.com/h2oapi/user/getUserDetail'"
+     "error": "validate: /tmp/tmpbp1wwrxv.sgmodule:9: bad MITM hostname 'pre.dailyyoga.com/h2oapi/user/getUserDetail'"
     }
    ]
   },
@@ -5877,7 +5860,7 @@
      "author": "blankmagic",
      "coverage": 12,
      "score": 15.08,
-     "error": "validate: /tmp/tmp0u_4xkiw.sgmodule:15: [Host] script:Dnspod has no type=dns script (profile verification fails)"
+     "error": "validate: /tmp/tmpncjo2vnj.sgmodule:15: [Host] script:Dnspod has no type=dns script (profile verification fails)"
     }
    ]
   },
@@ -7771,7 +7754,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp9t4_701j.sgmodule:6: argument iconColor default contains unquoted #"
+     "error": "validate: /tmp/tmpueszikph.sgmodule:6: argument iconColor default contains unquoted #"
     },
     {
      "site": "son.zhiaon.top",
@@ -7782,7 +7765,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpb1n3bvzf.sgmodule:5: argument COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpoli1l4z_.sgmodule:5: argument COLOR default contains unquoted #"
     }
    ]
   },
@@ -8072,7 +8055,7 @@
      "author": "VirgilClyne",
      "coverage": 227,
      "score": 286.27,
-     "error": "validate: /tmp/tmp9szvdzap.sgmodule:13: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
+     "error": "validate: /tmp/tmpx2u04fso.sgmodule:13: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
     }
    ]
   },
@@ -8116,7 +8099,7 @@
      "author": "VirgilClyne",
      "coverage": 255,
      "score": 321.58,
-     "error": "validate: /tmp/tmpq22qthh6.sgmodule:13: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
+     "error": "validate: /tmp/tmp1f5taq64.sgmodule:13: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
     }
    ]
   },
@@ -8249,7 +8232,7 @@
      "author": "VirgilClyne & R·E",
      "coverage": 2,
      "score": 2.52,
-     "error": "validate: /tmp/tmpvvag07zy.sgmodule:8: Panel script-name '☁ WARP Panel' has no matching [Script] entry"
+     "error": "validate: /tmp/tmp2vdglrum.sgmodule:8: Panel script-name '☁ WARP Panel' has no matching [Script] entry"
     }
    ]
   },
@@ -8489,7 +8472,7 @@
      "author": "gys619",
      "coverage": 412,
      "score": 517.21,
-     "error": "validate: /tmp/tmpbaioc6zi.sgmodule:147: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
+     "error": "validate: /tmp/tmpku2h1a0s.sgmodule:147: [Host] value '::1 // IPv6 Localhost' is not an IP, alias, server: or script:"
     }
    ]
   },
@@ -9909,7 +9892,7 @@
      "author": "可莉🅥",
      "coverage": 4,
      "score": 4.58,
-     "error": "validate: /tmp/tmpspt5cbpv.sgmodule:10: unbalanced quotes"
+     "error": "validate: /tmp/tmpyhkn_wus.sgmodule:10: unbalanced quotes"
     }
    ]
   },
@@ -10003,7 +9986,7 @@
      "author": "zqzess",
      "coverage": 35,
      "score": 43.94,
-     "error": "validate: /tmp/tmp5xphxlld.sgmodule:16: Panel 节点选择 missing title="
+     "error": "validate: /tmp/tmpje1im0d4.sgmodule:16: Panel 节点选择 missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -10014,7 +9997,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpcgg_485e.sgmodule:5: argument COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpykoa5n5c.sgmodule:5: argument COLOR default contains unquoted #"
     }
    ]
   },
@@ -11007,7 +10990,7 @@
      "author": "@MCdasheng",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp7m5q4bri.sgmodule:10: Panel ipInfo missing title="
+     "error": "validate: /tmp/tmpo9esu5nd.sgmodule:10: Panel ipInfo missing title="
     }
    ]
   },
@@ -11051,7 +11034,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp2q35plfx.sgmodule:10: Panel ip-info-panel missing title="
+     "error": "validate: /tmp/tmpnvtu0l4a.sgmodule:10: Panel ip-info-panel missing title="
     }
    ]
   },
@@ -13912,7 +13895,7 @@
      "author": "FFDNS",
      "coverage": 32,
      "score": 30.4,
-     "error": "validate: /tmp/tmp_gx5dhoj.sgmodule:19: Map Local data-type=text requires data="
+     "error": "validate: /tmp/tmple7u5eko.sgmodule:19: Map Local data-type=text requires data="
     }
    ]
   },
@@ -13984,7 +13967,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpab72ck60.sgmodule:7: argument icolor default contains unquoted #"
+     "error": "validate: /tmp/tmpzhtcwscc.sgmodule:7: argument icolor default contains unquoted #"
     }
    ]
   },
@@ -14000,7 +13983,7 @@
      "author": "IBL3ND",
      "coverage": 5,
      "score": 6.31,
-     "error": "validate: /tmp/tmpdpustorr.sgmodule:10: Panel NetSpeed missing title="
+     "error": "validate: /tmp/tmp9llma_5t.sgmodule:10: Panel NetSpeed missing title="
     }
    ]
   },
@@ -15028,7 +15011,7 @@
      "author": "yxjxx",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpywpeirpu.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
+     "error": "validate: /tmp/tmp9sup4dnj.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
     }
    ]
   },
@@ -15424,7 +15407,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpnzpg6_jy.sgmodule:6: argument icolor default contains unquoted #"
+     "error": "validate: /tmp/tmphh8mi1o7.sgmodule:6: argument icolor default contains unquoted #"
     }
    ]
   },
@@ -16992,7 +16975,7 @@
      "author": "bunizao",
      "coverage": 638,
      "score": 829.4,
-     "error": "validate: /tmp/tmpx9pxh858.sgmodule:63: URL Rewrite pattern regex does not compile (ICU): look-behind requires fixed-width pattern in '(?<=(carrier|account|sys|sim)_region=)cn'"
+     "error": "validate: /tmp/tmpgp12zi5f.sgmodule:63: URL Rewrite pattern regex does not compile (ICU): look-behind requires fixed-width pattern in '(?<=(carrier|account|sys|sim)_region=)cn'"
     }
    ]
   },
@@ -17092,7 +17075,7 @@
      "author": "001,mieq",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpc_1jeee5.sgmodule:13: Panel ruleMatchingTime missing title="
+     "error": "validate: /tmp/tmp4b38g8d3.sgmodule:13: Panel ruleMatchingTime missing title="
     }
    ]
   },
@@ -17493,27 +17476,10 @@
     "site": "yfamilys.com",
     "name": "Silimini",
     "url": "https://yfamilys.com/module/silimini.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "Silimini",
-     "url": "https://yfamilys.com/module/silimini.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "siri": {
    "output": "modules/iringo-siri-spotlight.sgmodule",
@@ -17839,7 +17805,7 @@
      "author": "mickeu",
      "coverage": 9,
      "score": 11.69,
-     "error": "validate: /tmp/tmplv3cwjn5.sgmodule:14: unknown Panel parameter 'title-color' (tools/panel.html)"
+     "error": "validate: /tmp/tmp2dg7933h.sgmodule:14: unknown Panel parameter 'title-color' (tools/panel.html)"
     }
    ]
   },
@@ -18505,7 +18471,7 @@
      "author": "BlackSpacee",
      "coverage": 20,
      "score": 25.11,
-     "error": "validate: /tmp/tmp7w1mxl6r.sgmodule:12: bad [Host] pattern 'RULE-SET:https://ruleset.skk.moe/Modules/Rules/sukka_local_dns_mapping/alibaba.conf'"
+     "error": "validate: /tmp/tmp258o7dw0.sgmodule:12: bad [Host] pattern 'RULE-SET:https://ruleset.skk.moe/Modules/Rules/sukka_local_dns_mapping/alibaba.conf'"
     }
    ]
   },
@@ -18521,7 +18487,7 @@
      "author": "zqzess",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmplk8m_4d0.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
+     "error": "validate: /tmp/tmphjk8gqvf.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -18532,7 +18498,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpb8mku_l5.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
+     "error": "validate: /tmp/tmppp687h_m.sgmodule:10: Panel SurgePro_ReloadProfile missing title="
     }
    ]
   },
@@ -18856,7 +18822,7 @@
      "author": "ty7817",
      "coverage": 26,
      "score": 32.9,
-     "error": "validate: /tmp/tmp635gzj6k.sgmodule:7: malformed placeholder (official form is {{{name}}}; profile/module.html)"
+     "error": "validate: /tmp/tmpb6s4qcvr.sgmodule:7: malformed placeholder (official form is {{{name}}}; profile/module.html)"
     }
    ]
   },
@@ -19264,7 +19230,7 @@
      "author": "ty7817",
      "coverage": 38,
      "score": 48.09,
-     "error": "validate: /tmp/tmp66vt0zu3.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
+     "error": "validate: /tmp/tmp849aj5id.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
     }
    ]
   },
@@ -19280,7 +19246,7 @@
      "author": "ty7817",
      "coverage": 73,
      "score": 92.38,
-     "error": "validate: /tmp/tmp50x5mohs.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
+     "error": "validate: /tmp/tmp4oqc2q7c.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
     }
    ]
   },
@@ -19822,7 +19788,7 @@
      "author": "zhiaon",
      "coverage": 3,
      "score": 3.84,
-     "error": "validate: /tmp/tmpomz80trs.sgmodule:10: bad cronexp step in '*/{{{interval_minutes}}}'"
+     "error": "validate: /tmp/tmpnd1b48ga.sgmodule:10: bad cronexp step in '*/{{{interval_minutes}}}'"
     }
    ]
   },
@@ -20078,7 +20044,7 @@
      "author": "Tartarus2014",
      "coverage": 11,
      "score": 13.81,
-     "error": "validate: /tmp/tmpxaldju4n.sgmodule:7: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpl8ns24xy.sgmodule:7: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -20094,7 +20060,7 @@
      "author": "Tartarus2014",
      "coverage": 11,
      "score": 13.81,
-     "error": "validate: /tmp/tmpnl_uxnfy.sgmodule:7: replacement 'KR' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmphxy4wml0.sgmodule:7: replacement 'KR' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -20110,7 +20076,7 @@
      "author": "Tartarus2014",
      "coverage": 11,
      "score": 13.81,
-     "error": "validate: /tmp/tmpwteg5pwx.sgmodule:7: replacement 'TW' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpnwx4hd0n.sgmodule:7: replacement 'TW' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -20126,7 +20092,7 @@
      "author": "Tartarus2014",
      "coverage": 11,
      "score": 13.81,
-     "error": "validate: /tmp/tmps__jptqu.sgmodule:7: replacement 'UK' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpgz6ikuru.sgmodule:7: replacement 'UK' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -20142,7 +20108,7 @@
      "author": "ppproxy",
      "coverage": 10,
      "score": 12.55,
-     "error": "validate: /tmp/tmpgdw55de6.sgmodule:8: replacement 'KR' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpcusfc_4n.sgmodule:8: replacement 'KR' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -20158,7 +20124,7 @@
      "author": "bunizao",
      "coverage": 8,
      "score": 10.4,
-     "error": "validate: /tmp/tmphe9k_2fi.sgmodule:7: replacement 'TW' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmp5u78xsul.sgmodule:7: replacement 'TW' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -20174,7 +20140,7 @@
      "author": "Siriusrry",
      "coverage": 12,
      "score": 15.19,
-     "error": "validate: /tmp/tmpzhsugy0d.sgmodule:11: replacement 'US' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpib4fvzss.sgmodule:11: replacement 'US' is not an http/https/ws URL (http/url-rewrite.html)"
     },
     {
      "site": "son.zhiaon.top",
@@ -20185,7 +20151,7 @@
      "author": "Tartarus2014",
      "coverage": 11,
      "score": 13.81,
-     "error": "validate: /tmp/tmp3pxe22g7.sgmodule:7: replacement 'US' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmp6z6mwfaa.sgmodule:7: replacement 'US' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -20402,7 +20368,7 @@
      "author": "@xream @key",
      "coverage": 8,
      "score": 10.04,
-     "error": "validate: /tmp/tmpqvrl_yib.sgmodule:6: argument color default contains unquoted #"
+     "error": "validate: /tmp/tmpeo7bflli.sgmodule:6: argument color default contains unquoted #"
     }
    ]
   },
@@ -20418,7 +20384,7 @@
      "author": "@hututu0 & @bunizao",
      "coverage": 34,
      "score": 41.44,
-     "error": "validate: /tmp/tmpitjpwirn.sgmodule:26: bad MITM hostname '{{{H_CARROTWEATHER}}}carrotweather.herokuapp.com'"
+     "error": "validate: /tmp/tmp76ye0a_7.sgmodule:26: bad MITM hostname '{{{H_CARROTWEATHER}}}carrotweather.herokuapp.com'"
     }
    ]
   },
@@ -20691,7 +20657,7 @@
      "author": "bunizao",
      "coverage": 23,
      "score": 29.9,
-     "error": "validate: /tmp/tmpeh8fc_zg.sgmodule:14: Panel update-interval '-1' is not seconds"
+     "error": "validate: /tmp/tmpo2_ja5a_.sgmodule:14: Panel update-interval '-1' is not seconds"
     }
    ]
   },
@@ -22249,27 +22215,10 @@
     "site": "yfamilys.com",
     "name": "widgetsmith",
     "url": "https://yfamilys.com/module/widgetsmith.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "widgetsmith",
-     "url": "https://yfamilys.com/module/widgetsmith.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "wifiassist": {
    "output": "modules/wifi-assist.sgmodule",
@@ -22449,9 +22398,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -22668,27 +22617,10 @@
     "site": "yfamilys.com",
     "name": "xmind思维导图",
     "url": "https://yfamilys.com/module/xmind.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "xmind思维导图",
-     "url": "https://yfamilys.com/module/xmind.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "xptv": {
    "output": "modules/XPTV.sgmodule",
@@ -23158,7 +23090,7 @@
      "author": "nuvora-f44c84",
      "coverage": 5,
      "score": 6.33,
-     "error": "validate: /tmp/tmp1rg53yxg.sgmodule:14: Panel update-interval '{{{interval}}}' is not seconds"
+     "error": "validate: /tmp/tmpt_u72nnc.sgmodule:14: Panel update-interval '{{{interval}}}' is not seconds"
     }
    ]
   },
@@ -23174,7 +23106,7 @@
      "author": "ppproxy",
      "coverage": 18,
      "score": 22.62,
-     "error": "validate: /tmp/tmpupgmjsoq.sgmodule:22: replacement 'citer=A' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmp9_9i8byi.sgmodule:22: replacement 'citer=A' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -23509,7 +23441,7 @@
      "author": "Cyberenchanter",
      "coverage": 13,
      "score": 16.45,
-     "error": "validate: /tmp/tmpw0we2wov.sgmodule:21: bad MITM hostname 'www.zhihu.com zhuanlan.zhihu.com'"
+     "error": "validate: /tmp/tmpl0xfavfs.sgmodule:21: bad MITM hostname 'www.zhihu.com zhuanlan.zhihu.com'"
     }
    ]
   },
@@ -23786,27 +23718,10 @@
     "site": "yfamilys.com",
     "name": "一起欺词",
     "url": "https://yfamilys.com/module/yqqc.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "一起欺词",
-     "url": "https://yfamilys.com/module/yqqc.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "一起考教师": {
    "output": "modules/yiqikaojiaoshi.sgmodule",
@@ -24003,27 +23918,10 @@
     "site": "yfamilys.com",
     "name": "万能变声器",
     "url": "https://yfamilys.com/module/wnbsq.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "万能变声器",
-     "url": "https://yfamilys.com/module/wnbsq.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "万词王": {
    "output": "modules/wanciwang.sgmodule",
@@ -24193,7 +24091,7 @@
      "author": "vfelix7",
      "coverage": 5,
      "score": 6.31,
-     "error": "validate: /tmp/tmpnwbox_cw.sgmodule:10: Panel 世界杯赛程 missing title="
+     "error": "validate: /tmp/tmpwkmvcvax.sgmodule:10: Panel 世界杯赛程 missing title="
     }
    ]
   },
@@ -26703,7 +26601,7 @@
      "author": "许舟",
      "coverage": 5,
      "score": 6.4,
-     "error": "validate: /tmp/tmpe8p4ruav.sgmodule:13: Panel 今日入账 missing title="
+     "error": "validate: /tmp/tmp19fa784n.sgmodule:13: Panel 今日入账 missing title="
     }
    ]
   },
@@ -26731,7 +26629,7 @@
      "author": "IBL3ND",
      "coverage": 5,
      "score": 6.31,
-     "error": "validate: /tmp/tmpv5rfdey4.sgmodule:13: Panel 天气 missing title="
+     "error": "validate: /tmp/tmpx3atqfe9.sgmodule:13: Panel 天气 missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -26937,7 +26835,7 @@
      "author": "IBL3ND",
      "coverage": 5,
      "score": 6.31,
-     "error": "validate: /tmp/tmp2rshmrk1.sgmodule:11: Panel 今日黄历 missing title="
+     "error": "validate: /tmp/tmppo9nj_3l.sgmodule:11: Panel 今日黄历 missing title="
     }
    ]
   },
@@ -27344,27 +27242,10 @@
     "site": "yfamilys.com",
     "name": "倒数鸭",
     "url": "https://yfamilys.com/module/dsy.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "倒数鸭",
-     "url": "https://yfamilys.com/module/dsy.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "健康": {
    "output": "modules/91160_remove_ads.sgmodule",
@@ -27674,7 +27555,7 @@
      "author": "ty7817",
      "coverage": 194,
      "score": 245.5,
-     "error": "validate: /tmp/tmpinyb6ag5.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
+     "error": "validate: /tmp/tmpdl7lk4_0.sgmodule:9: malformed placeholder (official form is {{{name}}}; profile/module.html)"
     }
    ]
   },
@@ -28428,7 +28309,7 @@
      "author": "IBL3ND",
      "coverage": 5,
      "score": 6.31,
-     "error": "validate: /tmp/tmp9tn3ofr6.sgmodule:11: Panel crypto missing title="
+     "error": "validate: /tmp/tmp7fymtpov.sgmodule:11: Panel crypto missing title="
     }
    ]
   },
@@ -29873,27 +29754,10 @@
     "site": "yfamilys.com",
     "name": "向日葵阅读",
     "url": "https://yfamilys.com/module/xrk.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "向日葵阅读",
-     "url": "https://yfamilys.com/module/xrk.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "含羞草": {
    "output": "modules/6lpu5.sgmodule",
@@ -33164,7 +33028,7 @@
      "author": "奶思",
      "coverage": 34,
      "score": 44.2,
-     "error": "validate: /tmp/tmp71ucnn2i.sgmodule:12: DOMAIN-SUFFIX value '-normal-lq.zijieapi.com' is not a hostname"
+     "error": "validate: /tmp/tmp84ngc1ai.sgmodule:12: DOMAIN-SUFFIX value '-normal-lq.zijieapi.com' is not a hostname"
     }
    ]
   },
@@ -33526,27 +33390,10 @@
     "site": "yfamilys.com",
     "name": "小习惯",
     "url": "https://yfamilys.com/module/xxg.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "小习惯",
-     "url": "https://yfamilys.com/module/xxg.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "小伴龙学数学": {
    "output": "modules/xblxsx.sgmodule",
@@ -34814,27 +34661,10 @@
     "site": "yfamilys.com",
     "name": "尽简衣橱",
     "url": "https://yfamilys.com/module/jjyc.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "尽简衣橱",
-     "url": "https://yfamilys.com/module/jjyc.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "屏蔽": {
    "output": "modules/adblock.sgmodule",
@@ -35815,27 +35645,10 @@
     "site": "yfamilys.com",
     "name": "建工计算器",
     "url": "https://yfamilys.com/module/jgjsq.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "建工计算器",
-     "url": "https://yfamilys.com/module/jgjsq.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "建行生活": {
    "output": "modules/ccblife.sgmodule",
@@ -35966,27 +35779,10 @@
     "site": "yfamilys.com",
     "name": "开拍",
     "url": "https://yfamilys.com/module/kaipai.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "开拍",
-     "url": "https://yfamilys.com/module/kaipai.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "开源中国": {
    "output": "modules/oschina.sgmodule",
@@ -36039,7 +35835,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp8b19m6z9.sgmodule:11: Panel 当前汇率 missing title="
+     "error": "validate: /tmp/tmpxe4awzcc.sgmodule:11: Panel 当前汇率 missing title="
     }
    ]
   },
@@ -36954,9 +36750,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 12,
-     "score": 11.4,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -38133,7 +37929,7 @@
      "author": "mickeu",
      "coverage": 14,
      "score": 17.86,
-     "error": "validate: /tmp/tmpl8qnuk2z.sgmodule:5: argument CRON_SCRIPT_NAME default contains unquoted #"
+     "error": "validate: /tmp/tmpk7x98j_q.sgmodule:5: argument CRON_SCRIPT_NAME default contains unquoted #"
     },
     {
      "site": "son.zhiaon.top",
@@ -38144,7 +37940,7 @@
      "author": "BlackSpacee",
      "coverage": 14,
      "score": 17.58,
-     "error": "validate: /tmp/tmpwbdc45fq.sgmodule:5: argument CRON_SCRIPT_NAME default contains unquoted #"
+     "error": "validate: /tmp/tmp17v1k58_.sgmodule:5: argument CRON_SCRIPT_NAME default contains unquoted #"
     }
    ]
   },
@@ -38160,7 +37956,7 @@
      "author": "mickeu",
      "coverage": 18,
      "score": 23.37,
-     "error": "validate: /tmp/tmpr9kb3f62.sgmodule:5: argument ICON_COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpjxce08fe.sgmodule:5: argument ICON_COLOR default contains unquoted #"
     }
    ]
   },
@@ -38260,7 +38056,7 @@
      "author": "funnyzak",
      "coverage": 6,
      "score": 7.54,
-     "error": "validate: /tmp/tmpa4qavcwm.sgmodule:8: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmpjzk6vndv.sgmodule:8: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
     },
     {
      "site": "son.zhiaon.top",
@@ -38271,7 +38067,7 @@
      "author": "blankmagic",
      "coverage": 8,
      "score": 10.04,
-     "error": "validate: /tmp/tmpws0rxho8.sgmodule:8: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
+     "error": "validate: /tmp/tmp_tq8n1cy.sgmodule:8: replacement 'JP' is not an http/https/ws URL (http/url-rewrite.html)"
     }
    ]
   },
@@ -38626,27 +38422,10 @@
     "site": "yfamilys.com",
     "name": "指尖笔记",
     "url": "https://yfamilys.com/module/zjbj.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "指尖笔记",
-     "url": "https://yfamilys.com/module/zjbj.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "指点天下": {
    "output": "modules/zhidiantianxia.sgmodule",
@@ -39554,7 +39333,7 @@
      "author": "可莉🅥",
      "coverage": 12,
      "score": 13.06,
-     "error": "validate: /tmp/tmpuu9tkpii.sgmodule:11: PROTOCOL value 'STUN' not in ['HTTP', 'HTTPS', 'QUIC', 'TCP', 'UDP']"
+     "error": "validate: /tmp/tmporh4rts_.sgmodule:11: PROTOCOL value 'STUN' not in ['HTTP', 'HTTPS', 'QUIC', 'TCP', 'UDP']"
     }
    ]
   },
@@ -40039,27 +39818,10 @@
     "site": "yfamilys.com",
     "name": "时光序",
     "url": "https://yfamilys.com/module/sgx.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "时光序",
-     "url": "https://yfamilys.com/module/sgx.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "时光手账": {
    "output": "modules/sgsz.sgmodule",
@@ -40854,27 +40616,10 @@
     "site": "yfamilys.com",
     "name": "朝暮计划",
     "url": "https://yfamilys.com/module/zmjh.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "朝暮计划",
-     "url": "https://yfamilys.com/module/zmjh.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "本来生活": {
    "output": "modules/benlaishenghuo.sgmodule",
@@ -40916,7 +40661,7 @@
      "author": "@hututu0",
      "coverage": 1,
      "score": 1.3,
-     "error": "validate: /tmp/tmp07khk_79.sgmodule:7: [General] line wants key = value"
+     "error": "validate: /tmp/tmpci6w08hm.sgmodule:7: [General] line wants key = value"
     }
    ]
   },
@@ -41027,7 +40772,7 @@
      "author": "IBL3ND",
      "coverage": 5,
      "score": 6.31,
-     "error": "validate: /tmp/tmpq5p5brq4.sgmodule:12: Panel 订阅流量 missing title="
+     "error": "validate: /tmp/tmprfv1htzt.sgmodule:12: Panel 订阅流量 missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -41038,7 +40783,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmprp7zdrpn.sgmodule:5: argument COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmp9pp7welt.sgmodule:5: argument COLOR default contains unquoted #"
     }
    ]
   },
@@ -41054,7 +40799,7 @@
      "author": "Rabbit-Spec",
      "coverage": 20,
      "score": 25.11,
-     "error": "validate: /tmp/tmpmkbyltwt.sgmodule:5: argument COLOR_1 default contains unquoted #"
+     "error": "validate: /tmp/tmp38_22yqx.sgmodule:5: argument COLOR_1 default contains unquoted #"
     }
    ]
   },
@@ -41070,7 +40815,7 @@
      "author": "mickeu",
      "coverage": 5,
      "score": 6.38,
-     "error": "validate: /tmp/tmp1foup2zv.sgmodule:12: Panel 机场订阅 missing title="
+     "error": "validate: /tmp/tmpzkaajot6.sgmodule:12: Panel 机场订阅 missing title="
     }
    ]
   },
@@ -42263,27 +42008,10 @@
     "site": "yfamilys.com",
     "name": "派客",
     "url": "https://yfamilys.com/module/paike.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "派客",
-     "url": "https://yfamilys.com/module/paike.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "流利说阅读": {
    "output": "modules/lls.sgmodule",
@@ -42392,7 +42120,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpwoo0psc5.sgmodule:11: Panel update-interval '{{{UPDATE_INTERVAL}}}' is not seconds"
+     "error": "validate: /tmp/tmp8v8fw_g4.sgmodule:11: Panel update-interval '{{{UPDATE_INTERVAL}}}' is not seconds"
     },
     {
      "site": "son.zhiaon.top",
@@ -42403,7 +42131,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpfmrqhrqg.sgmodule:5: argument COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpbm77ykk2.sgmodule:5: argument COLOR default contains unquoted #"
     }
    ]
   },
@@ -42419,7 +42147,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp0jfjqpoy.sgmodule:6: argument COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpsix__0wh.sgmodule:6: argument COLOR default contains unquoted #"
     },
     {
      "site": "son.zhiaon.top",
@@ -42430,7 +42158,7 @@
      "author": "Rabbit-Spec",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp3uwobsnl.sgmodule:10: Panel Stream-All-Lite missing title="
+     "error": "validate: /tmp/tmpvmgu11ve.sgmodule:10: Panel Stream-All-Lite missing title="
     }
    ]
   },
@@ -42502,7 +42230,7 @@
      "author": "zqzess",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpv0ti1vyt.sgmodule:10: Panel TrafficStatistics missing title="
+     "error": "validate: /tmp/tmpt7gmwxf2.sgmodule:10: Panel TrafficStatistics missing title="
     }
    ]
   },
@@ -42518,7 +42246,7 @@
      "author": "完整版 v3.1",
      "coverage": 5,
      "score": 6.33,
-     "error": "validate: /tmp/tmp0or487n1.sgmodule:11: Panel 流量统计 missing title="
+     "error": "validate: /tmp/tmpgabdr6bw.sgmodule:11: Panel 流量统计 missing title="
     }
    ]
   },
@@ -43701,7 +43429,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp8atbpvoc.sgmodule:11: Panel 热映电影 missing title="
+     "error": "validate: /tmp/tmpmovyyxz3.sgmodule:11: Panel 热映电影 missing title="
     }
    ]
   },
@@ -44865,27 +44593,10 @@
     "site": "yfamilys.com",
     "name": "电池管家",
     "url": "https://yfamilys.com/module/dcgj.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "电池管家",
-     "url": "https://yfamilys.com/module/dcgj.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "电脑之家": {
    "output": "modules/pchome.sgmodule",
@@ -46605,7 +46316,7 @@
      "updated": "2026-11-11T00:37:10Z",
      "author": "zqzess",
      "coverage": 62,
-     "score": 73.92,
+     "score": 73.84,
      "error": null
     },
     {
@@ -48098,9 +47809,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -48239,7 +47950,7 @@
      "author": "6otho / xream (Minis 转换)",
      "coverage": 11,
      "score": 14.1,
-     "error": "validate: /tmp/tmps3zsjbho.sgmodule:19: Panel 网络信息 𝕏 missing title="
+     "error": "validate: /tmp/tmpkrz9qlhc.sgmodule:19: Panel 网络信息 𝕏 missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -48250,7 +47961,7 @@
      "author": "@keywos @xream https://t.me/zhetengsha",
      "coverage": 11,
      "score": 13.81,
-     "error": "validate: /tmp/tmp2aedfg0i.sgmodule:5: argument ICON_COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpv6hw4br7.sgmodule:5: argument ICON_COLOR default contains unquoted #"
     },
     {
      "site": "son.zhiaon.top",
@@ -48261,7 +47972,7 @@
      "author": "Rabbit-Spec",
      "coverage": 11,
      "score": 13.81,
-     "error": "validate: /tmp/tmpn75_ojtr.sgmodule:5: argument ICON_COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpr9b0u8bj.sgmodule:5: argument ICON_COLOR default contains unquoted #"
     }
    ]
   },
@@ -48277,7 +47988,7 @@
      "author": "@keywos @xream https://t.me/zhetengsha",
      "coverage": 11,
      "score": 13.92,
-     "error": "validate: /tmp/tmpz90iqvh_.sgmodule:5: argument ICON_COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpx89gn_og.sgmodule:5: argument ICON_COLOR default contains unquoted #"
     }
    ]
   },
@@ -48293,7 +48004,7 @@
      "author": "@xream https://t.me/zhetengsha",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpho4verka.sgmodule:5: argument ICON_COLOR default contains unquoted #"
+     "error": "validate: /tmp/tmpz6ked_6q.sgmodule:5: argument ICON_COLOR default contains unquoted #"
     },
     {
      "site": "son.zhiaon.top",
@@ -48304,7 +48015,7 @@
      "author": "@xream https://t.me/zhetengsha",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpp1c0iicw.sgmodule:12: Panel 网络接口信息面板 missing title="
+     "error": "validate: /tmp/tmp2zrk03hx.sgmodule:12: Panel 网络接口信息面板 missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -48315,7 +48026,7 @@
      "author": "@xream https://t.me/zhetengsha",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp9z4usv3q.sgmodule:12: Panel 网络接口信息面板 missing title="
+     "error": "validate: /tmp/tmpfrdzxvhb.sgmodule:12: Panel 网络接口信息面板 missing title="
     }
    ]
   },
@@ -48331,7 +48042,7 @@
      "author": "ty7817",
      "coverage": 15,
      "score": 18.98,
-     "error": "validate: /tmp/tmp4x2me2qb.sgmodule:7: malformed placeholder (official form is {{{name}}}; profile/module.html)"
+     "error": "validate: /tmp/tmpwx3_6yi7.sgmodule:7: malformed placeholder (official form is {{{name}}}; profile/module.html)"
     }
    ]
   },
@@ -48347,7 +48058,7 @@
      "author": "BlackSpacee",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmplfi96neu.sgmodule:10: Panel network-speed-panel missing title="
+     "error": "validate: /tmp/tmpbev3v0dq.sgmodule:10: Panel network-speed-panel missing title="
     }
    ]
   },
@@ -49138,7 +48849,7 @@
      "author": "anyehttp",
      "coverage": 15,
      "score": 18.83,
-     "error": "validate: /tmp/tmpedbxqdry.sgmodule:18: Panel 10010v4-panel missing title="
+     "error": "validate: /tmp/tmps49dxhqn.sgmodule:18: Panel 10010v4-panel missing title="
     }
    ]
   },
@@ -50153,7 +49864,7 @@
      "author": "zqzess",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp938mh5hc.sgmodule:10: Panel 节假日倒计时 missing title="
+     "error": "validate: /tmp/tmpbdzgnrc1.sgmodule:10: Panel 节假日倒计时 missing title="
     }
    ]
   },
@@ -50197,7 +49908,7 @@
      "author": "v8.1",
      "coverage": 5,
      "score": 6.33,
-     "error": "validate: /tmp/tmpsbjcj2ym.sgmodule:10: Panel 节点测速推荐 missing title="
+     "error": "validate: /tmp/tmp6rydrzq5.sgmodule:10: Panel 节点测速推荐 missing title="
     }
    ]
   },
@@ -51480,7 +51191,7 @@
      "author": "",
      "coverage": 1864,
      "score": 1770.8,
-     "error": "validate: /tmp/tmpytd8e1ry.sgmodule:861: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
+     "error": "validate: /tmp/tmptoj1rudq.sgmodule:861: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
     }
    ]
   },
@@ -51496,7 +51207,7 @@
      "author": "",
      "coverage": 2509,
      "score": 2383.55,
-     "error": "validate: /tmp/tmpvgrsp2et.sgmodule:1183: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
+     "error": "validate: /tmp/tmpm1y8vg_8.sgmodule:1183: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
     },
     {
      "site": "yfamilys.com",
@@ -51507,7 +51218,7 @@
      "author": "",
      "coverage": 8304,
      "score": 7888.8,
-     "error": "validate: /tmp/tmpem8nnfj9.sgmodule:5278: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
+     "error": "validate: /tmp/tmp_401w6b4.sgmodule:5278: bad MITM hostname '2402:4e00:1200:ed00:0:9089:6dac:96b6'"
     }
    ]
   },
@@ -51523,7 +51234,7 @@
      "author": "",
      "coverage": 15081,
      "score": 14326.95,
-     "error": "validate: /tmp/tmpx3yd0bg9.sgmodule:7: argument sponsorBlock default contains unquoted #"
+     "error": "validate: /tmp/tmpfcf1yos9.sgmodule:7: argument sponsorBlock default contains unquoted #"
     }
    ]
   },
@@ -51625,17 +51336,17 @@
   "西窗烛": {
    "output": "modules/xichuangzhu.sgmodule",
    "winner": {
-    "site": "yfamilys.com",
+    "site": "son.zhiaon.top",
     "name": "西窗烛",
-    "url": "https://yfamilys.com/module/xcz.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
+    "url": "https://son.zhiaon.top/m/xichuangzhu.sgmodule",
+    "format": "surge",
+    "updated": "2026-12-09T09:06:20Z",
+    "author": "奶思",
+    "coverage": 2,
+    "score": 2.6,
     "error": null
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 2 candidate(s) across 2 source(s)",
+   "reason": "coverage 2, score 2.60 (recency+format adjusted); 2 candidate(s) across 2 source(s)",
    "losers": [
     {
      "site": "son.zhiaon.top",
@@ -51655,9 +51366,9 @@
      "format": "shadowrocket",
      "updated": null,
      "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
+     "coverage": null,
+     "score": null,
+     "error": "fetch failed: HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -54665,7 +54376,7 @@
      "author": "Maasea",
      "coverage": 4,
      "score": 5.02,
-     "error": "validate: /tmp/tmp6hndcqy5.sgmodule:12: bad [Host] pattern '{{{arg_0fe3029e}}}'"
+     "error": "validate: /tmp/tmpl49h_yym.sgmodule:12: bad [Host] pattern '{{{arg_0fe3029e}}}'"
     }
    ]
   },
@@ -55155,7 +54866,7 @@
      "author": "cc63",
      "coverage": 10,
      "score": 12.57,
-     "error": "validate: /tmp/tmpfhfa8hpt.sgmodule:11: Panel Sub-info missing title="
+     "error": "validate: /tmp/tmp8vhmjc93.sgmodule:11: Panel Sub-info missing title="
     }
    ]
   },
@@ -55171,7 +54882,7 @@
      "author": "cc63",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpfgyapred.sgmodule:12: Panel Sub-info missing title="
+     "error": "validate: /tmp/tmpwubhweu6.sgmodule:12: Panel Sub-info missing title="
     }
    ]
   },
@@ -55187,7 +54898,7 @@
      "author": "cc63",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmpfvpftemy.sgmodule:12: Panel QiYou missing title="
+     "error": "validate: /tmp/tmpykp2xjkb.sgmodule:12: Panel QiYou missing title="
     },
     {
      "site": "son.zhiaon.top",
@@ -55198,7 +54909,7 @@
      "author": "cc63",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp_pv7zhma.sgmodule:12: Panel QiYou missing title="
+     "error": "validate: /tmp/tmps5waoijo.sgmodule:12: Panel QiYou missing title="
     }
    ]
   },
@@ -55242,7 +54953,7 @@
      "author": "cc63",
      "coverage": 5,
      "score": 6.28,
-     "error": "validate: /tmp/tmp5_kh19rj.sgmodule:10: Panel Speed missing title="
+     "error": "validate: /tmp/tmpmo91ftvy.sgmodule:10: Panel Speed missing title="
     }
    ]
   },
@@ -55945,27 +55656,10 @@
     "site": "yfamilys.com",
     "name": "香蕉视频",
     "url": "https://yfamilys.com/module/xjsp.module",
-    "format": "shadowrocket",
-    "updated": null,
-    "author": "",
-    "coverage": 3,
-    "score": 2.85,
-    "error": null
+    "preserved": true
    },
-   "reason": "coverage 3, score 2.85 (recency+format adjusted); 1 candidate(s) across 1 source(s)",
-   "losers": [
-    {
-     "site": "yfamilys.com",
-     "name": "香蕉视频",
-     "url": "https://yfamilys.com/module/xjsp.module",
-     "format": "shadowrocket",
-     "updated": null,
-     "author": "",
-     "coverage": 3,
-     "score": 2.85,
-     "error": null
-    }
-   ]
+   "reason": "preserved: no eligible candidate this run (transient fetch failure)",
+   "losers": []
   },
   "马克水印相机": {
    "output": "modules/marki_remove_ads.sgmodule",
