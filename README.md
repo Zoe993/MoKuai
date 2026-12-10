@@ -463,7 +463,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/blackssl.sgmodule`
 - **Block QUIC Protocol** (`Block QUIC Protocol`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/block-quic.sgmodule`
-- **广告拦截&净化合集** (`广告拦截&净化合集`)
+- **拦截100** (`拦截100`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/blockads.sgmodule`
 - **广告平台拦截器** (`广告平台拦截器`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BlockAdvertisers.sgmodule`
@@ -3235,7 +3235,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vn.sgmodule`
 - **志愿汇去广告** (`Volunteer.AdBlock`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Volunteer.AdBlock.sgmodule`
-- **VSCO** (`VSCO`)
+- **vsco** (`vsco`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vscopro.sgmodule`
 - **VVebo** (`VVebo`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VVebo.sgmodule`
