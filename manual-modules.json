@@ -8,5 +8,5 @@
  "modules/Loopback.sgmodule",
  "modules/Sub-Store.sgmodule",
  "modules/Sukka-Exclude-Reserved-IP.sgmodule",
- "modules/MyBlockAds.sgmodule"
+ "modules/SplashAdGuard.sgmodule"
 ]
