@@ -1,12 +1,13 @@
-#!name=vista看天下
-#!desc=Vista看天下会员解锁
-#!category=去广告
-#!author=lutqhysky
-#!homepage=https://yfamilys.com
-#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/vista.png
+#!name=Vista看天下
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/VistaKanTianXia.png
+#!date=2026-11-11 21:17:23
 
-[Script]
-Vista看天下 = type=http-response, pattern=^https?:\/\/open3\.vistastory\.com\/v\d\/api\/(article\/article_detail|vip\/get_vip|my\/home\/get_home_center), script-path=https://github.com/deezertidal/private/raw/master/js-backup/Crack/ktx.js, requires-body=true
+[Map Local]
+^https?:\/\/open3\.vistastory\.com\/v\d\/api\/inde/loading_ad data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% open3.vistastory.com

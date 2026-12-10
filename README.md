@@ -3221,7 +3221,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vif.sgmodule`
 - **唯品会** (`唯品会`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vipshop.sgmodule`
-- **vista看天下** (`vista看天下`)
+- **Vista看天下** (`Vista看天下`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule`
 - **看理想 去广告** (`Vistopia`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Vistopia.sgmodule`

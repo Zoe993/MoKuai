@@ -1,13 +1,12 @@
 #!name=西窗烛
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
-#!category=奶思的模块
-#!author=奶思
-#!homepage=https://github.com/fmz200/wool_scripts
-#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/XiChuangZhu.png
-#!date=2026-11-11 21:17:23
+#!desc=西窗烛会员解锁
+#!category=去广告
+#!author=ddgksf2013
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/xcz.png
 
-[URL Rewrite]
-^https?:\/\/lchttpapi\.xczim\.com\/1\.1\/functions\/getLaunchImageForIOS _ reject
+[Script]
+西窗烛 = type=http-response, pattern=https://lchttpapi.xczim.com/*, script-path=https://raw.githubusercontent.com/deezertidal/private/master/js-backup/Crack/xcz.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% lchttpapi.xczim.com
