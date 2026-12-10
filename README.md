@@ -2821,8 +2821,6 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/speedtest.sgmodule`
 - **视频剪辑神器** (`视频剪辑神器`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/spjjsq.sgmodule`
-- **开屏广告净化** (`SplashAdGuard`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SplashAdGuard.sgmodule`
 - **Spotify(>=iOS15)** (`Spotify(>=iOS15)`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/spotify-2.sgmodule`
 - **Spotify RmAd** (`Spotify RmAd`)

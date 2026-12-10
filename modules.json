@@ -16592,21 +16592,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mxbc.sgmodule"
  },
  {
-  "file": "MyBlockAds.sgmodule",
-  "name": "MyBlockAds",
-  "desc": "多应用去广告与反追踪规则合集，含广告域拦截、mock 模拟、响应清洗与脚本净化，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
-  "category": "去广告",
-  "source": "手工",
-  "updated_at": null,
-  "popularity": null,
-  "sites_count": null,
-  "candidates_count": null,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MyBlockAds.sgmodule"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MyBlockAds.sgmodule"
- },
- {
   "file": "mycookie.sgmodule",
   "name": "自用cookie",
   "desc": "个人自用cookie合集",
@@ -21921,16 +21906,15 @@
  {
   "file": "SplashAdGuard.sgmodule",
   "name": "开屏广告净化",
-  "desc": "屏蔽常见应用开屏广告与启动推广，纯声明式 mock 与响应清洗，支持参数开关，需 MitM。（由 Stash 覆写转换，源版本 2.1.0，2026-12-04）",
+  "desc": "屏蔽常见应用开屏广告与启动推广，多应用去广告与反追踪合集（开屏广告净化 + MyBlockAds 取重合并），纯声明式 mock 与响应清洗，支持参数开关，需 MitM。",
   "category": "去广告",
-  "source": "Rule-Hub",
-  "updated_at": "2026-12-04",
-  "popularity": 202,
-  "sites_count": 2,
-  "candidates_count": 2,
+  "source": "手工",
+  "updated_at": null,
+  "popularity": null,
+  "sites_count": null,
+  "candidates_count": null,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SplashAdGuard.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/SplashAdGuard.stoverride"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SplashAdGuard.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SplashAdGuard.sgmodule"
  },
@@ -25649,7 +25633,8 @@
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatadblock.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wechatadblock.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatadblock.sgmodule"
  },
@@ -25744,7 +25729,8 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WeiBo.lpx",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WeiBo.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/WeiBo.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule"
  },

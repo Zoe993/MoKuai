@@ -20407,21 +20407,6 @@
   }
  },
  {
-  "name": "SplashAdGuard",
-  "output": "modules/SplashAdGuard.sgmodule",
-  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/SplashAdGuard.stoverride",
-  "site": "Rule-Hub",
-  "kind": "adguard",
-  "updated_at": "2026-12-04",
-  "popularity": 202,
-  "sites_count": 2,
-  "candidates_count": 2,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SplashAdGuard.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/SplashAdGuard.stoverride"
-  }
- },
- {
   "name": "Spotify(>=iOS15)",
   "output": "modules/spotify-2.sgmodule",
   "url": "https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.module",
@@ -23868,7 +23853,8 @@
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatadblock.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wechatadblock.module"
   }
  },
  {
@@ -23957,7 +23943,8 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WeiBo.lpx",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WeiBo.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/WeiBo.module"
   }
  },
  {
