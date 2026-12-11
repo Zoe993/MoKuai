@@ -45,12 +45,7 @@ UA_SURGE = "surge"
 # ------------------------------------------------------------------ fetch
 
 def fetch(url, ua=UA_BROWSER, timeout=30):
-    req = urllib.request.Request(url, headers={"User-Agent": ua})
-    token = os.environ.get("GITHUB_TOKEN")
-    if token and "api.github.com" in url:
-        req.add_header("Authorization", "Bearer " + token)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", "replace")
+    return conv.fetch(url, ua=ua, timeout=timeout)
 
 
 def parse_date(text):
@@ -1363,6 +1358,53 @@ CK_RE = re.compile(r"(cookie|token)\s*(获取|提取)|获取\s*(cookie|token)",
                    re.I)
 
 
+def filtered_module(name, kind, desc, excluded, excluded_kinds):
+    """Apply the same exclusion policy to catalog and restored modules."""
+    return (name in excluded or kind in excluded_kinds
+            or kind_key(name) in excluded_kinds
+            or bool(CK_RE.search(name + " " + desc)))
+
+
+def local_script_dependencies(text):
+    """Find script-path references served by this repo (including its old name)."""
+    prefixes = (conv.REPO_RAW,
+                "https://raw.githubusercontent.com/Zoe993/Stash-To-Surge/main/")
+    paths = set()
+    for value in re.findall(
+            r'''\bscript-path\s*=\s*("[^"]*"|'[^']*'|[^,\s]+)''', text):
+        value = value.strip("\"'")
+        for prefix in prefixes:
+            if value.startswith(prefix):
+                value = value[len(prefix):]
+                break
+        else:
+            if urllib.parse.urlsplit(value).scheme or value.startswith("//"):
+                continue
+        path = urllib.parse.unquote(urllib.parse.urlsplit(value).path)
+        if path.startswith("scripts/"):
+            # Never let a malformed reference escape the dependency directory.
+            if any(part in ("", ".", "..") for part in path.split("/")):
+                raise ValueError("invalid local script reference: %s" % value)
+            paths.add(path)
+    return paths
+
+
+def final_script_dependencies(winners, manual, extras):
+    """Check the final module set before writing or removing any outputs."""
+    modules = {w["output"]: w["result"] for w in winners}
+    for path in manual:
+        with open(path, encoding="utf-8") as fh:
+            modules[path] = fh.read()
+    dependencies = set()
+    for module, text in modules.items():
+        for path in local_script_dependencies(text):
+            if path not in extras and not os.path.isfile(path):
+                raise ValueError("%s references missing local script: %s"
+                                 % (module, path))
+            dependencies.add(path)
+    return dependencies
+
+
 def existing_outputs():
     """kind -> existing output filename (stable subscription links)."""
     mapping = {}
@@ -1441,6 +1483,7 @@ def evaluate(c):
 def main():
     manual = conv.load_manual()
     excluded = conv.load_excluded()
+    excluded_kinds = {kind_key(e) for e in excluded}
     manual_kinds = set()
     for path in manual:
         try:
@@ -1468,10 +1511,9 @@ def main():
     # hand-maintained Wool-Cookies/JD/Netease capture modules)
     pool = []
     for c in candidates:
-        if c["kind"] in manual_kinds or c["name"] in excluded \
-                or c["kind"] in {kind_key(e) for e in excluded}:
-            continue
-        if CK_RE.search(c["name"] + " " + c.get("desc", "")):
+        if c["kind"] in manual_kinds or filtered_module(
+                c["name"], c["kind"], c.get("desc", ""),
+                excluded, excluded_kinds):
             continue
         if not c["kind"]:
             continue
@@ -1573,14 +1615,20 @@ def main():
     for prev in prev_sources:
         if prev.get("kind") in winner_kinds \
                 or prev.get("output") in used_outputs \
-                or prev.get("output") in manual:
+                or prev.get("output") in manual \
+                or prev.get("kind") in manual_kinds \
+                or filtered_module(prev["name"], prev["kind"],
+                                   prev.get("desc", ""),
+                                   excluded, excluded_kinds):
             continue
         try:
             with open(prev["output"], encoding="utf-8") as fh:
                 content = fh.read()
         except OSError:
             continue
-        if validate_text(content):
+        metadata = " ".join(re.findall(r"^#!(?:name|desc)=(.*)$",
+                                       content, re.M))
+        if CK_RE.search(metadata) or validate_text(content):
             continue
         winners.append({
             "name": prev["name"], "site": prev["site"],
@@ -1623,6 +1671,16 @@ def main():
               file=sys.stderr)
         return 1
 
+    all_extras = {}
+    for w in winners:
+        all_extras.update(w["extras"])
+    try:
+        script_dependencies = final_script_dependencies(winners, manual,
+                                                        all_extras)
+    except (OSError, ValueError) as exc:
+        print("script dependency check failed: %s" % exc, file=sys.stderr)
+        return 1
+
     os.makedirs("modules", exist_ok=True)
     # Snapshot current module contents so stats.json can report how many
     # modules this sync actually added/changed (web page "今日更新 N 个",
@@ -1632,7 +1690,6 @@ def main():
         if fn.endswith(".sgmodule"):
             with open(os.path.join("modules", fn), "rb") as fh:
                 prev_hashes[fn] = hashlib.sha256(fh.read()).hexdigest()
-    all_extras = {}
     format_dirs = {"loon": "loon", "stash": "stash", "qx": "qx",
                    "shadowrocket": "shadowrocket", "egern": "egern"}
     format_ext = {"stash": ".stoverride", "qx": ".conf",
@@ -1688,18 +1745,12 @@ def main():
         if "modules/" + fn not in keep:
             os.remove("modules/" + fn)
             print("removed stale modules/%s" % fn)
-    manual_scripts = set()
-    for path in manual:
-        try:
-            with open(path, encoding="utf-8") as fh:
-                manual_scripts.update(re.findall(r"scripts/[\w.\-]+", fh.read()))
-        except OSError:
-            pass
     if os.path.isdir("scripts"):
-        for fn in os.listdir("scripts"):
-            if "scripts/" + fn not in all_extras \
-                    and "scripts/" + fn not in manual_scripts:
-                os.remove("scripts/" + fn)
+        for directory, _, filenames in os.walk("scripts", topdown=False):
+            for fn in filenames:
+                path = os.path.join(directory, fn)
+                if path not in all_extras and path not in script_dependencies:
+                    os.remove(path)
 
     sources = [{"name": w["name"], "output": w["output"], "url": w["url"],
                 "site": w["site"], "kind": w["kind"],

@@ -10,9 +10,9 @@
 DOMAIN,sdk.1rtb.net,REJECT,pre-matching
 
 [Map Local]
-^https://web2\.realtech-inc\.com/oss/xc-app-assets/configs/common/(?:theme|links)\.json data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://web\.xinyifm\.cn/oss/xc-app-assets/configs/common/index_activity\.json data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://gw\.xiaocantech\.com/g/pa data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://web2\.realtech-inc\.com/oss/xc-app-assets/configs/common/(?:theme|links)\.json data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://web\.xinyifm\.cn/oss/xc-app-assets/configs/common/index_activity\.json data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://gw\.xiaocantech\.com/g/pa data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [Header Rewrite]
 http-request ^https://gw\.xiaocantech\.com/rpc header-replace-regex methodname ^.*(?:GetBannerList|IsShowOrderAwardPopup|UserLifeShopList|BrandBannerList|GetPromotionGlobalCfg).*$ null

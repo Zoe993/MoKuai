@@ -17,8 +17,8 @@ DOMAIN-SUFFIX,umengcloud.com,{{{umeng_log_action}}}
 DOMAIN,utoken.umeng.com,{{{umeng_log_action}}}
 
 [Map Local]
-^https?://home-yd\.chaoxing\.com/apis/data/getAdsRecommend data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https?://(?:cnlogs|ulogs|msg)\.umeng(?:cloud)?\.com/admsg/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?://home-yd\.chaoxing\.com/apis/data/getAdsRecommend data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://(?:cnlogs|ulogs|msg)\.umeng(?:cloud)?\.com/admsg/ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [Script]
 chaoxing-appconfig-ad-strip = type=http-response,pattern=^https://learn\.chaoxing\.com/apis/service/appConfig,requires-body=true,max-size=262144,timeout=8,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/ChaoXingStudy.AdBlock.chaoxing-appconfig-ad-strip.js

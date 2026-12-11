@@ -15,6 +15,7 @@ import os
 import re
 import sys
 import urllib.request
+from urllib.parse import urlsplit
 
 REPO_RAW = "https://raw.githubusercontent.com/Zoe993/MoKuai/main/"
 UPSTREAM_API = "https://api.github.com/repos/your98k/Rule-Hub/contents/Stash"
@@ -553,7 +554,7 @@ def convert(data, source_name=""):
             continue
         mock_count += 1
         pattern = subst(item["match"], arguments)
-        text = str(item.get("text", "")).strip()
+        text = str(item.get("text", ""))
         status = item.get("status-code") or 200
         try:
             status = int(status)
@@ -563,23 +564,32 @@ def convert(data, source_name=""):
             notes.append("mock 状态码 %s 超出 Surge Map Local 的 200-999，已改为 200。"
                          % status)
             status = 200
-        if text:
-            # Map Local returns the literal body (official equivalent
-            # of a Stash mock). Bodies containing quotes go base64:
-            # swapping " for ' corrupted the JSON (audit 2026-12-09).
-            if '"' in text or " " in text:
-                line = '%s data-type=base64 data=%s status-code=%d' % (
-                    pattern,
-                    base64.b64encode(text.encode()).decode(), status)
-            else:
-                line = '%s data-type=text data="%s" status-code=%d' % (
-                    pattern, text, status)
-            if text[0] in "{[":
-                line += ' header="Content-Type: application/json"'
-            map_local_lines.append(line)
+        if "base64" in item:
+            # Stash base64 is already encoded binary data, including an
+            # explicitly empty body. Do not replace it with text.
+            body_type = "base64"
+            body = "".join(str(item["base64"] or "").split())
+        elif any(ch.isspace() or ch in '"\\' or ord(ch) < 32 for ch in text):
+            body_type = "base64"
+            body = base64.b64encode(text.encode("utf-8")).decode("ascii")
         else:
-            map_local_lines.append(
-                '%s data-type=text data="" status-code=%d' % (pattern, status))
+            body_type, body = "text", text
+        line = '%s data-type=%s data="%s" status-code=%d' % (
+            pattern, body_type, body, status)
+        response_headers = dict(item.get("headers") or {})
+        if ("base64" not in item and text.lstrip().startswith(("{", "["))
+                and not any(str(k).lower() == "content-type"
+                            for k in response_headers)):
+            response_headers["Content-Type"] = "application/json"
+        if response_headers:
+            # Official map-local.html: header accepts base64-encoded,
+            # newline-separated header lines (no colon means base64).
+            # This avoids interpreting pipes/quotes inside header values.
+            header_text = "\n".join("%s: %s" % (k, v)
+                                    for k, v in response_headers.items())
+            line += ' header="%s"' % base64.b64encode(
+                header_text.encode("utf-8")).decode("ascii")
+        map_local_lines.append(line)
     if mock_count or variant_count:
         notes.append("Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 "
                      "[Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif "
@@ -860,13 +870,26 @@ def convert_text(text, source_name=""):
     return convert(data, source_name)
 
 
-def fetch(url):
-    headers = {"User-Agent": "stash-to-surge"}
+class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if redirected is not None:
+            before, after = urlsplit(req.full_url), urlsplit(redirected.full_url)
+            if (after.scheme != "https" or before.hostname != after.hostname
+                    or before.port != after.port):
+                redirected.remove_header("Authorization")
+        return redirected
+
+
+def fetch(url, ua="stash-to-surge", timeout=60):
+    headers = {"User-Agent": ua}
     token = os.environ.get("GITHUB_TOKEN")
-    if token and "api.github.com" in url:
+    parsed = urlsplit(url)
+    if token and parsed.scheme == "https" and parsed.hostname == "api.github.com":
         headers["Authorization"] = "Bearer " + token
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    opener = urllib.request.build_opener(_SafeRedirectHandler())
+    with opener.open(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8")
 
 
@@ -950,17 +973,23 @@ def run_all(sources):
             if "modules/" + fn not in keep:
                 os.remove("modules/" + fn)
                 print("removed stale modules/%s" % fn)
-    # scripts referenced by manual modules are also protected
-    manual_scripts = set()
-    for path in manual:
+    # Protect scripts referenced by every final module, including outputs
+    # retained after a failed fetch, not only hand-maintained modules.
+    referenced_scripts = set()
+    final_modules = set(manual)
+    if os.path.isdir("modules"):
+        final_modules.update(os.path.join("modules", fn)
+                             for fn in os.listdir("modules")
+                             if fn.endswith(".sgmodule"))
+    for path in final_modules:
         try:
             with open(path, encoding="utf-8") as fh:
-                manual_scripts.update(re.findall(r"scripts/[\w.\-]+", fh.read()))
+                referenced_scripts.update(re.findall(r"scripts/[\w.\-]+", fh.read()))
         except OSError:
             pass
     if os.path.isdir("scripts"):
         for fn in os.listdir("scripts"):
-            if "scripts/" + fn not in all_extras and "scripts/" + fn not in manual_scripts:
+            if "scripts/" + fn not in all_extras and "scripts/" + fn not in referenced_scripts:
                 os.remove("scripts/" + fn)
                 print("removed stale scripts/%s" % fn)
     print("done: %d ok, %d failed, %d hosted scripts" % (ok, len(failed), len(all_extras)))

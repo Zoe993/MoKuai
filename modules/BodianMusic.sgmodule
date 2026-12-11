@@ -12,9 +12,9 @@
 DOMAIN,ad.tencentmusic.com,REJECT,pre-matching
 
 [Map Local]
-^https?://h5s\.kuwo\.cn/m/bd_launch_popup/index data-type=text data="" status-code=404
-^https://bd-api\.kuwo\.cn/api/(?:(?:play|service|advert)/advert/|service/(?:banner/|home/module\?.*&moduleId=6|global/config/vipEnter\?|version/popup\?)|ucenter/vip/give/config\?|advert/earning/app/config\?) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://bd-api\.kuwo\.cn/api/(?:popup/|pay/(?:vip/(?:lowPriceText|invitation/(?:swell|assist)/popup)|h5/common/popup)\?) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?://h5s\.kuwo\.cn/m/bd_launch_popup/index data-type=base64 data="" status-code=404
+^https://bd-api\.kuwo\.cn/api/(?:(?:play|service|advert)/advert/|service/(?:banner/|home/module\?.*&moduleId=6|global/config/vipEnter\?|version/popup\?)|ucenter/vip/give/config\?|advert/earning/app/config\?) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://bd-api\.kuwo\.cn/api/(?:popup/|pay/(?:vip/(?:lowPriceText|invitation/(?:swell|assist)/popup)|h5/common/popup)\?) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [Body Rewrite]
 http-response-jq ^https://bd-api\.kuwo\.cn/api/service/home/index\? '["1","5","6","8","9"] as $drop | if ({{{clean_home_modules}}} and type == "object" and (.data | type) == "object" and (.data.moduleList | type) == "array") then .data.moduleList |= map(select(type != "object" or (((.type? // "") | tostring) as $t | ($drop | index($t)) == null))) else . end'

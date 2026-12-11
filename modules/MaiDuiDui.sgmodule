@@ -12,7 +12,7 @@
 DOMAIN,ubixioe.com,REJECT,pre-matching
 
 [Map Local]
-^https?://(?:maiduidui.*sensorsdata\.cn/api/v\d/sfo/(?:user_)?popup_displays|mob\.mddcloud\.com\.cn/adApi) data-type=text data="" status-code=200
+^https?://(?:maiduidui.*sensorsdata\.cn/api/v\d/sfo/(?:user_)?popup_displays|mob\.mddcloud\.com\.cn/adApi) data-type=base64 data="" status-code=200
 
 [Body Rewrite]
 http-response-jq ^https?://mob\.mddcloud\.com\.cn/api/app/getConfigList396\.action 'if ({{{clean_layout_ads}}} and type == "object" and (.data | type) == "object") then .data.appOprConfigs = [] else . end'

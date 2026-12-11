@@ -23,8 +23,8 @@ DOMAIN,yhg007.com,{{{policy}}}
 ^https://cn\.pornhub\.com/interstitial\?[^#]*\bviewkey=([A-Za-z0-9]+).* https://cn.pornhub.com/view_video.php?viewkey=$1 302
 
 [Map Local]
-^https://asserts\.avple\.tv/file/avple-images/ad\.js data-type=text data="" status-code=404
-^https://cn\.pornhub\.com/_xa/ads data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://asserts\.avple\.tv/file/avple-images/ad\.js data-type=base64 data="" status-code=404
+^https://cn\.pornhub\.com/_xa/ads data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [Body Rewrite]
 http-response ^https://(?:www|m)\.baidu\.com(?:/|/\?(?:tn=&)?from=\d+\w)?$ </head> '<style>#s_wrap,#s_main,#bottom_layer,.s-hotsearch-wrapper,#s-hotsearch-wrapper,.news-wrapper,#page-copyright,.callicon-wrap,#index-card,.blank-frame,.rec-wrapper,#water-container,.c-recomm-wrap,.ecom-ad-wrapper,.ec_ad_results,[data-module="feed"],[data-module="hot"]{display:none!important}</style></head>'

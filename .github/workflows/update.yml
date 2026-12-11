@@ -7,13 +7,25 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   convert:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      baseline: ${{ steps.baseline.outputs.sha }}
+      changed: ${{ steps.bundle.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Record collection baseline
+        id: baseline
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -55,14 +67,154 @@ jobs:
         # Hard errors fail the job here, before commit, so a broken
         # module is never published. Warnings do not fail.
         run: python3 validate.py
-      - name: Commit if changed
+      - name: Run regression tests
+        run: python3 -m unittest discover -s tests
+      - name: Bundle only allowed changes
+        id: bundle
+        env:
+          BASELINE: ${{ steps.baseline.outputs.sha }}
         run: |
-          git add modules/ loon/ stash/ qx/ shadowrocket/ egern/ scripts/ sources.json dedupe.json README.md exclude.json manual-modules.json modules.json convert.py validate.py multisource.py legacy-outputs.json stats.json own-repos.json
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess, zipfile
+
+          directories = {'modules', 'loon', 'stash', 'qx', 'shadowrocket', 'egern', 'scripts'}
+          files = {'sources.json', 'dedupe.json', 'README.md', 'exclude.json',
+                   'manual-modules.json', 'modules.json', 'convert.py', 'validate.py',
+                   'multisource.py', 'legacy-outputs.json', 'stats.json', 'own-repos.json'}
+
+          def allowed(path):
+              parts = path.split('/')
+              return (all(p and p not in {'.', '..', '.git', '.env'} for p in parts)
+                      and '\\' not in path and not any(ord(c) < 32 for c in path)
+                      and (path in files or (len(parts) > 1 and parts[0] in directories)))
+
+          def git(*args):
+              return subprocess.check_output(['git', *args])
+
+          # Preserve the original git-add scope, including deletions, but never
+          # archive the worktree, credentials, repository metadata or symlinks.
+          subprocess.run(['git', 'add', '--', *sorted(directories | files)], check=True)
+          paths = git('diff', '--cached', '--name-only', '-z', '--no-renames').split(b'\0')
+          records = []
+          archive = pathlib.Path(os.environ['RUNNER_TEMP']) / 'publish.zip'
+          with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as bundle:
+              for raw in filter(None, paths):
+                  path = raw.decode('utf-8')
+                  if not allowed(path):
+                      raise ValueError('Disallowed publish path: ' + repr(path))
+                  entry = git('ls-files', '--stage', '-z', '--', path)
+                  if not entry:
+                      records.append({'path': path, 'mode': None})
+                      continue
+                  mode, oid, stage = entry.split(b'\t', 1)[0].split()
+                  if mode not in {b'100644', b'100755'} or stage != b'0':
+                      raise ValueError('Only regular files may be published: ' + path)
+                  member = 'files/' + str(len(records))
+                  bundle.writestr(member, git('cat-file', 'blob', oid.decode('ascii')))
+                  records.append({'path': path, 'mode': mode.decode('ascii'), 'member': member})
+              bundle.writestr('manifest.json', json.dumps({'baseline': os.environ['BASELINE'],
+                                                        'changes': records}))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('changed=' + str(bool(records)).lower() + '\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.changed == 'true'
+        with:
+          name: publish-changes
+          path: ${{ runner.temp }}/publish.zip
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: convert
+    if: needs.convert.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: publish-changes
+          path: ${{ runner.temp }}/publish-changes
+      - name: Verify baseline and stage validated artifact
+        env:
+          BASELINE: ${{ needs.convert.outputs.baseline }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess, zipfile
+
+          def git(*args, data=None):
+              return subprocess.check_output(['git', *args], input=data)
+
+          baseline = os.environ['BASELINE']
+          # Checkout fetched the current main. Fail rather than rebase stale output.
+          if git('rev-parse', 'HEAD').decode().strip() != baseline:
+              raise SystemExit('main changed since collection; rerun the workflow')
+          directories = {'modules', 'loon', 'stash', 'qx', 'shadowrocket', 'egern', 'scripts'}
+          files = {'sources.json', 'dedupe.json', 'README.md', 'exclude.json',
+                   'manual-modules.json', 'modules.json', 'convert.py', 'validate.py',
+                   'multisource.py', 'legacy-outputs.json', 'stats.json', 'own-repos.json'}
+          archive = pathlib.Path(os.environ['RUNNER_TEMP']) / 'publish-changes' / 'publish.zip'
+          with zipfile.ZipFile(archive) as bundle:
+              names = bundle.namelist()
+              if len(names) != len(set(names)):
+                  raise ValueError('Duplicate archive entries')
+              manifest = json.loads(bundle.read('manifest.json'))
+              if manifest['baseline'] != baseline:
+                  raise ValueError('Artifact baseline mismatch')
+              changes = manifest['changes']
+              if not isinstance(changes, list) or not changes:
+                  raise ValueError('Expected a nonempty change list')
+              seen, members, validated = set(), {'manifest.json'}, []
+              for change in changes:
+                  path, mode = change['path'], change['mode']
+                  parts = path.split('/')
+                  if (not all(p and p not in {'.', '..', '.git', '.env'} for p in parts)
+                          or '\\' in path or any(ord(c) < 32 for c in path)
+                          or not (path in files or (len(parts) > 1 and parts[0] in directories))
+                          or path in seen):
+                      raise ValueError('Invalid or duplicate publish path: ' + repr(path))
+                  seen.add(path)
+                  if mode is None:
+                      if set(change) != {'path', 'mode'}:
+                          raise ValueError('Invalid deletion')
+                  else:
+                      if mode not in {'100644', '100755'}:
+                          raise ValueError('Only regular file modes are allowed')
+                      member = change['member']
+                      if member != 'files/' + str(len(validated)):
+                          raise ValueError('Unexpected archive member')
+                      members.add(member)
+                  validated.append(change)
+              if set(names) != members:
+                  raise ValueError('Unexpected artifact files')
+              # Write blobs straight to the Git index: no archive extraction,
+              # no symlink traversal and no execution of collected scripts.
+              for change in validated:
+                  path, mode = change['path'], change['mode']
+                  if mode is None:
+                      git('update-index', '--force-remove', '--', path)
+                  else:
+                      oid = git('hash-object', '-w', '--stdin',
+                                data=bundle.read(change['member'])).decode().strip()
+                      git('update-index', '--add', '--cacheinfo', mode, oid, path)
+          PY
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           if git diff --cached --quiet; then
             echo "No upstream changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update modules from upstream $(date -u +%Y-%m-%d)"
-          git push
+          git -c core.hooksPath=/dev/null commit -m "Update modules from upstream $(date -u +%Y-%m-%d)"
+          # Scope the credential to this command. A normal push also rejects a
+          # main update racing the baseline check above; never force-push.
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:refs/heads/main

@@ -13,9 +13,9 @@ DOMAIN-SUFFIX,iyes.youku.com,REJECT,pre-matching
 AND,((URL-REGEX,^http://.+[/]amdc/mobileDispatch),(USER-AGENT,%E9%97%B2%E9%B1%BC.*)),REJECT
 
 [Map Local]
-^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.playboy\.recommend/1\.0 data-type=text data="" status-code=404
-^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.(?:idlecommerce\.splash\.ads|idle\.(?:item\.(?:recommend\.(?:list|tab)|buy\.feeds|resell\.recommendorhotcate/1\.0)|local\.(?:near\.by\.corner\.info|home\.top))|idlemtopsearch\.(?:search\.discover/1\.0|item\.search\.activate|detailpage\.search\.shade)|idlehome\.idle\.coin\.nextfresh/1\.0|idlemessage\.user\.query\.top\.resource)(?:/|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://acs\.m\.goofish\.com/gw/mtop\.idle\.trade\.item\.recommend\.render/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.playboy\.recommend/1\.0 data-type=base64 data="" status-code=404
+^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.(?:idlecommerce\.splash\.ads|idle\.(?:item\.(?:recommend\.(?:list|tab)|buy\.feeds|resell\.recommendorhotcate/1\.0)|local\.(?:near\.by\.corner\.info|home\.top))|idlemtopsearch\.(?:search\.discover/1\.0|item\.search\.activate|detailpage\.search\.shade)|idlehome\.idle\.coin\.nextfresh/1\.0|idlemessage\.user\.query\.top\.resource)(?:/|$) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://acs\.m\.goofish\.com/gw/mtop\.idle\.trade\.item\.recommend\.render/ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [Body Rewrite]
 http-response-jq ^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.widget\.refresh\.get/ 'if ({{{clean_home_feeds}}} and type == "object" and (.data | type) == "object") then .data.homeTopList = [] else . end'

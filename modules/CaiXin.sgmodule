@@ -13,9 +13,9 @@ DOMAIN,dolphin.caixin.com,{{{domain_policy}}},pre-matching
 DOMAIN,gg.caixin.com,{{{domain_policy}}},pre-matching
 
 [Map Local]
-^https?://(?:msgapi|mappsv5|gateway|entities)\.caixin\.com/(?:api/(?:app-api/(?:cxAdInfo/selectIndexAdInfo|search/getkeyword|caixinminiapp/appinfo)|public/(?:recommendNews|push/appIndex))) data-type=base64 data=eyJtc2ciOiJTVUNFU1MiLCJjb2RlIjowfQ== status-code=200 header="Content-Type: application/json"
-^https?://(?:msgapi|mappsv5|gateway|entities)\.caixin\.com/(?:msg_api/annmsg/annlist|channelv5/article_ad_ios_info\.json) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://(?:cxdata\.caixin\.com/api/dataplus/stkData/list|gateway\.caixin\.com/api/app-api/articlesHotRecommend/getHotRecommendArticles|www\.caixin\.com/ai/question.+) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?://(?:msgapi|mappsv5|gateway|entities)\.caixin\.com/(?:api/(?:app-api/(?:cxAdInfo/selectIndexAdInfo|search/getkeyword|caixinminiapp/appinfo)|public/(?:recommendNews|push/appIndex))) data-type=base64 data="eyJtc2ciOiJTVUNFU1MiLCJjb2RlIjowfQ==" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://(?:msgapi|mappsv5|gateway|entities)\.caixin\.com/(?:msg_api/annmsg/annlist|channelv5/article_ad_ios_info\.json) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://(?:cxdata\.caixin\.com/api/dataplus/stkData/list|gateway\.caixin\.com/api/app-api/articlesHotRecommend/getHotRecommendArticles|www\.caixin\.com/ai/question.+) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [MITM]
 hostname = %APPEND% cxdata.caixin.com, entities.caixin.com, gateway.caixin.com, www.caixin.com, msgapi.caixin.com, mappsv5.caixin.com

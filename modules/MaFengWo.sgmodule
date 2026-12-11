@@ -12,7 +12,7 @@
 DOMAIN,advert.mafengwo.cn,REJECT,pre-matching
 
 [Map Local]
-^https://mapi\.mafengwo\.cn/user/growth/get_growth_tip/v1\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://mapi\.mafengwo\.cn/user/growth/get_growth_tip/v1\? data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [Body Rewrite]
 http-response-jq ^https://mapi\.mafengwo\.cn/discovery/get_index/v7\? 'if ({{{clean_discovery_feed}}} and type == "object" and (.data | type) == "object" and (.data.list | type) == "array") then .data.list |= map(select(type != "object" or .data?.business_type? != "gdcpm")) else . end'

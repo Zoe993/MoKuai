@@ -14,9 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install regression test dependencies
+        run: python3 -m pip install pyyaml
+      - name: Run regression tests
+        run: python3 -m unittest discover -s tests
       - name: Validate all modules (strict, Surge official grammar)
         # Read-only check of what is actually published. A hard syntax
         # error fails this workflow (red run in Actions); warnings pass.

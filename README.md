@@ -1,6 +1,6 @@
 # MoKuai（模块聚合）
 
-把 [your98k/Rule-Hub](https://github.com/your98k/Rule-Hub) `Stash/` 目录下的全部 Stash 覆写（.stoverride）自动转换成 Surge 模块（.sgmodule）。每天定时拉取上游：自动发现新增模块、重新转换全部模块，有变化才提交，不需要手工维护清单。`exclude.json` 里的模块（如 Stash 专有 DNS 策略 DNSLeakGuard 系列，Surge 无等价功能）自动发现时跳过，不纳入。
+聚合 Stash、Loon、Quantumult X、Shadowrocket、Egern 和 Surge 等格式的模块，使用 `multisource.py` 转换、筛选并发布为 Surge 模块（.sgmodule）；Stash 转换核心位于 `convert.py`。每天定时拉取上游，有变化才提交。`exclude.json` 中的条目不会纳入，历史条目也会按排除规则过滤。临时抓取失败时保留可用旧模块及其本仓库脚本依赖，避免订阅突然失效。
 
 ## 远程订阅（Surge 模块链接）
 
@@ -3843,8 +3843,8 @@
 ## 自动更新机制
 
 - GitHub Actions 每天 03:17 UTC（北京时间 11:17）运行，也可手动触发（workflow_dispatch）。
-- 每次运行先拉上游 `Stash/` 目录清单自动发现全部 .stoverride（新增模块自动纳入，上游删除的自动移除），写入 `sources.json`，再用 `convert.py` 逐个转换成 `modules/` 下的 .sgmodule；单个模块转换失败会跳过并记录，不影响其他模块。
-- 转换结果有变化才 commit，没变化直接结束。
+- 每次运行通过 `multisource.py` 拉取多来源目录，按用途去重、转换并维护 `sources.json`。单个来源抓取或转换失败时，保留未被主动排除的历史模块及其脚本依赖；来源暂时缺失不视为确认删除，需用 `exclude.json` 主动撤下。
+- 执行回归测试与静态语法检查，转换结果有变化才提交。静态检查通过不代表全部上游脚本或 App 功能已经实机验证。
 
 ## 转换说明
 
@@ -3853,7 +3853,7 @@
 - 模块头（name/desc/author/homepage/icon/category）与参数（`#!arguments` + `{{{占位}}}` + `#!arguments-desc`）
 - 规则（DOMAIN / DOMAIN-SUFFIX / DOMAIN-KEYWORD / IP-CIDR / AND / OR、pre-matching；Stash 专有 no-track 标记移除并在模块头部注释）
 - `http.mitm` → `[MITM] hostname = %APPEND% ...`
-- `http.mock` → URL Rewrite 的 reject-dict / reject-array（非空 JSON 或非 200 状态码转为 reject-200 / reject 并注释）
+- `http.mock` → `[Map Local]`，保留文本或 base64 正文、HTTP 状态码和响应头
 - `http.body-rewrite` → `[Body Rewrite]`（http-response-jq 等）
 - `http.url-rewrite` / `http.header-rewrite` → 对应段落
 - `http.script` / `cron.script` + `script-providers` 远程脚本 → `[Script]`；内嵌 payload 脚本抽取托管到本仓库 `scripts/` 并引用其 raw 链接
