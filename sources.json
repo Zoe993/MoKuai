@@ -10059,22 +10059,6 @@
   }
  },
  {
-  "name": "红果短剧去广告",
-  "output": "modules/HongGuo.sgmodule",
-  "url": "https://son.zhiaon.top/m/hongguo.sgmodule",
-  "site": "son.zhiaon.top",
-  "kind": "红果短剧",
-  "updated_at": "2026-11-27",
-  "popularity": 303,
-  "sites_count": 3,
-  "candidates_count": 3,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HongGuo.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/HongGuo.plugin",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/HongGuo.stoverride"
-  }
- },
- {
   "name": "Hong Kong Toolbar去广告",
   "output": "modules/HongKongToolbar_remove_ads.sgmodule",
   "url": "https://kelee.one/Tool/Loon/Lpx/HongKongToolbar_remove_ads.lpx",
@@ -15782,8 +15766,7 @@
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/neteasesnailreading.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule"
   }
  },
  {
@@ -23944,7 +23927,8 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WeiBo.lpx",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WeiBo.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/WeiBo.module"
   }
  },
  {

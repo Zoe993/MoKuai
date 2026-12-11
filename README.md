@@ -1395,8 +1395,6 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HOK_GameHelper.sgmodule`
 - **红版报** (`红版报`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hongbanbao.sgmodule`
-- **红果短剧去广告** (`红果短剧去广告`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HongGuo.sgmodule`
 - **Hong Kong Toolbar去广告** (`Hong Kong Toolbar去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HongKongToolbar_remove_ads.sgmodule`
 - **崩坏3** (`崩坏3`)
