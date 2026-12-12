@@ -9,5 +9,6 @@
  "modules/Sub-Store.sgmodule",
  "modules/Sukka-Exclude-Reserved-IP.sgmodule",
  "modules/SplashAdGuard.sgmodule",
- "modules/HongGuoDuanJu.sgmodule"
+ "modules/HongGuoDuanJu.sgmodule",
+ "modules/ck-tk.sgmodule"
 ]

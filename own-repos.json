@@ -2,5 +2,6 @@
   {"repo": "HongGuo-Module", "path": "HongGuoDuanJu.sgmodule", "out": "modules/HongGuoDuanJu.sgmodule"},
   {"repo": "JD-Cookie-Module", "path": "JD-Cookie.sgmodule", "out": "modules/JD-Cookie-Capture.sgmodule"},
   {"repo": "Netease-Cookie-Module", "path": "Netease-Cookie.sgmodule", "out": "modules/Netease-Cookie.sgmodule"},
-  {"repo": "Surge-Modules", "path": "Loopback.sgmodule", "out": "modules/Loopback.sgmodule"}
+  {"repo": "Surge-Modules", "path": "Loopback.sgmodule", "out": "modules/Loopback.sgmodule"},
+  {"repo": "surge-unicom-token", "path": "ck-tk.sgmodule", "out": "modules/ck-tk.sgmodule"}
 ]

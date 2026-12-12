@@ -4981,6 +4981,21 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/cjmarketing.sgmodule"
  },
  {
+  "file": "ck-tk.sgmodule",
+  "name": "ck~tk抓取合集",
+  "desc": "联通、京东、夸克、网易云、极核、115、WorkBuddy 凭证抓取。统一显示 wskey/ck/tk，缺失沿用缓存；内容不变60秒内不重复输出凭证日志、不通知。只读请求，本机保存，不写BoxJS。",
+  "category": "功能增强",
+  "source": "手工",
+  "updated_at": null,
+  "popularity": null,
+  "sites_count": null,
+  "candidates_count": null,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ck-tk.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ck-tk.sgmodule"
+ },
+ {
   "file": "clarity.sgmodule",
   "name": "克拉壁纸",
   "desc": "克拉壁纸",
