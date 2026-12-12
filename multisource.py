@@ -1467,6 +1467,20 @@ def evaluate(c):
         return c, None, "fetch failed: %s" % exc
     try:
         result, extras, cov, ratio = convert_candidate(c, text)
+        # Preserve Zoe's Meituan no-resolve fix on every upstream refresh.
+        if re.search(r"^#!name=美团App(?:\s|$)", result, re.M):
+            section = ""
+            patched = []
+            for line in result.splitlines():
+                if line.startswith("["):
+                    section = line.strip()
+                if section == "[Rule]" and line.startswith(("IP-CIDR,", "IP-CIDR6,")):
+                    parts = line.split(" #", 1)
+                    if "no-resolve" not in parts[0].split(","):
+                        line = parts[0].rstrip() + ",no-resolve" + (" #" + parts[1] if len(parts) > 1 else "")
+                patched.append(line)
+            result = "\n".join(patched) + "\n"
+
     except Exception as exc:
         return c, None, "convert failed: %s" % exc
     if ratio > 0.5:
