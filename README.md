@@ -1577,7 +1577,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-testflight-2-2.sgmodule`
 - **TestFlight · 区域与通用应用（iRingo）** (`TestFlight · 区域与通用应用（iRingo）`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-testflight-2.sgmodule`
-- ** iRingo: 📺 TV app** (` iRingo: 📺 TV app`)
+- ** iRingo: 📺 TVKit** (` iRingo: 📺 TVKit`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-tv.sgmodule`
 - ** iRingo: 🌤 WeatherKit (Rewrite)** (` iRingo: 🌤 WeatherKit (Rewrite)`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-weatherkit-rewrite.sgmodule`
@@ -3283,7 +3283,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/webadblock.sgmodule`
 - **WebPage** (`WebPage`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WebPage.sgmodule`
-- **微信** (`微信`)
+- **WeChat** (`WeChat`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechat-2.sgmodule`
 - **微信图片外链修复** (`微信图片外链修复`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechat-image-hotlink-fix.sgmodule`
@@ -3307,7 +3307,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatunlocklinkrestrict.sgmodule`
 - **微博轻享版去广告** (`微博轻享版去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/weibo-2.sgmodule`
-- **微博去广告** (`微博去广告`)
+- **微博去广告&净化** (`微博去广告&净化`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule`
 - **微博净化[墨鱼版]** (`微博助手`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiboEnhanced.sgmodule`
@@ -3421,7 +3421,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xiaobiusmarthome.sgmodule`
 - **小蚕惠生活 去广告** (`XiaoCan`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XiaoCan.sgmodule`
-- **小蚕霸王餐** (`小蚕霸王餐`)
+- **小蚕霸王餐去广告与界面精简** (`小蚕霸王餐去广告与界面精简`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xiaocanbawangcan.sgmodule`
 - **小电充电** (`小电充电`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xiaodianchongdian.sgmodule`
@@ -3525,6 +3525,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xunyouaccelerator.sgmodule`
 - **XV暗网破解** (`XV暗网破解`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xv.sgmodule`
+- **X(Twitter)网页版去广告** (`X(Twitter)网页版去广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xwebads.sgmodule`
 - **小熊便签** (`小熊便签`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xxbq.sgmodule`
 - **小习惯** (`小习惯`)
