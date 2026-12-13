@@ -1,13 +1,24 @@
 #!name=虎扑去广告
-#!desc=移除虎扑开屏广告、首页顶部推广、我的页面多余模块及各类横幅推广。
+#!desc=移除虎扑开屏广告、首页顶部推广、我的页面多余模块及各类横幅推广。 融合来源：hub.kelee.one（ZenmoFeiShi）、son.zhiaon.top（奶思）、son.zhiaon.top（树先生, 怎么肥事）、Rule-Hub。
 #!category=去广告
 #!author=ZenmoFeiShi[https://github.com/ZenmoFeiShi]
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/HUPU.png
 #!date=2026-10-02 13:57:49
 
+[Rule]
+DOMAIN-SUFFIX,adx.hupu.com,REJECT
+DOMAIN-SUFFIX,adx-api.hupu.com,REJECT
+DOMAIN-SUFFIX,goblin.hupu.com,REJECT
+DOMAIN-SUFFIX,orz.hupu.com,REJECT
+DOMAIN-SUFFIX,cc.dace.hupu.com,REJECT
+
 [URL Rewrite]
 ^https://fairy\.mobileapi\.hupu\.com/gallery/getmod2 _ reject
+^https?:\/\/games\.mobileapi\.hupu\.com\/.+?\/(interfaceAdMonitor|interfaceAd)\/ _ reject
+^https?:\/\/games\.mobileapi\.hupu\.com\/.+?\/status\/init _ reject
+^https?:\/\/games\.mobileapi\.hupu\.com\/\d\/(?:\d\.){2}\d\/status\/init _ reject
+^https?:\/\/goblin\.hupu\.com\/.+\/interfaceAd\/getOther _ reject
 
 [Map Local]
 ^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplapi/reddot/v1/app/getReddot data-type=text data="{}" status-code=200 header="Content-Type: application/json"
@@ -17,6 +28,14 @@
 ^https://goblin\.hupu\.com/\d/\d\.\d\.\d+/interfaceAd/getOther/batch data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://games\.mobileapi\.hupu\.com/3/8\.0\.86/bplcommentapi/bpl/score_tab/groups data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://games\.mobileapi\.hupu\.com/3/8\.0\.86/bplapi/banner/getLocationBanners data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/games\.mobileapi\.hupu\.com\/.+?\/(search|interfaceAdMonitor|status|hupuBbsPm)/(hotkey|init|hupuBbsPm)\. data-type=tiny-gif status-code=200
+^https?:\/\/du\.hupucdn\.com\/\w+h\d{4} data-type=tiny-gif status-code=200
+^https?:\/\/i\d\.hoopchina\.com\.cn/blogfile\//d+\//d+\/BbsImg\.(?<=(big.(png|jpg)))$ data-type=tiny-gif status-code=200
+^https?:\/\/i1\.hoopchina\.com\.cn\/blogfile\/.+_\d{3}x\d{4} data-type=tiny-gif status-code=200
+^https:\/\/fairy\.mobileapi\.hupu\.com\/gallery\/getmod2 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/search\/v2\/hintkeylist data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/users\/browse\/topics data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https?://goblin\.hupu\.com/\d+/\d+(?:\.\d+)*/interfaceAd/getOther(?:/|\?|$) data-type=base64 data="eyJhZF9jb2RlIjotNDEsInNob3dfdHlwZSI6MCwiYWRzIjpbXX0=" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [Script]
 HUPU_remove_ads = type=http-response, pattern=^https://fairy\.mobileapi\.hupu\.com/mang/preview/banners, script-path=https://kelee.one/Resource/JavaScript/HUPU/HUPU_remove_ads.js, requires-body=true
@@ -25,4 +44,4 @@ HUPU_remove_ads_3 = type=http-response, pattern=^https://games\.mobileapi\.hupu\
 HUPU_remove_ads_4 = type=http-response, pattern=^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplapi/user/v1/more, script-path=https://kelee.one/Resource/JavaScript/HUPU/HUPU_remove_ads.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% games.mobileapi.hupu.com, fairy.mobileapi.hupu.com, bbs.mobileapi.hupu.com, goblin.hupu.com
+hostname = %APPEND% games.mobileapi.hupu.com, fairy.mobileapi.hupu.com, bbs.mobileapi.hupu.com, goblin.hupu.com, du.hupucdn.com, i*.hoopchina.com.cn, match-api.hupu.com

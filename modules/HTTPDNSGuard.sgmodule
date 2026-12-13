@@ -1,10 +1,11 @@
 #!name=HTTPDNS拦截器
-#!desc=此插件是所有去广告插件的依赖，拦截常见的HTTPDNS服务，以确保这些请求都能够在Loon的DNS框架下工作。
+#!desc=此插件是所有去广告插件的依赖，拦截常见的HTTPDNS服务，以确保这些请求都能够在Loon的DNS框架下工作。 融合来源：hub.kelee.one（可莉🅥, VirgilClyne）、ree.vki.im、Rule-Hub。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md], VirgilClyne[https://github.com/VirgilClyne]
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/HTTPDNS.png
 #!date=2026-10-02 13:57:49
+#!arguments=block_app_dns:REJECT
 
 [Rule]
 DOMAIN-KEYWORD, httpdns, REJECT
@@ -166,6 +167,19 @@ IP-CIDR,81.71.61.216/32, REJECT, no-resolve
 DOMAIN, httpdns.immomo.com, REJECT
 URL-REGEX,"^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?):\d+\/httpdns\/", REJECT
 URL-REGEX,"^http:\/\/\[[0-9a-fA-F:]+\]:\d+\/httpdns\/", REJECT
+URL-REGEX,"^http:\/\/cdn\.wup\.huya\.com(?::80)?\/launch\/queryHttpDns(?:\?|$)",REJECT
+URL-REGEX,"^http:\/\/amdc\.m\.taobao\.com(?::80)?\/amdc\/mobileDispatch(?:\?|$)",REJECT
+URL-REGEX,"^http:\/\/47\.246\.103\.9\/amdc\/mobileDispatch(?:\?|$)",REJECT
+URL-REGEX,"^http:\/\/47\.246\.103\.10\/amdc\/mobileDispatch(?:\?|$)",REJECT
+URL-REGEX,"^http:\/\/59\.82\.113\.10\/amdc\/mobileDispatch(?:\?|$)",REJECT
+URL-REGEX,"^http:\/\/59\.82\.113\.219\/amdc\/mobileDispatch(?:\?|$)",REJECT
+URL-REGEX,"^http:\/\/103\.37\.155\.60\/fetch(?:\?|$)",REJECT
+URL-REGEX,"^http:\/\/api\.weibo\.cn(?::80)?\/\d+\/httpdns\/config(?:\?|$)",REJECT
+URL-REGEX,"^http:\/\/api\.weibo\.cn(?::80)?\/httpdns\/config(?:\?|$)",REJECT
+URL-REGEX,"(?i)^http:\/\/(?:39\.156\.140\.30|39\.156\.140\.47|39\.156\.140\.245|42\.81\.232\.18|42\.187\.182\.106|42\.187\.182\.123|42\.187\.184\.154|43\.130\.30\.237|43\.130\.30\.240|43\.137\.153\.151|43\.137\.159\.31|43\.152\.112\.101|43\.153\.248\.120|60\.28\.172\.100|61\.151\.231\.157|101\.32\.104\.104|106\.39\.206\.21|106\.39\.206\.25|106\.39\.206\.70|111\.31\.201\.194|111\.31\.241\.76|111\.31\.241\.140|111\.206\.147\.156|111\.206\.147\.210|111\.206\.148\.27|116\.128\.177\.249|116\.130\.224\.150|116\.130\.224\.205|117\.185\.247\.73|123\.151\.48\.171|123\.151\.48\.193|123\.151\.48\.208|123\.151\.54\.50|180\.153\.202\.85|183\.192\.196\.31|203\.205\.129\.102|203\.205\.234\.132|220\.196\.159\.73|203\.107\.1\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)|186\.76\.76\.200|180\.76\.76\.200|101\.124\.19\.122|103\.224\.222\.208|119\.29\.29\.98|119\.29\.29\.99|59\.111\.239\.61|59\.111\.239\.62|115\.236\.121\.51|115\.236\.121\.195|39\.97\.130\.51|39\.97\.128\.148|103\.41\.167\.237|118\.89\.204\.198|182\.61\.194\.7|116\.85\.2\.41|116\.85\.3\.39|123\.207\.209\.142|139\.199\.240\.84|81\.71\.61\.216)(?::\d+)?(?:(?:\/v?\d+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolv(?:e)?)\?|\/httpdns(?:\/|\?))",REJECT
+URL-REGEX,"(?i)^http:\/\/\[(?:240e:928:1400:10::25|2402:4e00:8030:1::17|2402:4e00:1900:1700:0:9554:1ad9:c3a|2408:8711:10:10::20|2409:8702:4860:10::4d|2402:db40:5100:1011::5|2402:4e00:1200:ed00:0:9089:6dac:96b6|240c:409f:1000::)\](?::\d+)?(?:(?:\/v?\d+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolv(?:e)?)\?|\/httpdns(?:\/|\?))",REJECT
+DOMAIN,amdc.m.taobao.com,{{{block_app_dns}}}
+DOMAIN,gslbali.ximalaya.com,{{{block_app_dns}}}
 
 [URL Rewrite]
 ^https?://cdn\.wup\.huya\.com/monitor/monitor\.jsp _ reject
@@ -176,6 +190,12 @@ URL-REGEX,"^http:\/\/\[[0-9a-fA-F:]+\]:\d+\/httpdns\/", REJECT
 ^https://msglb\.91160\.com/msg/outer/broker/get$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://ucdc\d?-upaas\.uc\.cn/api/v\d/dns_query\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://gw-cn\.jiaoliuqu\.com/taqu-im-broadcast-srv/v\d/Comet/get\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https?:\/\/appconf\.mail\.163\.com(?::(?:80|443))?\/mailmaster\/api\/http\/urlConfig\.do(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https?:\/\/cdn\.wup\.huya\.com(?::(?:80|443))?\/monitor\/monitor\.jsp data-type=text data="" status-code=404
+(?i)^https:\/\/msglb\.91160\.com(?::443)?\/msg\/outer\/broker\/get(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/gslbali\.ximalaya\.com(?::443)?\/linkeye-cloud\/httpdns\/ data-type=text data="" status-code=404
+(?i)^https:\/\/ucdc\d?-upaas\.uc\.cn(?::443)?\/api\/v\d\/dns_query\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/gw-cn\.jiaoliuqu\.com(?::443)?\/taqu-im-broadcast-srv\/v\d\/Comet\/get\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
-hostname = %APPEND% appconf.mail.163.com, msglb.91160.com, ucdc2-upaas.uc.cn, gw-cn.jiaoliuqu.com
+hostname = %APPEND% appconf.mail.163.com, msglb.91160.com, ucdc2-upaas.uc.cn, gw-cn.jiaoliuqu.com, cdn.wup.huya.com, gslbali.ximalaya.com, ucdc-upaas.uc.cn, ucdc?-upaas.uc.cn

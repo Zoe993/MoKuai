@@ -1,10 +1,13 @@
 #!name=小睡眠去广告
-#!desc=移除开屏广告、信息流广告、弹窗广告、轮播图广告、侧边栏横幅广告，精简搜索页面。
+#!desc=移除开屏广告、信息流广告、弹窗广告、轮播图广告、侧边栏横幅广告，精简搜索页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/HeartideBrainWave.png
 #!date=2026-10-02 13:57:49
+
+[URL Rewrite]
+^https?:\/\/api\.psy-1\.com\/cosleep\/startup _ reject
 
 [Map Local]
 ^https://api\.psy-1\.com/cosleep/startup\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"

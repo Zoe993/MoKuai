@@ -1,10 +1,13 @@
 #!name=得物去广告
-#!desc=移除开屏广告、弹窗、搜索词填充、热搜榜、猜你想搜、推荐关注、推荐信息流，精简消息中心和我的页面。
+#!desc=移除开屏广告、弹窗、搜索词填充、热搜榜、猜你想搜、推荐关注、推荐信息流，精简消息中心和我的页面。 融合来源：hub.kelee.one（可莉🅥）、Rule-Hub、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Dewu.png
 #!date=2026-10-02 13:57:49
+
+[URL Rewrite]
+^https?:\/\/app\.dewu\.com\/api\/v1\/app\/advertisement _ reject
 
 [Body Rewrite]
 http-response-jq ^https://app\.dewu\.com/api/v1/app/biz-aggregate/me/user-index\? '.data.modules |= map(if .key == "wallet" then .data.menus |= map(select(.key == "coupon" or .key == "allowance" or .key == "gift" or .key == "balance")) else . end) | .data.modules |= map(select(.key != "merchant" and .key != "discountCoupon"))'
@@ -19,6 +22,9 @@ http-response-jq ^https://app\.dewu\.com/identify-discovery/v1/discovery/index\?
 ^https://app\.dewu\.com/sns-rec/v1/attention/feed\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://app\.dewu\.com/sns-rec/v1/search/word-skip/new-list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://app\.dewu\.com/sns-rec/v1/search/hotword-list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://app\.dewu\.com/(?:api/v1/app/advertisement/|hacking-newbie/v1/app/coupon/module\?) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://app\.dewu\.com/(?:api/v1/app/search/lexicon/v(?:1/rank|3/background)_words|sns-rec/v1/(?:attention/feed|search/(?:word-skip/new-list|hotword-list)))\? data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?:\/\/cdn\.poizon\.com\/node-common\/.*.jpg data-type=base64 data=IA== status-code=200
 
 [MITM]
-hostname = %APPEND% app.dewu.com
+hostname = %APPEND% app.dewu.com, cdn.poizon.com

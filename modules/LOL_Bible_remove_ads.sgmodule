@@ -1,10 +1,13 @@
 #!name=掌上英雄联盟去广告
-#!desc=移除开屏广告、弹窗推广、搜索热搜、搜索热榜、底栏推广图标。
+#!desc=移除开屏广告、弹窗推广、搜索热搜、搜索热榜、底栏推广图标。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/LOL_Bible.png
 #!date=2026-10-02 13:57:49
+
+[URL Rewrite]
+^https?:\/\/mlol\.qt\.qq\.com\/go\/recommend _ reject
 
 [Map Local]
 ^https://mlol\.qt\.qq\.com/go/recommend/platstrongshell\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
@@ -13,6 +16,8 @@
 ^https://mlol\.qt\.qq\.com/go/customize_search/article_rank_tab\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://mlol\.qt\.qq\.com/go/customize_search/article_rank\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://mlol\.qt\.qq\.com/go/zone/bottomtab_tip\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/us\.l\.qq\.com\/exapp data-type=base64 data=IA== status-code=200
+^https?:\/\/ossweb-img\.qq\.com\/upload\/adw\/image\/[0-9]{3}\/202[0-9]{5}\/[a-z0-9]{32}\.(jpg|jpeg) data-type=base64 data=IA== status-code=200
 
 [MITM]
-hostname = %APPEND% mlol.qt.qq.com
+hostname = %APPEND% mlol.qt.qq.com, us.l.qq.com, ossweb-img.qq.com

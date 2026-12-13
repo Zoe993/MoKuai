@@ -1,11 +1,11 @@
 #!name=Keep
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（@Maasea）、hub.kelee.one（可莉🅥）、Rule-Hub、son.zhiaon.top（89996462）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Keep.png
 #!date=2026-11-11 21:17:23
-#!arguments=keep_enable:true
+#!arguments=keep_enable:true, clean_ad_configs:true, clean_tabs_feeds:true
 
 [Rule]
 DOMAIN,httpdns.n.netease.com,REJECT
@@ -26,9 +26,50 @@ DOMAIN,kad.gotokeep.com,REJECT
 ^https?:\/\/api\.gotokeep\.com\/ads\/v\d\/ads\/preload _ reject
 ^https?:\/\/api\.gotokeep\.com\/training\/box\/config _ reject
 ^https?:\/\/api\.gotokeep\.com\/anno\/v\d\/upgrade\/check _ reject
+^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/ad _ reject
+^https:\/\/api\.gotokeep\.com\/anno\/v1\/upgrade\/check$ _ reject
+^https:\/\/api\.gotokeep\.com\/training\/box\/config _ reject
+^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/tool\/v1\/jump\/popup$ _ reject
+^https:\/\/api\.gotokeep\.com\/athena\/v1\/people\/my\/entry _ reject
+
+[Body Rewrite]
+http-response-jq ^https://api\.gotokeep\.com/op-engine-webapp/v1/configs$ 'del(.data.adTimeoutReport, .data.spotShowReport, .data.adSupplementIntervalMinutes, .data.adSupplementSwitch, .data.hotFeedSpotAdRequestMoment, .data.activityBrandFeedSpotAdRequestMoment, .data.searchFeedSpotAdRequestMoment, .data.feedDetailSpotAdRequestMoment, .data.homePageFeedSpotAdRequestMoment, .data.followFeedSpotAdRequestMoment, .data.hotFeedRecommendSpotAdRequestMoment, .data.activityFeedSpotAdRequestMoment, .data.hotFeedFindSpotAdRequestMoment, .data.hotFeedSpotFixedPositionSecond, .data.searchFeedSpotFixedPositionSecond, .data.followFeedSpotFixedPositionSecond, .data.activityFeedSpotFixedPositionSecond, .data.searchFeedSpotFixedPositionThird, .data.hotFeedFindSpotFixedPositionSecond, .data.hotFeedFindSpotFixedPositionThird, .data.activityFeedSpotFixedPositionInitial, .data.activityFeedSpotFixedPositionThird, .data.hotFeedDynamicSpotPosition, .data.feedDetailDynamicSpotPosition, .data.hotFeedRecommendDynamicSpotPosition, .data.hotFeedFindDynamicSpotPosition, .data.homePageFeedDynamicSpotPosition, .data.followFeedDynamicSpotPosition, .data.searchFeedSpotPositionDynamic, .data.activityFeedSpotPositionDynamic, .data.activityBrandFeedSpotPositionDynamic, .data.splashAdLoadTimeLimit, .data.courseAdLoadTimeLimit, .data.feedAdLoadTimeLimit, .data.aliHCSpotConfig, .data.gdtSpotConfig, .data.pugcThresholdPercent, .data.pugcStepMinSeconds, .data.pugcStepMaxSeconds, .data.pugcPreLoadEarlySeconds, .data.pugcLoadPostPreRolls, .data.closeConfirmButtonText)'
+http-response-jq ^https://api\.gotokeep\.com/twins/union/feed/union_feed_all$ '.data.modules |= map(select(.code == "unionFeedEntry"))'
+http-response-jq ^https://api\.gotokeep\.com/twins/v4/feed/entryDetail\? '.data = "{}"'
+http-response-jq ^https://api\.gotokeep\.com/config/v3/basic\? '.data.bottomBarControl.tabs |= map(select(.tabType | . == "home" or . == "schedule" or . == "dynamic_sports" or . == "personal")) | .data.homeTabs |= map(select(.type | . == "socialTab" or . == "union_feed_all" or . == "homeRecommend" or . == "suitTab" or . == "union_feed_route"))'
+http-response-jq ^https://api\.gotokeep\.com/pencil-webapp/play/v1/games\? '.data.games[].microGames[] |= if .leftIcon? and .leftIcon.type == "aiMode" then del(.leftIcon) else . end'
+http-response-jq ^https://api\.gotokeep\.com/op-engine-webapp/v\d/configs$ 'def ad_keys: "adTimeoutReport spotShowReport adSupplementIntervalMinutes adSupplementSwitch hotFeedSpotAdRequestMoment activityBrandFeedSpotAdRequestMoment searchFeedSpotAdRequestMoment feedDetailSpotAdRequestMoment homePageFeedSpotAdRequestMoment followFeedSpotAdRequestMoment hotFeedRecommendSpotAdRequestMoment activityFeedSpotAdRequestMoment hotFeedFindSpotAdRequestMoment hotFeedSpotFixedPositionSecond searchFeedSpotFixedPositionSecond followFeedSpotFixedPositionSecond activityFeedSpotFixedPositionSecond searchFeedSpotFixedPositionThird hotFeedFindSpotFixedPositionSecond hotFeedFindSpotFixedPositionThird activityFeedSpotFixedPositionInitial activityFeedSpotFixedPositionThird hotFeedDynamicSpotPosition feedDetailDynamicSpotPosition hotFeedRecommendDynamicSpotPosition hotFeedFindDynamicSpotPosition homePageFeedDynamicSpotPosition followFeedDynamicSpotPosition searchFeedSpotPositionDynamic activityFeedSpotPositionDynamic activityBrandFeedSpotPositionDynamic splashAdLoadTimeLimit courseAdLoadTimeLimit feedAdLoadTimeLimit aliHCSpotConfig gdtSpotConfig pugcThresholdPercent pugcStepMinSeconds pugcStepMaxSeconds pugcPreLoadEarlySeconds pugcLoadPostPreRolls closeConfirmButtonText" | split(" ") | map([.]); if ({{{clean_ad_configs}}} and type == "object" and (.data | type) == "object") then .data |= delpaths(ad_keys) else . end'
+http-response-jq ^https://api\.gotokeep\.com/config/v\d/basic\? '["schedule","dynamic_sports","discover","personal"] as $keep_btm | ["socialTab","union_feed_all","union_feed_feed_activity","union_feed_marathon_icon","product"] as $keep_disc | if ({{{clean_tabs_feeds}}} and type == "object" and (.data | type) == "object") then .data |= ((if (.bottomBarControl | type) == "object" then .bottomBarControl |= (.defaultTab = "dynamic_sports" | if (.tabs | type) == "array" then .tabs |= map(select(type == "object" and ((.tabType? // "") as $t | ($keep_btm | index($t)) != null))) else . end) else . end) | (if (.discoverPageConfigs | type) == "object" then .discoverPageConfigs |= (.toolsBar = [] | if (.discoverTabs | type) == "array" then .discoverTabs |= map(select(type == "object" and ((.type? // "") as $t | ($keep_disc | index($t)) != null)) | .default = (.type? == "union_feed_all") | if has("showAd") then .showAd = false else . end) else . end) else . end)) else . end'
+http-response-jq ^https://api\.gotokeep\.com/twins/v\d/feed/entryDetail\? 'if ({{{clean_tabs_feeds}}} and type == "object") then .data = {} else . end'
+http-response-jq ^https://api\.gotokeep\.com/twins/v\d/social/tab/friends 'if ({{{clean_tabs_feeds}}} and type == "object" and (.data | type) == "object" and (.data.modules | type) == "array") then .data.modules |= map(select(type != "object" or ((.positions | type) == "object" and ((.positions | has("recommendReason")) | not) and ((.positions | has("recommendUsers")) | not)))) else . end'
+http-response-jq ^https://api\.gotokeep\.com/pencil-webapp/play/v\d/games\? 'if ({{{clean_tabs_feeds}}} and type == "object" and (.data | type) == "object" and (.data.games | type) == "array") then .data.games |= map(if (type == "object" and (.microGames | type) == "array") then .microGames |= map(if (type == "object" and (.leftIcon | type) == "object" and .leftIcon.type? == "aiMode") then del(.leftIcon) else . end) else . end) else . end'
 
 [Map Local]
 ^https?:\/\/static1\.keepcdn\.com\/ark_optimus\/202\d\/*\/*\/.*.(png|jpg) data-type=base64 data=IA== status-code=200
+^https?:\/\/api\.gotokeep\.com\/guide-webapp\/v\d\/popup\/getPopUp data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.gotokeep\.com\/running\/v\d\/home\/dialog data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.gotokeep\.com\/kprime\/v\d\/popups\/primeGuide data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/hc-ssp\.sm\.cn data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v\d\/ad data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api.gotokeep.com/cauchy/growth/init data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.gotokeep\.com\/search\/v\d\/default\/keyword\/list data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotword\/list data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotHashtag\/list data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotCourse\/list data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.gotokeep\.com\/op-engine-webapp\/v\d\/ad data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.gotokeep\.com\/ads\/v\d\/ads\/preload data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.gotokeep\.com\/training\/box\/config data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.gotokeep\.com\/anno\/v\d\/upgrade\/check data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https://api\.gotokeep\.com/op-engine-webapp/v1/ad/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.gotokeep\.com/search/v6/default/keyword/list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.gotokeep\.com/twins/v4/feed/followPage\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.gotokeep\.com/twins/union/feed/function\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.gotokeep\.com/guide-webapp/v1/popup/getPopUp\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.gotokeep\.com/search/v5/hotCourse/list$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.gotokeep\.com/search/v4/hotHashtag/list$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.gotokeep\.com/search/v4/hotword/list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(?:api|kad)\.gotokeep\.com/op-engine-webapp/v\d/ad/ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://api\.gotokeep\.com/(?:search/v\d/(?:default/keyword/list\?|hotword/list\?|hot(?:Course|Hashtag)/list$)|twins/(?:v\d/feed/followPage|union/feed/function)\?|guide-webapp/v\d/popup/getPopUp\?|anno/v1/upgrade/check$|messenger/v\d/conversations/unread) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [Script]
 keep = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/athena\/v\d\/people\/my$, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js, requires-body=true, timeout=60,enable={{{keep_enable}}}
@@ -36,6 +77,14 @@ keep_2 = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/config\/v\d
 keep_3 = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/homepage\/v\d\/tab, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js, requires-body=true, timeout=60,enable={{{keep_enable}}}
 keep_4 = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/nuocha\/course\/v\d/\w+\/preview, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js, requires-body=true, timeout=60,enable={{{keep_enable}}}
 keep_5 = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/sportpage\/sport\/v\d\/mysport, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js, requires-body=true, timeout=60,enable={{{keep_enable}}}
+keepStyle = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/athena\/v\d\/people\/my$, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/keepStyle.js, requires-body=true
+keepStyle_2 = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/config\/v\d\/basic, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/keepStyle.js, requires-body=true
+keepStyle_3 = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/course, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/keepStyle.js, requires-body=true
+K-My = type=http-response, pattern=https:\/\/api\.gotokeep\.com\/athena\/v\d\/people\/my, script-path=https://raw.githubusercontent.com/Maasea/surgeModule/master/Script/Keep/my.js, requires-body=true, max-size=0
+K-Basic = type=http-response, pattern=https:\/\/api\.gotokeep\.com\/config\/v3/basic, script-path=https://raw.githubusercontent.com/Maasea/surgeModule/master/Script/Keep/basic.js, requires-body=true, max-size=0
+K-Ad = type=http-response, pattern=https:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v1\/ad, script-path=https://raw.githubusercontent.com/Maasea/surgeModule/master/Script/Keep/kad.js, requires-body=true, max-size=0
+K-Course = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/athena\/v7\/people\/course\/(practiced|general), script-path=https://raw.githubusercontent.com/Maasea/surgeModule/master/Script/Keep/course.js, requires-body=true, max-size=0
+KEEP = type=http-response, pattern=^https:\/\/api\.gotokeep\.com, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/keep.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% api.gotokeep.com, kad.gotokeep.com, static1.keepcdn.com
+hostname = %APPEND% api.gotokeep.com, kad.gotokeep.com, static1.keepcdn.com, hc-ssp.sm.cn, 42.187.199.248

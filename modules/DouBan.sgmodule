@@ -1,5 +1,5 @@
 #!name=豆瓣
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、Rule-Hub、hub.kelee.one（可莉🅥）、Thelongdarkorg/loon-plugins（FFDNS）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -9,15 +9,37 @@
 [Rule]
 DOMAIN-SUFFIX,erebor.douban.com,REJECT
 DOMAIN-SUFFIX,ad.doubanio.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT,pre-matching
+DOMAIN-SUFFIX,adkwai.com,REJECT,pre-matching
+AND,((DOMAIN,api.douban.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,frodo.douban.com),(PROTOCOL,QUIC)),REJECT
 
 [URL Rewrite]
 ^https?:\/\/img\d\.doubanio\.com\/view\/dale-online\/dale_ad\/ _ reject
 ^https?:\/\/frodo\.douban\.com\/api\/v2\/movie\/banner _ reject
 ^https?:\/\/erebor\.douban\.com\/count\/\?ad= _ reject
+^https?:\/\/img\d+\.doubanio\.com\/view\/dale-online\/dale_ad\/ _ reject
 
 [Map Local]
 ^https?:\/\/api\.douban\.com\/v\d\/app_ads\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://img[0-9]+\.doubanio\.com/view/dale-online/ data-type=tiny-gif status-code=200
+^https://[^/]+\.adkwai\.com/ data-type=tiny-gif status-code=200
+^https://img[0-9]+\.360buyimg\.com/pop/ data-type=tiny-gif status-code=200
+^https://storage\.360buyimg\.com/material-video/ data-type=tiny-gif status-code=200
+^https://api\.douban\.com/v2/app_ads data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://api\.douban\.com/v\d/app_ads/splash data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://frodo\.douban\.com/api/v\d/erebor/feed_ad data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://m\.douban\.com/rexxar/api/v\d/market/products/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://frodo\.douban\.com/api/v\d/movie/ad data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://frodo\.douban\.com/api/v\d/home_banner data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://frodo\.douban\.com/api/v\d/search/found_words data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.douban\.com\/v\d+\/app_ads data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.douban\.com\/.*\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/storage\.360buyimg\.com\/material-video\/video\/[a-f0-9]{32}\.mp4$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/img\d+\.360buyimg\.com\/pop\/jfs\/t\d+\/\d+\/\d+\/\d+\/\d+\/[A-Za-z0-9]{10,40}\/[A-Za-z0-9]{10,40}\.jpg$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [MITM]
-hostname = %APPEND% api.douban.com
+hostname = %APPEND% api.douban.com, img*.doubanio.com, *.adkwai.com, *.360buyimg.com, frodo.douban.com, m.douban.com, img1.doubanio.com, img2.doubanio.com, img3.doubanio.com, img9.doubanio.com

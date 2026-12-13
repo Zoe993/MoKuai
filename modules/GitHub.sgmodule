@@ -1,11 +1,16 @@
 #!name=GitHub Raw 走 CDN
-#!desc=把 raw.githubusercontent.com 的请求自动改写到可用的 CDN 加速地址。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）
+#!desc=把 raw.githubusercontent.com 的请求自动改写到可用的 CDN 加速地址。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16） 融合来源：Rule-Hub、son.zhiaon.top（MeChenCC）、son.zhiaon.top（androidcn）、son.zhiaon.top（cc63）。
+#!category=功能增强
 #!author=your98k
 #!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/github.png
-#!category=功能增强
+
+[Header Rewrite]
+http-request (raw|gist|avatars).githubusercontent.com header-replace Accept-Language en-us
+http-request (raw|gist).githubusercontent.com header-replace Accept-Language en-us
+http-request ^https://.*\.githubusercontent\.com\/ header-replace Accept-Language en-us
 
 [Script]
 gh-raw-cdn = type=http-request,pattern=^https?://raw\.githubusercontent\.com/.+,timeout=5,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/GitHubRawCDN.js,script-update-interval=86400
 
 [MITM]
-hostname = %APPEND% raw.githubusercontent.com
+hostname = %APPEND% raw.githubusercontent.com, gist.githubusercontent.com, avatars.githubusercontent, *.githubusercontent.com

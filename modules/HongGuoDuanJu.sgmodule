@@ -14,7 +14,8 @@ DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
 DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
 DOMAIN-SUFFIX,zlink.ugsdk.cn,REJECT
 DOMAIN-KEYWORD,-ad.qznovelvod.com,REJECT
-DOMAIN-REGEX,^ads[0-9]+-normal(-lf)?\.zijieapi\.com$,REJECT
+DOMAIN-KEYWORD,-normal.zijieapi.com,REJECT
+DOMAIN-KEYWORD,-normal-lf.zijieapi.com,REJECT
 DOMAIN-KEYWORD,ad-union-sdk,REJECT
 DOMAIN-KEYWORD,be-pack,REJECT
 DOMAIN-KEYWORD,hongguo.ad,REJECT

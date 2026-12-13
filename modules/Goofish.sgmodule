@@ -1,21 +1,23 @@
 #!name=闲鱼 去广告
-#!desc=闲鱼开屏、首页组件、同城关注、搜索推荐、圈子与订单页原生参数化净化，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!desc=闲鱼开屏、首页组件、同城关注、搜索推荐、圈子与订单页原生参数化净化，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04） 融合来源：Rule-Hub、ree.vki.im、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（androidcn）。
+#!category=去广告
 #!author=your98k
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/xianyu.png
-#!category=去广告
-#!arguments=clean_home_feeds:true,clean_search_trade:true,clean_circle_group:true
+#!arguments=clean_home_feeds:true, clean_search_trade:true, clean_circle_group:true
 #!arguments-desc=clean_home_feeds: 净化首页组件与推荐流，true 开 / false 关。 clean_search_trade: 净化搜索发现与交易详情页，true 开 / false 关。 clean_circle_group: 清理同城关注与兴趣圈子推广，true 开 / false 关。
-# 转换说明：原版 1 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Rule]
 DOMAIN-SUFFIX,iyes.youku.com,REJECT,pre-matching
 AND,((URL-REGEX,^http://.+[/]amdc/mobileDispatch),(USER-AGENT,%E9%97%B2%E9%B1%BC.*)),REJECT
+AND,((URL-REGEX,"^http:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"%E9%97%B2%E9%B1%BC*")),REJECT
+DOMAIN-KEYWORD,iyes.youku.com,REJECT
+AND,((DOMAIN,acs.m.goofish.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
 
-[Map Local]
-^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.playboy\.recommend/1\.0 data-type=base64 data="" status-code=404
-^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.(?:idlecommerce\.splash\.ads|idle\.(?:item\.(?:recommend\.(?:list|tab)|buy\.feeds|resell\.recommendorhotcate/1\.0)|local\.(?:near\.by\.corner\.info|home\.top))|idlemtopsearch\.(?:search\.discover/1\.0|item\.search\.activate|detailpage\.search\.shade)|idlehome\.idle\.coin\.nextfresh/1\.0|idlemessage\.user\.query\.top\.resource)(?:/|$) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://acs\.m\.goofish\.com/gw/mtop\.idle\.trade\.item\.recommend\.render/ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+[URL Rewrite]
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/1\.0 _ reject
 
 [Body Rewrite]
 http-response-jq ^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.widget\.refresh\.get/ 'if ({{{clean_home_feeds}}} and type == "object" and (.data | type) == "object") then .data.homeTopList = [] else . end'
@@ -34,6 +36,73 @@ http-response-jq ^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.group\.mys
 http-response-jq ^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.circle\.myself\.banner/1\.0 'if ({{{clean_circle_group}}} and type == "object" and (.data | type) == "object") then .data.bannerList = [] else . end'
 http-response-jq ^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.circle\.visited/1\.0 'if ({{{clean_circle_group}}} and type == "object" and (.data | type) == "object") then .data.visitedCircleList = [] else . end'
 http-response-jq ^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.playboy\.recommend/2\.0 'if ({{{clean_circle_group}}} and type == "object" and (.data | type) == "object") then .data |= (.recommends = [] | .items = [] | .next = false) else . end'
+http-response-jq (?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idlehome\.home\.nextfresh\/ '(. as $original | try (if (.data.homeTopList | type) == "array" then .data.homeTopList |= map(. as $item | try (select(.sectionType == "kingkongDo")) catch $item) else . end) catch $original) | (. as $original | try (if (.data.sections | type) == "array" then .data.sections |= map(. as $item | try (select(.data.clickParam.args.cardType as $ct | $ct != "homeMultiBanner" and $ct != "mamaAD") | select((.template.name|type=="string")and(.template.name=="idlefish_home_new_commodity_card"or(.template.name|contains("fish_home_tags_item_card"))))) catch $item) else . end) catch $original)'
+http-response-jq (?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idlehome\.widget\.refresh\.get\/ '(. as $original | try (.data.homeTopList |= map(select(.sectionType == "kingkongDo"))) catch $original)'
+http-response-jq (?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idle\.home\.whale\.modulet\/ '(. as $original | try (.data.container.sections |= map(select(.template.name == "fish_home_miniapp"))) catch $original)'
+http-response-jq (?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idle\.fun\.follow\.feed\.list\/ '(. as $original | try (.data.sections|=map(select(.cardType==2001))) catch $original)'
+http-response-jq (?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idlehome\.home\.community\/ '(. as $original | try (.data.feedsList |= map(select(.template.name == "idlefish_home_new_commodity_card" or .template.name == "idlefish_home_new_content_card"))) catch $original)'
+http-response-jq (?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idlehome\.home\.newitem\.page\/ '(. as $original | try (.data.sections |= map(select(.data.clickParam.args.cardType as $ct | $ct != "banner" and $ct != "mamaAD"))) catch $original)'
+http-response-jq (?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section\/ '(. as $original | try (.data.data.components |= map(select(.data and (.data|type=="object") and .data.template and (.data.template|type=="object") and .data.template.name and (.data.template.name|type=="string") and (.data.template.name|contains("fish_city_kingkong"))))) catch $original)'
+http-response-jq (?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idle\.local\.home\.top\/ '(. as $original | try (.data.data.components |= map(select(.key == "fish_home_second_stage_top_cardV3"))) catch $original)'
+http-response-jq (?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idle\.local\.home\/ '(. as $original | try (.data.sections |= map(select((.template.cardEnum != "ads") and (.cardType == "common")))) catch $original)'
+http-response-jq (?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.idle\.user\.page\.my\.adapter\/ '(. as $original | try (if (.data.container.sections | type) == "array" then .data.container.sections |= map((. as $item | try (select((.template.name? // "") | test("^my_fy[0-9]+_(header|user_info|trade|appraise|tools)$"))) catch $item) | (. as $item | try (if (.item.level.exContent | type) == "object" and (.item.level.exContent | has("tips")) then del(.item.level) else . end) catch $item) | (. as $item | try (if .sectionBizCode == "entry2025" and (.item.tool.exContent.tools | type) == "array" then .item.tool.exContent.tools |= [[.[][] | select(.exContent.id as $id | $id==5 or $id==39 or $id==6 or $id==30 or $id==29 or $id==2 or $id==32 or $id==3 or $id==1)] | sort_by(. as $tool | ([5,39,6,30,29,2,32,3,1] | index($tool.exContent.id))) | [range(0;length;5) as $i | .[$i:$i+5]]][] else . end) catch $item)) else . end | del(.data.ability)) catch $original)'
+http-response-jq (?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idlehome\.home\.circle\.list\/ '(. as $original | try (if (.data.circleList | type) == "array" then .data.circleList |= map(. as $item | try (if (.showInfo | type) == "object" then .showInfo |= del(.titleImage,.atmosphereImageUrl) else . end) catch $item) else . end) catch $original) | (. as $original | try (if (.data.next.headList | type) == "array" then .data.next.headList |= map(. as $item | try (select(.bizCode == "main" or .bizCode == "market" or .bizCode == "IDLE_CIRCLE") | if (.showInfo | type) == "object" then .showInfo |= del(.rightTagImage) else . end) catch $item) else . end) catch $original)'
+http-response-jq (?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idlehome\.magic\.home\.page\.list\/ '(. as $original | try (delpaths([["data","topList"]])) catch $original)'
+http-response-jq (?i)^https:\/\/g-acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idlemtopsearch\.search\/ '(. as $original | try (.data.resultList |= map(if .data.item.main.exContent.dislikeFeedback.clickParam.args.bizType == "ad" then empty else . end)) catch $original) | (. as $original | try (delpaths([["data","resultPrefixBar"]])) catch $original)'
+http-response-jq (?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idlemtopsearch\.search\.discover\/ '(. as $original | try (.data.resultList |= map(select(.type != "MarketHotSpot"))) catch $original)'
+http-response-jq (?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/ '(. as $original | try (.data.cardList |= map(if has("cardData") and (.cardData | has("hotwords")) then .cardData |= del(.hotwords) else . end)) catch $original)'
+http-response-jq (?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idle\.trade\.full\.info\/ '(. as $original | try (.data.components |= map(select(.render | . == "orderStatusVO" or . == "addressInfoVO" or . == "orderInfoVO"))) catch $original)'
+http-response-jq ^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.home\.nextfresh/ '.data.homeTopList |= map(select(.sectionType == "kingkongDo")) | .data.sections |= map(select(.data.clickParam.args.cardType as $ct | $ct != "homeMultiBanner" and $ct != "mamaAD")) | .data.sections |= map(select((.template.name|type=="string")and(.template.name=="idlefish_home_new_commodity_card"or(.template.name|contains("fish_home_tags_item_card")))))'
+http-response-jq ^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.flow\.plat\.section/ '.data.data.components |= map(select(.data and (.data|type=="object") and .data.template and (.data.template|type=="object") and .data.template.name and (.data.template.name|type=="string") and (.data.template.name|contains("fish_city_kingkong"))))'
+http-response-jq ^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.home\.top/ '.data.data.components |= map(select(.key == "fish_home_second_stage_top_cardV3"))'
+http-response-jq ^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.home/ '.data.sections |= map(select((.template.cardEnum != "ads") and (.cardType == "common")))'
+http-response-jq ^https://acs\.m\.goofish\.com/gw/mtop\.idle\.user\.page\.my\.adapter/ '.data.container.sections |= map(select((.template.name? // "") | test("^my_fy[0-9]+_(header|user_info|trade|appraise|tools)$"))) | .data.container.sections |= map(.item |= (if .level and .level.exContent and (.level.exContent | has("tips")) then del(.level) else . end)) | .data.container.sections |= map(if .sectionBizCode=="entry2025" then .item.tool.exContent.tools |= [[.[][] | select(.exContent.id as $id | $id==5 or $id==39 or $id==6 or $id==30 or $id==29 or $id==2 or $id==32 or $id==3 or $id==1)] | sort_by(. as $item | ([5,39,6,30,29,2,32,3,1] | index($item.exContent.id))) | [range(0;length;5) as $i | .[$i:$i+5]]][] else . end) | del(.data.ability)'
+http-response-jq ^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.home\.circle\.list/ '.data.circleList[]?.showInfo |= del(.titleImage, .atmosphereImageUrl) | .data.next.headList |= map(select(.bizCode == "main" or .bizCode == "market" or .bizCode == "IDLE_CIRCLE")) | del(.data.next.headList[]?.showInfo.rightTagImage)'
+http-response-jq ^https://g-acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.search/ '.data.resultList |= map(if .data.item.main.exContent.dislikeFeedback.clickParam.args.bizType == "ad" then empty else . end)'
+http-response-jq ^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.search\.discover/ '.data.resultList |= map(select(.type != "MarketHotSpot"))'
+http-response-jq ^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.item\.search\.activate/ '.data.cardList |= map(if has("cardData") and (.cardData | has("hotwords")) then .cardData |= del(.hotwords) else . end)'
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idle.user.strategy.list '.data.strategies = [{}]'
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idlehome.home.circle.list '.data.circleList |= map(select(.bizCode != "saveMoney"))'
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idlehome.home.nextfresh '.data.homeTopList |= [ .[0] ] | .data.sections |= map(select(.data.bizType == "item"))'
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idlemtopsearch.search.shade '.data.singleShadeWords =[{}]'
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idlemtopsearch.item.search.activate '.data.cardList = [{}]'
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idlemtopsearch.search.discover 'del(.data.resultList)'
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.idle.user.page.my.adapter '.data.ability=[] | .data.container.sections |= map(select(.sectionBizCode | test("head|user|trade")))'
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idle.item.buy.feeds 'del(.data.sections)'
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idle.local.home '.data.sections |= map(select(.data.bizType == "item"))'
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idlemtopsearch.search '.data.resultList |= map(select(.data.item.main.clickParam.args.biz_type == "item"))'
+http-response-jq ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idle.item.recommend '.data.cardList |= map(select(.cardData.bizType != "mamaAD"))'
+
+[Map Local]
+^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.playboy\.recommend/1\.0 data-type=base64 data="" status-code=404
+^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.(?:idlecommerce\.splash\.ads|idle\.(?:item\.(?:recommend\.(?:list|tab)|buy\.feeds|resell\.recommendorhotcate/1\.0)|local\.(?:near\.by\.corner\.info|home\.top))|idlemtopsearch\.(?:search\.discover/1\.0|item\.search\.activate|detailpage\.search\.shade)|idlehome\.idle\.coin\.nextfresh/1\.0|idlemessage\.user\.query\.top\.resource)(?:/|$) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://acs\.m\.goofish\.com/gw/mtop\.idle\.trade\.item\.recommend\.render/ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+(?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idle\.user\.strategy\.list\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idle\.item\.recommend\.list\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idle\.local\.near\.by\.corner\.info\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idle\.item\.buy\.feeds\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/acs\.m\.goofish\.com(?::443)?\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlecommerce\.splash\.ads/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.user\.strategy\.list/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.item\.recommend\.list/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.near\.by\.corner\.info/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.item\.buy\.feeds/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.search\.shade/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.playboy\.recommend/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/2\.0 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.discover\/1\.0 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.resell\.recommendorhotcate\/1\.0 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.idle\.coin\.nextfresh\/1\.0 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.buy\.feeds data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.*splash\.ads data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.idle.ad.expose data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads\/.* data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.async\.ads\/.* data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads data-type=text data="" status-code=200 header="Content-Type: application/json"
 
 [Script]
 goofish = type=http-response,pattern=^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.home\.nextfresh/,requires-body=true,max-size=4194304,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/Goofish.js,script-update-interval=86400
@@ -43,6 +112,15 @@ goofish_4 = type=http-response,pattern=^https://acs\.m\.goofish\.com/gw/mtop\.ta
 goofish_5 = type=http-response,pattern=^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.nearby\.itemdetail\.enter/,requires-body=true,max-size=4194304,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/Goofish.js,script-update-interval=86400
 goofish_6 = type=http-response,pattern=^https://g-acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.search/,requires-body=true,max-size=4194304,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/Goofish.js,script-update-interval=86400
 goofish_7 = type=http-response,pattern=^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.flow\.plat\.section/,requires-body=true,max-size=4194304,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/Goofish.js,script-update-interval=86400
+商品信息流广告 = type=http-response, pattern=^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.nextfresh\/, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true
+定位地区页面的信息流广告 = type=http-response, pattern=^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home\/, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true
+个人主页 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.idle\.user\.page\.my\.adapter\/, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true
+首页顶部频道菜单 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.circle\.list\/1\.0, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true
+商品详情页周边推荐 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.nearby\.itemdetail\.enter\/1\.0, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true
+搜索结果信息流广告 = type=http-response, pattern=^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\/, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true
+同城页横幅广告 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true
+amdc = type=http-response, pattern=^http:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,4}(:\d+)?\/amdc\/mobileDispatch, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js, requires-body=true
+goofishSearch = type=http-response, pattern=^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\/, script-path=https://raw.githubusercontent.com/androidcn/userscripts/main/goofishSearch.js, requires-body=true, timeout=60, max-size=3145728, script-update-interval=0
 
 [MITM]
-hostname = %APPEND% acs.m.goofish.com, g-acs.m.goofish.com
+hostname = %APPEND% acs.m.goofish.com, g-acs.m.goofish.com, acs.m.taobao.com, guide-acs.m.taobao.com

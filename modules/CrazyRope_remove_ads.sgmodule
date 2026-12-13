@@ -1,5 +1,5 @@
 #!name=天天跳绳去广告
-#!desc=移除开屏广告、横幅广告、弹窗广告、活动推广，精简首页标签和搜索页面。
+#!desc=移除开屏广告、横幅广告、弹窗广告、活动推广，精简首页标签和搜索页面。 融合来源：hub.kelee.one（可莉🅥）、yfamilys.com。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
@@ -17,6 +17,9 @@
 ^https://api\.tiantiantiaosheng\.com/api2/training_plan/recommended_list$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.tiantiantiaosheng\.com/api2/user/new_register_info$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.tiantiantiaosheng\.com/api2/popup/list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+
+[Script]
+TTTS = type=http-response, pattern=^https:\/\/api\.tiantiantiaosheng\.com\/api2\/s_plus_member\/info, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/TTTS.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% api.tiantiantiaosheng.com, cdn.tiantiantiaosheng.com

@@ -1,23 +1,22 @@
 #!name=携程旅行去广告
 #!desc=携程 App 更新弹窗、开屏广告、瀑布流数据与小程序热门活动纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!category=去广告
 #!author=your98k
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/CtripTravel.png
-#!category=去广告
 #!arguments=clean_waterflow:true
 #!arguments-desc=clean_waterflow: 清理瀑布流推广数据，true 开 / false 关。
-# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。 http.force-http-engine 转为 [General] force-http-engine-hosts（%APPEND% 追加）。
 
 [General]
 force-http-engine-hosts = %APPEND% m.ctrip.com:80, ma-adx.ctrip.com:80, mbd.baidu.com:80
+
+[Body Rewrite]
+http-response-jq ^https://m\.ctrip\.com/restapi/soa2/13012/getWaterflowInfo 'if ({{{clean_waterflow}}} and type == "object") then del(.data) else . end'
 
 [Map Local]
 (?i)^https?://m\.ctrip\.com/restapi/soa2/(?:[0-9]{5}/json/getTimeZoneServerIpList\?__gw_os=IOS|13916/json/tripAds) data-type=base64 data="" status-code=200
 ^https://m\.ctrip\.com/restapi/soa2/(?:13916/tripAds|12673/queryWeChatHotEvent) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 (?i)^https?://(?:ma-adx\.ctrip\.com/_ma\.gif|mbd\.baidu\.com/newspage/api/getmobads\?page=landingshare) data-type=base64 data="" status-code=404
-
-[Body Rewrite]
-http-response-jq ^https://m\.ctrip\.com/restapi/soa2/13012/getWaterflowInfo 'if ({{{clean_waterflow}}} and type == "object") then del(.data) else . end'
 
 [MITM]
 hostname = %APPEND% m.ctrip.com, ma-adx.ctrip.com, mbd.baidu.com

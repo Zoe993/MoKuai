@@ -1,5 +1,5 @@
 #!name=e充电去广告
-#!desc=移除开屏广告、活动及发现页面，精简我的页面。
+#!desc=移除开屏广告、活动及发现页面，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
@@ -16,6 +16,7 @@ DOMAIN, adash-evone.echargenet.com, REJECT
 ^https://api-evone\.echargenet\.com/gw/evone\.appsns\.open\.efriend\.post\.listapppost/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api-evone\.echargenet\.com/gw/evone\.appsns\.open\.merchant\.merchant\.list/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api-evone\.echargenet\.com/gw/evone\.appsns\.open\.merchant\.news\.pagelistapp/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/cdn-evone-ceph\.echargenet\.com\/gw-emas-cdn\/63c4e3b558bb610008969f89 data-type=base64 data=IA== status-code=200
 
 [MITM]
-hostname = %APPEND% aserver-evone.echargenet.com, api-evone.echargenet.com
+hostname = %APPEND% aserver-evone.echargenet.com, api-evone.echargenet.com, cdn-evone-ceph.echargenet.com

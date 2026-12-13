@@ -1,12 +1,11 @@
 #!name=滴滴出行 去广告
-#!desc=滴滴首页导航、个人中心、钱包资产、行程卡片、顺风车与代驾广告净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!desc=滴滴首页导航、个人中心、钱包资产、行程卡片、顺风车与代驾广告净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04） 融合来源：Rule-Hub、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
+#!category=去广告
 #!author=your98k
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/DiDi.png
-#!category=去广告
-#!arguments=BlockDaijiaGateway:false,LegacyInTripFix:false,clean_home_nav:true,clean_mine_wallet:true,clean_trip_cards:true,clean_daijia_extra:true
+#!arguments=BlockDaijiaGateway:false, LegacyInTripFix:false, clean_home_nav:true, clean_mine_wallet:true, clean_trip_cards:true, clean_daijia_extra:true, didiiuxk_enable:true
 #!arguments-desc=BlockDaijiaGateway: 强拦截代驾主网关，true 开 / false 关。 LegacyInTripFix: 按下标清理行程页组件，true 开 / false 关。 clean_home_nav: 精简首页导航与营销卡片，true 开 / false 关。 clean_mine_wallet: 净化我的页与金融钱包推广，true 开 / false 关。 clean_trip_cards: 净化行程中卡片与顺风车/城际页，true 开 / false 关。 clean_daijia_extra: 清理代驾推广配置与长连接开关，true 开 / false 关。
-# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Rule]
 DOMAIN,as.xiaojukeji.com,REJECT,pre-matching
@@ -16,12 +15,6 @@ DOMAIN,adtrack.xiaojukeji.com,REJECT,pre-matching
 AND,((IP-ASN,45090,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP)),REJECT
 AND,((IP-ASN,55990,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP)),REJECT
 AND,((IP-ASN,63646,no-resolve),(DEST-PORT,25641),(PROTOCOL,TCP)),REJECT
-
-[Map Local]
-^https://res\.xiaojukeji\.com/resapi/activity/(?:getMulti\?|xpget|getInsActivityV2) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://conf\.diditaxi\.com\.cn/(?:homepage/v\d/other/slow\?|dynamic/conf|ota/na/yuantu/infoList) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://(?:freight\.xiaojukeji\.com/gateway|lion\.didialift\.com/broker/\?|ct\.xiaojukeji\.com/agent/v3/feeds\?|travel-alioth\.xiaojukeji\.com/didi_travel_home/infoList\?|poi\.map\.xiaojukeji\.com/mapapi/recommend\?|api\.udache\.com/gulfstream/pandora/v1/invitation/shareAddress/pGetShareAddressPage|htwkop-st\.xiaojukeji\.com/gateway\?api=cms\.htw\.delivery\.batch) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://daijia\.kuaidadi\.com(?::443)?/gateway\?api=(?:prado\.cms\.(?:delivery\.batch|AggregateDeliveryRemoteService\.aggregateDelivery)|lj\.c\.p\.queryLevelAndRightsStatus|lj\.cos\.p\.popup) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [Body Rewrite]
 http-response-jq ^https://conf\.diditaxi\.com\.cn/homepage/v\d/core\? '["home_page","user_center","message_center","itinerary"] as $keep_btm | ["dache_anycar","carmate","driverservice","bike","nav_more_v3"] as $keep_nav | if ({{{clean_home_nav}}} and type == "object" and (.data | type) == "object") then .data |= ((if (.disorder_cards | type) == "object" and (.disorder_cards.bottom_nav_list | type) == "object" and (.disorder_cards.bottom_nav_list.data | type) == "array" then .disorder_cards.bottom_nav_list.data |= map(select(type == "object" and ((.id? // "") as $id | ($keep_btm | index($id)) != null))) else . end) | (if (.order_cards | type) == "object" and (.order_cards.nav_list_card | type) == "object" and (.order_cards.nav_list_card.data | type) == "array" then .order_cards.nav_list_card.data |= map(select(type == "object" and ((.nav_id? // "") as $n | ($keep_nav | index($n)) != null))) else . end)) else . end'
@@ -52,10 +45,44 @@ http-response-jq ^https://as\.xiaojukeji\.com/ep/as/toggles\? '["daijia_journey_
 http-response-jq ^https://daijia\.kuaidadi\.com(?::443)?/gateway\?api=lj\.cos\.apolloConfig 'if ({{{clean_daijia_extra}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or (.name? != "daijia-memberInfo-config" and .name? != "daijia-transfer-share-config"))) else . end'
 http-response-jq ^https://daijia\.kuaidadi\.com(?::443)?/gateway\?api=lj\.cos\.apolloToggle '["daijia_app_estimate_pre_req_switch","daijia_agent_car_picture_check","daijia_bluetooth_wifi_degrade_switch","daijia_weixin_publish_login","daijia_estimate_recommend_degrade_switch","daijia_yugu_policy_switch","daijia_home_location_guide_switch","daijia_estimate_switch"] as $keep | if ({{{clean_daijia_extra}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type == "object" and ((.name? // "") as $n | ($keep | index($n)) != null))) else . end'
 http-response-jq ^https://daijia\.kuaidadi\.com(?::443)?/gateway\?(?!api=lj\.cos\.apollo(?:Config|Toggle)(?:&|$)) 'if ({{{clean_daijia_extra}}} and type == "object" and (.data | type) == "object") then .data |= (del(.variantInfo) | with_entries(select((.value | type) != "object" or .value.isAd? != 1))) else . end'
+http-response-jq ^https://conf\.diditaxi\.com\.cn/homepage/v\d/other/slow\? 'del(.data.order_cards.new_loss_banner_card, .data.order_cards.call_car_card_80)'
+http-response-jq ^https://api\.udache\.com/intercity/ticket/api/v\d/core/getFullPageInfoLayout\? '.data.disorder_components |= (map(select(.name == "history_order_card" or .name == "inprogress_order_card" or .name == "station_calendar" or .name == "main_card_v2" or .name == "user_history_order")))'
+http-response-jq ^https://daijia\.kuaidadi\.com(:443)?/gateway\?api=lj\.cos\.apolloConfig '.data |= map(select(.name != "daijia-memberInfo-config" and .name != "daijia-transfer-share-config"))'
+http-response-jq ^https://daijia\.kuaidadi\.com(:443)?/gateway\?api=lj\.cos\.apolloToggle '.data |= map(select(.name as $n | {daijia_app_estimate_pre_req_switch:true,daijia_agent_car_picture_check:true,daijia_bluetooth_wifi_degrade_switch:true,daijia_weixin_publish_login:true,daijia_estimate_recommend_degrade_switch:true,daijia_yugu_policy_switch:true,daijia_home_location_guide_switch:true,daijia_estimate_switch:true} | has($n)))'
+http-response-jq ^https://htwkop\.xiaojukeji\.com(:443)?/gateway\?api=hm\.fa\.querySellCardSummary '.data = "{}"'
+http-response-jq ^https://htwkop\.xiaojukeji\.com(:443)?/gateway\?api=hm\.fa\.queryWelfareCenter '.data = "{}"'
+http-response-jq ^https://poi\.map\.xiaojukeji\.com/mapapi/startinfo\?api_version 'del(.rec_destination)'
+http-response-jq ^https://poi\.map\.xiaojukeji\.com/mapapi/poiinfo\?product_id 'del(.rec_destination)'
+
+[Map Local]
+^https://res\.xiaojukeji\.com/resapi/activity/(?:getMulti\?|xpget|getInsActivityV2) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://conf\.diditaxi\.com\.cn/(?:homepage/v\d/other/slow\?|dynamic/conf|ota/na/yuantu/infoList) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://(?:freight\.xiaojukeji\.com/gateway|lion\.didialift\.com/broker/\?|ct\.xiaojukeji\.com/agent/v3/feeds\?|travel-alioth\.xiaojukeji\.com/didi_travel_home/infoList\?|poi\.map\.xiaojukeji\.com/mapapi/recommend\?|api\.udache\.com/gulfstream/pandora/v1/invitation/shareAddress/pGetShareAddressPage|htwkop-st\.xiaojukeji\.com/gateway\?api=cms\.htw\.delivery\.batch) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://daijia\.kuaidadi\.com(?::443)?/gateway\?api=(?:prado\.cms\.(?:delivery\.batch|AggregateDeliveryRemoteService\.aggregateDelivery)|lj\.c\.p\.queryLevelAndRightsStatus|lj\.cos\.p\.popup) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://res\.xiaojukeji\.com/resapi/activity/mget\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://res\.xiaojukeji\.com/resapi/activity/mget$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://daijia\.kuaidadi\.com(:443)?/gateway\?api=prado\.cms\.delivery\.batch data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://daijia\.kuaidadi\.com(:443)?/gateway\?api=prado\.cms\.AggregateDeliveryRemoteService\.aggregateDelivery data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://daijia\.kuaidadi\.com(:443)?/gateway\?api=lj\.c\.p\.queryLevelAndRightsStatus data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://daijia\.kuaidadi\.com(:443)?/gateway\?api=lj\.cos\.p\.popup data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.udache\.com/gulfstream/porsche/v\d/pSFCHomePage\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://htwkop-st\.xiaojukeji\.com/gateway\?api=cms\.htw\.delivery\.batch data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://freight\.xiaojukeji\.com/gateway\?api=freight\.d\.core\.multiDisplayV\d data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/hd\.xiaojukeji\.com\/d data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
 didi-extra = type=http-request,pattern=^https://daijia\.kuaidadi\.com(?::443)?/gateway,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/didi-extra.js,script-update-interval=86400,argument='{"BlockDaijiaGateway":{{{BlockDaijiaGateway}}},"LegacyInTripFix":{{{LegacyInTripFix}}}}'
 didi-extra_2 = type=http-response,pattern=^https://api\.udache\.com/gulfstream/passenger-center/v2/other/pInTripLayout,requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/didi-extra.js,script-update-interval=86400,argument='{"BlockDaijiaGateway":{{{BlockDaijiaGateway}}},"LegacyInTripFix":{{{LegacyInTripFix}}}}'
+滴滴出行 = type=http-response, pattern=^https?:\/\/ct\.xiaojukeji\.com\/agent\/v3\/feeds, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60,enable={{{didiiuxk_enable}}}
+滴滴出行_2 = type=http-response, pattern=^https?:\/\/freight\.xiaojukeji\.com\/gateway, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60,enable={{{didiiuxk_enable}}}
+滴滴出行_3 = type=http-response, pattern=^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/xpget, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60,enable={{{didiiuxk_enable}}}
+滴滴出行_4 = type=http-response, pattern=^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60,enable={{{didiiuxk_enable}}}
+滴滴出行_5 = type=http-response, pattern=^https?:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60,enable={{{didiiuxk_enable}}}
+滴滴出行_6 = type=http-response, pattern=^https?:\/\/conf\.diditaxi\.com\.cn\/dynamic\/conf, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60,enable={{{didiiuxk_enable}}}
+滴滴出行_7 = type=http-response, pattern=^https?:\/\/common\.diditaxi\.com\.cn\/common\/v\d\/usercenter\/me, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60,enable={{{didiiuxk_enable}}}
+滴滴出行_8 = type=http-response, pattern=^https?:\/\/daijia\.kuaidadi\.com\/gateway, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60,enable={{{didiiuxk_enable}}}
+滴滴出行_9 = type=http-response, pattern=^https?:\/\/daijia\.kuaidadi\.com:443\/gateway, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60,enable={{{didiiuxk_enable}}}
+微信小程序个人中心净化 = type=http-response, pattern=^https?:\/\/common\.diditaxi\.com\.cn\/common\/v5, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60,enable={{{didiiuxk_enable}}}
 
 [MITM]
-hostname = %APPEND% 112.53.55.225, 113.46.225.*, 116.85.*, 117.51.168.*, 120.241.142.*, 120.241.143.*, 123.207.209.*, 139.199.240.84, 162.14.157.*, api.udache.com, as.xiaojukeji.com, common.diditaxi.com.cn, conf.diditaxi.com.cn, ct.xiaojukeji.com, daijia.kuaidadi.com, ddpay.xiaojukeji.com, freight.xiaojukeji.com, lion.didialift.com, manhattan.webapp.xiaojukeji.com, mapi.xiaojukeji.com, res.xiaojukeji.com, travel-alioth.xiaojukeji.com, poi.map.xiaojukeji.com, htwkop-st.xiaojukeji.com, htwkop.xiaojukeji.com
+hostname = %APPEND% 112.53.55.225, 113.46.225.*, 116.85.*, 117.51.168.*, 120.241.142.*, 120.241.143.*, 123.207.209.*, 139.199.240.84, 162.14.157.*, api.udache.com, as.xiaojukeji.com, common.diditaxi.com.cn, conf.diditaxi.com.cn, ct.xiaojukeji.com, daijia.kuaidadi.com, ddpay.xiaojukeji.com, freight.xiaojukeji.com, lion.didialift.com, manhattan.webapp.xiaojukeji.com, mapi.xiaojukeji.com, res.xiaojukeji.com, travel-alioth.xiaojukeji.com, poi.map.xiaojukeji.com, htwkop-st.xiaojukeji.com, htwkop.xiaojukeji.com, hd.xiaojukeji.com

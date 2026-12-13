@@ -1,7 +1,8 @@
 #!name=喜马拉雅去广告
-#!desc=移除开屏广告、播放器广告、各类推荐内容，精简频道和我的页面。
+#!desc=移除开屏广告、播放器广告、各类推荐内容，精简频道和我的页面。 融合来源：son.zhiaon.top（MeChenCC）、son.zhiaon.top（@ClydeTime）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、yfamilys.com、Rule-Hub。
 #!category=去广告
 #!author=MeChenCC
+#!arguments=clean_feed_tabs:true, clean_playpage:true, clean_mine_page:true
 
 [General]
 hijack-dns = %APPEND% 114.114.114.114
@@ -142,6 +143,13 @@ DOMAIN,tower.ubixioe.com,REJECT
 DOMAIN,tx-cfg-u1.ubixioe.com,REJECT
 DOMAIN,tx-data-u1.ubixioe.com,REJECT
 DOMAIN,adx.halomobi.com,REJECT
+DOMAIN,gslbali.ximalaya.com,REJECT
+DOMAIN,gslbtx.ximalaya.com,REJECT
+DOMAIN-SUFFIX,ad.ximalaya.com,REJECT
+DOMAIN-SUFFIX,adse.ximalaya.com,REJECT
+DOMAIN-SUFFIX,adse-v2.ximalaya.com,REJECT
+DOMAIN-SUFFIX,open.ximalaya.com,REJECT
+DOMAIN-SUFFIX,upos-app.ximalaya.com,REJECT
 
 [URL Rewrite]
 ^https:\/\/gslbali\.ximalaya\.com\/linkeye-cloud\/httpdns\/ _ reject
@@ -149,6 +157,59 @@ DOMAIN,adx.halomobi.com,REJECT
 ^https:\/\/t-dsp\.pinduoduo\.com\/dspcb\/i\/mrk_union _ reject
 ^https:\/\/images\.pinduoduo\.com\/mrk\/ _ reject
 ^https:\/\/images\.pinduoduo\.com\/marketing_api\/ _ reject
+^https?:\/\/xdcs-collector(hera)?\.ximalaya\.com\/(api|nyx)\/v1 _ reject
+^https?:\/\/.*\.ximalaya\.com\/mobile-playpage\/view\/ _ reject
+^https?:\/\/.*\.ximalaya\.com\/chaos-notice-web\/v1\/message\/preview\/list _ reject
+^https?:\/\/.*\.ximalaya\.com\/social-web\/bottomTabs\/dynamicEntrance\/status _ reject
+^https?:\/\/.*\.xmcdn\.com\/\w{8}\/\w{4}-\w{16}\/.+gif$ _ reject
+^https?:\/\/.*\.ximalaya\.com\/(dog-portal\/checkOld|(child-mobile\/child|aged-mobile\/aged)\/mode\/query) _ reject
+^https?:\/\/.*\.ximalaya\.com\/discovery-feed\/isShowUserGiftPendant _ reject
+^https?:\/\/.*\.ximalaya\.com\/mobile-user\/unread _ reject
+^https?:\/\/.*\.ximalaya\.com\/mobile-user\/minorProtection\/pop _ reject
+^https?:\/\/.*\.ximalaya\.com\/collector\/xl\/v\d _ reject
+^https?:\/\/.*\.ximalaya\.com\/butler-portal\/versionCheck _ reject
+^https?:\/\/(adse\.wsa|adse|adbehavior)\.ximalaya\.com\/.* _ reject
+^https?:\/\/.*\.ximalaya\.com\/mobile\/discovery\/v\d\/location _ reject
+^https?:\/\/.*\.ximalaya\.com\/api\/v\d\/adRealTime _ reject
+^https?:\/\/.*\.ximalaya\.com\/ting\/(loading|feed|home)? _ reject
+^https?:\/\/.*\.ximalaya\.com\/discovery-feed\/focus\/queryF _ reject
+^https?:\/\.*linkeye-cloud\/checkIP _ reject
+^https?:\/\/www\.taobao\.com\/help\/getip\.php _ reject
+^https?:\/\.*audid-api\.taobao\.com _ reject
+^https?:\/\/passport(ws)?\.ximalaya\.com\/user-http-app\/v1\/token\/refresh _ reject
+^https?:\/\/.*\.xima.*\.com\/discovery-feed\/focus\/queryF _ reject
+^https?:\/\/.*\.xima.*\.com\/mobile-playpage\/view\/ _ reject
+^https?:\/\/.*\.xima.*\.com\/chaos-notice-web\/v1\/message\/preview\/list _ reject
+^https?:\/\/.*\.xima.*\.com\/social-web\/bottomTabs\/dynamicEntrance\/status _ reject
+^https?:\/\/gslb.*\.xima.*\.com\/ _ reject
+^https?:\/\/.*\.xima.*\.com\/(dog-portal\/checkOld|(child-mobile\/child|aged-mobile\/aged)\/mode\/query) _ reject
+^https?:\/\/.*\.xima.*\.com\/discovery-feed\/isShowUserGiftPendant _ reject
+^https?:\/\/.*\.xima.*\.com\/mobile-user\/unread _ reject
+^https?:\/\/.*\.xima.*\.com/mobile-user/minorProtection/pop _ reject
+^https?:\/\/.*\.xima.*\.com\/collector\/xl\/v\d _ reject
+^https?:\/\/.*\.xima.*\.com\/butler-portal\/versionCheck _ reject
+^https?:\/\/(adse\.wsa|adse|adbehavior|xdcs-collector)\.xima.*\.com\/.* _ reject
+^https?:\/\/.*\.xima.*\.com\/mobile\/discovery\/v\d\/location _ reject
+^https?:\/\/.*\.xima.*\.com\/(hub\/)?hotWord _ reject
+^https?:\/\/.*\.xima.*\.com\/(hub\/)?hotWordBillboard _ reject
+^https?:\/\/.*\.xima.*\.com\/(hub)?guideWord _ reject
+^https?:\/\/.*\.xima.*\.com\/api\/v\d\/adRealTime _ reject
+^https?:\/\/.*\.xima.*\.com\/ting\/(loading|feed|home)? _ reject
+^https?:\/\/.*\.xima.*\.com\/hotWord _ reject
+^https?:\/\/.*\.xima.*\.com\/guideWord _ reject
+
+[Body Rewrite]
+http-response-jq ^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/discovery-feed/v\d/mix/ '.heData |= map(select(.item.list[].bizType != "SceneListenCard"))'
+http-response-jq ^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/discovery-category/customCategories/ '.categoryList |= map(.itemList |= map(select(.title | test("直播|123狂欢节|SVIP"; "i") | not))) | .customCategoryList |= map(select(.title | test("直播|123狂欢节|SVIP"; "i") | not))'
+http-response-jq ^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/football-portal/diff2/batch\? 'del(.json.ad, .json.toc)'
+http-response-jq ^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/nexus-web/v\d/tabs/customTabs\? '.data.feedTabs |= map(select(.name != "大赛"))'
+http-response-jq ^https://mobwsa\.ximalaya\.com/mobile-playpage/playpage/tabs/v2/ 'del(.data.playpage.resourceMap.defaultResource, .data.playpage.resourceMap.playPageTip)'
+http-response-jq ^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/mobile-user/v\d/homePage/ 'del(.data.freeListenV2)'
+http-response-jq ^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/discovery-feed/v\d/mix/ 'if ({{{clean_feed_tabs}}} and type == "object" and (.heData? | type) == "array") then .heData |= map(select(type != "object" or (((.item?.list? // []) | any(type == "object" and .bizType? == "SceneListenCard")) | not))) else . end'
+http-response-jq ^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/discovery-category/customCategories/ 'def valid_cat: type != "object" or (((.title? // "") | tostring | test("直播|123狂欢节|SVIP"; "i")) | not); if ({{{clean_feed_tabs}}} and type == "object") then ((if (.categoryList? | type) == "array" then .categoryList |= map(if (type == "object" and (.itemList? | type) == "array") then .itemList |= map(select(valid_cat)) else . end) else . end) | (if (.customCategoryList? | type) == "array" then .customCategoryList |= map(select(valid_cat)) else . end)) else . end'
+http-response-jq ^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/nexus-web/v\d/tabs/customTabs\? 'if ({{{clean_feed_tabs}}} and type == "object" and (.data | type) == "object" and (.data.feedTabs | type) == "array") then .data.feedTabs |= map(select(type != "object" or .name? != "大赛")) else . end'
+http-response-jq ^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/football-portal/diff2/batch\? 'if ({{{clean_playpage}}} and type == "object" and (.json? | type) == "object") then .json |= del(.ad, .toc) else . end'
+http-response-jq ^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/mobile-user/v\d/homePage/ 'if ({{{clean_mine_page}}} and type == "object" and (.data? | type) == "object") then .data |= (del(.freeListenV2) | if (.serviceModule?.entrances? | type) == "array" then .serviceModule.entrances |= map(select(type == "object" and .name? == "全部服务")) else . end) else . end'
 
 [Map Local]
 ^https:\/\/(search|searchwsa)\.ximalaya\.com\/hub\/(guideWord|hotWord)V\d\/ data-type=text data="{}" status-code=200
@@ -166,6 +227,43 @@ DOMAIN,adx.halomobi.com,REJECT
 ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/subscribe\/v\d\/subscribe\/recommend\? data-type=text data="{}" status-code=200
 ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/purchased\/recommend\/ data-type=text data="{}" status-code=200
 ^https:\/\/(m|mwsa)\.ximalaya\.com\/community\/square\/v\d\/stream\? data-type=base64 data=eyJkYXRhIjp7ImNhcmRzIjpbeyJjb250ZW50Ijp7fSwidHlwZSI6IlJFQ09NTUVORFMifV19LCJyZXQiOjB9 status-code=200 header="Content-Type:text/json"
+^https://(search|searchwsa)\.ximalaya\.com/hub/(guideWord|hotWord)V\d/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/discovery-feed/v\d/scene/listen/refresh\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(m|mwsa)\.ximalaya\.com/x-web-activity/signIn/getHomePageSignInInfo/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/subscribe/v\d/subscribe/tagAlbumList$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/track-feed/v\d/chase/recommend/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/social-web/follow-stream/category/\d+$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(m|mwsa)\.ximalaya\.com/community/square/v\d/stream\? data-type=base64 data=anNvbiIsICJ7XCJkYXRhXCI6e1wiY2FyZHNcIjpbe1wiY29udGVudFwiOnt9LFwidHlwZVwiOlwiUkVDT01NRU5EU1wifV19LFwicmV0XCI6MH0iLCAyMDA= status-code=200
+^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/mobile-playpage/playpage/recommendContentV\d/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/mobile-playpage/playpage/recommend/resource/allocation/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/firework-portal/v\d+/sync\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/business-sale-promotion-guide-mobile-web/popup/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/app-skin-service/skin/setting/info/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(live|livewsa)\.ximalaya\.com/lamia/v1/subscribe/status$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/subscribe/v\d/subscribe/recommend\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/mobile-user/v\d/purchased/recommend/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(?:search|searchwsa)\.ximalaya\.com/hub/(?:guideWord|hotWord)V\d/ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://(?:m|mwsa)\.ximalaya\.com/x-web-activity/signIn/getHomePageSignInInfo/ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://(?:live|livewsa)\.ximalaya\.com/lamia/v1/subscribe/status$ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/(?:discovery-feed/v\d/scene/listen/refresh\?|track-feed/v\d/chase/recommend/|social-web/follow-stream/category/\d+$|subscribe/v\d/subscribe/(?:tagAlbumList$|recommend\?)) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/(?:mobile-playpage/playpage/recommend(?:ContentV\d|/resource/allocation)/|firework-portal/v\d+/sync\?|business-sale-promotion-guide-mobile-web/popup/|app-skin-service/skin/setting/info/|mobile-user/v\d/purchased/recommend/) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://(?:m|mwsa)\.ximalaya\.com/community/square/v\d/stream\? data-type=base64 data="eyJkYXRhIjp7ImNhcmRzIjpbeyJjb250ZW50Ijp7fSwidHlwZSI6IlJFQ09NTUVORFMifV19LCJyZXQiOjB9" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+
+[Script]
+专辑音频 = type=http-response, pattern=^https?:\/\/(mobile(hera)?|m(ob)?wsa|m)\.ximalaya\.com\/mobile(-user\/v\d\/homePage|-playpage\/(track\/v\d\/baseInfo|playpage\/(tabs\/v\d|recommend(\/resource\/allocation|ContentV\d)))|\/(album\/paid\/info|playlist\/album\/new)|\/v\d\/album\/track), script-path=https://raw.githubusercontent.com/ClydeTime/Surge/main/Script/XMLY/xmly.js, requires-body=true, max-size=0
+会员页 = type=http-response, pattern=^https?:\/\/(mobile(hera)?|m(ob)?wsa|m)\.ximalaya\.com\/business-vip-(presale-mobile-web\/page|level-h5-web\/api\/(gift\/detail|profile)|welfare-mobile-web\/welfare\/module\/exclusive\/list), script-path=https://raw.githubusercontent.com/ClydeTime/Surge/main/Script/XMLY/xmly.js, requires-body=true, max-size=0
+发现页 = type=http-response, pattern=^https?:\/\/(mobile(hera)?|m(ob)?wsa|m)\.ximalaya\.com\/discovery-(category\/customCategories|feed\/v\d\/(freeListenTab\/queryCardList|mix)|ranking-web\/v\d\/ranking\/concreteRankList), script-path=https://raw.githubusercontent.com/ClydeTime/Surge/main/Script/XMLY/xmly.js, requires-body=true, max-size=0
+杂项 = type=http-response, pattern=^https?:\/\/(mobile(hera)?|m(ob)?wsa|m)\.ximalaya\.com\/(browsing-history-business\/browsing\/history\/query|focus-mobile\/focusPic\/info|nyx\/history\/query\/(detail|id\/list)|product\/detail\/v\d\/basicInfo\/dynamic|subscribe\/v\d\/subscribe\/comprehensive\/rank|vip\/(feed\/v1\/mix|v\d\/recommand)), script-path=https://raw.githubusercontent.com/ClydeTime/Surge/main/Script/XMLY/xmly.js, requires-body=true, max-size=0
+搜索推荐 = type=http-response, pattern=^https?:\/\/search(wsa)?\.ximalaya\.com\/(hub\/)?(guideWordV\d|hotWord(V\d|Billboard\/card)), script-path=https://raw.githubusercontent.com/ClydeTime/Surge/main/Script/XMLY/xmly.js, requires-body=true, max-size=0
+解锁会员 = type=http-request, pattern=^https?:\/\/(mobile(hera)?|m(ob)?wsa)\.ximalaya\.com\/(mobile-playpage\/track|mobile\/quickplay), script-path=https://raw.githubusercontent.com/ClydeTime/Surge/main/Script/XMLY/xmly_ck.js, requires-body=false, max-size=0
+ximalaya_json = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/discovery-category\/customCategories, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ximalaya_json.js, requires-body=true
+ximalaya_json_2 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/focus-mobile\/focusPic, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ximalaya_json.js, requires-body=true
+ximalaya_json_3 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/discovery-feed\/v\d\/mix, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ximalaya_json.js, requires-body=true
+ximalaya_json_4 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/discovery-category\/v\d/category, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ximalaya_json.js, requires-body=true
+ximalaya_json_5 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/mobile-user\/v\d\/homePage, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ximalaya_json.js, requires-body=true
+喜马拉雅去广告 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/discovery-feed\/v\d\/mix, script-path=https://raw.githubusercontent.com/deezertidal/private/master/js-backup/Script/xmly_json.js, requires-body=true
+喜马拉雅去广告1 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/discovery-category\/v\d/category, script-path=https://raw.githubusercontent.com/deezertidal/private/master/js-backup/Script/xmly_json.js, requires-body=true
+喜马拉雅去广告2 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/mobile-user\/v\d\/homePage, script-path=https://raw.githubusercontent.com/deezertidal/private/master/js-backup/Script/xmly_json.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com
+hostname = %APPEND% gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, *.ximalaya.com, 47.100.227.85, 61.164.145.12, 61.172.194.185, 61.172.194.186, 106.41.204.126, 112.80.180.72, 112.98.170.228, 112.99.146.108, 114.80.99.*, 118.25.119.177, 180.153.140.*, 180.153.250.*, 180.153.255.*, *.xima*.*, *.xmcdn.*

@@ -1,12 +1,11 @@
 #!name=多邻国解锁会员
 #!desc=多邻国解锁会员(需 MitM):注入 gold 订阅,可开经验加倍、限时挑战时长、解锁关卡、直接通关。（由 Stash 覆写转换，源版本 2.8.0，2026-12-01）
+#!category=会员解锁
 #!author=your98k
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/Duolingo.png
-#!category=会员解锁
-#!arguments=xp_boost:false,multiplier:2,timer_switch:false,timer_mins:60,unlock_all:false,instant_clear:false,debug:false
+#!arguments=xp_boost:false, multiplier:2, timer_switch:false, timer_mins:60, unlock_all:false, instant_clear:false, debug:false
 #!arguments-desc=xp_boost: 经验加倍，true 开 / false 关。 multiplier: 经验倍数，可选 2（2 倍） / 3（3 倍），默认 2。填错值会报错。 timer_switch: 限时挑战时间增强，true 开 / false 关。 timer_mins: 限时挑战时长(分钟)，默认 60。 unlock_all: 解锁全部关卡，true 开 / false 关。 instant_clear: 直接通关，true 开 / false 关。 debug: 输出调试日志，true 开 / false 关。
-# 转换说明：原版 2 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。 脚本 duolingo-max 原为内嵌 payload，已抽取托管到本仓库 scripts/Duolingo.duolingo-max.js 并引用。 脚本 duolingo-timer 原为内嵌 payload，已抽取托管到本仓库 scripts/Duolingo.duolingo-timer.js 并引用。 脚本 duolingo-clear 原为内嵌 payload，已抽取托管到本仓库 scripts/Duolingo.duolingo-clear.js 并引用。
 
 [Rule]
 DOMAIN-SUFFIX,ads.duolingo.com,REJECT,pre-matching

@@ -1,10 +1,14 @@
 #!name=盒马去广告
-#!desc=移除开屏广告、首页信息流广告及推广、弹窗广告、悬浮挂件、商品及购物车推荐，精简底栏及我的页面。
+#!desc=移除开屏广告、首页信息流广告及推广、弹窗广告、悬浮挂件、商品及购物车推荐，精简底栏及我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、son.zhiaon.top（nuvora-f44c84）、Rule-Hub。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MrHema.png
 #!date=2026-10-02 13:57:49
+#!arguments=hema_enable:true, clean_home_feed:true, clean_bottom_tabs:true
+
+[URL Rewrite]
+^https?:\/\/acs(\.|-)m\.(taobao|freshippo)\.com\/gw\/mtop\.wdk\.hippotown\.tabbar\.info _ reject
 
 [Body Rewrite]
 http-response-jq ^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.render\.queryindexpage/ 'if .data.pageType == "1" then .data.scenes |= map(select(.bizCode == "three_row_circle")) else . end'
@@ -12,6 +16,8 @@ http-response-jq ^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.render\.querytabfe
 http-response-jq ^https://acs-m\.freshippo\.com/gw/(mtop\.wdk\.render\.querychannelpage|mtop\.wdk\.render\.querysinglepage)/ 'if .data.pageType == "216" then .data.scenes |= map(select(.bizCode == "shop_walk_top_picture" or .bizCode == "shop_walk_shop_util" or .bizCode == "shop_walk_bistro")) else . end'
 http-response-jq ^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.render\.querymypage/ '.data.scenes |= map(select(.sceneType | IN("400029", "400005", "400010", "400002", "400004", "400015")))'
 http-response-jq ^https://acs-m\.freshippo\.com/gw/(mtop\.wdk\.lbs\.location\.shopdecideapi\.decideformain|mtop\.wdk\.lbs\.location\.shopdecideapi\.decidebygeocode)/ '.data.groupList |= map(.ext.tabConfig |= (.normalTabList = (.normalTabList | map(select(.code as $c | ["HOME", "CLASSIFY", "CART", "MY"] | any(. == $c)))) | .normalTabListB = (.normalTabListB | map(select(.code as $c | ["HOME", "CLASSIFY", "CART", "MY"] | any(. == $c))))))'
+http-response-jq ^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.render\.query(?:channel|single)page/ 'if ({{{clean_home_feed}}} and type == "object" and (.data? | type) == "object" and .data.pageType? == "216" and (.data.scenes? | type) == "array") then ["shop_walk_top_picture","shop_walk_shop_util","shop_walk_bistro"] as $keep | .data.scenes |= map(select(type == "object" and ((.bizCode? // "") as $c | ($keep | index($c)) != null))) else . end'
+http-response-jq ^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.lbs\.location\.shopdecideapi\.decide(?:formain|bygeocode)/ 'def filter_tabs: if type == "array" then map(select(type == "object" and ((.code? // "") as $c | (["HOME","CLASSIFY","CART","MY"] | index($c)) != null))) else . end; if ({{{clean_bottom_tabs}}} and type == "object" and (.data | type) == "object" and (.data.groupList | type) == "array") then .data.groupList |= map(if (type == "object" and (.ext?.tabConfig? | type) == "object") then .ext.tabConfig |= ((if has("normalTabList") then .normalTabList |= filter_tabs else . end) | (if has("normalTabListB") then .normalTabListB |= filter_tabs else . end)) else . end) else . end'
 
 [Map Local]
 ^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.render\.querysinglepage/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
@@ -21,6 +27,21 @@ http-response-jq ^https://acs-m\.freshippo\.com/gw/(mtop\.wdk\.lbs\.location\.sh
 ^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.sg\.querysinglescene/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.melon\.collocation/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.fc\.recommend\.feedscommondservice/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/acs(\.|-)m\.(taobao|freshippo)\.com\/gw\/mtop\.wdk\.sg\.querysinglescene data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/acs(\.|-)m\.(taobao|freshippo)\.com\/gw\/mtop\.wdk\.render\.querysinglepage data-type=base64 data=IA== status-code=200
+^https?:\/\/acs(\.|-)m\.(taobao|freshippo)\.com\/gw\/mtop\.wdk\.fc\.recommend\.feedscommondservice data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/acs(\.|-)m\.(taobao|freshippo)\.com\/gw\/mtop\.wdk\.crm\.platform\.ma\.recommend data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/acs(\.|-)m\.(taobao|freshippo)\.com\/gw\/mtop\.wdk\.mimir\.recommend\.after\.purchase\.activity data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.sg\.queryinnerpage/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.lbs\.address\.getshopinfolist/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.render\.querysearchpage/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.sg\.querysinglescene/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.melon\.collocation/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.fc\.recommend\.feedscommondservice/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.(?:render\.query(?:single|search)page|sg\.query(?:innerpage|singlescene)|lbs\.address\.getshopinfolist|melon\.collocation|fc\.recommend\.feedscommondservice)/ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+
+[Script]
+盒马 = type=http-response, pattern=^https?:\/\/acs(\.|-)m\.(taobao|freshippo)\.com\/gw\/mtop\.wdk\.render\.query(?>indexpage|mypage|tabfeedstream), script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/freshippo.js, requires-body=true, timeout=60,enable={{{hema_enable}}}
 
 [MITM]
-hostname = %APPEND% acs-m.freshippo.com
+hostname = %APPEND% acs-m.freshippo.com, acs.m.taobao.com
