@@ -8,8 +8,11 @@
 # 红果核心广告拦截（必加）
 DOMAIN-SUFFIX,hongguoapp.com,REJECT
 DOMAIN-SUFFIX,hongguosdk.com,REJECT
-DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-KEYWORD,pangolin,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
+DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
+DOMAIN-SUFFIX,zlink.ugsdk.cn,REJECT
 DOMAIN-KEYWORD,ad-union-sdk,REJECT
 DOMAIN-KEYWORD,be-pack,REJECT
 DOMAIN-KEYWORD,hongguo.ad,REJECT
