@@ -1,6 +1,9 @@
 #!name=appraven
-#!desc=Appraven
+#!desc=Appraven 融合来源：yfamilys.com、Rule-Hub。
 #!category=去广告
+
+[Body Rewrite]
+http-response ^https://appraven\.net/appraven/graphql '"premium":false' '"premium":true' '"hasInAppPurchases":false' '"hasInAppPurchases":true' '"youOwn":false' '"youOwn":true' '"arcade":false' '"arcade":true' '"preorder":false' '"preorder":true'
 
 [Script]
 Appraven = type=http-response, pattern=^https?:\/\/appraven\.net\/AppRaven\/(app|social|buy), script-path=https://raw.githubusercontent.com/deezertidal/private/master/js-backup/Crack/appraven.js, requires-body=true

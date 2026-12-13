@@ -1,10 +1,13 @@
 #!name=555电影
-#!desc=555电影-去广告净化
+#!desc=555电影-去广告净化 融合来源：son.zhiaon.top（@ddgksf2013）、hub.kelee.one（可莉🅥）。
 #!category=去广告
 #!author=@ddgksf2013
 #!homepage=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/555Ad.js
 #!icon=https://raw.githubusercontent.com/BlackSpacee/icon/main/Apps/555.png
 #!date=[2024/3/31]
+
+[Body Rewrite]
+http-response-jq ^https://(app-v1\.ecoliving168\.com|852b95d36\.xwlpk\.cn)/api/v1/movie/index_recommend\? '.data[].list |= map(select(.type != 3)) | .data |= map(select(.layout != "advert_self"))'
 
 [Map Local]
 ^https?:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,3}(:\d+)?\/api\/v\d\/advert data-type=base64 data=IA== status-code=200
@@ -13,4 +16,4 @@
 555去广告 = type=http-response, pattern=^https?:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,3}(:\d+)?\/api\/v\d\/movie\/index_recommend, script-path=https://github.com/ddgksf2013/Scripts/raw/master/555Ad.js, requires-body=true, timeout=60
 
 [MITM]
-hostname = %APPEND% *.qyfxgd.cn, *.weilai555.com, *.ecoliving168.com
+hostname = %APPEND% *.qyfxgd.cn, *.weilai555.com, *.ecoliving168.com, 852b95d36.xwlpk.cn

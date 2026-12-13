@@ -1,9 +1,8 @@
 #!name=阿基米德 去广告
 #!desc=阿基米德 去广告，共 4 条规则。（由 Stash 覆写转换，源版本 1.0.0，2026-11-15）
+#!category=去广告
 #!author=your98k
 #!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ArchimedesFM.png
-#!category=去广告
-# 转换说明：body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Body Rewrite]
 http-response-jq ^https?://a\.ajmide\.com/v2/get_init_config\.php(\?.*)?$ 'if (.data?.loading_img? and (.data.loading_img|type=="array") and (.data.loading_img|length>0)) then (.data.loading_img=[(.data.loading_img[0] | .imgpath="https://upload-qn.ajmide.com/__splash_pixel.png")]) else . end'

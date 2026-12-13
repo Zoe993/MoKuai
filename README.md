@@ -111,6 +111,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/adguard-dns.sgmodule`
 - **AdGuard Safari 扩展解锁** (`AdGuard Safari 扩展解锁`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/adguard-safari-unlock.sgmodule`
+- **AdGuard** (`AdGuard`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/adguard.sgmodule`
 - **APP启动页去广告lite** (`去广告轻量版`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/adlite.sgmodule`
 - **Adobe** (`Adobe`)
@@ -197,6 +199,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/amap-adblock-2.sgmodule`
 - **高德地图去广告** (`高德地图去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Amap.sgmodule`
+- **Hey高德地图！** (`Hey高德地图！`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/amappure.sgmodule`
 - **Amazon** (`Amazon`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/amazon.sgmodule`
 - **安徽掌上10000** (`安徽掌上10000`)
@@ -233,7 +237,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/apple-tv-en.sgmodule`
 - **Apple** (`Apple`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/apple.sgmodule`
-- **苹果直连 v8（仅 App Store / Apple Music / 图书 / 云上贵州直连 + 广告秒断）** (`苹果直连 v8（仅 App Store / Apple Music / 图书 / 云上贵州直连 + 广告秒断）`)
+- **Hey苹果直连！** (`Hey苹果直连！`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/appledirect.sgmodule`
 - **AppleOS Monitor** (`AppleOSMonitor`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AppleOSMonitor.sgmodule`
@@ -1583,7 +1587,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-weatherkit-rewrite.sgmodule`
 - **天气 · 美标 AQI（iRingo）** (`天气 · 美标 AQI（iRingo）`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-weatherkit-us.sgmodule`
-- ** iRingo: 📍 Location** (`iRingo.Location.Native`)
+- **iRingo: 📍 Location** (`iRingo.Location.Native`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iRingo.Location.Native-2.sgmodule`
 - ** iRingo: 📍 Location** (` iRingo: 📍 Location`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iRingo.Location.Native.sgmodule`
@@ -1619,6 +1623,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jdhealth.sgmodule`
 - **JD historical price** (`JD historical price`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jdhprice.sgmodule`
+- **Hey京东！** (`Hey京东！`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jdpure.sgmodule`
 - **京东读书** (`京东读书`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jdreading.sgmodule`
 - **JD搜索广告再见** (`JD搜索广告再见`)
@@ -1657,7 +1663,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jin10_splash_ad_block.sgmodule`
 - **金十数据去广告** (`金十数据去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Jin10Data_remove_ads.sgmodule`
-- **京东去广告与界面极致精简** (`京东去广告与界面极致精简`)
+- **京东** (`JingDong`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/JingDong.sgmodule`
 - **京东外卖 去广告** (`JingdongWaimai`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/JingdongWaimai.sgmodule`
@@ -1707,8 +1713,6 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kaixinpai.sgmodule`
 - **看东方（百视TV）** (`看东方（百视TV）`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kandongfang.sgmodule`
-- **看理想** (`看理想`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kanlixiang.sgmodule`
 - **看天下** (`看天下`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kantianxia.sgmodule`
 - **快对答案** (`快对答案`)
@@ -1737,6 +1741,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kjxyy.sgmodule`
 - **看理想VIP解锁** (`看理想VIP解锁`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/klx-2.sgmodule`
+- **看理想** (`看理想`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/klx.sgmodule`
 - **酷狗音乐热歌榜** (`酷狗音乐热歌榜`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/km.sgmodule`
 - **Koan 提问日记** (`Koan 提问日记`)
@@ -2317,6 +2323,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pconline.sgmodule`
 - **太平洋知科技** (`太平洋知科技`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pconlinetech.sgmodule`
+- **Hey拼多多！** (`Hey拼多多！`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pddpure.sgmodule`
 - **PDF Viewer** (`PDF Viewer`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pdfviewer.sgmodule`
 - **peak** (`peak`)
@@ -2369,7 +2377,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pikpak.sgmodule`
 - **pillow** (`pillow`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pillow.sgmodule`
-- **拼多多去广告与界面极致精简** (`拼多多去广告与界面极致精简`)
+- **拼多多去广告** (`拼多多去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/PinDuoDuo.sgmodule`
 - **平安白云@${env}** (`平安白云@${env}`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pingan-tpl.sgmodule`
@@ -2913,7 +2921,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/taobao-simplify-url.sgmodule`
 - **淘宝** (`淘宝`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TaoBao.sgmodule`
-- **淘宝闪购去广告与界面精简** (`淘宝闪购去广告与界面精简`)
+- **Hey淘宝闪购！** (`Hey淘宝闪购！`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/taobaoflashpure-2.sgmodule`
 - **飞猪** (`飞猪`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TaobaoTravel.sgmodule`
@@ -2987,7 +2995,9 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencentridecode.sgmodule`
 - **腾讯视频** (`tencentvideo`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencentvideo_splash_ad_block.sgmodule`
-- **腾讯视频 HD 去广告（iPad 极速专享版）v1.21** (`腾讯视频 HD 去广告（iPad 极速专享版）v1.21`)
+- **Hey腾讯视频！** (`Hey腾讯视频！`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencentvideoadblock.sgmodule`
+- **Hey腾讯视频HD！** (`Hey腾讯视频HD！`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencentvideohd-ipad.sgmodule`
 - **腾讯智慧** (`腾讯智慧`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencentwisdom.sgmodule`
@@ -3313,6 +3323,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiboEnhanced.sgmodule`
 - **微博lite去广告** (`微博lite去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/weibolitead.sgmodule`
+- **Hey微博！** (`Hey微博！`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/weibopure.sgmodule`
 - **Weico(微博客户端)** (`Weico(微博客户端)`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/weico.sgmodule`
 - **微店去广告** (`微店去广告`)
@@ -3421,8 +3433,10 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xiaobiusmarthome.sgmodule`
 - **小蚕惠生活 去广告** (`XiaoCan`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XiaoCan.sgmodule`
-- **小蚕霸王餐去广告与界面精简** (`小蚕霸王餐去广告与界面精简`)
+- **小蚕霸王餐** (`小蚕霸王餐`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xiaocanbawangcan.sgmodule`
+- **Hey小蚕霸王餐！** (`Hey小蚕霸王餐！`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xiaocanpure.sgmodule`
 - **小电充电** (`小电充电`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xiaodianchongdian.sgmodule`
 - **小黑盒去广告** (`小黑盒去广告`)
@@ -3611,7 +3625,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yonganxing.sgmodule`
 - **永辉** (`永辉`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yonghui.sgmodule`
-- **有道云笔记去广告** (`有道云笔记去广告`)
+- **有道云笔记** (`有道云笔记`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YoudaoNote_remove_ads.sgmodule`
 - **有道翻译官去广告** (`有道翻译官去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YoudaoTrans_remove_ads.sgmodule`
@@ -3625,6 +3639,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/youlinyouke.sgmodule`
 - **有米** (`有米`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/youmi.sgmodule`
+- **有诗** (`有诗`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/youshi.sgmodule`
 - **优书** (`优书`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/youshu.sgmodule`
 - **Youtube (Music) Enhance** (`Youtube (Music) Enhance`)

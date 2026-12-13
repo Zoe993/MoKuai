@@ -1,10 +1,38 @@
 #!name=汽车之家去广告
-#!desc=移除开屏广告、各类广告横幅、各类信息流广告、各类弹窗推广、各类浮窗、我的页面广告。
+#!desc=移除开屏广告、各类广告横幅、各类信息流广告、各类弹窗推广、各类浮窗、我的页面广告。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/AutoHome.png
 #!date=2026-10-02 13:57:49
+
+[Rule]
+DOMAIN-KEYWORD,adm3.autoimg.cn,REJECT
+DOMAIN-KEYWORD,collectionpv.che168.com,REJECT
+DOMAIN-KEYWORD,adproxy.autohome.com,REJECT
+DOMAIN-KEYWORD,applogapi.autohome.com,REJECT
+DOMAIN,rd.autohome.com.cn,REJECT
+DOMAIN,al.autohome.com.cn,REJECT
+DOMAIN,adm0.autoimg.cn,REJECT
+DOMAIN,adm1.autoimg.cn,REJECT
+DOMAIN,adm2.autoimg.cn,REJECT
+DOMAIN-SUFFIX,adm0.autoimg.cn,REJECT
+DOMAIN-SUFFIX,adm1.autoimg.cn,REJECT
+DOMAIN-SUFFIX,adm2.autoimg.cn,REJECT
+DOMAIN-SUFFIX,33.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,al.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,c.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,cmx.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,dspmnt.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,pcd.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,pcmx.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,pvx.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,rd.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,rdx.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,pv.alert.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,activity.app.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,public.app.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,push.app.autohome.com.cn,REJECT
 
 [Map Local]
 ^https://(a\.athm\.cn/)?mobile\.app\.autohome\.com\.cn/platform/carserver/carcard/findEquitysV5 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
@@ -26,6 +54,8 @@
 ^https://dealer\.m\.autohome\.com\.cn/handler/other/getdata\?__action=vrcore\.list data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://dealer\.m\.autohome\.com\.cn/handler/other/getdata\?__action=platform\.search data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://a\.athm\.cn/clientlive\.api\.autohome\.com\.cn/api/live/getserieswindowsinfo data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/adproxy\.autohome\.com\.cn\/AdvertiseService\/ data-type=tiny-gif status-code=200
+^https?:\/\/app2\.autoimg\.cn\/apppdfs\/ data-type=tiny-gif status-code=200
 
 [Script]
 AutoHome_remove_ads = type=http-response, pattern=^https://news\.app\.autohome\.com\.cn/news_v\d+(?:\.\d+){2}/news/homenavigation, script-path=https://kelee.one/Resource/JavaScript/AutoHome/AutoHome_remove_ads.js, requires-body=true
@@ -36,4 +66,4 @@ AutoHome_remove_ads_5 = type=http-response, pattern=^https://(a\.athm\.cn/)?cars
 AutoHome_remove_ads_6 = type=http-response, pattern=^https://(a\.athm\.cn/)?apiautoappusc\.che168\.com/apic/v\d+/gethomepagefeed, script-path=https://kelee.one/Resource/JavaScript/AutoHome/AutoHome_remove_ads.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% a.athm.cn, adproxy.autohome.com.cn, apiautoappusc.che168.com, autoapi.autohome.com.cn, cars.app.autohome.com.cn, clientlive.api.autohome.com.cn, club.app.autohome.com.cn, dealer.m.autohome.com.cn, maam.pingan.com.cn, mobile.app.autohome.com.cn, news.app.autohome.com.cn, pcmx.autohome.com.cn
+hostname = %APPEND% a.athm.cn, adproxy.autohome.com.cn, apiautoappusc.che168.com, autoapi.autohome.com.cn, cars.app.autohome.com.cn, clientlive.api.autohome.com.cn, club.app.autohome.com.cn, dealer.m.autohome.com.cn, maam.pingan.com.cn, mobile.app.autohome.com.cn, news.app.autohome.com.cn, pcmx.autohome.com.cn, app2.autoimg.cn

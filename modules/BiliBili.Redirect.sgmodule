@@ -1,11 +1,10 @@
 #!name=📺 BiliBili: 🔀 Redirect
 #!desc=哔哩哔哩：重定向\n中国站CDN自定义（由 Stash 覆写转换，源版本 0.2.25，2026-10-16 06:17:59）
-#!arguments=Host_BStar:"",Host_OverseaVideo:""
+#!category=🪐 Biliverse
 #!author=VirgilClyne[https://github.com/VirgilClyne]
 #!homepage=https://biliverse.github.io/guide/redirect
 #!icon=https://github.com/Biliverse/Redirect/raw/main/src/assets/icon_rounded.png
-#!category=🪐 Biliverse
-# 转换说明：参数 Host_BStar/Host_OverseaVideo 上游未声明，已补声明（默认空）。 http.force-http-engine 转为 [General] force-http-engine-hosts（%APPEND% 追加）。
+#!arguments=Host_BStar:"", Host_OverseaVideo:"", Host_PCDN:"upos-sz-mirrorali.bilivideo.com", Host_MCDN:"proxy-tf-all-ws.bilivideo.com", Storage:"Argument", LogLevel:"WARN"
 
 [General]
 force-http-engine-hosts = %APPEND% *.bilivideo.com:80, *.mcdn.bilivideo.cn:80, upos-*-mirrorakam.akamaized.net:80, *:4480, *:8000, *:9102
@@ -24,6 +23,9 @@ force-http-engine-hosts = %APPEND% *.bilivideo.com:80, *.mcdn.bilivideo.cn:80, u
 ^https:\/\/upos-sz-mirror[a-z0-9-]*bstar1\.bilivideo\.com(?::(?:443|4483))?\/upgcxcode\/ https://{{{Host_BStar}}}/upgcxcode/ header
 ^https:\/\/upos-bstar1-mirrorakam\.akamaized\.net(?::(?:443|4483))?\/upgcxcode\/ https://{{{Host_BStar}}}/upgcxcode/ header
 
+[Map Local]
+^https:\/\/(?:biliverse\.github\.io|app\.bilibili\.com)\/api\/Redirect(?:\?.*)?$ data-type=file data="https://github.com/Biliverse/Redirect/releases/download/v0.2.25/BiliBili.Redirect.boxjs.json" status-code=200 header="Content-Type:application/json; charset=utf-8|Cache-Control:no-store|X-PreferencePanes-Version:0.2.25"
+
 [Script]
 PreferencePanes.Config.Redirect = type=http-request,pattern=^https:\/\/(?:biliverse\.github\.io|app\.bilibili\.com)\/api\/Redirect(?:\?.*)?$,script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/config.bundle.js,script-update-interval=86400
 📺 BiliBili.Redirect.request = type=http-request,pattern=^https?:\/\/.+\.bilivideo\.com(?::(?:80|443|4483))?\/upgcxcode\/,script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js,script-update-interval=86400
@@ -33,6 +35,20 @@ PreferencePanes.Config.Redirect = type=http-request,pattern=^https:\/\/(?:bilive
 📺 BiliBili.Redirect.request_5 = type=http-request,pattern=^https?:\/\/upos-hz-mirrorakam\.akamaized\.net(?::(?:80|443|4483))?\/upgcxcode\/,script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js,script-update-interval=86400
 📺 BiliBili.Redirect.request_6 = type=http-request,pattern=^https?:\/\/upos-sz-mirrorakam\.akamaized\.net(?::(?:80|443|4483))?\/upgcxcode\/,script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js,script-update-interval=86400
 📺 BiliBili.Redirect.request_7 = type=http-request,pattern=^https?:\/\/upos-bstar1-mirrorakam\.akamaized\.net(?::(?:80|443|4483))?\/upgcxcode\/,script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js,script-update-interval=86400
+📺 BiliBili.Redirect.CDN.upgcxcode.m4s = type=http-request, pattern=^https?:\/\/.+\.bilivideo\.com(?::(?:80|443|4483))?\/upgcxcode\/, script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js, argument=Host.OverseaVideo="{{{Host_OverseaVideo}}}"&Host.BStar="{{{Host_BStar}}}"&Host.PCDN="{{{Host_PCDN}}}"&Host.MCDN="{{{Host_MCDN}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
+📺 BiliBili.Redirect.MCDN.v1.resource.m4s = type=http-request, pattern=^https?:\/\/[adbcefxy0-9]+\.mcdn\.bilivideo\.cn(?::(?:8000|8082))?\/v1\/resource\/, script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js, argument=Host.OverseaVideo="{{{Host_OverseaVideo}}}"&Host.BStar="{{{Host_BStar}}}"&Host.PCDN="{{{Host_PCDN}}}"&Host.MCDN="{{{Host_MCDN}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
+📺 BiliBili.Redirect.MCDN.upgcxcode.m4s = type=http-request, pattern=^https?:\/\/[adbcefxy0-9]+\.mcdn\.bilivideo\.cn(?::(?:4483|9102))?\/upgcxcode\/, script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js, argument=Host.OverseaVideo="{{{Host_OverseaVideo}}}"&Host.BStar="{{{Host_BStar}}}"&Host.PCDN="{{{Host_PCDN}}}"&Host.MCDN="{{{Host_MCDN}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
+📺 BiliBili.Redirect.PCDN.upgcxcode.m4s = type=http-request, pattern=^https?:\/\/(.+):4480\/upgcxcode\/, script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js, argument=Host.OverseaVideo="{{{Host_OverseaVideo}}}"&Host.BStar="{{{Host_BStar}}}"&Host.PCDN="{{{Host_PCDN}}}"&Host.MCDN="{{{Host_MCDN}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
+📺 BiliBili.Redirect.Akamaized.hz.upgcxcode.m4s = type=http-request, pattern=^https?:\/\/upos-hz-mirrorakam\.akamaized\.net(?::(?:80|443|4483))?\/upgcxcode\/, script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js, argument=Host.OverseaVideo="{{{Host_OverseaVideo}}}"&Host.BStar="{{{Host_BStar}}}"&Host.PCDN="{{{Host_PCDN}}}"&Host.MCDN="{{{Host_MCDN}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
+📺 BiliBili.Redirect.Akamaized.sz.upgcxcode.m4s = type=http-request, pattern=^https?:\/\/upos-sz-mirrorakam\.akamaized\.net(?::(?:80|443|4483))?\/upgcxcode\/, script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js, argument=Host.OverseaVideo="{{{Host_OverseaVideo}}}"&Host.BStar="{{{Host_BStar}}}"&Host.PCDN="{{{Host_PCDN}}}"&Host.MCDN="{{{Host_MCDN}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
+📺 BiliBili.Redirect.Akamaized.bstar1.upgcxcode.m4s = type=http-request, pattern=^https?:\/\/upos-bstar1-mirrorakam\.akamaized\.net(?::(?:80|443|4483))?\/upgcxcode\/, script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js, argument=Host.OverseaVideo="{{{Host_OverseaVideo}}}"&Host.BStar="{{{Host_BStar}}}"&Host.PCDN="{{{Host_PCDN}}}"&Host.MCDN="{{{Host_MCDN}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
+request_bundle = type=http-request, pattern=^https?:\/\/.+\.bilivideo\.com(?::(?:80|443|4483))?\/upgcxcode\/, script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js, requires-body=true, argument=[{Host.OverseaVideo},{Host.BStar},{Host.PCDN},{Host.MCDN},{Storage},{LogLevel}]
+request_bundle_2 = type=http-request, pattern=^https?:\/\/[adbcefxy0-9]+\.mcdn\.bilivideo\.cn(?::(?:8000|8082))?\/v1\/resource\/, script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js, requires-body=true, argument=[{Host.OverseaVideo},{Host.BStar},{Host.PCDN},{Host.MCDN},{Storage},{LogLevel}]
+request_bundle_3 = type=http-request, pattern=^https?:\/\/[adbcefxy0-9]+\.mcdn\.bilivideo\.cn(?::(?:4483|9102))?\/upgcxcode\/, script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js, requires-body=true, argument=[{Host.OverseaVideo},{Host.BStar},{Host.PCDN},{Host.MCDN},{Storage},{LogLevel}]
+request_bundle_4 = type=http-request, pattern=^https?:\/\/(.+):4480\/upgcxcode\/, script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js, requires-body=true, argument=[{Host.OverseaVideo},{Host.BStar},{Host.PCDN},{Host.MCDN},{Storage},{LogLevel}]
+request_bundle_5 = type=http-request, pattern=^https?:\/\/upos-hz-mirrorakam\.akamaized\.net(?::(?:80|443|4483))?\/upgcxcode\/, script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js, requires-body=true, argument=[{Host.OverseaVideo},{Host.BStar},{Host.PCDN},{Host.MCDN},{Storage},{LogLevel}]
+request_bundle_6 = type=http-request, pattern=^https?:\/\/upos-sz-mirrorakam\.akamaized\.net(?::(?:80|443|4483))?\/upgcxcode\/, script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js, requires-body=true, argument=[{Host.OverseaVideo},{Host.BStar},{Host.PCDN},{Host.MCDN},{Storage},{LogLevel}]
+request_bundle_7 = type=http-request, pattern=^https?:\/\/upos-bstar1-mirrorakam\.akamaized\.net(?::(?:80|443|4483))?\/upgcxcode\/, script-path=https://github.com/Biliverse/Redirect/releases/download/v0.2.25/request.bundle.js, requires-body=true, argument=[{Host.OverseaVideo},{Host.BStar},{Host.PCDN},{Host.MCDN},{Storage},{LogLevel}]
 
 [MITM]
 hostname = %APPEND% biliverse.github.io, app.bilibili.com, *.mcdn.bilivideo.cn, *.mcdn.bilivideo.cn:4483, *.mcdn.bilivideo.cn:8082, upos-sz-mirror*.bilivideo.com, cn-hk-eq-*.bilivideo.com, upos-*-mirrorakam.akamaized.net, upos-sz-mirror*.bilivideo.com:4483, cn-hk-eq-*.bilivideo.com:4483, upos-*-mirrorakam.akamaized.net:4483

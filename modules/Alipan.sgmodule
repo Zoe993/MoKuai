@@ -1,19 +1,31 @@
 #!name=阿里云盘
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（RuCu6）、Rule-Hub。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/AlibabaCloudDrive.png
 #!date=2026-11-11 21:17:23
-#!arguments=alyp_enable:true
+#!arguments=alyp_enable:true, clean_home_widgets:true, clean_onboard_banner:true
+
+[Rule]
+IP-CIDR,203.107.1.1/24, REJECT, no-resolve
+
+[Body Rewrite]
+http-response-jq ^https://(?:biz)?api\.alipan\.com/apps/v\d/users?/home/news 'if ({{{clean_home_widgets}}} and type == "object" and (.result? | type) == "array") then .result |= map(select(type != "object" or (((.code? // "") | tostring | contains("productUpdate")) | not))) else . end'
+http-response-jq ^https://(?:biz)?api\.alipan\.com/apps/v\d/users?/home/widgets 'def widget_paths: "album banners coreFeatures introduceAlipan minorBackup" | split(" ") | map([.]); if ({{{clean_home_widgets}}} and type == "object") then delpaths(widget_paths) else . end'
+http-response-jq ^https://member\.alipan\.com/v1/users/onboard_list '["backup_list_under_mydevice_banner","backup_top_banner","home_bulletin_board","home_top_banner","resource_top_banner","video_top_banner"] as $drop | if ({{{clean_onboard_banner}}} and type == "object" and (.result? | type) == "array") then .result |= map(select(type != "object" or ((.anchor? // "") as $a | ($drop | index($a)) == null))) else . end'
 
 [Map Local]
 ^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://member\.alipan\.com/v2/activity/sign_in_luckyBottle data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.alipan\.com/adrive/v1/file/getTopFolders data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
 阿里云盘 = type=http-response, pattern=^https:\/\/api\.alipan\.com\/apps\/v2\/users\/home\/(news|widgets), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/adrive/adrive.js, requires-body=true, timeout=60,enable={{{alyp_enable}}}
 阿里云盘_2 = type=http-response, pattern=^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/adrive/adrive.js, requires-body=true, timeout=60,enable={{{alyp_enable}}}
+AliYunDrive_remove_ads = type=http-response, pattern=^https://(biz)?api\.alipan\.com/apps/v\d/users?/home/(news|widgets), script-path=https://kelee.one/Resource/JavaScript/AliYunDrive/AliYunDrive_remove_ads.js, requires-body=true
+AliYunDrive_remove_ads_2 = type=http-response, pattern=^https://member\.alipan\.com/v1/users/onboard_list, script-path=https://kelee.one/Resource/JavaScript/AliYunDrive/AliYunDrive_remove_ads.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% api.alipan.com, member.alipan.com
+hostname = %APPEND% api.alipan.com, member.alipan.com, bizapi.alipan.com, *api.alipan.com, *api.aliyundrive.com, member.aliyundrive.com

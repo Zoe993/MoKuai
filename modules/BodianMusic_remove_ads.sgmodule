@@ -1,10 +1,21 @@
 #!name=波点音乐去广告
-#!desc=精简应用配置，禁用P2P传输。移除开屏广告、横幅推广、悬浮广告、歌曲广告、商城入口、搜索推广、评论区推广、试听语音提醒。
+#!desc=精简应用配置，禁用P2P传输。移除开屏广告、横幅推广、悬浮广告、歌曲广告、商城入口、搜索推广、评论区推广、试听语音提醒。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、yfamilys.com、son.zhiaon.top（zqzess）、son.zhiaon.top（@chxm1023）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BodianMusic.png
 #!date=2026-10-02 13:57:49
+
+[Rule]
+URL-REGEX,^https:\/\/bodiancdn\.kuwo\.cn\/.+\.mp4,REJECT
+URL-REGEX,^http:\/\/bd-api\.kuwo\.cn\/api\/service\/resource\/view\?uid,REJECT
+URL-REGEX,^http:\/\/bd-api\.kuwo\.cn\/api\/service\/music\/recommendList\?uid,REJECT
+
+[URL Rewrite]
+^http:\/\/bd-api\.kuwo\.cn\/api\/service\/resource\/musicResource\/.+ _ reject
+^https:\/\/bodiancdn\.kuwo\.cn\/.+\.mp4 _ reject
+^http:\/\/bd-api\.kuwo\.cn\/api\/service\/resource\/view\?uid _ reject
+^http:\/\/bd-api\.kuwo\.cn\/api\/service\/music\/recommendList\?uid _ reject
 
 [Body Rewrite]
 http-response-jq ^https://bd-api\.kuwo\.cn/api/service/conf/all\? 'del(.data.groupSign.adStartAppDialog, .data.groupSign.adGuideTest, .data.groupSign.playTips, .data.groupSign.adExitChange, .data.conf.adGuidePopCount, .data.conf.adDownListOpen)'
@@ -27,6 +38,16 @@ http-response-jq ^https://bd-api\.kuwo\.cn/api/comments/v3/topInfo\? 'del(.data.
 ^https://bd-api\.kuwo\.cn/api/service/version/popup\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://bd-api\.kuwo\.cn/api/pay/vip/invitation/assist/popup\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://bd-api\.kuwo\.cn/api/pay/h5/common/popup\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/bd-api\.kuwo\.cn\/api\/service\/finds\/module\?moduleId data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/bd-api\.kuwo\.cn\/api\/service\/banner\/myPage\?uid data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/bd-api\.kuwo\.cn\/api\/play\/listening\/entrance\/music\?musicId data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/h5app\.kuwo\.cn\/m\/kwtemplatePage\/index\.html\?id=1157&app=bodianhdzx data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/h5app\.kuwo\.cn\/m\/bdvipact2205\/index\.html\?fromsrc=huodong data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/bodianimgcdn\.kuwo\.cn\/images\/0e83c1821cd2681de08e20bec73d1e75 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/bodianimgcdn\.kuwo\.cn\/images\/198c0b313fe9e53b03240c7b30b4acc9 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+波点音乐 = type=http-response, pattern=^https:\/\/bd-api\.kuwo\.cn\/api\/(ucenter\/users|play\/listening\/user|service\/(home\/index|banner\/myPage|advert\/watch)), script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/bodian.js, requires-body=true, timeout=60
 
 [MITM]
-hostname = %APPEND% bd-api.kuwo.cn
+hostname = %APPEND% bd-api.kuwo.cn, h5app.kuwo.cn, bodianimgcdn.kuwo.cn

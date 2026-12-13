@@ -1,26 +1,25 @@
 #!name=波点音乐 去广告
 #!desc=波点音乐广告域建连前拦截、开屏与弹窗屏蔽、首页与歌单模块声明式过滤及脚本去广告，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!category=去广告
 #!author=your98k
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/bodianyinyue.png
-#!category=去广告
-#!arguments=clean_home_modules:true,clean_music_ads:true
+#!arguments=clean_home_modules:true, clean_music_ads:true
 #!arguments-desc=clean_home_modules: 精简首页推广模块与语音房侧栏，true 开 / false 关。 clean_music_ads: 清理推荐歌单与资源广告标记，true 开 / false 关。
-# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
 
 [Rule]
 DOMAIN,ad.tencentmusic.com,REJECT,pre-matching
-
-[Map Local]
-^https?://h5s\.kuwo\.cn/m/bd_launch_popup/index data-type=base64 data="" status-code=404
-^https://bd-api\.kuwo\.cn/api/(?:(?:play|service|advert)/advert/|service/(?:banner/|home/module\?.*&moduleId=6|global/config/vipEnter\?|version/popup\?)|ucenter/vip/give/config\?|advert/earning/app/config\?) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://bd-api\.kuwo\.cn/api/(?:popup/|pay/(?:vip/(?:lowPriceText|invitation/(?:swell|assist)/popup)|h5/common/popup)\?) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [Body Rewrite]
 http-response-jq ^https://bd-api\.kuwo\.cn/api/service/home/index\? '["1","5","6","8","9"] as $drop | if ({{{clean_home_modules}}} and type == "object" and (.data | type) == "object" and (.data.moduleList | type) == "array") then .data.moduleList |= map(select(type != "object" or (((.type? // "") | tostring) as $t | ($drop | index($t)) == null))) else . end'
 http-response-jq ^https://bd-api\.kuwo\.cn/api/service/music/recommendList\? 'if ({{{clean_music_ads}}} and type == "object" and (.data | type) == "object" and (.data.musicList | type) == "array") then .data.musicList |= map(if type == "object" then del(.showAd) else . end) else . end'
 http-response-jq ^https://bd-api\.kuwo\.cn/api/service/resource/recommend\? 'if ({{{clean_music_ads}}} and type == "object" and (.data | type) == "object" and (.data.resourceList | type) == "array") then .data.resourceList |= map(if type == "object" then del(.resource) else . end) else . end'
 http-response-jq ^https://bd-api\.kuwo\.cn/api/voice/room/v2/sidebar 'if ({{{clean_home_modules}}} and type == "object") then .data = {} else . end'
+
+[Map Local]
+^https?://h5s\.kuwo\.cn/m/bd_launch_popup/index data-type=base64 data="" status-code=404
+^https://bd-api\.kuwo\.cn/api/(?:(?:play|service|advert)/advert/|service/(?:banner/|home/module\?.*&moduleId=6|global/config/vipEnter\?|version/popup\?)|ucenter/vip/give/config\?|advert/earning/app/config\?) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://bd-api\.kuwo\.cn/api/(?:popup/|pay/(?:vip/(?:lowPriceText|invitation/(?:swell|assist)/popup)|h5/common/popup)\?) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [Script]
 bodian-clean = type=http-response,pattern=^https?://(?:(?:bd-api|h5app|bodianyin|ab-bodian)\.kuwo\.cn/(?:api/(?:ucenter/users/(?:pub|login)|play/(?:music/v2/(?:audioUrl|checkRight)|advert/info)|service/(?:music/(?:info|download/(?:info|config))|home/module|global/config/(?:scene|vipEnter)|banner/positions|advert/config)|search/topic/word/list|pay/(?:vip/(?:invitation/(?:assist/popup|swell)|lowPriceText)|sp/actVip|audition/url)|advert/free/config|popup/start/info|abtest/ui/info|rec/feed)|abtest/ui/info)|us\.l\.qq\.com/exapp|xs\.gdt\.qq\.com/style_factory/template_list),requires-body=true,max-size=10485760,timeout=10,script-path=https://raw.githubusercontent.com/WeiGiegie/666/main/bdyy.js,script-update-interval=86400

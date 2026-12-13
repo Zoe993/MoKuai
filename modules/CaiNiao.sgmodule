@@ -1,10 +1,28 @@
 #!name=菜鸟
-#!desc=菜鸟[菜鸟裹裹](支付宝小程序)净化
+#!desc=菜鸟[菜鸟裹裹](支付宝小程序)净化 融合来源：son.zhiaon.top（@ddgksf2013）、hub.kelee.one（小白脸）、Rule-Hub。
 #!category=去广告
 #!author=@ddgksf2013
 #!homepage=https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/Cainiao.conf
 #!icon=https://raw.githubusercontent.com/BlackSpacee/icon/main/Apps/Cainiao.png
 #!date=[2024/3/20]
+#!arguments=clean_home_search:true, clean_mine_discovery:true
+
+[Rule]
+AND,((URL-REGEX,^http://.+/amdc/mobileDispatch),(USER-AGENT,Cainiao4iPhone*)),REJECT
+
+[URL Rewrite]
+^https://nbcps-mtop\.cainiao\.com/gw/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn _ reject
+^https://netflow-mtop\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index _ reject
+^https://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.adkeyword\.get\.cn _ reject
+^https://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.m?show _ reject
+
+[Body Rewrite]
+http-response-jq ^https://(cn-acs\.m|e2e-mtop)\.cainiao\.com/gw/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch 'del(.data.data.data.mainSearch.bizData.searchContents, .data.data.data.operationList)'
+http-response-jq ^https://e2e-mtop\.cainiao\.com/gw/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch\.cn 'del(.data.data.banner, .data.data.activity, .data.data.vip)'
+http-response-jq ^https://longquan-mtop\.cainiao\.com/gw/mtop\.com\.cainiao\.longquan\.place\.getpageresourcecontent\.cn 'del(.data.result.placeContentMap["780001"].contentList)'
+http-response-jq ^https://netflow-mtop\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads 'if .data.result[0].materialId == "39017" then . else .data = {} end'
+http-response-jq ^https://(?:cn-acs\.m|e2e-mtop)\.cainiao\.com/gw/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch(?:\?|$) 'if ({{{clean_home_search}}} and type == "object" and (.data | type) == "object" and (.data.data | type) == "object" and (.data.data.data | type) == "object") then .data.data.data |= (del(.operationList) | if (.mainSearch | type) == "object" and (.mainSearch.bizData | type) == "object" then .mainSearch.bizData |= del(.searchContents) else . end) else . end'
+http-response-jq ^https://e2e-mtop\.cainiao\.com/gw/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch\.cn(?:\?|$) 'if ({{{clean_mine_discovery}}} and type == "object" and (.data | type) == "object" and (.data.data | type) == "object") then .data.data |= del(.banner, .activity, .vip) else . end'
 
 [Map Local]
 ^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(show|mshow)\.cn\/ data-type=base64 data=IA== status-code=200
@@ -12,6 +30,9 @@
 ^https?:\/\/acs4miniapp-inner\.m\.taobao\.com\/gw\/mtop\.alimama\.abyss\.unionpage\.get data-type=base64 data=IA== status-code=200
 ^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.adx\.flyad\.getad data-type=base64 data=IA== status-code=200
 ^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.nbmensa\.research\.researchservice\.consultmerge data-type=base64 data=IA== status-code=200
+^https://nbcps-mtop\.cainiao\.com/gw/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn data-type=base64 data="" status-code=404
+^https://netflow-mtop\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index data-type=base64 data="" status-code=404
+^https://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.(?:adkeyword\.get\.cn|guoguo\.nbnetflow\.ads\.m?show) data-type=base64 data="" status-code=404
 
 [Script]
 amdc = type=http-response, pattern=^http:\/\/amdc\.m\.taobao\.com, script-path=https://github.com/ddgksf2013/Scripts/raw/master/amdc.js, requires-body=true, timeout=60
@@ -22,4 +43,4 @@ amdc = type=http-response, pattern=^http:\/\/amdc\.m\.taobao\.com, script-path=h
 寄件推广 = type=http-response, pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.mshow, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cainiao_json.js, requires-body=true, timeout=60
 
 [MITM]
-hostname = %APPEND% cn-acs.m.cainiao.com, guide-acs.m.taobao.com, acs4miniapp-inner.m.taobao.com
+hostname = %APPEND% cn-acs.m.cainiao.com, guide-acs.m.taobao.com, acs4miniapp-inner.m.taobao.com, netflow-mtop.cainiao.com, nbcps-mtop.cainiao.com, e2e-mtop.cainiao.com, longquan-mtop.cainiao.com

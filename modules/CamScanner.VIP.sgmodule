@@ -1,5 +1,5 @@
 #!name=扫描全能王
-#!desc=解锁扫描全能王
+#!desc=解锁扫描全能王 融合来源：son.zhiaon.top（NobyDa）、son.zhiaon.top（chxm1023）。
 #!category=会员解锁
 #!author=NobyDa
 #!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/cs.png
@@ -8,4 +8,4 @@
 扫描全能王 = type=http-response, pattern=https:\/\/(api|api-cs)\.intsig\.net\/purchase\/cs\/query_property\?, script-path=https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/CamScanner.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% ap*.intsig.net
+hostname = %APPEND% ap*.intsig.net, *.camscanner.com, *.intsig.net

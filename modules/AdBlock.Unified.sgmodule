@@ -1,12 +1,11 @@
 #!name=广告拦截整合版
 #!desc=合并 AdFilter 与 AdSDKShield，去掉重复域名后按五档策略统一拦截，纯网络层、零 MitM。（由 Stash 覆写转换，源版本 1.0.0，2026-12-04）
+#!category=去广告
 #!author=your98k
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/AdBlock.png
-#!category=去广告
-#!arguments=ad_policy:REJECT-DROP,global_policy:REJECT-DROP,telemetry_policy:REJECT-DROP,push_policy:DIRECT,media_policy:REJECT
+#!arguments=ad_policy:REJECT-DROP, global_policy:REJECT-DROP, telemetry_policy:REJECT-DROP, push_policy:DIRECT, media_policy:REJECT
 #!arguments-desc=ad_policy: 广告与国内广告联盟，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。 global_policy: 海外广告联盟与归因 SDK，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝） / DIRECT（直连放行），默认 REJECT-DROP。填错值会报错。 telemetry_policy: 埋点遥测与归因追踪，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝） / DIRECT（直连放行），默认 REJECT-DROP。填错值会报错。 push_policy: 推送、崩溃与安装统计 SDK，可选 DIRECT（直连放行（推荐）） / REJECT-DROP（静默丢弃） / REJECT（立即拒绝），默认 DIRECT。填错值会报错。 media_policy: 第三方弹窗与广告素材 CDN，可选 REJECT（立即拒绝（推荐）） / REJECT-DROP（静默丢弃） / DIRECT（直连放行），默认 REJECT。填错值会报错。
-# 转换说明：原版 116 条规则带 no-track 标记（Stash 专有，命中不记入连接追踪），Surge 无此选项，已移除该标记，拦截行为不变。
 
 [Rule]
 AND,((DOMAIN-KEYWORD,tnc),(OR,((DOMAIN-SUFFIX,bytedance.com),(DOMAIN-SUFFIX,capcutapi.com),(DOMAIN-SUFFIX,isnssdk.com),(DOMAIN-SUFFIX,sgsnssdk.com),(DOMAIN-SUFFIX,snssdk.com),(DOMAIN-SUFFIX,toutiaoapi.com),(DOMAIN-SUFFIX,zijieapi.com)))),DIRECT

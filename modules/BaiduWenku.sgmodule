@@ -1,22 +1,21 @@
 #!name=百度文库 去广告
 #!desc=百度文库热搜词、会员弹窗、任务列表、首页横幅与信息流纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!category=去广告
 #!author=your98k
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/BaiduWenku.png
-#!category=去广告
-#!arguments=clean_home_banner:true,clean_feed_tab:true
+#!arguments=clean_home_banner:true, clean_feed_tab:true
 #!arguments-desc=clean_home_banner: 移除首页横幅与召回推荐，true 开 / false 关。 clean_feed_tab: 清空标签栏与广场推荐流，true 开 / false 关。
-# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
-
-[Map Local]
-^https://appwk\.baidu\.com/(?:xpage/interface/wknaad|activity/interface/wkapppopup|appapi/(?:task/viptasklist|abg/index))\? data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://appwk\.baidu\.com/(?:appapi/search/hot|naapi/(?:search/wkhotwords|recommend/(?:recommenddoc|vipdoccard)))\? data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [Body Rewrite]
 http-response-jq ^https://appwk\.baidu\.com/appapi/index/home\? 'if ({{{clean_home_banner}}} and type == "object" and (.data? | type) == "object") then .data |= del(.bannerInfo, .bannerList, .bannerListV2) else . end'
 http-response-jq ^https://(?:appwk|tanbi)\.baidu\.com/gsula/sula/syncmrecall$ 'if ({{{clean_home_banner}}} and type == "object" and (.data? | type) == "object") then .data |= del(.items) else . end'
 http-response-jq ^https://appwk\.baidu\.com/appapi/index/tab\? 'if ({{{clean_feed_tab}}} and type == "object") then del(.data) else . end'
 http-response-jq ^https://appwk\.baidu\.com/appapi/forum/feed\?reqMode=wenkuapp_main_feed 'if ({{{clean_feed_tab}}} and type == "object") then del(.data) else . end'
+
+[Map Local]
+^https://appwk\.baidu\.com/(?:xpage/interface/wknaad|activity/interface/wkapppopup|appapi/(?:task/viptasklist|abg/index))\? data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://appwk\.baidu\.com/(?:appapi/search/hot|naapi/(?:search/wkhotwords|recommend/(?:recommenddoc|vipdoccard)))\? data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [MITM]
 hostname = %APPEND% appwk.baidu.com, tanbi.baidu.com

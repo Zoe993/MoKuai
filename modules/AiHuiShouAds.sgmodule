@@ -1,8 +1,11 @@
 #!name=爱回收净化[墨鱼版]
-#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求
+#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=@ddgksf2013
 #!date=2026-07-26
+
+[URL Rewrite]
+^https?:\/\/gw\.aihuishou\.com\/app-portal\/home\/getadvertisement _ reject
 
 [Body Rewrite]
 http-response-jq ^https:\/\/(?:dubai-app|dubai)\.aihuishou\.com\/dubai-gateway\/config\/search-config '.data=[]'
@@ -31,4 +34,4 @@ http-response-jq ^https:\/\/(?:dubai-app|dubai)\.aihuishou\.com\/dubai-gateway\/
 ^https:\/\/wirelessgate\.aihuishou\.com\/garage-versional\/sniffer data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [MITM]
-hostname = %APPEND% dubai-app.aihuishou.com, dubai.aihuishou.com, bi-log.aihuishou.com, ahs-sentry.aihuishou.com, wirelessgate.aihuishou.com
+hostname = %APPEND% dubai-app.aihuishou.com, dubai.aihuishou.com, bi-log.aihuishou.com, ahs-sentry.aihuishou.com, wirelessgate.aihuishou.com, gw.aihuishou.com

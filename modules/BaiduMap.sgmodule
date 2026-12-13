@@ -1,10 +1,22 @@
 #!name=百度地图去广告
-#!desc=移除开屏广告、出行页面推广、周边页面推广、打车页面推广，精简我的页面。此插件需要IPA签名方可使用，App Store用户请勿使用此插件，务必点击下方主页链接查看详细教程。
+#!desc=移除开屏广告、出行页面推广、周边页面推广、打车页面推广，精简我的页面。此插件需要IPA签名方可使用，App Store用户请勿使用此插件，务必点击下方主页链接查看详细教程。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、Rule-Hub、son.zhiaon.top（app2smile）。
 #!category=去广告
 #!author=可莉🅥[https://getupnote.com/share/notes/zSn1ShBmzNYISKcTgjXE5oHMrNf2/34bf3aad-7872-497d-b239-198e27e8c84c]
 #!homepage=https://getupnote.com/share/notes/zSn1ShBmzNYISKcTgjXE5oHMrNf2/34bf3aad-7872-497d-b239-198e27e8c84c
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BaiduMap.png
 #!date=2026-10-02 13:57:49
+#!arguments=bdduditu_enable:true, clean_mine_page:true
+
+[Rule]
+DOMAIN,afd.baidu.com,REJECT
+DOMAIN,afdconf.baidu.com,REJECT
+DOMAIN,httpdns.baidubce.com,REJECT
+DOMAIN,lc.map.baidu.com,REJECT
+AND,((DOMAIN,sofire-h3.baidu.com),(PROTOCOL,UDP)),REJECT-DROP,pre-matching
+
+[URL Rewrite]
+^https?:\/\/dss0\.bdstatic\.com\/.+/tam-ogel\/.+\.(jpg|mp4) _ reject
+^https?:\/\/tb1\.bdstatic\.com\/tb\/cms\/ngmis\/adsense\/*.jpg _ reject
 
 [Body Rewrite]
 http-response-jq ^https://newclient\.map\.baidu\.com/feed/govui/rich_content 'del(.data)'
@@ -12,6 +24,7 @@ http-response-jq ^https://newclient\.map\.baidu\.com/client/noticebar/get\? 'del
 http-response-jq ^https://newclient\.map\.baidu\.com/(client/)?usersystem/mine/page\? '.data = "{}"'
 http-response-jq ^https://newclient\.map\.baidu\.com/client/phpui2/\?qt=ads&type=user_home_new_service 'del(.ads)'
 http-response-jq ^https://newclient\.map\.baidu\.com/living/nearby/api\? 'del(.Result["cards[1]"], .Result["cards[4]"], .Result["cards[5]"], .Result["cards[9]"])'
+http-response-jq ^https://newclient\.map\.baidu\.com/(?:client/)?usersystem/mine/page\? 'if ({{{clean_mine_page}}} and type == "object") then .data = {} else . end'
 
 [Map Local]
 ^https://afd\.baidu\.com/afd/entry\?action=(update|query) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
@@ -21,6 +34,16 @@ http-response-jq ^https://newclient\.map\.baidu\.com/living/nearby/api\? 'del(.R
 ^https://yongche\.baidu\.com/goorder/passenger/baseinfo$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://ecom\.map\.baidu\.com/ad-ops/afd/popup\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://maphotel\.baidu\.com/hotel/goextranet/activity/detail\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/dss0\.bdstatic\.com\/-0U0bnSm1A5BphGlnYG\/ data-type=base64 data=IA== status-code=200
+^https?:\/\/tb2\.bdstatic\.com\/tb\/mobile\/spb\/widget\/jump data-type=tiny-gif status-code=200
+^https?:\/\/ss0\.bdstatic\.com/.+?_\d{3}_\d{4}\.jpg data-type=base64 data=IA== status-code=200
+^https?:\/\/gss0\.bdstatic\.com\/.+?\/static\/wiseindex\/img\/bd_red_packet\.png data-type=tiny-gif status-code=200
+^https://yongche\.baidu\.com/(?:gomarketing/api/popup/getentrancecordovaurl$|goorder/passenger/(?:cobuild/pull\?|operationgirdle$|baseinfo$)) data-type=base64 data="eyJlcnJubyI6MCwiZGF0YSI6e319" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://(?:ecom\.map\.baidu\.com/ad-ops/afd/popup|maphotel\.baidu\.com/hotel/goextranet/activity/detail)\? data-type=base64 data="eyJlcnJubyI6MCwiZGF0YSI6e319" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+
+[Script]
+百度地图广告 = type=http-response, pattern=^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/baidumap.js, requires-body=true, timeout=60,enable={{{bdduditu_enable}}}
+百度地图proto = type=http-response, pattern=^https:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads, script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/baidumap.js, requires-body=true, binary-body-mode=true, max-size=0
 
 [MITM]
-hostname = %APPEND% afd.baidu.com, newclient.map.baidu.com, yongche.baidu.com, ecom.map.baidu.com
+hostname = %APPEND% afd.baidu.com, newclient.map.baidu.com, yongche.baidu.com, ecom.map.baidu.com, dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, maphotel.baidu.com

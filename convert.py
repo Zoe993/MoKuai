@@ -1069,7 +1069,12 @@ def write_modules_index(path="modules.json"):
             for src in json.load(fh):
                 if src.get("output"):
                     base = os.path.basename(src["output"])
-                    if src.get("site"):
+                    if src.get("fused_sources") and \
+                            len(src["fused_sources"]) > 1:
+                        # fused module: credit every contributing source
+                        source_by_file[base] = "、".join(
+                            src["fused_sources"])
+                    elif src.get("site"):
                         source_by_file[base] = src["site"]
                     if src.get("formats"):
                         formats_by_file[base] = src["formats"]
@@ -1083,6 +1088,19 @@ def write_modules_index(path="modules.json"):
         pass
     for manual_path in load_manual():
         source_by_file[os.path.basename(manual_path)] = "手工"
+        try:
+            with open(manual_path, encoding="utf-8") as fh:
+                for line in fh:
+                    m = re.match(r"#!desc=.*融合来源：(.+?)。?\s*$",
+                                 line.strip())
+                    if m:
+                        source_by_file[os.path.basename(manual_path)] = \
+                            m.group(1)
+                        break
+                    if line.startswith("["):
+                        break
+        except OSError:
+            pass
     items = []
     if os.path.isdir("modules"):
         for fn in sorted(os.listdir("modules"), key=str.lower):
