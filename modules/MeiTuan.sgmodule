@@ -1,5 +1,5 @@
 #!name=美团App 12.67.403
-#!desc=应用净化
+#!desc=应用净化 融合来源：ddgksf2013.top（ZenmoFeiShi）、Rule-Hub、son.zhiaon.top（MeChenCC）、ree.vki.im。
 #!category=去广告
 #!author=TG@ZenMoFiShi
 
@@ -16,43 +16,68 @@ DOMAIN,httpdns.meituan.com,REJECT
 DOMAIN,httpdnsvip.meituan.com,REJECT
 DOMAIN,dnspod.meituan.httpdns.qcloud.com,REJECT
 DOMAIN,dnspod.meituan.httpdns.start.qcloud.com,REJECT
-IP-CIDR,202.90.108.13/32,REJECT,no-resolve
-IP-CIDR,202.90.110.46/32,REJECT,no-resolve
-IP-CIDR,202.90.108.69/32,REJECT,no-resolve
-IP-CIDR,202.90.110.45/32,REJECT,no-resolve
-IP-CIDR,202.90.108.68/32,REJECT,no-resolve
-IP-CIDR,202.90.110.48/32,REJECT,no-resolve
-IP-CIDR,202.90.108.67/32,REJECT,no-resolve
-IP-CIDR,202.90.110.36/32,REJECT,no-resolve
-IP-CIDR,202.90.108.54/32,REJECT,no-resolve
-IP-CIDR,202.90.108.55/32,REJECT,no-resolve
-IP-CIDR,203.76.217.51/32,REJECT,no-resolve
-IP-CIDR,203.76.217.53/32,REJECT,no-resolve
-IP-CIDR,203.76.217.241/32,REJECT,no-resolve
-IP-CIDR,203.76.217.243/32,REJECT,no-resolve
-IP-CIDR,103.202.146.30/32,REJECT,no-resolve
-IP-CIDR,103.202.146.49/32,REJECT,no-resolve
-IP-CIDR,101.50.8.64/32,REJECT,no-resolve
-IP-CIDR,103.63.160.64/32,REJECT,no-resolve
-IP-CIDR,103.63.160.69/32,REJECT,no-resolve
-IP-CIDR,103.37.155.77/32,REJECT,no-resolve
-IP-CIDR,103.37.155.60/32,REJECT,no-resolve
-IP-CIDR,111.230.0.200/32,REJECT,no-resolve
-IP-CIDR,139.9.47.231/32,REJECT,no-resolve
-IP-CIDR,121.37.4.167/32,REJECT,no-resolve
-IP-CIDR,119.29.126.219/32,REJECT,no-resolve
-IP-CIDR,106.55.217.56/32,REJECT,no-resolve
-IP-CIDR,103.37.152.224/32,REJECT,no-resolve
-IP-CIDR,119.29.48.215/32,REJECT,no-resolve
-IP-CIDR,42.193.128.160/32,REJECT,no-resolve
-IP-CIDR6,2405:1480:3000:303b::303b/128,REJECT,no-resolve
-IP-CIDR6,2405:1480:1000:3::1e/128,REJECT,no-resolve
-IP-CIDR6,2405:1480:1000:4::15/128,REJECT,no-resolve
-IP-CIDR6,2402:4e00:40:40::2:373/128,REJECT,no-resolve
+IP-CIDR,202.90.108.13/32,REJECT
+IP-CIDR,202.90.110.46/32,REJECT
+IP-CIDR,202.90.108.69/32,REJECT
+IP-CIDR,202.90.110.45/32,REJECT
+IP-CIDR,202.90.108.68/32,REJECT
+IP-CIDR,202.90.110.48/32,REJECT
+IP-CIDR,202.90.108.67/32,REJECT
+IP-CIDR,202.90.110.36/32,REJECT
+IP-CIDR,202.90.108.54/32,REJECT
+IP-CIDR,202.90.108.55/32,REJECT
+IP-CIDR,203.76.217.51/32,REJECT
+IP-CIDR,203.76.217.53/32,REJECT
+IP-CIDR,203.76.217.241/32,REJECT
+IP-CIDR,203.76.217.243/32,REJECT
+IP-CIDR,103.202.146.30/32,REJECT
+IP-CIDR,103.202.146.49/32,REJECT
+IP-CIDR,101.50.8.64/32,REJECT
+IP-CIDR,103.63.160.64/32,REJECT
+IP-CIDR,103.63.160.69/32,REJECT
+IP-CIDR,103.37.155.77/32,REJECT
+IP-CIDR,103.37.155.60/32,REJECT
+IP-CIDR,111.230.0.200/32,REJECT
+IP-CIDR,139.9.47.231/32,REJECT
+IP-CIDR,121.37.4.167/32,REJECT
+IP-CIDR,119.29.126.219/32,REJECT
+IP-CIDR,106.55.217.56/32,REJECT
+IP-CIDR,103.37.152.224/32,REJECT
+IP-CIDR,119.29.48.215/32,REJECT
+IP-CIDR,42.193.128.160/32,REJECT
+IP-CIDR6,2405:1480:3000:303b::303b/128,REJECT
+IP-CIDR6,2405:1480:1000:3::1e/128,REJECT
+IP-CIDR6,2405:1480:1000:4::15/128,REJECT
+IP-CIDR6,2402:4e00:40:40::2:373/128,REJECT
+DOMAIN-WILDCARD,mquic-*.meituan.com,REJECT
+DOMAIN,flowplus.meituan.net,REJECT
+DOMAIN-SUFFIX,analytics.meituan.net,REJECT
+DOMAIN-SUFFIX,meituan.xn,REJECT
+DOMAIN-SUFFIX,meituan.yoga,REJECT
+DOMAIN-SUFFIX,meituangov.cn,REJECT
+DOMAIN-SUFFIX,report.meituan.com,REJECT
+DOMAIN-SUFFIX,wmlog.meituan.com,REJECT
+DOMAIN-SUFFIX,ad.e.waimai.sankuai.com,REJECT
+DOMAIN-SUFFIX,mads.meituan.com,REJECT
+DOMAIN-SUFFIX,dreport.meituan.net,REJECT
+DOMAIN-SUFFIX,d.meituan.net,REJECT
 
 [URL Rewrite]
 ^https?:\/\/(httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\/ _ reject
 ^http:\/\/103\.37\.155\.60\/fetch _ reject
+
+[Map Local]
+^https?:\/\/wmapi\.meituan\.com\/api\/v7\/(loadInfo|openscreen|startpicture)\? data-type=text data="{}" status-code=200
+^https?:\/\/(s3plus|flowplus)\.meituan\.net\/v\d\/\w+\/linglong\/\w+\.(gif|jpg|mp4) data-type=text data="{}" status-code=200
+^https?:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_\d+\.jpg data-type=text data="{}" status-code=200
+^https?:\/\/s3plus\.meituan\.net\/ocean-blk-index\/index\/blk_conf_73\.json data-type=text data="{}" status-code=200
+^https?:\/\/s3plus\.meituan\.net\/v1\/mss_\w+\/(brandcpt-vedio|waimai-alita)\/\w+\.zip$ data-type=text data="{}" status-code=200
+^https?:\/\/apimobile\.meituan\.com\/group\/v1\/recommend\/unity\/recommends data-type=text data="{}" status-code=200
+^http:\/\/wmapi\.meituan\.com(?::80)?\/api\/v7\/(?:loadInfo|openscreen|startpicture) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/flowplus\.meituan\.net(?::443)?\/v1\/mss_\w+\/linglong\/\d+\.jpg data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/img\.meituan\.net(?::443)?\/bizad\/bizad_brandCpt_\d+\.jpg data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/s3plus\.meituan\.net(?::443)?\/ocean-blk-index\/index\/blk_conf_\d+\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/s3plus\.meituan\.net(?::443)?\/v1\/mss_\w+\/(?:brandcpt-vedio|waimai-alita)\/\w+\.zip(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
 MT = type=http-response, pattern=^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js, requires-body=true
@@ -63,6 +88,14 @@ MT_5 = type=http-response, pattern=^https?:\/\/apimobile\.meituan\.com\/group\/v
 MT_6 = type=http-response, pattern=^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js, requires-body=true
 MT_7 = type=http-response, pattern=^https?:\/\/mop\.meituan\.com\/mop\/entry\/shoppingCartEntry, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js, requires-body=true
 MT_8 = type=http-response, pattern=^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js, requires-body=true
+MeiTuan = type=http-response,pattern=^https?://apimobile\.meituan\.com/aggroup/indexTab,requires-body=true,timeout=5,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/MeiTuan.js,script-update-interval=86400
+MeiTuan_2 = type=http-response,pattern=^https?://feedguess\.meituan\.com/lycoris/scene/(gwc_feed1_2265|personalcenter_2154)(\?|$),requires-body=true,timeout=5,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/MeiTuan.js,script-update-interval=86400
+MeiTuan_3 = type=http-response,pattern=^https?://mt-personalcenter\.meituan\.com/usercenter/display,requires-body=true,timeout=5,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/MeiTuan.js,script-update-interval=86400
+MeiTuan_4 = type=http-response,pattern=^https?://apimobile\.meituan\.com/group/v1/deal/searchpage/defaultword,requires-body=true,timeout=5,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/MeiTuan.js,script-update-interval=86400
+MeiTuan_5 = type=http-response,pattern=^https?://apimobile\.meituan\.com/group/v1/deal/searchpage/hotword/city/divide/hotrecommend/,requires-body=true,timeout=5,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/MeiTuan.js,script-update-interval=86400
+MeiTuan_6 = type=http-response,pattern=^https?://assistify\.meituan\.com/assistant/getAppClientHornConfig,requires-body=true,timeout=5,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/MeiTuan.js,script-update-interval=86400
+MeiTuan_7 = type=http-response,pattern=^https?://mop\.meituan\.com/mop/entry/shoppingCartEntry,requires-body=true,timeout=5,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/MeiTuan.js,script-update-interval=86400
+MeiTuan_8 = type=http-response,pattern=^https?://mop\.meituan\.com/api/entryModule/startupPicture,requires-body=true,timeout=5,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/MeiTuan.js,script-update-interval=86400
 
 [MITM]
-hostname = %APPEND% apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, httpdns.meituan.com, httpdnsmultiapi.meituan.com
+hostname = %APPEND% apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, httpdns.meituan.com, httpdnsmultiapi.meituan.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net

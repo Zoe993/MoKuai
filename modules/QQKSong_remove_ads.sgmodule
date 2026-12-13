@@ -1,5 +1,5 @@
 #!name=全民K歌去广告
-#!desc=移除开屏广告、歌房页面弹窗广告、消息页广告和我的页面广告。
+#!desc=移除开屏广告、歌房页面弹窗广告、消息页广告和我的页面广告。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
@@ -50,6 +50,7 @@ URL-REGEX,"^http:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_k_main_page_banner\/
 ^https?://wallpaper-\d+\.file\.myqcloud\.com/hikari/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://amsweb-cdn-\S+-\d+\.file\.myqcloud\.com/video/ad_profile/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://wnsaviator\.kg\.qq\.com/wnsaviator/api/v1/transMerge\?_webcgikey=get_activity_entry$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/y\.gtimg\.cn\/music\/common\/\/upload\/kg_ad\/.+?\d{3,4}x\d{4} data-type=base64 data=IA== status-code=200
 
 [MITM]
-hostname = %APPEND% wallpaper-1258344696.file.myqcloud.com, amsweb-cdn-*-1258344696.file.myqcloud.com, wnsaviator.kg.qq.com, tmeadkg.y.qq.com
+hostname = %APPEND% wallpaper-1258344696.file.myqcloud.com, amsweb-cdn-*-1258344696.file.myqcloud.com, wnsaviator.kg.qq.com, tmeadkg.y.qq.com, y.gtimg.cn

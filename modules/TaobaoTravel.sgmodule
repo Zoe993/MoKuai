@@ -1,5 +1,5 @@
 #!name=飞猪
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、Rule-Hub。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -13,6 +13,7 @@
 [Map Local]
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.(allresource|predict) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.activity\.querytmsresources\/1\.0\?type=originaljson data-type=tiny-gif status-code=200
+^https://acs\.m\.taobao\.com/gw/mtop\.(?:fliggy\.(?:crm\.screen\.(?:allresource|predict)|tripzoo\.new\.couponlist|recommend\.common\.guess\.tab\.feeds)|trip\.my\.recommendcard)/ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [MITM]
 hostname = %APPEND% acs.m.taobao.com, gw.alicdn.com

@@ -1,5 +1,5 @@
 #!name=闪动校园去广告
-#!desc=精简首页和底部导航
+#!desc=精简首页和底部导航 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
@@ -24,6 +24,12 @@ http-response-jq ^https://api\.huachenjie\.com/run-front/common/bottom-bar/redDo
 ^https://api\.huachenjie\.com/run-front/api/jackpot/award/lotteryPage$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.huachenjie\.com/run-front/api/jackpot/award/list$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.huachenjie\.com/run-front/api/mall/goods/recommend/pagePointsGoodsList$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.huachenjie\.com\/run-front\/ai\/getAICategory data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/api\.huachenjie\.com\/run-front\/home\/sports\/getPopup data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/api\.huachenjie\.com\/run-front\/ad data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^http:\/\/ad\.shunchangzhixing\.com\/getAd data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/open\.e\.kuaishou\.cn\/rest\/e\/v3\/open data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/zlsdk\.1rtb\.net\/sdk\/req_ad\?sdk_version=\d+\.\d+\.\d+\.\d+&device_os=iOS&accept_ad_type=\d+&app_id=\d+&pid=\d+&sdk_version_code=\d+ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
-hostname = %APPEND% api.huachenjie.com
+hostname = %APPEND% api.huachenjie.com, open.e.kuaishou.cn, ad.shunchangzhixing.com, zlsdk.1rtb.net

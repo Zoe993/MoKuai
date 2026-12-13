@@ -1,11 +1,14 @@
 #!name=Script-Hub
-#!desc=将其他工具的Rewrite、Rule和JavaScript资源转换为Loon能识别的格式，使用前请在本插件的详情页面为[PROXY]项分配代理策略。在插件列表中点击此插件上的链接查看使用方法。
+#!desc=将其他工具的Rewrite、Rule和JavaScript资源转换为Loon能识别的格式，使用前请在本插件的详情页面为[PROXY]项分配代理策略。在插件列表中点击此插件上的链接查看使用方法。 融合来源：hub.kelee.one（xream, Keywos, CKYB, 小白脸）、nutrepo.com（Script-Hub-Org）。
 #!category=资源转换
 #!author=xream[https://github.com/xream], Keywos[https://github.com/Keywos], CKYB[https://github.com/CKYB], 小白脸
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/Script-Hub.png
 #!date=2026-10-02 13:57:49
-#!arguments=policy:Proxy
+#!arguments=policy:Proxy, Notify:开启通知
+
+[General]
+force-http-engine-hosts = %APPEND% script.hub, *.script.hub
 
 [Rule]
 DOMAIN, scripthub.vercel.app,{{{policy}}}
@@ -15,6 +18,14 @@ script_hub = type=http-request, pattern=^https?://script\.hub/($|edit/|reload), 
 Rewrite_Parser = type=http-request, pattern=^https?://script\.hub/file/_start_/.+type=(?:qx-rewrite|surge-module|loon-plugin|all-module), script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js, requires-body=true, timeout=300
 rule_parser = type=http-request, pattern=^https?://script\.hub/file/_start_/.+type=rule-set, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/rule-parser.js, requires-body=true, timeout=300
 script_converter = type=http-request, pattern=^https?://script\.hub/convert/, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-converter.js, requires-body=true, timeout=300
+Script Hub: 前端 = type=http-request, pattern=^https?:\/\/script\.hub\/($|edit\/|reload), script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-hub.js, timeout=300
+Script Hub: 重写转换 = type=http-request, pattern=^https?:\/\/script\.hub\/file\/_start_\/.+type=(?:qx-rewrite|surge-module|shadowrocket-module|loon-plugin|all-module), script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js, timeout=300, argument=Notify={{{Notify}}}
+Script Hub: 规则集转换 = type=http-request, pattern=^https?:\/\/script\.hub\/file\/_start_\/.+type=rule-set, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/rule-parser.js, timeout=300, argument=Notify={{{Notify}}}
+Script Hub: 脚本转换 = type=http-request, pattern=^https?:\/\/script\.hub\/convert\/, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-converter.js, timeout=300
+script_hub_beta = type=http-request, pattern=^https?://script\.hub/($|edit/|reload), script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-hub.beta.js, requires-body=true, timeout=300
+Rewrite_Parser_beta = type=http-request, pattern=^https?://script\.hub/file/_start_/.+type=(?:qx-rewrite|surge-module|shadowrocket-module|loon-plugin|all-module), script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.beta.js, requires-body=true, timeout=300
+rule_parser_beta = type=http-request, pattern=^https?://script\.hub/file/_start_/.+type=rule-set, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/rule-parser.beta.js, requires-body=true, timeout=300
+script_converter_beta = type=http-request, pattern=^https?://script\.hub/convert/, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-converter.beta.js, requires-body=true, timeout=300
 
 [MITM]
 hostname = %APPEND% script.hub, *.script.hub

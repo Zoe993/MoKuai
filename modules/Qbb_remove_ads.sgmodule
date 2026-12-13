@@ -1,5 +1,5 @@
 #!name=亲宝宝去广告
-#!desc=移除开屏广告、弹窗广告、广告下发、用户行为上报，精简搜索页、育儿页和我的页面，拦截商城页面。
+#!desc=移除开屏广告、弹窗广告、广告下发、用户行为上报，精简搜索页、育儿页和我的页面，拦截商城页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
@@ -8,6 +8,9 @@
 
 [Rule]
 DOMAIN, apimall.qbb6.com, REJECT
+
+[URL Rewrite]
+^https?:\/\/api\.qbb6\.com\/ad\/ _ reject
 
 [Map Local]
 ^https://api\.qbb6\.com/ad/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"

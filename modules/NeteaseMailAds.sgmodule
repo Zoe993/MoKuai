@@ -1,5 +1,5 @@
 #!name=网易邮箱大师净化[墨鱼版]
-#!desc=应用净化
+#!desc=应用净化 融合来源：ddgksf2013.top（ddgksf2013）、hub.kelee.one（可莉🅥）。
 #!category=去广告
 #!author=@ddgksf2013
 #!date=2025-05-25
@@ -7,6 +7,8 @@
 [Body Rewrite]
 http-response-jq ^https?:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/page\/.*conf\.do '.data |= del(.masterLoginGuideList, .masterOperatorList, .functionOperatorInfoList, .memberOperator, .activityTabInfoList, .extList)'
 http-response-jq ^https?:\/\/mail\.163\.com\/fgw\/mailsrv-webrobot\/.*user\/info '.result |= del(.assistantInfo, .quotaData)'
+http-response-jq ^https://appconf\.mail\.163\.com/mailmaster/api/page/v2/conf\.do$ 'del(.data.functionOperatorInfoList, .data.memberOperator, .data.activityTabInfoList)'
+http-response-jq ^https://appconf\.mail\.163\.com/mailmaster/api/config/function\.do$ '.data.config[] |= if .result.tools then .result.tools |= map(select(.name == "邮件追踪" or .name == "替身邮箱")) else . end | del(.data.config[] | select(.functionName == "Function-AD"))'
 
 [Map Local]
 ^https?:\/\/dashi\.163\.com\/task-center-api\/fapi\/task data-type=text data="{}" status-code=200 header="Content-Type: application/json"
@@ -14,6 +16,9 @@ http-response-jq ^https?:\/\/mail\.163\.com\/fgw\/mailsrv-webrobot\/.*user\/info
 ^https?:\/\/appconf\.mail\.163\.com\/mailoperating\/mailmaster\/api\/operator\/get data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https?:\/\/appconf\.mail\.163\.com\/mailmaster\/getRegConfig\.do data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https?:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/config\/function\.do data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://appconf\.mail\.163\.com/mailmaster/api/http/urlConfig\.do$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://dashi\.163\.com/task-center-api/fapi/task/list$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://appconf\.mail\.163\.com/mailoperating/mailmaster/api/operator/get$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [MITM]
 hostname = %APPEND% dashi.163.com, appconf.mail.163.com, mail.163.com

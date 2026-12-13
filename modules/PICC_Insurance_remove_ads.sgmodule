@@ -1,5 +1,5 @@
 #!name=中国人保去广告
-#!desc=移除中国人保开屏广告和应用内广告
+#!desc=移除中国人保开屏广告和应用内广告 融合来源：hub.kelee.one（Sliverkiss）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=Sliverkiss[https://github.com/Sliverkiss]
 #!homepage=https://hub.kelee.one
@@ -8,10 +8,13 @@
 
 [URL Rewrite]
 ^https://zgrb\.epicc\.com\.cn/G-HAPP/h/headlines/queryHeadlines _ reject
+^https?:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/h\/headlines\/queryHeadlines _ reject
 
 [Map Local]
 ^https://zgrb\.epicc\.com\.cn/G-HAPP/a/update/startupPage/v1 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://zgrb\.epicc\.com\.cn/G-HAPP/a/config/guessYouLike/v3 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/update\/startupPage\/v data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/config\/guessYouLike\/v data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
 PICC_Insurance_remove_ads = type=http-response, pattern=^https://zgrb\.epicc\.com\.cn/G-HAPP/a/config/homeInit/v3, script-path=https://kelee.one/Resource/JavaScript/PICC_Insurance/PICC_Insurance_remove_ads.js, requires-body=true

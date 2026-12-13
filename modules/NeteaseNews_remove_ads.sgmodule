@@ -1,5 +1,5 @@
 #!name=网易新闻去广告
-#!desc=移除开屏广告、置顶新闻、热搜列表和搜索栏填充词。
+#!desc=移除开屏广告、置顶新闻、热搜列表和搜索栏填充词。 融合来源：hub.kelee.one（RuCu6）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=RuCu6[https://github.com/RuCu6]
 #!homepage=https://hub.kelee.one
@@ -18,6 +18,9 @@ DOMAIN, gw.m.163.com, DIRECT
 ^https?://interface\.music\.163\.com/eapi/ad/ _ reject
 ^https?://support\.you\.163\.com/xhr/boot/getBootMedia\.json _ reject
 ^https?://interface3?\.music\.163\.com/eapi/(ad|abtest|sp|hot|store|search/(specialkeyword|defaultkeyword|hot)) _ reject
+
+[Map Local]
+^https?:\/\/c\.m\.163\.com\/nc\/gl\/ data-type=base64 data=IA== status-code=200
 
 [Script]
 NeteaseNews_remove_ads = type=http-response, pattern=^https://nex\.163\.com/q, script-path=https://kelee.one/Resource/JavaScript/NeteaseNews/NeteaseNews_remove_ads.js, requires-body=true

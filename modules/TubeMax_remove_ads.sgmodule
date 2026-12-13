@@ -1,10 +1,11 @@
 #!name=TubeMax
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/TubeMax.png
 #!date=2026-11-11 21:17:23
+#!arguments=policy:Proxy
 
 [Rule]
 DOMAIN-SUFFIX,adjust.com,REJECT
@@ -15,9 +16,11 @@ DOMAIN-SUFFIX,applovin.com,REJECT
 DOMAIN-SUFFIX,appier.net,REJECT
 DOMAIN-SUFFIX,adsmoloco.com,REJECT
 DOMAIN-SUFFIX,adcanvas.com,REJECT
+DOMAIN, app.tubemaxapp.com,{{{policy}}}
 
 [URL Rewrite]
 ^https?:\/\/.*\.i18n-pglstatp\.com\/obj\/ad-pattern-sg _ reject
+^https://.*\.i18n-pglstatp\.com/obj/ad-pattern-sg _ reject
 
 [MITM]
 hostname = %APPEND% *.i18n-pglstatp.com

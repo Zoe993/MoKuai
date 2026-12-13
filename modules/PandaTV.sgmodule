@@ -1,8 +1,8 @@
 #!name=PandaTV 解除区域限制
 #!desc=PandaTV 补 Origin 头绕过区域校验；路由规则需填入实际策略组后启用。（由 Stash 覆写转换，源版本 1.0.0，2026-11-15）
+#!category=功能增强
 #!author=your98k
 #!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/06jichang/pandaTV.png
-#!category=功能增强
 
 [Header Rewrite]
 http-request ^https?://[^/:?#]*\.live-video\.net[^/:?#]*(?=[:/?#]|$) header-add Origin https://www.pandalive.co.kr

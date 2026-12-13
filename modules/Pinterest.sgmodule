@@ -1,14 +1,17 @@
 #!name=Pinterest去广告
-#!desc=移除瀑布流、更多探索内容中的广告
+#!desc=移除瀑布流、更多探索内容中的广告 融合来源：hub.kelee.one（可莉🅥）、Rule-Hub。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Pinterest.png
 #!date=2026-10-02 13:57:49
+#!arguments=filter_home_feed:true, filter_related_pins:true
 
 [Body Rewrite]
 http-response-jq ^https://api\.pinterest\.com/v\d/feeds/home/\? '.data |= map(select(.is_promoted == false or .is_promoted == "false"))'
 http-response-jq ^https://api\.pinterest\.com/v\d/pins/\d+/related/modules/\? '.data |= map(select(.is_promoted == false or .is_promoted == "false"))'
+http-response-jq (?i)^https://api\.pinterest\.com/v\d/feeds/home/\? 'if ({{{filter_home_feed}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or (.is_promoted | tostring) != "true")) else . end'
+http-response-jq (?i)^https://api\.pinterest\.com/v\d/pins/\d+/related/modules/\? 'if ({{{filter_related_pins}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or (.is_promoted | tostring) != "true")) else . end'
 
 [MITM]
 hostname = %APPEND% api.pinterest.com

@@ -1,5 +1,5 @@
 #!name=蜻蜓FM去广告
-#!desc=移除开屏广告、信息流广告、各类相关内容推荐，精简我的页面。
+#!desc=移除开屏广告、信息流广告、各类相关内容推荐，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
@@ -9,6 +9,9 @@
 [Rule]
 DOMAIN, ad.qtfm.cn, REJECT
 DOMAIN, adlaunch.qtfm.cn, REJECT
+DOMAIN,ad.qingting.fm,REJECT
+DOMAIN,adlaunch.qingting.fm,REJECT
+DOMAIN,ad-cdn.qingting.fm,REJECT
 
 [URL Rewrite]
 ^https://app\.qtfm\.cn/recommendapi/v\d/emotion$ _ reject

@@ -1,10 +1,10 @@
 #!name=Porntube VIP 解锁（Stash 参数版）
 #!desc=Porntube VIP 解锁与去广告，四脚本版。（由 Stash 覆写转换，源版本 2.0.0，2026-11-14）
+#!category=影音
 #!author=your98k
 #!homepage=https://github.com/Yu9191/Rewrite
 #!icon=https://raw.githubusercontent.com/fishdown/Icon/master/app/porntube.png
-#!category=影音
-#!arguments=logLevel:info,player:lenna,scheme:none,encode:default,jump:no
+#!arguments=logLevel:info, player:lenna, scheme:none, encode:default, jump:no
 #!arguments-desc=logLevel: 日志级别，可选 info（info） / off（off） / error（error） / warn（warn） / debug（debug） / all（all），默认 info。填错值会报错。 player: 播放器，可选 lenna / SenPlayer / SenPlayer-dl / Infuse / Fileball / VidHub / IINA / Alook / VLC / KMPlayer / NPlayer / Safari，默认 lenna。填错值会报错。 scheme: 自定义 scheme，默认 none。 encode: URL 编码，可选 default（default） / yes（yes） / no（no），默认 default。填错值会报错。 jump: 播放器跳转，可选 yes（yes） / no（no），默认 no。填错值会报错。
 
 [Script]
