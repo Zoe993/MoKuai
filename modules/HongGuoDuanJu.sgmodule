@@ -28,3 +28,11 @@ DOMAIN-SUFFIX,hongguo.com,DIRECT
 DOMAIN-SUFFIX,hongguo.douyin.com,DIRECT
 DOMAIN-SUFFIX,byteimg.com,DIRECT
 DOMAIN-SUFFIX,pstatp.com,DIRECT
+
+[Map Local]
+^https?:\/\/[^\/]+\.snssdk\.com\/.*\/api\/ad\/ data-type=text data="{}" status-code=200
+^https?:\/\/[^\/]+\.zijieapi\.com\/.*\/api\/ad\/ data-type=text data="{}" status-code=200
+^https?:\/\/[^\/]+\.fqnovel\.com\/.*\/api\/ad\/ data-type=text data="{}" status-code=200
+
+[MITM]
+hostname = %APPEND% *.snssdk.com, *.zijieapi.com, *.fqnovel.com
