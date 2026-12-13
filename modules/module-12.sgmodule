@@ -1,5 +1,5 @@
 #!name=腾讯视频去广告
-#!desc=移除开屏广告、视频开头广告
+#!desc=移除开屏广告、视频开头广告 融合来源：son.zhiaon.top（MeChenCC）、son.zhiaon.top（TG@ZenMoFiShi）、hub.kelee.one（RuCu6）、ddgksf2013.top（ZenmoFeiShi）。
 #!category=APP Adblock
 #!author=MeChenCC
 
@@ -23,6 +23,19 @@ DOMAIN-SUFFIX, news-l.play.ott.video.qq.com, REJECT, extended-matching, pre-matc
 DOMAIN-SUFFIX, vlive.qqvideo.tc.qq.com, REJECT, extended-matching, pre-matching
 DOMAIN-KEYWORD, 1258344696.file.myqcloud.com, REJECT, extended-matching, pre-matching
 IP-CIDR,183.201.213.194/24, REJECT, no-resolve, pre-matching
+DOMAIN,iacc.stgw.qq.com,REJECT
+DOMAIN,tacc.video.qq.com,REJECT
+DOMAIN, adsmind.gdtimg.com, REJECT
+DOMAIN, otheve.beacon.qq.com, REJECT
+DOMAIN, tpns.qq.com, REJECT
+DOMAIN, vv6.video.qq.com, REJECT
+DOMAIN-SUFFIX, gdt.qq.com, REJECT
+DOMAIN-SUFFIX, l.qq.com, REJECT
+DOMAIN-KEYWORD, trace.qq.com, REJECT
+DOMAIN-KEYWORD, trace.video.qq.com, REJECT
+URL-REGEX,"^http:\/\/[\d\.:]*\/?(defaultts\.tc|vmind\.qqvideo\.tc|finderpdd\.video)\.qq\.com\/\w+", REJECT
+URL-REGEX,"^http:\/\/apd-vlive\.apdcdn\.tc\.qq\.com\/vmind\.qqvideo\.tc\.qq\.com\/\w+", REJECT
+URL-REGEX,"^http:\/\/apd-\w+\.v\.smtcdns\.com\/(defaultts|omts|vmind\.qqvideo)\.tc\.qq\.com\/\w+", REJECT
 
 [URL Rewrite]
 ^https?:\/\/apd-vlive\.apdcdn\.tc\.qq\.com\/vmind\.qqvideo\.tc\.qq\.com\/\w+ _ reject
@@ -30,6 +43,19 @@ IP-CIDR,183.201.213.194/24, REJECT, no-resolve, pre-matching
 
 [Map Local]
 ^https?:\/\/vv\.video\.qq\.com\/(?>diff|get)vmind data-type=text data="{}" status-code=200
+^https?://vv\.video\.qq\.com/(diff|get)vmind data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+
+[Script]
+TxvideoAD-0 = type=http-request, pattern=^https?://i\.video\.qq\.com/(?:\?.*)?$, script-path=https://raw.githubusercontent.com/RoaycL/Surge/main/JS/Txvideoad.surge.js, requires-body=true, binary-body-mode=true, timeout=10, max-size=1048576
+TxvideoAD-1 = type=http-response, pattern=^https?://i\.video\.qq\.com/(?:\?.*)?$, script-path=https://raw.githubusercontent.com/RoaycL/Surge/main/JS/Txvideoad.surge.js, requires-body=true, binary-body-mode=true, timeout=10, max-size=1048576
+TxvideoAD-2 = type=http-response, pattern=^https?://iacc\.qq\.com/(?:\?.*)?$, script-path=https://raw.githubusercontent.com/RoaycL/Surge/main/JS/Txvideoad.surge.js, requires-body=true, binary-body-mode=true, timeout=10, max-size=1048576
+TxvideoAD-3 = type=http-response, pattern=^https?://config\.ab\.qq\.com/tab/GetTabRemoteConfig(?:\?.*)?$, script-path=https://raw.githubusercontent.com/RoaycL/Surge/main/JS/Txvideoad.surge.js, requires-body=true, binary-body-mode=true, timeout=10, max-size=1048576
+TxvideoAD-4 = type=http-response, pattern=^https://rdelivery\.qq\.com/v1/sdkconfig/get(?:\?.*)?$, script-path=https://raw.githubusercontent.com/RoaycL/Surge/main/JS/Txvideoad.surge.js, requires-body=true, binary-body-mode=false, timeout=10, max-size=1048576
+Txvideoad = type=http-response, pattern=^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Txvideoad.js, requires-body=true
+Txvideoad_2 = type=http-response, pattern=^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Txvideoad.js, requires-body=true
+Txvideoad_3 = type=http-response, pattern=^https?:\/\/iacc\.qq\.com\/(?:\?.*)?$, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Txvideoad.js, requires-body=true
+Txvideoad_4 = type=http-response, pattern=^https?:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Txvideoad.js, requires-body=true
+Txvideoad_5 = type=http-response, pattern=^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Txvideoad.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% ossgw.alicdn.com, vv.video.qq.com, apd-vlive.apdcdn.tc.qq.com, apd-*.v.smtcdns.com
+hostname = %APPEND% ossgw.alicdn.com, vv.video.qq.com, apd-vlive.apdcdn.tc.qq.com, apd-*.v.smtcdns.com, i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com

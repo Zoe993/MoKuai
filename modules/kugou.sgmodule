@@ -1,5 +1,5 @@
 #!name=酷狗音乐会员解锁
-#!desc=解锁酷狗音乐会员功能，包括VIP歌曲、无损音质、去广告、皮肤等
+#!desc=解锁酷狗音乐会员功能，包括VIP歌曲、无损音质、去广告、皮肤等 融合来源：son.zhiaon.top（bb）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、hub.kelee.one（可莉🅥）。
 #!category=KuGouMusic
 #!author=bb
 #!homepage=https://github.com/Yu9191/Rewrite
@@ -22,6 +22,106 @@ DOMAIN, mdpfilebssdlbig.kugou.com, REJECT
 DOMAIN, adserviceretry.kugou.com, REJECT
 IP-CIDR,157.255.11.247/32, REJECT, no-resolve
 IP-CIDR,111.206.99.202/32, REJECT, no-resolve
+DOMAIN,adsfile.bssdlbig.kugou.com,REJECT
+DOMAIN,g.koowo.com,REJECT
+DOMAIN,kgmobilestat.kugou.com,REJECT
+DOMAIN,kgmobilestatbak.kugou.com,REJECT
+DOMAIN,mobilelog.kugou.com,REJECT
+DOMAIN,pgdt.gtimg.com,REJECT
+DOMAIN,adsmind.gdtimg.com,REJECT
+DOMAIN-KEYWORD,searchrecommend.kugou.com,REJECT
+DOMAIN-KEYWORD,nbcollectretry.kugou.com,REJECT
+DOMAIN-KEYWORD,rtmretry.kugou.com,REJECT
+DOMAIN-KEYWORD,rt-m.kugou.com,REJECT
+DOMAIN-KEYWORD,nbcollect.kugou.com,REJECT
+DOMAIN-KEYWORD,c1img.ali.kugou.com,REJECT
+DOMAIN-KEYWORD,kgstaticdlbssdlbig.tx.kugou.com,REJECT
+DOMAIN-KEYWORD,adsfilebssdlbig.ali.kugou.com,REJECT
+DOMAIN-KEYWORD,splashimgbssdl.yun.kugou.com,REJECT
+DOMAIN-KEYWORD,adservice.kugou.com,REJECT
+DOMAIN-KEYWORD,kgipadstat.kugou.com,REJECT
+DOMAIN-KEYWORD,kgipadstatbak.kugou.com,REJECT
+DOMAIN-KEYWORD,logwebs.kugou.com,REJECT
+DOMAIN-KEYWORD,tracker.kugou.com,REJECT
+DOMAIN-KEYWORD,trackercdnbj.kugou.com,REJECT
+DOMAIN-SUFFIX,oth.eve.mdt.qq.com,REJECT
+DOMAIN-SUFFIX,channel.fanxing.kugou.com,REJECT
+DOMAIN-SUFFIX,d.kugou.com,REJECT
+DOMAIN-SUFFIX,downmobile.kugou.com,REJECT
+DOMAIN-SUFFIX,gad.kugou.com,REJECT
+DOMAIN-SUFFIX,game.kugou.com,REJECT
+DOMAIN-SUFFIX,gamebox.kugou.com,REJECT
+DOMAIN-SUFFIX,gcapi.sy.kugou.com,REJECT
+DOMAIN-SUFFIX,gg.kugou.com,REJECT
+DOMAIN-SUFFIX,install.kugou.com,REJECT
+DOMAIN-SUFFIX,install2.kugou.com,REJECT
+DOMAIN-SUFFIX,minidcsc.kugou.com,REJECT
+DOMAIN-SUFFIX,mo.kugou.com,REJECT
+DOMAIN-SUFFIX,msg.mobile.kugou.com,REJECT
+DOMAIN-SUFFIX,mvads.kugou.com,REJECT
+DOMAIN-SUFFIX,p.kugou.com,REJECT
+DOMAIN-SUFFIX,push.mobile.kugou.com,REJECT
+DOMAIN-SUFFIX,rtmonitor.kugou.com,REJECT
+DOMAIN-SUFFIX,sdn.kugou.com,REJECT
+DOMAIN-SUFFIX,song.fanxing.kugou.com,REJECT
+DOMAIN-SUFFIX,update.mobile.kugou.com,REJECT
+DOMAIN-SUFFIX,youxi.kugou.com,REJECT
+DOMAIN-SUFFIX,adserviceretry.kugou.com,REJECT
+DOMAIN-SUFFIX,ads.service.kugou.com,REJECT
+DOMAIN-SUFFIX,adsfile.bssdlbig.kugou.com,REJECT
+DOMAIN-SUFFIX,log.stat.kugou.com,REJECT
+DOMAIN-SUFFIX,log.web.kugou.com,REJECT
+DOMAIN-SUFFIX,kgmobilestat.kugou.com,REJECT
+DOMAIN-SUFFIX,kgmobilestatbak.kugou.com,REJECT
+DOMAIN-SUFFIX,mobilelog.kugou.com,REJECT
+DOMAIN-SUFFIX,ad.kugou.com,REJECT
+DOMAIN, serveraddr.service.kugou.com, REJECT
+DOMAIN, adstats.tencentmusic.com, REJECT
+DOMAIN, splashimgretrybssdl.cloud.kugou.com, REJECT
+AND,((DOMAIN,gateway.kugou.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,gatewayretry.kugou.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,fx.service.kugou.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,hwstore.kugou.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,ep.kugou.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,gzacshow.kugou.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,m1fxgroup.kugou.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN, adserviceretry.kglink.cn, REJECT
+URL-REGEX,"^http:\/\/log\.stat\.kugou\.com\/mobile\/ad\.html", REJECT
+
+[Body Rewrite]
+http-response-jq ^https:\/\/gateway(retry)?\.kugou\.com\/ocean\/v\d\/tab\/list_v\d 'def namesToRemove:["AI帮唱","长相思2","K歌","小说","游戏"];def hit:if type=="object"then (.name as $n|(namesToRemove|index($n))!=null)else false end;def r:if type=="array"then map(if hit then empty else r end)elif type=="object"then with_entries(select(.value|hit|not))|map_values(r)else . end;. as $o|try (r) catch $o'
+
+[Map Local]
+^https:\/\/fx\.service\.kugou\.com\/mfx-kugoulive\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/gateway(retry)?\.kugou\.com\/adp\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/gateway(retry)?\.kugou\.com\/ads\.gateway\/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/gateway(retry)?\.kugou\.com\/v\d\/feeds\/follow_feed_fallback data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/gateway(retry)?\.kugou\.com\/mstc\/musicsymbol\/v\d\/system\/profile data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/gateway(retry)?\.kugou\.com\/searchnofocus\/v\d\/search_no_focus_word data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/gateway(retry)?\.kugou\.com\/adp\/bubble\/v\d\/song_play data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/gateway(retry)?\.kugou\.com\/singerdiscuss\/v\d\/entrance\/comment data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/gateway(retry)?\.kugou\.com\/r\/v\d\/general\/putin\/midad data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/gateway(retry)?\.kugou\.com\/ocean\/v\d\/sound\/banner data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/gzacshow\.kugou\.com\/mfanxing-home\/cdn\/room\/index\/list_v2 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/gzacshow\.kugou\.com\/mfx-rt-show\/cdn\/mo\/show\/headline data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/m1fxgroup\.kugou\.com\/fxsing\/yqc\/alongInfo\/getUserAlongInfo data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/hwstore\.kugou\.com\/v\d\/get_store_data data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/ep\.kugou\.com\/v\d\/album_shop\/get_entrance_info data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://fx\.service\.kugou\.com/mfx-kugoulive/ad/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gateway(retry)?\.kugou\.com/adp/ad/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gateway(retry)?\.kugou\.com/ads\.gateway/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gateway(retry)?\.kugou\.com/v\d/feeds/follow_feed_fallback data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gateway(retry)?\.kugou\.com/mstc/musicsymbol/v\d/system/profile data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gateway(retry)?\.kugou\.com/searchnofocus/v\d/search_no_focus_word data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gateway(retry)?\.kugou\.com/adp/bubble/v\d/song_play data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gateway(retry)?\.kugou\.com/singerdiscuss/v\d/entrance/comment data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gateway(retry)?\.kugou\.com/r/v\d/general/putin/midad data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gateway(retry)?\.kugou\.com/ocean/v\d/sound/banner data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gzacshow\.kugou\.com/mfanxing-home/cdn/room/index/list_v2 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gzacshow\.kugou\.com/mfx-rt-show/cdn/mo/show/headline data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://m1fxgroup\.kugou\.com/fxsing/yqc/alongInfo/getUserAlongInfo data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://hwstore\.kugou\.com/v\d/get_store_data data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://ep\.kugou\.com/v\d/album_shop/get_entrance_info data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
 酷狗SSR首页 = type=http-response, pattern=^https:\/\/m\.kugou\.com\/ssr\/decocenter\/home, script-path=https://raw.githubusercontent.com/Yu9191/Rewrite/refs/heads/main/kugou.js, requires-body=true, max-size=0

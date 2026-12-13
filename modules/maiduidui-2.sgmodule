@@ -1,14 +1,23 @@
 #!name=埋堆堆
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/MaiDuiDui.png
 #!date=2026-11-11 21:17:23
 
+[Rule]
+DOMAIN-SUFFIX,ubixioe.com,REJECT
+
 [URL Rewrite]
 ^https?:\/\/tower\.ubixioe\.com\/mob\/mediation _ reject
 ^https?:\/\/sdk1xyajs\.data\.kuiniuca\.com _ reject
+
+[Body Rewrite]
+http-response-jq ^https?:\/\/mob\.mddcloud\.com\.cn\/api\/app\/getConfigList396\.action '.data.appOprConfigs=[]'
+http-response-jq ^https?:\/\/mob\.mddcloud\.com\.cn\/api\/module\/listTabModules\.action '.data |= map(select(.moduleType!=16)) | .data |= map(if .moduleType==21 then .moduleData |= map(select(.redirectType == 2)) else . end)'
+http-response-jq ^https?:\/\/mob\.mddcloud\.com\.cn\/api\/layout\/info '.data.layoutInfo.entranceList |= map(select(.name | IN("首页", "会员")))'
+http-response-jq ^https?:\/\/mob\.mddcloud\.com\.cn\/api\/search\/hotKeyword\.action '.data=[{"isAppointRedirect":0,"iconImg":"","category":11,"keyword":"搜索","uuid":"","seq":1}]'
 
 [Map Local]
 ^https?:\/\/mob\.mddcloud\.com\.cn\/adApi\/advert\/(first|third)part\/advertList data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -17,6 +26,9 @@
 ^https?:\/\/sfo\.mddcloud\.com\.cn\/api\/v\d\/sfo\/popup_displays? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/toblog\.ctobsnssdk\.com data-type=base64 data=IA== status-code=200
 ^https?:\/\/conf-darwin\.xycdn\.com data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^http:\/\/119\.29\.29\.90\/d data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/maiduidui.*sensorsdata\.cn\/api\/v\d\/sfo\/(user_)?popup_displays data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/mob\.mddcloud\.com\.cn\/adApi data-type=text data="" status-code=200 header="Content-Type: application/json"
 
 [MITM]
-hostname = %APPEND% sfo.mddcloud.com.cn, mob.mddcloud.com.cn, toblog.ctobsnssdk.com, t-dsp.pinduoduo.com, mobads-pre-config.cdn.bcebos.com, sdk1xyajs.data.kuiniuca.com, conf-darwin.xycdn.com, *.ubixioe.com
+hostname = %APPEND% sfo.mddcloud.com.cn, mob.mddcloud.com.cn, toblog.ctobsnssdk.com, t-dsp.pinduoduo.com, mobads-pre-config.cdn.bcebos.com, sdk1xyajs.data.kuiniuca.com, conf-darwin.xycdn.com, *.ubixioe.com, maiduidui.*.saas.sensorsdata.cn

@@ -1,5 +1,5 @@
 #!name=Line
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（jkgtw）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -20,6 +20,13 @@ URL-REGEX,"^https:\/\/scdn\.line-apps\.com\/lan\/document\/pageEvent\/line\/ios\
 URL-REGEX,"^https:\/\/sch\.line\.me\/api\/v\d\/ads$",REJECT-DROP
 URL-REGEX,"^https:\/\/uts-front\.line-apps\.com\/event$",REJECT-DROP
 URL-REGEX,"^https:\/\/uts-front\.line-apps\.com\/settings$",REJECT-DROP
+URL-REGEX,"^https:\/\/a\.line\.me\/er\/lads\/v\d\/ei\?",REJECT
+URL-REGEX,"^https:\/\/a\.line\.me\/er\/l.*\/v\d\/event\/image",REJECT
+URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/0h[a-zA-Z0-9_-]{50}[a-zA-Z0-9_-]*", REJECT-DROP
+URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/r\/linecrs\/.+\/m180x180$",REJECT
+URL-REGEX,"^https:\/\/ec-bot-obs\.line-scdn\.net\/0h[0-9a-zA-Z_-]{50}[0-9a-zA-Z_-]*",REJECT
+URL-REGEX,"^https:\/\/d\.line-scdn\.net\/lcp-prod-photo\/20.+\.(jpg|jpeg|png)",REJECT
+URL-REGEX,"^https:\/\/web-mmap-pay\.line-apps\.com\/tw\/liff\/campaign\/v\d\/aggregate\/ad\/banner\/",REJECT
 
 [URL Rewrite]
 ^https:\/\/ad\.line-scdn\.net\/0h _ reject
@@ -36,6 +43,20 @@ URL-REGEX,"^https:\/\/uts-front\.line-apps\.com\/settings$",REJECT-DROP
 ^https:\/\/scdn\.line-apps\.com\/appresources\/moretab\/list\.json _ reject
 ^https:\/\/static\.line-scdn\.net\/ad-sdk\/ _ reject
 ^https:\/\/nelo2-col\.linecorp\.com\/_store$ _ reject
+^https://gw\.line\.naver\.jp/ext/lgfp/lad/v\d$ _ reject
+^https://gw\.line\.naver\.jp/lass/api/v\d/ads$ _ reject
+^https://gw\.line\.naver\.jp/tr/event$ _ reject
+^https://legy\.line-apps\.com:443/ext/lgfp/lad/v\d$ _ reject
+^https://legy\.line-apps\.com:443/ext/smartch/banner/sch/v\d$ _ reject
+^https://legy\.line-apps\.com/line\.gcs\.GcsModuleService/GetModulesByModuleIds$ _ reject
+^https://legy\.line-apps\.com:443/tr/event$ _ reject
+^https://lan\.line\.me/v\d/line/ios _ reject
+^https://buy\.line\.me/api/graphql\?variables _ reject
+^https://nelo2-col\.linecorp\.com/_store$ _ reject
+^https://cix\.line-apps\.com/R\d\? _ reject
+^https://ad\.line-scdn\.net/0h _ reject
+^https://static\.line-scdn\.net/ad-sdk/ _ reject
+^https://scdn\.line-apps\.com/appresources/moretab/list\.json _ reject
 
 [Map Local]
 ^https:\/\/a\.line\.me\/er\/lads\/v\d\/ei\? data-type=tiny-gif status-code=200

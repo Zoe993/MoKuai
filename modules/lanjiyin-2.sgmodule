@@ -1,5 +1,5 @@
 #!name=蓝基因
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、yfamilys.com。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -12,5 +12,8 @@ DOMAIN-KEYWORD,medicine.lanjiyin.com.cn,REJECT
 [URL Rewrite]
 ^https?:\/\/tk\.lanjiyin\.com\.cn\/ad\/getAdList _ reject
 
+[Script]
+lanjiyin = type=http-response, pattern=^https:\/\/(tk|course)\.lanjiyin\.com\.cn, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/lanjiyin.js, requires-body=true
+
 [MITM]
-hostname = %APPEND% tk.lanjiyin.com.cn
+hostname = %APPEND% tk.lanjiyin.com.cn, *.lanjiyin.com.cn

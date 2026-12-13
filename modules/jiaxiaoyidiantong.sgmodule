@@ -1,5 +1,5 @@
 #!name=驾校一点通
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）、ddgksf2013.top（ddgksf2013）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -14,11 +14,25 @@ DOMAIN,richmanrules.jxedt.com,REJECT
 [URL Rewrite]
 ^https?:\/\/richmanrules\.ksedt\.com\/intellectWaterfall(Bidding)?\/find _ reject
 ^https?:\/\/api\.jxedt\.com\/ad\/ _ reject
+^https?:\/\/vip\.zeusai\.xin\/api\/adx _ reject
+^https?:\/\/richmanrules\.ksedt\.com\/serverConfig _ reject
+^https?:\/\/gw-api\.jxedt\.com\/app\/config.*homead _ reject
+^https?:\/\/richmanrules\.ksedt\.com\/intellectWaterfall\/find _ reject
+^https?:\/\/richmanrules\.ksedt\.com\/intellectWaterfallBidding\/find _ reject
+
+[Body Rewrite]
+http-response-jq http-response 'del(["^https:\\/\\/api\\"]["ksedt\\"]["com\\/api\\/config\\/"])'
+http-response-jq ^https?:\/\/api\.ksedt\.com\/appSearch\/getDefaultWord '.result={}'
 
 [Map Local]
 ^https?:\/\/richmanapi\.jxedt\.com\/api\/(ad|adplus|banadplus)\/ data-type=base64 data=IA== status-code=200
 ^https?:\/\/api\.jxedt\.com\/jump\/EMiCcDNp data-type=tiny-gif status-code=200
 ^https?:\/\/richmanmain\.jxedt\.com\/advertisement\/fallback data-type=tiny-gif status-code=200
+^https://richmanrules\.ksedt\.com/serverConfig/3/adConfig\.json data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gouche\.ksedt\.com/config/popup/info$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://richmanrules\.ksedt\.com/intellectWaterfallBidding/find$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://op\.ksedt\.com/jxedtLive/liveIntroduceResource data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://richmanrules\.ksedt\.com/intellectWaterfall/find$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [MITM]
-hostname = %APPEND% richmanrules.ksedt.com, api.jxedt.com, richmanapi.jxedt.com
+hostname = %APPEND% richmanrules.ksedt.com, api.jxedt.com, richmanapi.jxedt.com, gouche.ksedt.com, muses.ksedt.com, op.ksedt.com, api.ksedt.com, gw-api.jxedt.com, vip.zeusai.xin

@@ -1,5 +1,5 @@
 #!name=漫画人
-#!desc=漫画人去广告
+#!desc=漫画人去广告 融合来源：son.zhiaon.top（Tartarus2014）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=Tartarus2014
 
@@ -30,5 +30,10 @@ DOMAIN-SUFFIX,videoapi.manhuaren.com,REJECT
 DOMAIN-SUFFIX,bi.manhuaren.com,REJECT
 DOMAIN-SUFFIX,clubapi.manhuaren.com,REJECT
 
+[URL Rewrite]
+^https?:\/\/mangaapi\.manhuaren\.com\/v\d\/public\/getStartPageAds _ reject
+^https?:\/\/.*mangaapi\.manhuaren\.\w{2,4}\/v\d\/public\/(getStartUpMessage|getStartPageAds|getShelfActivity) _ reject
+^https?:\/\/.*mangaapi\.manhuaren\.\w{2,4}\/v\d\/ad _ reject
+
 [MITM]
-hostname = %APPEND% mangaapi.manhuaren.com
+hostname = %APPEND% mangaapi.manhuaren.com, *mangaapi.manhuaren.*

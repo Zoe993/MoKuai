@@ -1,10 +1,13 @@
 #!name=蜗牛睡眠
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/SnailSleep.png
 #!date=2026-11-11 21:17:23
+
+[Rule]
+DOMAIN, ad.snailsleep.net, REJECT
 
 [URL Rewrite]
 ^https?:\/\/snailsleep\.net\/snail\/v\d\/adTask\/ _ reject

@@ -1,5 +1,5 @@
 #!name=美图秀秀
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）、yfamilys.com。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -23,8 +23,14 @@ DOMAIN-SUFFIX,rabbit.meitustat.com,REJECT
 [URL Rewrite]
 ^https?:\/\/mea\.meitudata\.com\/kaiping _ reject
 
+[Body Rewrite]
+http-response-jq ^https://api\.posters\.meitu\.com/common/init\.json 'del(.data.vip)'
+
 [Map Local]
 ^https?:\/\/adui\.tg\.meitu\.com data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+[Script]
+美图秀秀 = type=http-response, pattern=^https?:\/\/(h5|api)\.xiuxiu\.meitu\.com\/v\d\/(h\d\/vip|vip|user)\/, script-path=https://raw.githubusercontent.com/I-am-R-E/QuantumultX/main/JavaScript/MeiTuXiuXiu.js, requires-body=true
+
 [MITM]
-hostname = %APPEND% mea.meitudata.com, adui.tg.meitu.com
+hostname = %APPEND% mea.meitudata.com, adui.tg.meitu.com, api.posters.meitu.com, h5.xiuxiu.meitu.com, api.xiuxiu.meitu.com

@@ -1,5 +1,5 @@
 #!name=驾考宝典 去广告
-#!desc=按驾考宝典官方《第三方SDK目录》里登记的广告 SDK 做域名拦截：穿山甲（头条广告）、百度联盟、优量汇（腾讯广告）、移动安全联盟监测，以及开屏广告域名 scs.kakamobi.cn。仅拦截广告素材与广告请求，不动题库、视频课、登录等业务域名。
+#!desc=按驾考宝典官方《第三方SDK目录》里登记的广告 SDK 做域名拦截：穿山甲（头条广告）、百度联盟、优量汇（腾讯广告）、移动安全联盟监测，以及开屏广告域名 scs.kakamobi.cn。仅拦截广告素材与广告请求，不动题库、视频课、登录等业务域名。 融合来源：son.zhiaon.top（ty7817）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=ty7817
 #!system=ios
@@ -32,3 +32,24 @@ DOMAIN-SUFFIX,bayescom.com,REJECT
 DOMAIN-SUFFIX,voiceads.cn,REJECT
 DOMAIN-SUFFIX,adkwai.com,REJECT
 DOMAIN-SUFFIX,adukwai.com,REJECT
+
+[URL Rewrite]
+^https?:\/\/\w+\.kakamobi\.cn\/api\/open\/v\d\/advert-sdk\/ _ reject
+
+[Map Local]
+^https://scs\.kakamobi\.cn/api/open/v3/advert-sdk/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://cheyouquan\.kakamobi\.com/api/open/group/recommend-subscribe-tag\.htm data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://swallow\.kakamobi\.cn/api/open/config/get-config\.htm data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://monkey\.kakamobi\.cn/api/open/live/get-recommend-live-protocol\.htm data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://jiaxiao-awd\.kakamobi\.cn/api/h5/v4/home-lead-advertise/abtest\.htm data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://mcbd\.maiche\.com/api/open/v3/user/get-popup-window\.htm data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://jiakao-misc\.kakamobi\.cn/api/open/my-tab-config/selection-list\.htm data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://jiakao-misc\.kakamobi\.cn/api/open/my-tab-config/banner-list\.htm data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://squirrel\.kakamobi\.cn/api/open/recommend-goods/get-my-page-banner\.htm data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://mcbd\.maiche\.com/api/open/v2/jiakao-business/get-naben-advert\.htm data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://monkey\.kakamobi\.cn/api/open/live-room/get-resource\.htm data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/789\.kakamobi\.cn\/.+adver data-type=tiny-gif status-code=200
+^https?:\/\/smart\.789\.image\.mucang\.cn\/advert data-type=tiny-gif status-code=200
+
+[MITM]
+hostname = %APPEND% jiaxiao-awd.kakamobi.cn, cheyouquan.kakamobi.com, swallow.kakamobi.cn, monkey.kakamobi.cn, mcbd.maiche.com, jiakao-misc.kakamobi.cn, squirrel.kakamobi.cn, scs.kakamobi.cn, *.kakamobi.cn, smart.789.image.mucang.cn

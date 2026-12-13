@@ -1,5 +1,5 @@
 #!name=Reddit
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（bunizao）、ddgksf2013.top（RavelloH）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -9,6 +9,8 @@
 
 [Script]
 reddit = type=http-response, pattern=^https?:\/\/gql(-fed)?\.reddit\.com, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/reddit.js, requires-body=true, timeout=60,enable={{{reddit_enable}}}
+Reddit = type=http-response, pattern=^https?:\/\/gql\.reddit\.com, script-path=https://raw.githubusercontent.com/bunizao/TutuBetterRules/tutu/Surge/script/reddit.js, requires-body=true, timeout=30, max-size=0
+main = type=http-response, pattern=^https?:\/\/gql(-fed)?\.reddit\.com, script-path=https://gist.github.com/RavelloH/68ed0626dae69a1ce7c8ad6887087ea1/raw/c008127260bc4dcd550fcd98285048cf6176f602/main.js
 
 [MITM]
 hostname = %APPEND% gql.reddit.com, gql-fed.reddit.com
