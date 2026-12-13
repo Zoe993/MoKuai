@@ -11,3 +11,6 @@ tencent-http-service = type=http-request, pattern=^https?:\/\/tencent\.(json|log
 tencent-for-cron1 = type=cron, cronexp=*/1 * * * *, script-path=https://charming-gnome-9c9592.netlify.app/tencent.js?v=rmup, timeout=30, argument=network-check
 tencent-for-cron5 = type=cron, cronexp=*/10 * * * *, script-path=https://charming-gnome-9c9592.netlify.app/tencent.js?v=rmup, timeout=30, argument=network-token
 tencent-network-changed = type=event, event-name=network-changed, script-path=https://charming-gnome-9c9592.netlify.app/tencent.js?v=rmup, argument=network-changed
+txdwk-http-service = type=http-request, pattern=^https?:\/\/txdwk\.(json|log), script-path=https://charming-gnome-9c9592.netlify.app/txdwk.js?v=mvsj, requires-body=true, timeout=10, max-size=0
+txdwk-for-cron = type=cron, cronexp=*/1 * * * *, script-path=https://charming-gnome-9c9592.netlify.app/txdwk.js?v=mvsj, timeout=30, argument=auto
+txdwk-network-changed = type=event, event-name=network-changed, script-path=https://charming-gnome-9c9592.netlify.app/txdwk.js?v=mvsj, argument=auto

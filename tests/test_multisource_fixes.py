@@ -173,3 +173,58 @@ class MultisourceFixesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FusionTests(unittest.TestCase):
+    SKEL = ("#!name=测试\n#!desc=骨架\n#!date=2026-12-01\n\n[Rule]\n"
+            "DOMAIN-SUFFIX,ads.example.com,REJECT\n"
+            "DOMAIN,keep.example.com,DIRECT\n\n[MITM]\n"
+            "hostname = %APPEND% *.example.com\n")
+    DONOR = ("#!name=测试去广告\n#!desc=捐赠\n\n[Rule]\n"
+             "DOMAIN-SUFFIX,ads.example.com,REJECT\n"          # duplicate
+             "DOMAIN,tracker.ads.example.com,REJECT\n"        # covered
+             "DOMAIN,keep.example.com,REJECT\n"               # conflict
+             "DOMAIN-SUFFIX,newads.example.com,REJECT\n"      # merge
+             "BOGUS-TYPE,x.example.com,REJECT\n"              # invalid
+             "DOMAIN,bad policy.example.com,REJECT\n"         # invalid
+             "\n[Script]\n"
+             "s1 = type=http-response, pattern=^https://a\\.example\\.com/, script-path=https://example.com/a.js, requires-body=true\n"
+             "s2 = type=http-response, pattern=^https://b\\.example\\.com/, script-path=http://example.com/b.js, requires-body=true\n"
+             "\n[MITM]\n"
+             "hostname = %APPEND% *.example.com, api.example.net\n")
+
+    def test_fusion_filters_and_credits(self):
+        text, stats = m.fuse_modules(
+            self.SKEL, "骨架站",
+            [({"site": "捐赠站", "author": "作者甲"}, self.DONOR)])
+        self.assertIn("newads.example.com", text)
+        self.assertNotIn("tracker.ads.example.com", text)
+        self.assertNotIn("BOGUS-TYPE", text)
+        self.assertIn("DOMAIN,keep.example.com,DIRECT", text)
+        self.assertNotIn("DOMAIN,keep.example.com,REJECT", text)
+        self.assertIn("https://example.com/a.js", text)
+        self.assertNotIn("http://example.com/b.js", text)
+        self.assertIn("api.example.net", text)
+        self.assertIn("融合来源：骨架站、捐赠站（作者甲）。", text)
+        self.assertGreaterEqual(stats["duplicate"], 2)
+        self.assertGreaterEqual(stats["conflict"], 1)
+        self.assertGreaterEqual(stats["invalid"], 2)
+        self.assertEqual(m.validate_text(text), [])
+
+    def test_fusion_idempotent_credit(self):
+        once, _ = m.fuse_modules(
+            self.SKEL, "骨架站", [({"site": "捐赠站"}, self.DONOR)])
+        twice, _ = m.fuse_modules(
+            once, "骨架站", [({"site": "捐赠站"}, self.DONOR)])
+        self.assertEqual(twice.count("融合来源"), 1)
+
+    def test_stale_donor_rules_only(self):
+        donor = ("#!name=测试\n#!date=2020-01-01\n\n[Rule]\n"
+                 "DOMAIN-SUFFIX,oldads.example.com,REJECT\n\n[Script]\n"
+                 "old = type=http-response, pattern=^https://c\\.example\\.com/, script-path=https://example.com/old.js, requires-body=true\n")
+        text, stats = m.fuse_modules(
+            self.SKEL, "骨架站",
+            [({"site": "旧站", "updated": "2020-01-01"}, donor)])
+        self.assertIn("oldads.example.com", text)
+        self.assertNotIn("old.js", text)
+        self.assertEqual(stats["stale_skipped"], 1)

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Multi-source module pull + per-kind dedupe for Zoe993/MoKuai.
+"""Multi-source module pull + per-kind fusion for Zoe993/MoKuai.
 
 Six sources (Zoe 2026-12-09: each kind keeps only the most complete,
-newest one across all sources):
+newest one across all sources; since 2026-12-13 same-kind modules
+are FUSED: skeleton = best/manual, only verified incremental lines
+from other candidates merge, #!desc credits contributing sources):
   1. your98k/Rule-Hub      Stash .stoverride   (convert.py)
   2. ddgksf2013.top        Qx .conf/.snippet, some .sgmodule/.plugin
   3. ree.vki.im            Surge .sgmodule (Reukix/ukix)
@@ -1352,6 +1354,324 @@ def score(c, cov, ratio):
     return cov * c["factor"] * (1.0 + bonus) * (1.0 - 0.5 * ratio)
 
 
+# ------------------------------------------------------------- fusion
+# Zoe 2026-12-13: every module fuses ALL same-kind candidates, but only
+# verified incremental lines are merged ("优化: 不要好的坏的都写进去"):
+# each donor line must pass validate.py syntax checks, must not duplicate
+# or be covered by a wider existing rule, and must not conflict with the
+# skeleton (highest score, or the hand-maintained module). Stale donors
+# (>2y, skeleton newer) contribute [Rule] lines only -- old scripts and
+# rewrites are the ones that break apps. #!desc credits only sources
+# whose lines actually merged.
+
+FUSION_SECTIONS = ["Rule", "URL Rewrite", "Header Rewrite",
+                   "Body Rewrite", "Map Local", "Script", "Panel",
+                   "Host", "General", "MITM"]
+
+
+def parse_module_text(text):
+    header, sections, section = {}, {}, None
+    for raw in text.splitlines():
+        s = raw.strip()
+        if not s:
+            continue
+        if s.startswith("#!") and "=" in s and section is None:
+            k, v = s[2:].split("=", 1)
+            header.setdefault(k.strip().lower(), v.strip())
+            continue
+        if s.startswith(("#", ";", "//")):
+            continue
+        if s.startswith("[") and s.endswith("]"):
+            section = s[1:-1].strip()
+            sections.setdefault(section, [])
+            continue
+        if section:
+            sections[section].append(s)
+    return header, sections
+
+
+def _header_arguments(header):
+    args = {}
+    for part in val.split_top(header.get("arguments", "")):
+        part = part.strip()
+        if ":" in part:
+            k, v = part.split(":", 1)
+            if k.strip():
+                args[k.strip()] = v.strip()
+    return args
+
+
+def _line_valid(section, line, arguments, script_types):
+    val.ERRORS.clear()
+    val.WARNINGS.clear()
+    p = "<fusion>"
+    try:
+        if section == "Rule":
+            val.check_rule(p, 1, line, arguments)
+        elif section == "URL Rewrite":
+            val.check_url_rewrite(p, 1, line)
+        elif section == "Map Local":
+            val.check_map_local(p, 1, line)
+        elif section == "Header Rewrite":
+            val.check_header_rewrite(p, 1, line)
+        elif section == "Body Rewrite":
+            val.check_body_rewrite(p, 1, line, arguments, True)
+        elif section == "Script":
+            val.check_script(p, 1, line, arguments)
+            m = re.search(r"script-path=([^,\s]+)", line)
+            if m and not m.group(1).strip("\"'").startswith("https://"):
+                return False  # only https scripts merge
+        elif section == "Panel":
+            val.check_panel(p, 1, line, script_types)
+        elif section == "Host":
+            val.check_host(p, 1, line, script_types)
+        elif section == "General":
+            val.check_general(p, 1, line, set())
+        elif section == "MITM":
+            val.check_mitm(p, 1, line)
+        else:
+            return False
+    except Exception:
+        return False
+    return not val.ERRORS
+
+
+def _rule_key_policy(line):
+    parts = [x.strip() for x in val.split_top(line)]
+    if len(parts) < 3:
+        return None
+    flags = {"no-resolve", "pre-matching", "extended-matching",
+             "dns-failed", "include-children", "requires-resolve"}
+    rest = [x for x in parts[1:]
+            if x not in flags and "=" not in x.split("{{{")[0][:0]]
+    # policy = last non-flag, non-kv token
+    cand = parts[1:]
+    while cand and (cand[-1] in flags
+                    or re.fullmatch(r"[a-z][a-z0-9-]*=.*", cand[-1])
+                    and not cand[-1].startswith("{{{")):
+        cand.pop()
+    if len(cand) < 2:
+        return None
+    return parts[0], ",".join(cand[:-1]).lower(), cand[-1]
+
+
+def _domain_covers(big_type, big_val, small_type, small_val):
+    """True if rule (big) matches everything (small) matches (domain
+    family only; other types need exact equality, handled by caller)."""
+    if big_type == "DOMAIN-SUFFIX" and small_type in (
+            "DOMAIN", "DOMAIN-SUFFIX"):
+        return small_val == big_val or small_val.endswith("." + big_val)
+    if big_type == "DOMAIN-KEYWORD" and small_type in (
+            "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"):
+        return big_val in small_val
+    return False
+
+
+class _FusionState:
+    def __init__(self, sections):
+        self.sections = {s: list(rows) for s, rows in sections.items()}
+        self.seen = {(s, ln) for s, rows in self.sections.items()
+                     for ln in rows}
+        self.rules = []          # (type, value, policy)
+        for ln in self.sections.get("Rule", []):
+            kp = _rule_key_policy(ln)
+            if kp:
+                self.rules.append(kp)
+        self.patterns = {}       # section -> {pattern: line}
+        for sec in ("URL Rewrite", "Map Local", "Header Rewrite",
+                    "Body Rewrite"):
+            self.patterns[sec] = {}
+            for ln in self.sections.get(sec, []):
+                self.patterns[sec].setdefault(self._pattern(sec, ln), ln)
+        self.script_names = set()
+        self.script_types = {}
+        for ln in self.sections.get("Script", []):
+            if "=" in ln:
+                nm = ln.split("=", 1)[0].strip()
+                self.script_names.add(nm)
+                m = re.search(r"type=([\w-]+)", ln)
+                self.script_types[nm] = m.group(1) if m else "generic"
+        self.keyed = {}          # Panel/Host/General/MITM key -> line
+        for sec in ("Panel", "Host", "General", "MITM"):
+            for ln in self.sections.get(sec, []):
+                if "=" in ln:
+                    self.keyed[(sec, ln.split("=", 1)[0].strip().lower())] = ln
+        self.mitm_hosts = []
+        for ln in self.sections.get("MITM", []):
+            if ln.lower().startswith("hostname") and "=" in ln:
+                self.mitm_hosts.extend(fix_mitm_hosts(ln.split("=", 1)[1]))
+
+    @staticmethod
+    def _pattern(sec, line):
+        toks = line.split()
+        if sec in ("Header Rewrite", "Body Rewrite") and toks and \
+                toks[0] in ("http-request", "http-response",
+                            "http-request-jq", "http-response-jq"):
+            return " ".join(toks[:2])
+        return toks[0] if toks else line
+
+    def try_add(self, section, line):
+        """Returns 'merged' | 'duplicate' | 'conflict'."""
+        if (section, line) in self.seen:
+            return "duplicate"
+        if section == "Rule":
+            kp = _rule_key_policy(line)
+            if not kp:
+                return "conflict"
+            rtype, value, policy = kp
+            for et, ev, ep in self.rules:
+                if et == rtype and ev == value:
+                    return "duplicate" if ep == policy else "conflict"
+                if _domain_covers(et, ev, rtype, value):
+                    return "duplicate" if ep == policy else "conflict"
+                if _domain_covers(rtype, value, et, ev) and ep != policy:
+                    # wider donor rule after a narrower skeleton rule:
+                    # skeleton wins for its slice, donor would silently
+                    # change the rest -- treat as conflict, do not merge
+                    return "conflict"
+            self.rules.append(kp)
+        elif section in self.patterns:
+            pat = self._pattern(section, line)
+            if pat in self.patterns[section]:
+                return "conflict"
+            self.patterns[section][pat] = line
+        elif section == "Script":
+            nm = line.split("=", 1)[0].strip() if "=" in line else ""
+            if not nm or nm in self.script_names:
+                return "conflict"
+            self.script_names.add(nm)
+            m = re.search(r"type=([\w-]+)", line)
+            self.script_types[nm] = m.group(1) if m else "generic"
+        elif section == "MITM":
+            if line.lower().startswith("hostname") and "=" in line:
+                new = [h for h in fix_mitm_hosts(line.split("=", 1)[1])
+                       if h not in self.mitm_hosts
+                       and not any(h == e or h.endswith("." + e[2:])
+                                   for e in self.mitm_hosts
+                                   if e.startswith("*."))
+                       ]
+                if not new:
+                    return "duplicate"
+                self.mitm_hosts.extend(new)
+                rows = [r for r in self.sections.get("MITM", [])
+                        if not r.lower().startswith("hostname")]
+                rows.append("hostname = %APPEND% "
+                            + ", ".join(dict.fromkeys(self.mitm_hosts)))
+                self.sections["MITM"] = rows
+                self.seen = {(s, ln) for s, rs in self.sections.items()
+                             for ln in rs}
+                return "merged"
+            key = (section, line.split("=", 1)[0].strip().lower())
+            if key in self.keyed:
+                return "conflict"
+            self.keyed[key] = line
+        elif section in ("Panel", "Host", "General"):
+            if "=" not in line:
+                return "conflict"
+            key = (section, line.split("=", 1)[0].strip().lower())
+            if key in self.keyed:
+                return "conflict"
+            self.keyed[key] = line
+        else:
+            return "conflict"
+        self.sections.setdefault(section, []).append(line)
+        self.seen.add((section, line))
+        return "merged"
+
+
+def _source_label(c):
+    author = (c.get("author") or "").strip()
+    return "%s（%s）" % (c["site"], author) if author else c["site"]
+
+
+def fuse_modules(skeleton_text, skeleton_label, donors):
+    """donors: [(candidate_dict, converted_text)] best-first.
+    Returns (text, stats) where stats counts merged/invalid/duplicate/
+    conflict lines and lists sources that actually contributed."""
+    header, sections = parse_module_text(skeleton_text)
+    arguments = _header_arguments(header)
+    state = _FusionState(sections)
+    stats = {"merged": 0, "invalid": 0, "duplicate": 0, "conflict": 0,
+             "stale_skipped": 0, "sources": [skeleton_label],
+             "per_source": {}, "extras": {}}
+    skeleton_date = parse_date(header.get("date"))
+    for donor in donors:
+        cand_c, text = donor[0], donor[1]
+        donor_extras = donor[2] if len(donor) > 2 else {}
+        d_header, d_sections = parse_module_text(text)
+        d_args = _header_arguments(d_header)
+        # donor arguments the skeleton lacks: adopt defaults so merged
+        # {{{arg}}} lines substitute; existing names keep skeleton value
+        merged_args = dict(arguments)
+        for k, v in d_args.items():
+            merged_args.setdefault(k, v)
+        donor_date = parse_date(cand_c.get("updated")) \
+            or parse_date(d_header.get("date"))
+        stale = bool(donor_date and skeleton_date
+                     and (skeleton_date - donor_date).days > 730)
+        label = _source_label(cand_c)
+        got = 0
+        for section in FUSION_SECTIONS:
+            for line in d_sections.get(section, []):
+                if stale and section != "Rule":
+                    stats["stale_skipped"] += 1
+                    continue
+                if not _line_valid(section, line, merged_args,
+                                   state.script_types):
+                    stats["invalid"] += 1
+                    continue
+                outcome = state.try_add(section, line)
+                stats[outcome] += 1
+                if outcome == "merged":
+                    got += 1
+                    if section == "Script":
+                        # carry donor local script files the merged
+                        # line references, or the module would point
+                        # at a missing scripts/ file
+                        for path in local_script_dependencies(line):
+                            if path in donor_extras:
+                                stats["extras"].setdefault(
+                                    path, donor_extras[path])
+        if got:
+            arguments = merged_args
+            if label not in stats["sources"]:
+                stats["sources"].append(label)
+            stats["per_source"][label] = got
+    # write back arguments (only ones actually used, plus skeleton's)
+    body = "\n".join(ln for rows in state.sections.values() for ln in rows)
+    used = set(re.findall(r"\{\{\{([^{}]+)\}\}\}", body))
+    final_args = {k: v for k, v in arguments.items() if k in used}
+    if final_args:
+        parts = []
+        for k, v in final_args.items():
+            v = str(v).strip() or '""'
+            if "," in v and not (v.startswith('"') and v.endswith('"')):
+                v = '"%s"' % v
+            parts.append("%s:%s" % (k, v))
+        header["arguments"] = ", ".join(parts)
+    else:
+        header.pop("arguments", None)
+        header.pop("arguments-desc", None)
+    # desc credit: strip any previous fusion credit (idempotent reruns)
+    old_credit = re.search(r"融合来源：([^。]*)。?\s*$",
+                           header.get("desc", ""))
+    desc = re.sub(r"\s*融合来源：[^。]*。?\s*$", "",
+                  header.get("desc", "")).strip()
+    if len(stats["sources"]) == 1 and old_credit:
+        # rerun over an already-fused file: nothing new merged, but the
+        # earlier contributors' credit must not disappear
+        stats["sources"] = [s for s in old_credit.group(1).split("、")
+                            if s]
+    if len(stats["sources"]) > 1:
+        credit = "融合来源：" + "、".join(stats["sources"]) + "。"
+        desc = (desc + " " + credit).strip() if desc else credit
+    if desc:
+        header["desc"] = desc
+    b = ModuleBuilder()
+    b.sections = {s: rows for s, rows in state.sections.items() if rows}
+    return render(header, b), stats
+
+
 # ------------------------------------------------------------------ main
 
 CK_RE = re.compile(r"(cookie|token)\s*(获取|提取)|获取\s*(cookie|token)",
@@ -1389,10 +1709,13 @@ def local_script_dependencies(text):
     return paths
 
 
-def final_script_dependencies(winners, manual, extras):
+def final_script_dependencies(winners, manual, extras, overrides=None):
     """Check the final module set before writing or removing any outputs."""
     modules = {w["output"]: w["result"] for w in winners}
     for path in manual:
+        if overrides and path in overrides:
+            modules[path] = overrides[path]
+            continue
         with open(path, encoding="utf-8") as fh:
             modules[path] = fh.read()
     dependencies = set()
@@ -1467,20 +1790,6 @@ def evaluate(c):
         return c, None, "fetch failed: %s" % exc
     try:
         result, extras, cov, ratio = convert_candidate(c, text)
-        # Preserve Zoe's Meituan no-resolve fix on every upstream refresh.
-        if re.search(r"^#!name=美团App(?:\s|$)", result, re.M):
-            section = ""
-            patched = []
-            for line in result.splitlines():
-                if line.startswith("["):
-                    section = line.strip()
-                if section == "[Rule]" and line.startswith(("IP-CIDR,", "IP-CIDR6,")):
-                    parts = line.split(" #", 1)
-                    if "no-resolve" not in parts[0].split(","):
-                        line = parts[0].rstrip() + ",no-resolve" + (" #" + parts[1] if len(parts) > 1 else "")
-                patched.append(line)
-            result = "\n".join(patched) + "\n"
-
     except Exception as exc:
         return c, None, "convert failed: %s" % exc
     if ratio > 0.5:
@@ -1521,11 +1830,13 @@ def main():
         candidates.extend(got)
         print("catalog %s: %d" % (fn.__name__, len(got)))
 
-    # pre-filter: manual kinds, excluded, cookie-capture (covered by the
-    # hand-maintained Wool-Cookies/JD/Netease capture modules)
+    # pre-filter: excluded, cookie-capture (covered by the
+    # hand-maintained Wool-Cookies/JD/Netease capture modules).
+    # Manual kinds stay in the pool as fusion donors only; they never
+    # become winners (the hand-maintained file is the skeleton).
     pool = []
     for c in candidates:
-        if c["kind"] in manual_kinds or filtered_module(
+        if filtered_module(
                 c["name"], c["kind"], c.get("desc", ""),
                 excluded, excluded_kinds):
             continue
@@ -1551,6 +1862,8 @@ def main():
     used_names = {os.path.basename(p).lower() for p in manual}
     winners, dedupe = [], {}
     for kind in sorted(results):
+        if kind in manual_kinds:
+            continue
         entries = results[kind]
         eligible = [(c, p) for c, p in entries if p is not None]
         if not eligible:
@@ -1570,6 +1883,16 @@ def main():
             dedupe[kind] = {"winner": None,
                             "candidates": [brief(c) for c, _ in entries]}
             continue
+        # Fuse every other eligible same-kind candidate into the
+        # skeleton; only verified incremental lines merge.
+        donors = [(c, p[0], p[1]) for c, p in eligible if c is not win_c]
+        fused, fstats = fuse_modules(result, _source_label(win_c), donors)
+        if validate_text(fused):
+            fused, fstats = result, {"merged": 0, "invalid": 0,
+                "duplicate": 0, "conflict": 0, "stale_skipped": 0,
+                "sources": [_source_label(win_c)], "per_source": {},
+                "extras": {}}
+        result = fused
         filename = existing.get(kind)
         if not filename or ("modules/" + filename) in manual \
                 or filename.lower() in used_names:
@@ -1602,16 +1925,28 @@ def main():
                                else header_date(result))
         win_c["originals"] = originals
         win_c["output"] = "modules/" + filename
+        win_c["fused_sources"] = fstats["sources"]
+        win_c["fusion"] = {k: fstats[k] for k in
+                           ("merged", "invalid", "duplicate", "conflict",
+                            "stale_skipped", "per_source")}
         win_c["result"] = result
+        extras = dict(extras)
+        extras.update(fstats.get("extras", {}))
         win_c["extras"] = extras
         winners.append(win_c)
         losers = [brief(c) for c, _ in entries if c is not win_c]
         dedupe[kind] = {
             "output": win_c["output"],
             "winner": brief(win_c),
-            "reason": ("coverage %d, score %.2f (recency+format adjusted); "
-                       "%d candidate(s) across %d source(s)"
-                       % (win_c["coverage"], win_c["score"], len(entries),
+            "reason": ("skeleton coverage %d, score %.2f; fused +%d "
+                       "verified line(s) from %s; dropped invalid=%d "
+                       "duplicate=%d conflict=%d stale=%d; %d candidate(s) "
+                       "across %d source(s)"
+                       % (win_c["coverage"], win_c["score"],
+                          fstats["merged"], "、".join(fstats["sources"]),
+                          fstats["invalid"], fstats["duplicate"],
+                          fstats["conflict"], fstats["stale_skipped"],
+                          len(entries),
                           len({c['site'] for c, _ in entries}))),
             "losers": losers,
         }
@@ -1667,6 +2002,48 @@ def main():
     if preserved:
         print("preserved previous winners: %d" % preserved)
 
+    # Fuse same-kind upstream candidates into hand-maintained modules:
+    # manual file is the skeleton and is never overwritten by upstream
+    # content; only verified, non-conflicting incremental lines merge.
+    manual_fused = {}
+    manual_extras = {}
+    manual_by_kind = {}
+    for path in manual:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError:
+            continue
+        m = re.search(r"^#!name=(.+)$", text, re.M)
+        if m:
+            manual_by_kind.setdefault(kind_key(m.group(1).strip()),
+                                      (path, text))
+    for kind, (path, text) in manual_by_kind.items():
+        entries = results.get(kind, [])
+        donors = sorted([(c, p[0], p[1]) for c, p in entries
+                         if p is not None],
+                        key=lambda e: e[0]["score"], reverse=True)
+        if not donors:
+            continue
+        fused, fstats = fuse_modules(text, "手工", donors)
+        if validate_text(fused):
+            continue
+        manual_fused[path] = fused
+        manual_extras.update(fstats.get("extras", {}))
+        dedupe[kind] = {
+            "output": path,
+            "winner": {"site": "手工", "name": kind, "manual": True},
+            "reason": ("manual skeleton; fused +%d verified line(s) from "
+                       "%s; dropped invalid=%d duplicate=%d conflict=%d "
+                       "stale=%d" % (fstats["merged"],
+                                     "、".join(fstats["sources"]),
+                                     fstats["invalid"], fstats["duplicate"],
+                                     fstats["conflict"],
+                                     fstats["stale_skipped"])),
+            "losers": [brief(c) for c, _ in entries]}
+        print("manual fused %s: +%d lines from %s"
+              % (path, fstats["merged"], fstats["sources"]))
+
     # Fill updated_at from GitHub commit history where the catalog
     # gave no date; unknown stays None (never fabricated).
     need_date = [w for w in winners if not w.get("updated_at")]
@@ -1685,12 +2062,12 @@ def main():
               file=sys.stderr)
         return 1
 
-    all_extras = {}
+    all_extras = dict(manual_extras)
     for w in winners:
         all_extras.update(w["extras"])
     try:
-        script_dependencies = final_script_dependencies(winners, manual,
-                                                        all_extras)
+        script_dependencies = final_script_dependencies(
+            winners, manual, all_extras, manual_fused)
     except (OSError, ValueError) as exc:
         print("script dependency check failed: %s" % exc, file=sys.stderr)
         return 1
@@ -1754,6 +2131,9 @@ def main():
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(content if content.endswith("\n") else content + "\n")
+    for path, fused in manual_fused.items():
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(fused)
     keep = {w["output"] for w in winners} | manual
     for fn in os.listdir("modules"):
         if "modules/" + fn not in keep:
@@ -1772,6 +2152,7 @@ def main():
                 "popularity": w.get("popularity"),
                 "sites_count": w.get("sites_count"),
                 "candidates_count": w.get("candidates_count"),
+                "fused_sources": w.get("fused_sources"),
                 "formats": w.get("formats", {})}
                for w in sorted(winners, key=lambda x: x["output"].lower())]
     with open("sources.json", "w", encoding="utf-8") as fh:

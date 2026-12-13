@@ -1,5 +1,5 @@
 #!name=优酷
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -36,9 +36,49 @@ DOMAIN-SUFFIX,p-log.ykimg.com,REJECT
 DOMAIN-SUFFIX,s.p.youku.com,REJECT
 DOMAIN-SUFFIX,tdrec.youku.com,REJECT
 DOMAIN-SUFFIX,test.ott.youku.com,REJECT
+DOMAIN, push.m.youku.com, DIRECT
+DOMAIN, un-acs.youku.com, DIRECT
+DOMAIN, dorangesource.alicdn.com, DIRECT
+DOMAIN, cad.youku.com, REJECT
+DOMAIN, h-adashx.ut.taobao.com, REJECT
+DOMAIN, youku-crm-product.youku.com, REJECT
+DOMAIN-SUFFIX, ad.youku.com, REJECT
+DOMAIN, pre-acs.youku.com, REJECT
+DOMAIN, youku-acs.m.taobao.com, REJECT
+DOMAIN, dr-danmu.youku.com, REJECT
+DOMAIN, group-ssl-danmu-ori.youku.com, REJECT
+DOMAIN, m.atm.youku.com, REJECT
+DOMAIN, mc.atm.youku.com, REJECT
+DOMAIN, vali-g1.cp31.ott.cibntv.net, REJECT
+DOMAIN, vali-ugc.cp31.ott.cibntv.net, REJECT
+DOMAIN, m-vali.cp31.ott.cibntv.net, REJECT
+DOMAIN, pl.cp31.ott.cibntv.net, REJECT
+DOMAIN, nbsdk-baichuan.alicdn.com, REJECT
+DOMAIN, baichuan-sdk.alicdn.com, REJECT
+DOMAIN, acs4baichuan.m.taobao.com, REJECT
+DOMAIN, huichuan.sm.cn, REJECT
+DOMAIN, huichuan-mc.sm.cn, REJECT
+DOMAIN, api.sm.cn, REJECT
+DOMAIN-SUFFIX, iyes.youku.com, REJECT
+AND,((DOMAIN,acs.youku.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,un-acs.youku.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,push.m.youku.com),(PROTOCOL,QUIC)),REJECT
+
+[Body Rewrite]
+http-response-jq ^https:\/\/un-acs\.youku\.com\/gw\/mtop\.youku\.play\.ups\.appinfo\.get(\/|\?) '. as $o | try (if ((.data.data|type)=="object") then del(.data.data.ad, .data.data.watermark, .data.data.ykad) else . end) catch $o'
+http-response-jq ^https:\/\/push\.m\.youku\.com\/collect-api\/get_push_interval_config_wx\? '. as $o | try (if ((.data|type)=="object") then del(.data.tipContent, .data.tipContentNew) else . end) catch $o'
+http-response-jq ^https:\/\/acs\.youku\.com\/gw\/mtop\.youku\.columbus\.gateway\.new\.execute(\/|\?) '. as $o | try (if (.data|type)!="object" then . elif (.data["2019030100"].data|type)!="object" then . else (.data["2019030100"].data |= ((if (.data.global.PHONE_DETAIL_TOP_TAB.pageTabs|type)=="array" then .data.global.PHONE_DETAIL_TOP_TAB.pageTabs |= map(if (type!="object") then . elif ((.code=="detail") or (.code=="planet")) then . else empty end) else . end) | (if (.nodes|type)=="array" then (if (.nodes|length)==1 then .nodes |= map(if (type!="object") then . elif (.nodes|type)!="array" then . elif (.typeName=="NORMAL") then .nodes |= map(if (type!="object") then . elif ((.typeName=="PHONE_CHD_AGE_DETAIL_2") or (.typeName=="PHONE_CHILD_SERIES_A") or (.typeName=="PHONE_CHILD_STAR_A") or (.typeName=="PHONE_DEFALT_SCROLL_C") or (.typeName=="Phone运营banner") or (.typeName=="播放页触达组件") or (.typeName=="播放页广告组件") or (.typeName=="播放页会员引导组件") or (.typeName=="播放页活动组件") or (.typeName=="播放页全屏播后推荐组件") or (.typeName=="播放页少儿品牌专区组件") or (.typeName=="播放页推荐组件") or (.typeName=="播放页用户触达组件") or (.typeName=="播放页有料不能停组件") or (.typeName=="球区自动化组件") or (.typeName=="优酷购")) then empty else . end) elif ((.typeName=="FEED_CHILD_DRAWER_PAGINATION") or (.typeName=="FEED_DRAWER_PAGINATION")) then .nodes=[] else . end) else .nodes=[] end) else . end))) end) catch $o'
+http-response-jq ^https:\/\/acs\.youku\.com\/gw\/mtop\.youku\.columbus\.home\.feed(\/|\?) '. as $o | try (if (.data|type)!="object" then . elif (.data["2019061000"].data|type)!="object" then . else (.data["2019061000"].data |= (if (.nodes|type)=="array" then .nodes |= map(if (type!="object") then . elif ((.typeName=="PHONE_FEED_CARD_GROUP") and ((.nodes|type)=="array")) then .nodes |= map(if (type!="object") then . elif ((.typeName=="PHONE_FEED_CARD_S_AD") or (.typeName=="PHONE_H_UC_AD")) then empty else . end) else . end) else . end)) end) catch $o'
+http-response-jq ^https:\/\/acs\.youku\.com\/gw\/mtop\.youku\.columbus\.home\.query(\/|\?) '. as $o | try (if (.data|type)!="object" then . elif (.data["2019061000"].data|type)!="object" then . else (.data["2019061000"].data |= ((if (.data.indexPositionResult|type)=="array" then .data.indexPositionResult=[] else . end) | (if (.nodes|type)=="array" then .nodes |= map(if (type!="object") then . elif ((.data|type)=="object") then (if ((.data.nodeKey=="CHILD") or (.data.nodeKey=="COMIC2") or (.data.nodeKey=="20230929GREATWORKMFK")) then empty else ((if (.data|type)=="object" then ((if (.data.indexPositionResult|type)=="array" then .data.indexPositionResult=[] else . end) | del(.data.refreshImg)) else . end) | (if (.nodes|type)=="array" then .nodes |= map(if (type!="object") then . elif ((.typeName=="UC广告抽屉") or (.typeName=="橱窗广告")) then empty elif (.id==31476) then (if (.data|type)=="object" then del(.data.keywords) else . end) elif ((.id==35505) or (.id==37335)) then empty else ((if (.data|type)=="object" then del(.data.crmSale) else . end) | (if (.nodes|type)=="array" then .nodes |= map(if (type!="object") then . elif ((.typeName=="PHONE_FEED_CARD_B_AD") or (.typeName=="PHONE_FEED_CARD_S_AD") or (.typeName=="PHONE_H_UC_AD") or (.typeName=="PHONE_IMG_A") or (.typeName=="PHONE_YK_AD_BANNER")) then empty else (if (.nodes|type)=="array" then .nodes |= map(if (type!="object") then . elif (.typeName=="PHONE_FEED_CARD_S_AD") then empty elif ((.data|type)=="object") then (if (.data|has("ad")) then empty else . end) else . end) else . end) end) else . end)) end) else . end)) end) else ((if (.data|type)=="object" then ((if (.data.indexPositionResult|type)=="array" then .data.indexPositionResult=[] else . end) | del(.data.refreshImg)) else . end) | (if (.nodes|type)=="array" then .nodes |= map(if (type!="object") then . elif ((.typeName=="UC广告抽屉") or (.typeName=="橱窗广告")) then empty elif (.id==31476) then (if (.data|type)=="object" then del(.data.keywords) else . end) elif ((.id==35505) or (.id==37335)) then empty else ((if (.data|type)=="object" then del(.data.crmSale) else . end) | (if (.nodes|type)=="array" then .nodes |= map(if (type!="object") then . elif ((.typeName=="PHONE_FEED_CARD_B_AD") or (.typeName=="PHONE_FEED_CARD_S_AD") or (.typeName=="PHONE_H_UC_AD") or (.typeName=="PHONE_IMG_A") or (.typeName=="PHONE_YK_AD_BANNER")) then empty else (if (.nodes|type)=="array" then .nodes |= map(if (type!="object") then . elif (.typeName=="PHONE_FEED_CARD_S_AD") then empty elif ((.data|type)=="object") then (if (.data|has("ad")) then empty else . end) else . end) else . end) end) else . end)) end) else . end)) end) else . end))) end) catch $o'
+http-response-jq ^https:\/\/acs\.youku\.com\/gw\/mtop\.youku\.columbus\.uc\.query(\/|\?) '. as $o | try (if (.data|type)!="object" then . elif (.data["2019061000"].data|type)!="object" then . else (.data["2019061000"].data |= (if (.nodes|type)=="array" then .nodes |= map(if (type!="object") then . elif (.nodes|type)!="array" then . else .nodes |= map(if (type!="object") then . elif (.id==32133) then empty elif (.id==32775) then empty elif (.id==22570) then empty elif (.id==35942) then empty elif (.id==36014) then empty elif (.id==38466) then empty elif (.id==28912) then (if (.nodes|type)=="array" then .nodes |= map(if (type!="object") then . elif (.id==110429) then empty else . end) else . end) elif (.id==36015) then (if (.nodes|type)=="array" then .nodes |= map(if (type!="object") then . elif (.nodes|type)!="array" then . else .nodes |= map(if (type!="object") then . elif ((.id==683367) or (.id==683368) or (.id==683372) or (.id==683502)) then . else empty end) end) else . end) else . end) end) else . end)) end) catch $o'
+http-response-jq ^https:\/\/acs\.youku\.com\/gw\/mtop\.youku\.columbus\.ycp\.query(\/|\?) '. as $o | try (if (.data|type)!="object" then . elif (.data["2019061000"].data|type)!="object" then . else (.data["2019061000"].data |= (if (.nodes|type)=="array" then .nodes |= map(if (type!="object") then . elif (.nodes|type)!="array" then . else .nodes |= map(if (type!="object") then . elif (.id==23242) then (if (.nodes|type)=="array" then .nodes |= map(if (type!="object") then . elif ((.typeName=="COMPONENT_YCP_NOTICE") or (.id==113941)) then empty else . end) else . end) elif (.id==23243) then (if (.nodes|type)=="array" then .nodes |= map(if (type!="object") then . elif (.id==-1000) then empty else . end) else . end) else . end) end) else . end)) end) catch $o'
+http-response-jq ^https:\/\/acs\.youku\.com\/gw\/mtop\.youku\.haidai\.lantern\.appconfig\.get(\/|\?) '. as $o | try (if (.data|type)!="object" then . elif (.data.model|type)!="object" then . elif (.data.model.configInfo.bottomNavigate.data.bottomTabList|type)!="array" then . else (.data.model.configInfo.bottomNavigate.data.bottomTabList |= (map(if (type!="object") then . elif ((.type=="HOME") or (.type=="NEW_UCENTER") or (.type=="VIP_MEMBER")) then . else empty end) | to_entries | map(if (.value|type)=="object" then (.value + {"menuIndex":(.key+1)}) else .value end))) end) catch $o'
+http-response-jq ^https:\/\/acs\.youku\.com\/gw\/mtop\.youku\.huluwa\.dispatcher\.youthmode\.config2(\/|\?) '. as $o | try (if (.data|type)!="object" then . elif ((.data.result|type)=="object") then (.data.result={}) else . end) catch $o'
+http-response-jq ^https:\/\/acs\.youku\.com\/gw\/mtop\.youku\.soku\.yksearch(\/|\?) '. as $o | try (if (.data|type)!="object" then . elif (.data.nodes|type)!="array" then . else (.data.nodes |= map(if (type!="object") then empty elif (has("data")) then . else empty end)) end) catch $o'
 
 [Map Local]
 ^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.(pisp\.scripts\.get|xspace\.play\.position\.preload\.query|xspace\.poplayer\.position\.query) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/acs\.youku\.com\/gw\/mtop\.youku\.(pisp\.scripts\.get|xspace\.play\.position\.preload\.query|xspace\.poplayer\.position\.query)(\/|\?) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
 优酷 = type=http-response, pattern=^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.columbus\.(gateway\.new\.execute|home\.feed|home\.query|uc\.query|ycp\.query), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, requires-body=true, timeout=60,enable={{{yzku_enable}}}

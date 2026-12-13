@@ -1,10 +1,18 @@
 #!name=URL Rewrite
-#!desc=URL Rewrite Module
+#!desc=URL Rewrite Module 融合来源：son.zhiaon.top（funnyzak）、son.zhiaon.top（Maasea）。
 #!category=去广告
 #!author=funnyzak
+
+[General]
+force-http-engine-hosts = %APPEND% www.google.cn
 
 [URL Rewrite]
 ^https?:\/\/(www.)?g\.cn https://www.google.com 302
 ^https?:\/\/(www.)?google\.cn https://www.google.com 302
 ^https?:\/\/(www.)?taobao\.com\/ https://www.taobao.com/ 302
 ^https?:\/\/(www.)?jd\.com\/ https://www.jd.com/ 302
+^https?:\/\/(www.)?(g|google)\.cn https://www.google.com 302
+^https?:\/\/(ditu|maps).google\.cn https://maps.google.com 302
+
+[MITM]
+hostname = %APPEND% www.google.cn

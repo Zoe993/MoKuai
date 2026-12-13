@@ -1,5 +1,5 @@
 #!name=中羽在线净化[墨鱼版]
-#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求
+#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=@ddgksf2013
 #!date=2026-08-18
@@ -16,6 +16,7 @@ http-response-jq ^https:\/\/app\.badmintoncn\.com\/mag\/operative\/v\d+\/assista
 ^https:\/\/app\.badmintoncn\.com\/mag\/config\/v\d+\/iframe\/iframeView\?id=13 data-type=text data="" status-code=200 header="Content-Type: application/json"
 ^https:\/\/www\.badmintoncn\.com\/cboa\.php data-type=text data="" status-code=200 header="Content-Type: application/json"
 ^https:\/\/pc-mon\.snssdk\.com\/monitor_pc\/collect\/api\/pc_log data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/app\.badmintoncn\.com\/mag\/operative\/v\d\/ad\/listNotEndByPlace\?place=first_page data-type=base64 data=IA== status-code=200
 
 [MITM]
 hostname = %APPEND% app.badmintoncn.com, www.badmintoncn.com, pc-mon.snssdk.com

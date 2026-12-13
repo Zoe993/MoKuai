@@ -1,30 +1,19 @@
-#!name=小蚕霸王餐去广告与界面精简
-#!desc=v2：修好每次打开都要重新登录，去掉首页顶部红包横幅、金刚区、抽免单悬浮窗、底栏「大额补贴」大图标和我的页免单横条。
-#!category=Surge去广告
-#!author=Hey-sayiwanna
-#!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
-#!date=2026-12-12
-#!version=2
-#!arguments=arg_55ecb611:1
-#!arguments-desc=去掉首页金刚区：1=整块去掉（默认），0=只留挑战赛、红包雨、开红包、购物返现、爆品好价\n看视频领成长值 / 元宝用的广告 SDK 没拦，这个功能照常能用
-
-[Rule]
-AND,((DOMAIN,gw.xiaocantech.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
-DOMAIN-SUFFIX,baihemob.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,shunchangzhixing.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,bwton.com,REJECT-NO-DROP,pre-matching
-IP-CIDR,119.3.254.92/32,REJECT-NO-DROP,no-resolve,pre-matching
-DOMAIN,sensorsdata.xiaocanapp.com,REJECT-NO-DROP,pre-matching
-DOMAIN,analytics.oceanengine.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,xiaocantech.com,DIRECT
-DOMAIN-SUFFIX,xinyifm.cn,DIRECT
-DOMAIN-SUFFIX,realtech-inc.com,DIRECT
+#!name=小蚕霸王餐
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（Sliverkiss, 可莉🅥）。
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/XiaoCanBaWangCan.png
+#!date=2026-11-11 21:17:23
 
 [Map Local]
-^https?:\/\/web\.xinyifm\.cn\/oss\/xc-app-assets\/images\/lynx\/shopping-rebate\/tab_shopping_rebate_guide\.svga data-type=base64 data=IA== status-code=404
-
-[Script]
-XiaocanPure-Core = type=http-response, pattern=^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?|$), script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v2b.js, requires-body=true, timeout=8, argument=kk={{{arg_55ecb611}}}, engine=jsc, max-size=1048576, script-update-interval=86400
+^https?:\/\/zlsdk\.1rtb\.net\/sdk\/req_ad data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/web2\.realtech-inc\.com\/oss\/xc-app-assets\/configs\/common\/theme\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/sdk\.1rtb\.net\/sdk\/req_ad\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/gw\.xiaocantech\.com\/g\/pa data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://web2\.realtech-inc\.com/oss/xc-app-assets/configs/common/theme\.json data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://sdk\.1rtb\.net/sdk/req_ad\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gw\.xiaocantech\.com/g/pa data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [MITM]
-hostname = %APPEND% gw.xiaocantech.com, web.xinyifm.cn
+hostname = %APPEND% zlsdk.1rtb.net, web2.realtech-inc.com, sdk.1rtb.net, gw.xiaocantech.com
