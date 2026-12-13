@@ -1,5 +1,5 @@
 #!name=掌阅去广告
-#!desc=移除开屏广告、悬浮广告、弹窗广告、朗读音色广告及我的页面广告，移除各页面的横幅轮播图。
+#!desc=移除开屏广告、悬浮广告、弹窗广告、朗读音色广告及我的页面广告，移除各页面的横幅轮播图。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
@@ -20,6 +20,10 @@ http-response-jq ^https://(webboot\.zhangyue\.com|ih2\.ireader\.com)/bookstore/r
 ^https://(webboot\.zhangyue\.com|ih2\.ireader\.com)/zyapi/bookstore/user/mytab\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://(webboot\.zhangyue\.com|ih2\.ireader\.com)/zyboot/activity/mytab\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 https://(webboot\.zhangyue\.com|ih2\.ireader\.com)/zyam/app/app\.php\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/ih2\.ireader\.com\/zyapi\/bookstore\/ad\/ data-type=base64 data=IA== status-code=200
+^https?:\/\/ih2\.ireader\.com\/zyapi\/self\/screen\/ad data-type=base64 data=IA== status-code=200
+^https?:\/\/ih2\.ireader\.com\/zycl\/api\/ad\/ data-type=base64 data=IA== status-code=200
+^https?:\/\/book\.img\.ireader\.com\/group6\/M00 data-type=tiny-gif status-code=200
 
 [MITM]
-hostname = %APPEND% webboot.zhangyue.com, ih2.ireader.com
+hostname = %APPEND% webboot.zhangyue.com, ih2.ireader.com, book.img.ireader.com

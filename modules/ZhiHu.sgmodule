@@ -1,11 +1,11 @@
 #!name=知乎
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、yfamilys.com、son.zhiaon.top（zqzess）、hub.kelee.one（可莉🅥）、son.zhiaon.top（@blackmatrix7）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/zhihu.png
 #!date=2026-11-11 21:17:23
-#!arguments=vihu_enable:true
+#!arguments=vihu_enable:true, domain_policy:REJECT-DROP, clean_network_cfg:true, clean_tabs_feed:true, clean_detail_page:true, clean_search_mine:true
 
 [Rule]
 USER-AGENT,"AVOS*",REJECT
@@ -18,6 +18,23 @@ IP-CIDR,118.89.204.198/32,REJECT,no-resolve
 IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,REJECT,no-resolve
 DOMAIN,zxid-m.mobileservice.cn,REJECT
 IP-CIDR,103.41.167.237/32,REJECT,no-resolve
+DOMAIN,118.89.204.198,REJECT
+DOMAIN-KEYWORD,118.89.204.198,REJECT
+USER-AGENT,AVOS*,REJECT
+URL-REGEX,^https?:\/\/api\.zhihu\.com\/brand\/question\/\d+/card\?,REJECT
+URL-REGEX,^https?:\/\/www\.zhihu\.com\/api\/v4\/answers\/\d+\/recommendations,REJECT
+URL-REGEX,^https?:\/\/www\.zhihu\.com\/api\/v\d+\/brand\/question/\d+/card\?,REJECT
+URL-REGEX,^https?:\/\/www\.zhihu\.com\/appview\/(p|v2\/answer|zvideo)\/.*entry=(preload-topstory|preload-search|preload-subscription),REJECT
+URL-REGEX,^https?:\/\/api\.zhihu\.com/moments/hybrid\?,REJECT
+URL-REGEX,^https?:\/\/www\.zhihu\.com\/commercial_api\/banners_v3\/mobile_banner,REJECT
+URL-REGEX,^https?:\/\/www\.zhihu\.com\/api\/v4\/hot_recommendation,REJECT
+URL-REGEX,^https?:\/\/www\.zhihu\.com\/api\/v4/(questions|anwsers)\/\d+/related-readings,REJECT
+URL-REGEX,^https?:\/\/api\.zhihu\.com\/moments\/recent,REJECT
+URL-REGEX,^https?:\/\/zhuanlan\.zhihu\.com\/api\/articles\/\d+\/recommendation,REJECT
+RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/zhihu/zhihu_remove_ads.list,REJECT-NO-DROP
+URL-REGEX,^https?:\/\/api\.zhihu\.com\/commercial_api\/launch_v2\?,REJECT
+URL-REGEX,^https?:\/\/api\.zhihu\.com\/commercial_api\/real_time_launch_v2\?,REJECT
+DOMAIN,lens.zhihu.com,{{{domain_policy}}},pre-matching
 
 [URL Rewrite]
 ^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card _ reject
@@ -29,6 +46,64 @@ IP-CIDR,103.41.167.237/32,REJECT,no-resolve
 ^https:\/\/www\.zhihu\.com\/commercial_api\/banners_v3\/mobile_banner _ reject
 ^https:\/\/zhuanlan\.zhihu\.com\/api\/articles\/\d+\/recommendation _ reject
 ^https:\/\/zhstatic\.zhihu\.com\/brand-ad _ reject
+^https:\/\/www\.zhihu\.com\/appview\/v3\/zhmore _ reject
+^https?:\/\/api\.zhihu\.com\/ab\/api\/v1\/products\/zhihu\/platforms\/ios\/config _ reject
+^https?:\/\/api\.zhihu\.com\/ad-style-service\/request _ reject
+^https?://link\.zhihu\.com/\?target=https?%3A//(.*) https://$1 302
+^https?://oia\.zhihu\.com https://zhuanlan.zhihu.com 302
+^https?:\/\/api\.zhihu\.com\/people\/self\/new_user_card _ reject
+^https://oia\.zhihu\.com/articles/([0-9]+)\?.* https://zhuanlan.zhihu.com/p/$1 307
+^https://oia\.zhihu\.com/answers/([0-9]+)\?.* https://www.zhihu.com/answer/$1 307
+^https?://link\.zhihu\.com/\?target=(https?)%3A//(.*) $1://$2 307
+
+[Header Rewrite]
+http-request ^https:\/\/www\.zhihu\.com\/ header-replace User-Agent "Mozilla/5.0 (Windows Phone 10)"
+http-request ^https://www\.zhihu\.com\/(question|topic) header-replace User-Agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/78.0.3904.108 Safari/537.36"
+
+[Body Rewrite]
+http-response-jq ^https://m-cloud\.zhihu\.com/api/cloud/zhihu/config/all\? 'def drop_keys: {"km_httpdns_new_config_tars":true,"preFetchHttpDns":true,"httpdns_detector_use_concurrent":true,"httpdns_use_memory_cache":true,"httpdns_new_config_tars":true,"coreNetworkConf_useTars":true,"km_coreNetworkConf_useTars":true,"sugarQuicConfig":true,"quic_dns_detect_enable":true,"quicMixAB":true,"quic_downgrade_enable":true,"quic_priority_strategy":true,"quic_check_health_enable":true,"tquic_configuration":true,"networkExprimentList":true,"tars_ab_list":true,"zaSetExtraRequestHeader":true}; .data.configs |= map(select((drop_keys[.configKey] // false) | not) | if (.configValue | type) == "object" then del(.configValue.delayHttpdns, .configValue.dnsParser, .configValue.HTTPDNS) else . end)'
+http-response-jq ^https://api\.zhihu\.com/root/tab/v\d(?:\?.+)?$ '.tab_list |= map(select(.tab_type == "follow" or .tab_type == "recommend" or .tab_type == "hot" or .tab_type == "ring_tab"))'
+http-response-jq ^https://api\.zhihu\.com/topstory/recommend\? '.data |= map(select(.type == "ComponentCard"))'
+http-response-jq ^https://api\.zhihu\.com/questions/\d+/feeds\? 'del(.ad_info)'
+http-response-jq ^https://api\.zhihu\.com/comment_v\d/(answers|pins)/\d+/root_comment\? 'del(.atmosphere_voting_config)'
+http-response-jq ^https://(api|page-info)(?:\.zhihu)?\.com/answers/v\d/\d+(?:\?.*)?$ 'del(.third_business, .float_search_word)'
+http-response-jq ^https://api\.zhihu\.com/(articles|answers|pins)/v\d/\d+\? 'del(.third_business, .ring_info, .interaction_bar_plugins)'
+http-response-jq ^https://api\.zhihu\.com/comment_v\d/answers/\d+/list-headers$ 'del(.continuous_consumption_module)'
+http-response-jq ^https://api\.zhihu\.com/podcasts/hub/v\d$ 'del(.banners)'
+http-response-jq ^https://api\.zhihu\.com/search/recommend_query/v\d\? '.recommend_queries.queries |= map(select(.type == "normal"))'
+http-response-jq ^https://api\.zhihu\.com/search_v\d\? 'del(.pendant)'
+http-response-jq ^https://api\.zhihu\.com/search/tabs\? '.data |= map(select(.t | IN("general", "ai_zhida", "recent", "people", "zvideo", "ring", "topic", "podcast", "column", "pin", "favlist")))'
+http-response-jq ^https://api\.zhihu\.com/people/self$ 'del(.vip_info.entrance_new.right_button, .vip_info.entrance_v2)'
+http-response-jq ^https://appcloud2\.zhihu\.com/v3/config 'if ({{{clean_network_cfg}}} and type == "object" and (.config | type) == "object") then .config |= (del(.hp_channel_tab) | .zvideo_max_number = 1 | .is_show_followguide_alert = false | (if (.homepage_feed_tab | type) == "object" and (.homepage_feed_tab.tab_infos | type) == "array" then .homepage_feed_tab.tab_infos |= map(select(type == "object" and .tab_type? == "activity_tab") | .start_time = "3818332800" | .end_time = "3818419199") else . end) | (if (.zombie_conf | type) == "object" then .zombie_conf.zombieEnable = false else . end) | (if (.gray_mode | type) == "object" then (.gray_modeenable = false | .gray_mode |= (.start_time = "3818332800" | .end_time = "3818419199")) else . end) | (if (.zhcnh_thread_sync | type) == "object" then .zhcnh_thread_sync |= (.LocalDNSSetHostWhiteList = [] | .isOpenLocalDNS = "0" | .ZHBackUpIP_Switch_Open = "0" | .dns_ip_detector_operation_lock = "1" | .ZHHTTPSessionManager_setupZHHTTPHeaderField = "1") else . end)) else . end'
+http-response-jq ^https://api\.zhihu\.com/root/tab/v\d(?:\?|$) '["follow","recommend","hot","ring_tab"] as $keep | if ({{{clean_tabs_feed}}} and type == "object" and (.tab_list | type) == "array") then .tab_list |= map(select(type == "object" and ((.tab_type? // "") as $t | ($keep | index($t)) != null))) else . end'
+http-response-jq ^https://api\.zhihu\.com/feed/render/tab/config\? '["recommend","section"] as $keep | if ({{{clean_tabs_feed}}} and type == "object" and (.selected_sections | type) == "array") then .selected_sections |= map(select(type == "object" and ((.tab_type? // "") as $t | ($keep | index($t)) != null))) else . end'
+http-response-jq ^https://api\.zhihu\.com/moments_v3 'if ({{{clean_tabs_feed}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or (((.title? // "") | tostring | contains("为您推荐")) | not))) else . end'
+http-response-jq ^https://api\.zhihu\.com/topstory/hot-lists/total 'if ({{{clean_tabs_feed}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or (has("ad") | not))) else . end'
+http-response-jq ^https://api\.zhihu\.com/v2/topstory/hot-lists/everyone-seeing\? 'if ({{{clean_tabs_feed}}} and type == "object" and (.data | type) == "object" and (.data.data | type) == "array") then .data.data |= map(select(type != "object" or (((.target?.metrics_area?.text? // "") | tostring | contains("合作推广")) | not))) else . end'
+http-response-jq ^https://api\.zhihu\.com/questions/\d+(?:/answers|/feeds|\?include=) 'if ({{{clean_tabs_feed}}} and type == "object") then (del(.ad_info, .query_info) | (if (.data | type) == "object" then .data |= del(.ad_info) elif (.data | type) == "array" then .data |= map(select(type != "object" or (((.target?.answer_type? // "") | tostring | contains("paid")) | not))) else . end)) else . end'
+http-response-jq ^https://(?:api|page-info)(?:\.zhihu)?\.com/answers/v\d/\d+(?:\?|$) 'if ({{{clean_detail_page}}} and type == "object") then (del(.third_business, .float_search_word) | if (.structured_content | type) == "object" and (.structured_content.segments | type) == "array" then .structured_content.segments |= map(select(type != "object" or .type? != "card")) else . end) else . end'
+http-response-jq ^https://api\.zhihu\.com/(?:articles|answers|pins)/v\d/\d+\? 'if ({{{clean_detail_page}}} and type == "object") then del(.third_business, .ring_info, .interaction_bar_plugins) else . end'
+http-response-jq ^https://api\.zhihu\.com/comment_v5/(?:answers|pins)/\d+/root_comment\? 'if ({{{clean_detail_page}}} and type == "object") then del(.atmosphere_voting_config) else . end'
+http-response-jq ^https://api\.zhihu\.com/next-bff 'if ({{{clean_detail_page}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or ((((.origin_data?.type? // "") | tostring | contains("ad")) or ((.origin_data?.resource_type? // "") | tostring | contains("ad")) or ((.origin_data?.next_guide?.title? // "") | tostring | contains("推荐"))) | not))) else . end'
+http-response-jq ^https://api\.zhihu\.com/next-data 'if ({{{clean_detail_page}}} and type == "object" and (.data | type) == "object" and (.data.data | type) == "array") then .data.data |= map(select(type != "object" or ((((.type? // "") | tostring | contains("ad")) or ((.data?.answer_type? // "") | tostring | contains("PAID"))) | not))) else . end'
+http-response-jq ^https://api\.zhihu\.com/next-render 'if ({{{clean_detail_page}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or (((.adjson != null) or (.section_info != null) or (.tips != null) or ((.type? // "") | tostring | contains("ad")) or ((.business_type? // "") | tostring | contains("paid")) or ((.biz_type_list? | type) == "array" and ((.biz_type_list | index("article")) != null or (.biz_type_list | index("content")) != null))) | not))) else . end'
+http-response-jq ^https://www\.zhihu\.com/api/v4/answers/\d+/recommendations?\? 'if ({{{clean_detail_page}}} and type == "object") then del(.data, .paging) else . end'
+http-response-jq ^https://www\.zhihu\.com/api/v4/articles/\d+/recommendations?\? 'if ({{{clean_detail_page}}} and type == "object") then del(.ad_info, .paging, .recommend_info) else . end'
+http-response-jq ^https://api\.zhihu\.com/bazaar/vip_tab/header\? 'if ({{{clean_search_mine}}} and type == "object") then del(.activity_banner, .activity_window, .vip_tip) else . end'
+http-response ^https://api\.zhihu\.com/search/recommend_query/v2\? recommend_queries:\{.+\} recommend_queries:{}
+http-response-jq ^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/zhihu\/config\/all\? 'def drop_keys: {"km_httpdns_new_config_tars":true,"preFetchHttpDns":true,"httpdns_detector_use_concurrent":true,"httpdns_use_memory_cache":true,"httpdns_new_config_tars":true,"coreNetworkConf_useTars":true,"km_coreNetworkConf_useTars":true,"sugarQuicConfig":true,"quic_dns_detect_enable":true,"quicMixAB":true,"quic_downgrade_enable":true,"quic_priority_strategy":true,"quic_check_health_enable":true,"tquic_configuration":true,"networkExprimentList":true,"tars_ab_list":true,"zaSetExtraRequestHeader":true}; .data.configs |= map(select((drop_keys[.configKey] // false) | not) | if (.configValue | type) == "object" then del(.configValue.delayHttpdns, .configValue.dnsParser, .configValue.HTTPDNS) else . end)'
+http-response-jq ^https:\/\/api\.zhihu\.com\/root\/tab\/v\d(?:\?.+)?$ '.tab_list |= map(select(.tab_type == "follow" or .tab_type == "recommend" or .tab_type == "hot" or .tab_type == "ring_tab"))'
+http-response-jq ^https:\/\/api\.zhihu\.com\/topstory\/recommend\? '.data |= map(select(.type == "ComponentCard"))'
+http-response-jq ^https:\/\/api\.zhihu\.com\/questions\/\d+\/feeds\? 'del(.ad_info)'
+http-response-jq ^https:\/\/api\.zhihu\.com\/comment_v\d\/(answers|pins)\/\d+\/root_comment\? 'del(.atmosphere_voting_config)'
+http-response-jq ^https:\/\/(api|page-info)(?:\.zhihu)?\.com\/answers\/v\d\/\d+(?:\?.*)?$ 'del(.third_business, .float_search_word)'
+http-response-jq ^https:\/\/api\.zhihu\.com\/(articles|answers|pins)\/v\d\/\d+\? 'del(.third_business, .ring_info, .interaction_bar_plugins)'
+http-response-jq ^https:\/\/api\.zhihu\.com\/comment_v\d\/answers\/\d+\/list-headers$ 'del(.continuous_consumption_module)'
+http-response-jq ^https:\/\/api\.zhihu\.com\/podcasts\/hub\/v\d$ 'del(.banners)'
+http-response-jq ^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v\d\? '.recommend_queries.queries |= map(select(.type == "normal"))'
+http-response-jq ^https:\/\/api\.zhihu\.com\/search_v\d\? 'del(.pendant)'
+http-response-jq ^https:\/\/api\.zhihu\.com\/search\/tabs\? '.data |= map(select(.t | IN("general", "ai_zhida", "recent", "people", "zvideo", "ring", "topic", "podcast", "column", "pin", "favlist")))'
+http-response-jq ^https:\/\/api\.zhihu\.com\/people\/self$ 'del(.vip_info.entrance_new.right_button, .vip_info.entrance_v2)'
 
 [Map Local]
 ^https:\/\/api\.zhihu\.com\/commercial_api\/(?:answer\/\d+\/bottom-v2|article\/\d+\/bottom-v2|banners_v3\/app_topstory_banner|launch_v2|real_time_launch_v2) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -45,6 +120,66 @@ IP-CIDR,103.41.167.237/32,REJECT,no-resolve
 ^https:\/\/api\.zhihu\.com\/ad-style-service\/request data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/appcloud2\.zhihu\.com\/v3\/resource\?group_name=mp data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/api\.zhihu\.com\/distribute\/rhea\/qa_ad_card\/h5\/recommendation\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/api\.zhihu\.com\/commercial_api\/ data-type=text data="{}" status-code=200
+^https:\/\/api\.zhihu\.com\/people\/homepage_entry_v2 data-type=text data="{}" status-code=200
+^https:\/\/api\.zhihu\.com\/ab\/api\/v1\/products\/zhihu\/platforms\/ios\/config data-type=text data="{}" status-code=200
+^https:\/\/www\.zhihu\.com\/api\/v4\/hot_recommendation data-type=text data="{}" status-code=200
+^https:\/\/www\.zhihu\.com\/api\/v4\/mcn\/v2\/linkcards\? data-type=text data="{}" status-code=200
+^https:\/\/www\.zhihu\.com\/api\/v4/(?:answers|questions)\/\d+/related-readings data-type=text data="{}" status-code=200
+^https:\/\/www\.zhihu\.com\/commercial_api\/banners_v3\/mobile_banner data-type=text data="{}" status-code=200
+^https:\/\/zhuanlan\.zhihu\.com\/api\/articles\/\d+\/recommendation data-type=text data="{}" status-code=200
+^https?:\/\/118\.89\.204\.198 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/103\.41\.167\.237 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/2402:4e00:1200:ed00:0:9089:6dac:96b6 data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.zhihu\.com\/commercial_api\/launch_v2\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.zhihu\.com\/commercial_api\/real_time_launch_v2\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.zhihu\.com\/brand\/question\/\d+/card\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/www\.zhihu\.com\/api\/v\d+\/brand\/question/\d+/card\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.zhihu\.com\/moments\/tab_v2 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.zhihu\.com\/(notifications\/v\d\/count) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/www\.zhihu\.com\/api\/v\d\/answers\/\d+\/recommendations data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.zhihu\.com\/me\/guides data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.zhihu\.com\/moments\/recent data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.zhihu\.com\/api\/v4\/ecom_data\/config data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.zhihu\.com\/content-distribution-core\/bubble\/common\/settings data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.zhihu\.com\/feed\/render\/revisit\/current_reading data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.zhihu\.com\/feed\/render\/revisit\/tag_config data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/www\.zhihu\.com\/api\/v\d+\/search\/related_queries\/answer data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.zhihu\.com\/commercial_api\/banners_v3\/app_topstory_banner data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.zhihu\.com/ad-style-service/request$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.zhihu\.com/commercial_api/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.zhihu\.com/commercial_api/banners_v\d/app_float_corner\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.zhihu\.com/next-render\?id=\d+&type=answer data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.zhihu\.com/commercial_api/answer/\d+/bottom-v\d$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.zhihu\.com/related_recommend/feed/waterfall\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.zhihu\.com/search/preset_words\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.zhihu\.com/search/related_queries/question/\d+$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://zhida\.zhihu\.com/ai_ingress/knowledge/square/categories/feeds\?categoryId=1%7D$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://zhida\.zhihu\.com/ai_ingress/ai_chat/guidance$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.zhihu\.com/content-distribution-core/bubble/common/show$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://www\.zhihu\.com/api/v\d/members/homepage_card$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.zhihu\.com/people/homepage_entry_v\d$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.zhihu\.com/kvip/right/my_card\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.zhihu\.com/unlimited/go/my_card/v\d\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.zhihu\.com/(?:commercial_api/|ad-style-service/request(?:$|\?)|ab/api/v1/products/zhihu/platforms/ios/config|distribute/rhea/qa_ad_card/h5/recommendation\?|next-render\?id=\d+&type=answer) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://api\.zhihu\.com/(?:content-distribution-core/bubble/common/(?:show$|settings)|bazaar/float_window|market/popovers_v2|root/window|me/guides|moments/lastread|drama/hot-drama-list) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://api\.zhihu\.com/(?:people/homepage_entry_v\d|kvip/right/my_card\?|unlimited/go/my_card/v\d\?|search/(?:hot_search|preset_words|related_queries/question/\d+$)|prague/related_suggestion_native/feed\?|related_recommend/feed/waterfall\?|comment_v5/(?:articles|answers)/\d+/list-headers|v5\.1/topics/answer/\d+/relation) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://api\.zhihu\.com/unlimited/go/my_card(?:[^/]|$) data-type=base64 data="" status-code=404
+^https://www\.zhihu\.com/api/v\d/(?:members/homepage_card$|hot_recommendation|mcn/v2/linkcards\?|(?:answers|questions)/\d+/related-readings|search/(?:clicked_recommendation\?|related_queries/(?:article|answer)/\d+))|^https://www\.zhihu\.com/commercial_api/banners_v3/mobile_banner data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://www\.zhihu\.com/appview/v3/zhmore data-type=base64 data="" status-code=404
+^https://(?:zhida\.zhihu\.com/ai_ingress/(?:ai_chat/guidance$|knowledge/square/categories/feeds\?categoryId=1%7D$)|appcloud2\.zhihu\.com/v3/resource\?group_name=mp|zhuanlan\.zhihu\.com/api/articles/\d+/recommendation) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https:\/\/api\.zhihu\.com\/fringe\/ad data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.zhihu\.com\/ad data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.zhihu\.com\/next-render\?id=\d+&type=answer data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.zhihu\.com\/search\/preset_words\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.zhihu\.com\/search\/related_queries\/question\/\d+$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/zhida\.zhihu\.com\/ai_ingress\/knowledge\/square\/categories\/feeds\?categoryId=1%7D$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/zhida\.zhihu\.com\/ai_ingress\/ai_chat\/guidance$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.zhihu\.com\/content-distribution-core\/bubble\/common\/show$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/www\.zhihu\.com\/api\/v\d\/members\/homepage_card$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.zhihu\.com\/people\/homepage_entry_v\d$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.zhihu\.com\/kvip\/right\/my_card\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card\/v\d\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
 知乎移除首页推广 = type=http-response, pattern=^https:\/\/(?:api|page-info)\.zhihu\.com\/(?:answers|articles)\/v2\/\d+, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js, requires-body=true,enable={{{vihu_enable}}}
@@ -59,6 +194,65 @@ IP-CIDR,103.41.167.237/32,REJECT,no-resolve
 知乎移除回答详情页推广_3 = type=http-response, pattern=^https:\/\/www\.zhihu\.com\/api\/v4\/(?:articles|answers)\/\d+\/recommendations?\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js, requires-body=true,enable={{{vihu_enable}}}
 知乎拦截服务器推送配置 = type=http-response, pattern=^https:\/\/appcloud2\.zhihu\.com\/v3\/config, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js, requires-body=true,enable={{{vihu_enable}}}
 知乎拦截服务器推送配置_2 = type=http-response, pattern=^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/config\/all\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js, requires-body=true,enable={{{vihu_enable}}}
+移除回答底部卡片推广 = type=http-response, pattern=^https:\/\/(?:api|page-info)\.zhihu\.com\/(?:answers|articles)\/v2\/\d+, script-path=https://kelee.one/Resource/Script/Zhihu/Zhihu_remove_ads.js, requires-body=true
+移除首页悬浮图标 = type=http-response, pattern=^https:\/\/api\.zhihu\.com\/commercial_api\/app_float_layer, script-path=https://kelee.one/Resource/Script/Zhihu/Zhihu_remove_ads.js, requires-body=true
+移除推荐信息流推广 = type=http-response, pattern=^https:\/\/api\.zhihu\.com\/feed\/render\/tab\/config\?, script-path=https://kelee.one/Resource/Script/Zhihu/Zhihu_remove_ads.js, requires-body=true
+移除推荐信息流推广_2 = type=http-response, pattern=^https:\/\/api\.zhihu\.com\/(?:moments_v3|topstory\/hot-lists\/total|topstory\/recommend), script-path=https://kelee.one/Resource/Script/Zhihu/Zhihu_remove_ads.js, requires-body=true
+精简顶部标签 = type=http-response, pattern=^https:\/\/api\.zhihu\.com\/root\/tab, script-path=https://kelee.one/Resource/Script/Zhihu/Zhihu_remove_ads.js, requires-body=true
+移除热榜信息流推广 = type=http-response, pattern=^https:\/\/api\.zhihu\.com\/v2\/topstory\/hot-lists\/everyone-seeing\?, script-path=https://kelee.one/Resource/Script/Zhihu/Zhihu_remove_ads.js, requires-body=true
+移除下一个回答推广、评论区顶部推广 = type=http-response, pattern=^https:\/\/api\.zhihu\.com\/next-(?:bff|data|render), script-path=https://kelee.one/Resource/Script/Zhihu/Zhihu_remove_ads.js, requires-body=true
+移除回答详情页推广 = type=http-response, pattern=^https:\/\/www\.zhihu\.com\/api\/v4\/(?:articles|answers)\/\d+\/recommendations?\?, script-path=https://kelee.one/Resource/Script/Zhihu/Zhihu_remove_ads.js, requires-body=true
+拦截服务器推送配置 config = type=http-response, pattern=^https:\/\/appcloud2\.zhihu\.com\/v3\/config, script-path=https://kelee.one/Resource/Script/Zhihu/Zhihu_remove_ads.js, requires-body=true
+拦截服务器推送配置 config all = type=http-response, pattern=^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/zhihu\/config\/all\?, script-path=https://kelee.one/Resource/Script/Zhihu/Zhihu_remove_ads.js, requires-body=true
+zheye.min = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/people\/, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min1 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/feed-root\/block, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min2 = type=http-response, pattern=^https?:\/\/m-cloud\.zhihu\.com\/api\/cloud\/config\/all\?, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min3 = type=http-response, pattern=^https?:\/\/appcloud2\.zhihu\.com\/v\d+\/config, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min4 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/user-credit\/basis, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min5 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/moments_v3\?, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min6 = type=http-response, pattern=^https:\/\/api\.zhihu\.com\/topstory\/recommend, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min7 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/settings\/blocked_users, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min8 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/(v4\/)?questions\/\d+, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min9 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/next-data, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min10 = type=http-response, pattern=^https?:\/\/www\.zhihu\.com\/api\/v4\/comment_v5\/answers\/\d+\/abstract_comment\?, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min11 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/(comment_v5\/)?(answers|comments?|articles|pins)\/\d+\/(root_|child_)?comments?, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min12 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/notifications\/v3\/(message|timeline\/entry\/system_message), script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min13 = type=http-response, pattern=^https?:\/\/www\.zhihu\.com\/appview\/v2\/answer\/.*(entry=(?!(preload-topstory|preload-search|preload-subscription)))?, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min14 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/next\?, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min15 = type=http-response, pattern=^https?:\/\/www\.zhihu\.com\/api\/v\d\/articles\/\d+\/recommendation\?, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min16 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/topstory\/hot-lists?(\?|\/), script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+zheye.min17 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/search\/preset_words\?, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true
+知乎_处理用户信息 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/people\/, script-path=https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js, requires-body=true, max-size=0
+知乎_信息流去广告 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/(moments|topstory)(\/|\?)?(recommend|action=|feed_type=)(?!\/people), script-path=https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js, requires-body=true, max-size=0
+知乎_获取黑名单 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/settings\/blocked_users, script-path=https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js, requires-body=true, max-size=0
+知乎_官方消息去广告 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/notifications\/v3\/(message|timeline\/entry\/system_message), script-path=https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js, requires-body=true, max-size=0
+知乎_预置关键词去广告 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/search\/preset_words\?, script-path=https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js, requires-body=true, max-size=0
+知乎_回答列表去广告 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/v4\/questions, script-path=https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js, requires-body=true, max-size=0
+知乎_回答内容优化 = type=http-response, pattern=^https?:\/\/www\.zhihu\.com\/appview\/v2\/answer\/.*(entry=(?!(preload-topstory|preload-search|preload-subscription)))?, script-path=https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js, requires-body=true, max-size=0
+知乎_优化软件配置 = type=http-response, pattern=^https?:\/\/appcloud2\.zhihu\.com\/v\d+\/config, script-path=https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js, requires-body=true, max-size=0
+知乎_热搜去广告 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/search\/top_search\/tabs\/hot\/items, script-path=https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js, requires-body=true, max-size=0
+知乎_热榜去广告 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/topstory\/hot-lists?(\?|\/), script-path=https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js, requires-body=true, max-size=0
+知乎_评论去广告 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/(comment_v5\/)?(answers|comments?|articles|pins)\/\d+\/(root_|child_)?comments?, script-path=https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js, requires-body=true, max-size=0
+知乎_解锁关键词屏蔽 = type=http-request, pattern=^https?:\/\/api\.zhihu\.com\/feed-root\/block, script-path=https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js, requires-body=true, max-size=0
+哲也_处理用户信息 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/people\/, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_解锁关键词屏蔽 = type=http-request, pattern=^https?:\/\/api\.zhihu\.com\/feed-root\/block, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_优化软件配置1 = type=http-response, pattern=^https?:\/\/m-cloud\.zhihu\.com\/api\/cloud\/config\/all\?, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_优化软件配置2 = type=http-response, pattern=^https?:\/\/appcloud2\.zhihu\.com\/v\d+\/config, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_优化软件配置3 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/feed\/render\/tab\/config, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+修改用户盐值 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/user-credit\/basis, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_关注列表优化 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/moments_v3\?, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_推荐页优化 = type=http-response, pattern=^https:\/\/api\.zhihu\.com\/topstory\/recommend, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_同步黑名单 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/settings\/blocked_users, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_回答列表优化 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/(v4\/)?questions\/\d+, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_回答信息流优化 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/next-(data|bff|render), script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_评论摘要优化 = type=http-response, pattern=^https?:\/\/www\.zhihu\.com\/api\/v4\/comment_v5\/answers\/\d+\/abstract_comment\?, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_评论优化 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/(comment_v5\/)?(answers|comments?|articles|pins)\/\d+\/(root_|child_)?comments?, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_消息优化 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/notifications\/v3\/(message|timeline\/entry\/system_message), script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_回答内容优化 = type=http-response, pattern=^https?:\/\/www\.zhihu\.com\/appview\/v2\/answer\/.*(entry=(?!(preload-topstory|preload-search|preload-subscription)))?, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_回答翻页优化 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/next\?, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_文章优化 = type=http-response, pattern=^https?:\/\/www\.zhihu\.com\/api\/v\d\/articles\/\d+\/recommendation\?, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_热榜优化 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/topstory\/hot-lists(\?|\/), script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
+哲也_预置关键词优化 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/search\/preset_words\?, script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, max-size=0
 
 [MITM]
-hostname = %APPEND% api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com
+hostname = %APPEND% api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com, *.zhihu.com, zhihu.com

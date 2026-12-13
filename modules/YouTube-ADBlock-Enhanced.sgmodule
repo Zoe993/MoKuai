@@ -1,10 +1,10 @@
 #!name=YouTube 去广告
-#!desc=拦截 YouTube 播放与信息流接口的广告配置，提供后台播放、字幕目标语言与日志记录开关；依赖当前 YouTube 接口协议与 MITM。
+#!desc=拦截 YouTube 播放与信息流接口的广告配置，提供后台播放、字幕目标语言与日志记录开关；依赖当前 YouTube 接口协议与 MITM。 融合来源：son.zhiaon.top（devchristian1337 (Minis 转换)）、son.zhiaon.top（Tartarus2014）、son.zhiaon.top（Maasea）、Rule-Hub、ddgksf2013.top（Maasea）、hub.kelee.one（Maasea, VirgilClyne, Choler, DivineEngine, app2smile）、nutrepo.com（Maasea）、son.zhiaon.top（app2smile）。
 #!category=去广告
 #!author=devchristian1337 (Minis 转换)
 #!homepage=https://github.com/devchristian1337/loon-plugins/blob/main/README.md
 #!version=v1.0.0
-#!arguments=background_playback:false, playback_region:original, translation_enabled:false, translation_target:zh-CN, hide_home_shorts:false, log_enabled:false, log_level:info, capture_budget:32
+#!arguments=background_playback:false, playback_region:original, translation_enabled:false, translation_target:zh-CN, hide_home_shorts:false, log_enabled:false, log_level:info, capture_budget:32, arg_1c62dce7:"", arg_64c4fefc:"", arg_7239f64a:"", arg_9193a7ed:"", arg_d063b53f:"", arg_f68c4753:"", autoHd:false, blockAi:false, blockGames:false, blockShorts:false, blockStore:false, blockUpload:false, blockVerticalLive:false, jumpAhead:false, onTheGo:false, homeFeedPatch:true, captionLang:zh-Hans, lyricLang:off, blockImmersive:false, debug:false
 #!arguments-desc=【background_playback】\n功能说明：尝试为普通视频保留后台播放，切换 App 或锁屏后继续播放音频。\n配置方法：填 true 或 false，默认 false。\n取值示例：\n· true：开启后台播放\n· false：关闭（默认）\n注意事项：直播与受限内容仍由 YouTube 侧决定；需开启 MITM 并信任证书。\n\n【playback_region】\n功能说明：调整播放请求中的客户端地区字段（gl 参数）。\n配置方法：填 original 保持当前地区，或填 CN / HK / TW / US / JP / KR / SG / GB / DE / RU。\n取值示例：\n· original：保持当前地区（默认）\n· TW：按台湾地区参数请求\n注意事项：只改请求字段，不改变出口 IP；实际效果未实测。\n\n【translation_enabled】\n功能说明：改写已有字幕轨道的目标语言，使其按指定语言请求。\n配置方法：填 true 或 false，默认 false。\n取值示例：\n· true：启用字幕语言改写\n· false：关闭（默认）\n注意事项：只处理已存在的字幕轨道，视频本身没有字幕时不生成字幕。\n\n【translation_target】\n功能说明：选择字幕的目标语言。\n配置方法：填 zh-CN 或 en-US，默认 zh-CN。\n取值示例：\n· zh-CN：简体中文\n· en-US：英文\n注意事项：仅在 translation_enabled 为 true 时生效。\n\n【hide_home_shorts】\n功能说明：尝试移除首页的 Shorts 栏。\n配置方法：填 true 或 false，默认 false。\n取值示例：\n· true：隐藏首页 Shorts\n· false：保留（默认）\n注意事项：依赖接口响应结构，YouTube 改版后可能失效。\n\n【log_enabled】\n功能说明：记录请求日志，用于排查问题或导出分析。\n配置方法：填 true 或 false，默认 false。\n取值示例：\n· true：开启日志\n· false：关闭（默认）\n注意事项：开启后会增加处理开销，日常使用建议关闭。\n\n【log_level】\n功能说明：日志详细程度。\n配置方法：填 info / debug / warn / error，默认 info。\n取值示例：\n· info：常规信息（默认）\n· debug：详细调试\n注意事项：仅在 log_enabled 为 true 时才有输出。\n\n【capture_budget】\n功能说明：日志记录的容量上限，单位 MB。\n配置方法：填 16、32 或 64，默认 32。\n取值示例：\n· 16：较小占用\n· 32：默认\n注意事项：仅在 log_enabled 为 true 时生效。\n\n————\n\n整体备注：\n· 数据来源：youtubei.googleapis.com、youtube.com 与 googlevideo.com 的接口响应\n· 刷新机制：命中原请求即处理，无缓存\n· 执行方式：拦截 QUIC 使流量回落 TCP，再由脚本改写播放与信息流响应\n· 异常处理：脚本解析失败时原样透传，不阻断播放\n· 隐私安全：不读取、不存储账号凭据；日志仅存本机\n· 兼容性：需开启 MITM 并信任证书；脚本依赖远程地址，已设 24 小时更新间隔；原插件中经 Loon 条件语法实现的采样与频道屏蔽未转换
 
 [Rule]
@@ -12,9 +12,39 @@ AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+URL-REGEX,https?:\/\/.+.googlevideo.com\/ptracking\?pltype=adhost,REJECT
+URL-REGEX,https?:\/\/.+.youtube.com\/api\/stats\/ads,REJECT
+URL-REGEX,https?:\/\/.+.youtube.com\/get_midroll_,REJECT
+URL-REGEX,https?:\/\/.+.youtube.com\/pagead\/,REJECT
+URL-REGEX,https?:\/\/.+.youtube.com\/ptracking\?,REJECT
+URL-REGEX,https?:\/\/.+.youtube.com\/_get_ads,REJECT
+URL-REGEX,https?:\/\/premiumyva.appspot.com\/vmclickstoadvertisersite,REJECT
+URL-REGEX,https?:\/\/s0.2mdn.net\/ads\/,REJECT
+URL-REGEX,https?:\/\/stats.tubemogul.com\/stats\/,REJECT
+URL-REGEX,https?:\/\/youtubei.googleapis.com\/.+ad_break,REJECT
+URL-REGEX,https?:\/\/youtubei.googleapis.com\/youtubei\/.+(ad|log),REJECT
+URL-REGEX,https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adformat,REJECT
+URL-REGEX,https?:\/\/[\w-]+\.googlevideo\.com\/.+&(oad|ctier),REJECT
+AND,((DOMAIN-SUFFIX,googlevideo.com), (PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,youtubei.googleapis.com), (PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,QUIC)),REJECT
+
+[URL Rewrite]
+(^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) $1$2$3 302
 
 [Header Rewrite]
 http-request ^https:\/\/(?:[\w-]+\.)*googlevideo\.com(?::443)?\/ header-replace Alt-Svc clear
+
+[Map Local]
+^https?+:\/\/.+?\.googlevideo\.com\/.+?(?>&oad|ctier) data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?+:\/\/\w+?\.youtube\.com\/api\/.+?ad data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?+:\/\/\w+?\.youtube\.com\/p(?>agead|tracking) data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?+:\/\/youtubei\.googleapis\.com\/youtubei\/.+?(?>ad|log)_ data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?://(?:s\.youtube\.com/api/stats/ads|www\.youtube\.com/(?:pagead|pcs)/) data-type=base64 data="" status-code=404
 
 [Script]
 YT台词语言 = type=http-request, pattern=^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$, script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js, timeout=10, argument=translation_enabled={{{translation_enabled}}}&translation_target={{{translation_target}}}, script-update-interval=86400
@@ -25,6 +55,20 @@ YT信息流响应 = type=http-response, pattern=^https:\/\/(?:youtubei(?:-att)?\
 YT播放响应 = type=http-response, pattern=^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:player|get_watch)(?:\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/reel\/reel_watch_sequence(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js, requires-body=true, binary-body-mode=true, timeout=10, argument=log_enabled={{{log_enabled}}}&log_level={{{log_level}}}&capture_budget={{{capture_budget}}}&background_playback={{{background_playback}}}, script-update-interval=86400
 YT媒体响应 = type=http-response, pattern=^https:\/\/[\w-]+\.googlevideo\.com\/(?:videoplayback|initplayback)(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js, timeout=10, argument=log_enabled={{{log_enabled}}}&log_level={{{log_level}}}&capture_budget={{{capture_budget}}}, script-update-interval=86400
 YT配置缓存 = type=http-response, pattern=^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:config|log_event)(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js, requires-body=true, binary-body-mode=true, timeout=10, argument=log_enabled={{{log_enabled}}}&log_level={{{log_level}}}&capture_budget={{{capture_budget}}}, script-update-interval=86400
+youtube.request = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|reel\/reel_watch_sequence|get_watch), script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js, requires-body=true, binary-body-mode=true, engine={{{arg_7239f64a}}}, max-size=-1
+youtube.response = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch), script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js, requires-body=true, binary-body-mode=true, argument={"lyricLang":"{{{arg_64c4fefc}}}","captionLang":"{{{arg_d063b53f}}}","blockUpload":{{{arg_1c62dce7}}},"blockImmersive":{{{arg_9193a7ed}}},"debug":{{{arg_f68c4753}}}}, engine={{{arg_7239f64a}}}, max-size=-1
+YouTube.Stash.request = type=http-request,pattern=^https?://(?:(?:youtubei\.googleapis\.com/youtubei/v1/(?:player/ad_break|log_event))|(?:[A-Za-z0-9_-]+\.googlevideo\.com/(?:initplayback|videoplayback)))(?:\?.*)?$,requires-body=true,binary-body-mode=true,timeout=15,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/YouTube-ADBlock-Enhanced.YouTube.Stash.request.js,argument='{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"onTheGo":{{{onTheGo}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","lyricLang":"{{{lyricLang}}}"}'
+YouTube.Stash.response = type=http-response,pattern=^https?://youtubei\.googleapis\.com/youtubei/v1/(?:navigation/resolve_url|browse|next|player|search|reel/reel_watch_sequence|guide|account/get_setting|get_watch)(?:\?.*)?$,requires-body=true,binary-body-mode=true,timeout=10,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/YouTube-ADBlock-Enhanced.YouTube.Stash.response.js,argument='{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"onTheGo":{{{onTheGo}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","lyricLang":"{{{lyricLang}}}"}'
+YouTube.Stash.key = type=http-response,pattern=^https?://youtubei\.googleapis\.com/youtubei/v1/(?:config|log_event)(?:\?.*)?$,requires-body=true,binary-body-mode=true,timeout=10,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/YouTube-ADBlock-Enhanced.YouTube.Stash.key.js,argument='{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"onTheGo":{{{onTheGo}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","lyricLang":"{{{lyricLang}}}"}'
+YouTube.Stash.ump = type=http-response,pattern=^https?://[A-Za-z0-9_-]+\.googlevideo\.com/initplayback(?:\?.*)?$,requires-body=true,binary-body-mode=true,timeout=10,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/YouTube-ADBlock-Enhanced.YouTube.Stash.ump.js,argument='{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"onTheGo":{{{onTheGo}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","lyricLang":"{{{lyricLang}}}"}'
+YouTube.Stash.timedtext = type=http-response,pattern=^https?://(?:www\.|m\.|music\.)?youtube\.com/api/timedtext(?:\?.*)?$,requires-body=true,binary-body-mode=true,timeout=10,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/YouTube-ADBlock-Enhanced.YouTube.Stash.timedtext.js,argument={"captionLang":"{{{captionLang}}}"}
+youtube_response = type=http-response, pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch), script-path=https://raw.githubusercontent.com/Maasea/sgmodule/refs/heads/master/Script/Youtube/youtube.response.js, requires-body=true
+YouTube_remove_ads_response = type=http-response, pattern=^https://youtubei\.googleapis\.com/(youtubei/v1/(browse|next|player|search|reel/reel_watch_sequence|guide|account/get_setting|get_watch|log_event|config))(\?(.*))?$, script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_remove_ads/YouTube_remove_ads_response.js, requires-body=true, binary-body-mode=true, argument=blockUpload={{{blockUpload}}}&blockShorts={{{blockShorts}}}&blockImmersive={{{blockImmersive}}}&captionLang={{{captionLang}}}&debug={{{debug}}}
+YouTube_remove_ads_request = type=http-request, pattern=^https?://[\w-]+\.googlevideo\.com/initplayback.+&ack.*, script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_remove_ads/YouTube_remove_ads_request.js, requires-body=true, binary-body-mode=true, argument=captionLang={{{captionLang}}}
+YouTube_remove_ads_request_2 = type=http-request, pattern=^https://youtubei\.googleapis\.com/youtubei/v1/log_event, script-path=https://kelee.one/Resource/JavaScript/YouTube/YouTube_remove_ads/YouTube_remove_ads_request.js, requires-body=true, binary-body-mode=true, argument=blockUpload={{{blockUpload}}}&blockShorts={{{blockShorts}}}&blockImmersive={{{blockImmersive}}}&captionLang={{{captionLang}}}&debug={{{debug}}}
+youtube.request.init = type=http-request, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*, script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js, requires-body=true, binary-body-mode=true, argument={"captionLang":"{{{arg_d063b53f}}}"}, max-size=-1
+youtube.request.log_event = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event, script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js, requires-body=true, binary-body-mode=true, max-size=-1
+youtube-proto = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next), script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/youtube.js, requires-body=true, binary-body-mode=true, max-size=2097152
 
 [MITM]
-hostname = %APPEND% youtubei.googleapis.com, youtubei-att.googleapis.com, *.googlevideo.com, www.youtube.com, m.youtube.com, music.youtube.com
+hostname = %APPEND% youtubei.googleapis.com, youtubei-att.googleapis.com, *.googlevideo.com, www.youtube.com, m.youtube.com, music.youtube.com, *.youtube.com

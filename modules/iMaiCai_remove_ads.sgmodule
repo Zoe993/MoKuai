@@ -1,5 +1,5 @@
 #!name=小象超市去广告
-#!desc=移除开屏广告、应用内弹窗、猜你想买、横幅推广和悬浮窗。
+#!desc=移除开屏广告、应用内弹窗、猜你想买、横幅推广和悬浮窗。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
@@ -14,6 +14,9 @@
 ^https://mall\.meituan\.com/api/c/banner/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://mall\.meituan\.com/api/c/poi/\d+/personal/recommend data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://businessapi\.ksedt\.com/signupindex/jxlist data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/portal-portm\.meituan\.com\/horn_ios\/mergeRequest data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/mall\.meituan\.com\/api\/c\/homepage\/splash data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/mall\.meituan\.com\/api\/c\/homepage\/bubble\/operate\/info data-type=base64 data=eyJjb2RlIjogMH0= header="Content-Type:application/json"
 
 [Script]
 iMaiCai_remove_ads = type=http-response, pattern=^https://portal-portm\.meituan\.com/horn_ios/mergeRequest, script-path=https://kelee.one/Resource/JavaScript/iMaiCai/iMaiCai_remove_ads.js, requires-body=true

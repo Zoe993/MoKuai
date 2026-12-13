@@ -1,10 +1,14 @@
 #!name=超级课程表
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChaoJiKeChengBiao.png
 #!date=2026-11-11 21:17:23
+
+[Rule]
+DOMAIN, ad.myfriday.cn, REJECT
+IP-CIDR,182.92.244.70/32, REJECT, no-resolve
 
 [URL Rewrite]
 http:\/\/ad\.myfriday\.cn\/d\/json\/1\.1 _ reject

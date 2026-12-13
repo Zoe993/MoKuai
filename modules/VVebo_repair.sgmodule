@@ -1,5 +1,5 @@
 #!name=VVebo时间线修复
-#!desc=修复失效的用户时间线和我的页面。使用此插件前需要禁用微博去广告插件，避免插件冲突导致失效。
+#!desc=修复失效的用户时间线和我的页面。使用此插件前需要禁用微博去广告插件，避免插件冲突导致失效。 融合来源：hub.kelee.one（suiyuran, androidcn）、son.zhiaon.top（suiyuran）。
 #!category=功能增强
 #!author=suiyuran[https://github.com/suiyuran], androidcn[https://github.com/androidcn]
 #!homepage=https://hub.kelee.one
@@ -12,6 +12,9 @@ VVebo_repair_2 = type=http-request, pattern=^https://api\.weibo\.cn/2/statuses/u
 VVebo_repair_3 = type=http-request, pattern=^https://api\.weibo\.cn/2/remind/unread_count\?, script-path=https://kelee.one/Resource/JavaScript/VVebo/VVebo_repair.js, requires-body=true
 VVebo_repair_4 = type=http-response, pattern=^https://api\.weibo\.cn/2/profile/statuses/tab\?, script-path=https://kelee.one/Resource/JavaScript/VVebo/VVebo_repair.js, requires-body=true
 VVebo_repair_5 = type=http-response, pattern=^https://api\.weibo\.cn/2/cardlist\?, script-path=https://kelee.one/Resource/JavaScript/VVebo/VVebo_repair.js, requires-body=true
+修复时间线 = type=http-request, pattern=^https:\/\/api\.weibo\.cn\/2\/users\/show\?, script-path=https://raw.githubusercontent.com/suiyuran/stash/main/scripts/fix-vvebo-user-timeline.js
+修复时间线_2 = type=http-request, pattern=^https:\/\/api\.weibo\.cn\/2\/statuses\/user_timeline\?, script-path=https://raw.githubusercontent.com/suiyuran/stash/main/scripts/fix-vvebo-user-timeline.js
+修复时间线_3 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/profile\/statuses\/tab\?, script-path=https://raw.githubusercontent.com/suiyuran/stash/main/scripts/fix-vvebo-user-timeline.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% api.weibo.cn

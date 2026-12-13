@@ -1,23 +1,22 @@
 #!name=Uki 界面净化
 #!desc=Uki 开屏、弹窗、横幅、娱乐浮窗与搜索推荐纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 1.0.0，2026-12-04）
+#!category=去广告
 #!author=your98k
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/UkiPure.png
-#!category=去广告
-#!arguments=clean_match_card:true,clean_close_friend:true,clean_party_module:true,clean_search_suggest:true
+#!arguments=clean_match_card:true, clean_close_friend:true, clean_party_module:true, clean_search_suggest:true
 #!arguments-desc=clean_match_card: 净化匹配卡顶部横幅，true 开 / false 关。 clean_close_friend: 隐藏密友主页横幅，true 开 / false 关。 clean_party_module: 精简娱乐页横幅与浮窗，true 开 / false 关。 clean_search_suggest: 清空广场搜索推荐词，true 开 / false 关。
-# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。 body-rewrite 转为 Surge [Body Rewrite]（http-response-jq / http-response 正则替换，类型在前）。
-
-[Map Local]
-^https://api\.chenlongtech\.cn/(?i:v\d+/friends/(?:startInfo|advConf))(?:\?|$) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://api\.chenlongtech\.cn/(?i:v\d+/friends/(?:(?:indexBanner|allPopUpConfig)(?:\?|$)|getPopup)) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://api\.chenlongtech\.cn/(?i:v\d+/user/checkQTSheInsurance)(?:\?|$) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [Body Rewrite]
 http-response-jq ^https://api\.chenlongtech\.cn/(?i:v\d+/lover/productList) 'if ({{{clean_match_card}}} and type == "object" and (.data? | type) == "object") then .data |= del(.topBannerImg, .topBannerIndex, .topBannerLink) else . end'
 http-response-jq ^https://api\.chenlongtech\.cn/(?i:v\d+/friends/closeFriend/home) 'if ({{{clean_close_friend}}} and type == "object" and (.data? | type) == "object") then .data |= del(.banner) else . end'
 http-response-jq ^https://api\.chenlongtech\.cn/(?i:v\d+/party/config)(?:\?|$) 'if ({{{clean_party_module}}} and type == "object" and (.data? | type) == "object") then .data |= del(.newUserTaskConfig, .partyActivityList, .partyBannerIndex, .partyListBanner, .partyTopBanner) else . end'
 http-response-jq ^https://api\.chenlongtech\.cn/(?i:v\d+/post/fetchSearchRecommend)(?:\?|$) 'if ({{{clean_search_suggest}}} and type == "object" and (.data? | type) == "object" and (.data.list? | type) == "array") then .data.list = [] else . end'
+
+[Map Local]
+^https://api\.chenlongtech\.cn/(?i:v\d+/friends/(?:startInfo|advConf))(?:\?|$) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://api\.chenlongtech\.cn/(?i:v\d+/friends/(?:(?:indexBanner|allPopUpConfig)(?:\?|$)|getPopup)) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://api\.chenlongtech\.cn/(?i:v\d+/user/checkQTSheInsurance)(?:\?|$) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [MITM]
 hostname = %APPEND% api.chenlongtech.cn

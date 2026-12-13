@@ -1,15 +1,21 @@
 #!name=BoxJs
-#!desc=http://boxjs.com
+#!desc=http://boxjs.com 融合来源：son.zhiaon.top（ChavyLeung）、hub.kelee.one（chavyleung）、nutrepo.com（Chavy）。
 #!category=BoxJs
 #!author=ChavyLeung
 #!homepage=https://docs.boxjs.app/
 #!icon=https://raw.githubusercontent.com/chavyleung/scripts/master/box/icons/BoxJs.png
+#!arguments=policy:Proxy
 
 [General]
 force-http-engine-hosts = %APPEND% boxjs.com, boxjs.net, *.boxjs.com, *.boxjs.net
 
+[Rule]
+DOMAIN-SUFFIX, jsdelivr.net,{{{policy}}}
+
 [Script]
 Rewrite: BoxJs = type=http-request, pattern=^https?:\/\/(.+\.)?boxjs\.(com|net), script-path=https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js, requires-body=true, timeout=120
+chavy_boxjs = type=http-request, pattern=^https?://(.+\.)?boxjs\.(com|net), script-path=https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js, requires-body=true, timeout=120
+BoxJs = type=http-request,pattern=^https?:\/\/(.+\.)?boxjs\.(com|net),requires-body=true,timeout=120,script-path=https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% boxjs.com, boxjs.net, *.boxjs.com, *.boxjs.net

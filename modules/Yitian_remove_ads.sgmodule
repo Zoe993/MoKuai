@@ -1,5 +1,5 @@
 #!name=一甜相机去广告
-#!desc=移除开屏广告、悬浮广告及图片选择器横幅广告。
+#!desc=移除开屏广告、悬浮广告及图片选择器横幅广告。 融合来源：hub.kelee.one（可莉🅥）、yfamilys.com。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
@@ -12,6 +12,9 @@ http-response-jq ^https://(m2u-api\.getkwai|api-m2u\.kuaishou)\.com/api-server/a
 [Map Local]
 ^https://(m2u-api\.getkwai|api-m2u\.kuaishou)\.com/api-server/api/v1/ad/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://(m2u-api\.getkwai|api-m2u\.kuaishou)\.com/api-server/api/v4/op/actPositions\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+
+[Script]
+一甜相机 = type=http-response, pattern=^https?:\/\/m2u-api\.getkwai\.com\/api-server\/api\/v2\/vip\/vipUserInfo, script-path=https://raw.githubusercontent.com/yqc007/QuantumultX/master/1TianCamVipCrack.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% m2u-api.getkwai.com, api-m2u.kuaishou.com

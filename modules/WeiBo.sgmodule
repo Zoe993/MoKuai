@@ -1,11 +1,12 @@
 #!name=微博去广告&净化
-#!desc=去除常见的广告和部分多余的模块
+#!desc=去除常见的广告和部分多余的模块 融合来源：son.zhiaon.top（奶思[https://github.com/fmz200]）、hub.kelee.one（RuCu6, zmqcherish）、ddgksf2013.top（ddgksf2013）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）、yfamilys.com。
 #!category=奶思的模块
 #!author=奶思[https://github.com/fmz200]
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Weibo-00.png
 #!date=2025-12-16 21:33:23
 #!system=ios
+#!arguments=splash:true, detail_extra:true, comment_related:true, interest_user:true, home_vip:true, lvzhou:true, main_tab:true, debug:false
 
 [Rule]
 URL-REGEX,"^https?:\/\/api\.weibo\.cn\/2\/(push\/active|client\/addlog_batch|ad\/preload)",REJECT-DROP
@@ -40,10 +41,38 @@ DOMAIN-SUFFIX,wax.weibo.com.cn,REJECT
 DOMAIN-SUFFIX,ad.weibo.com,REJECT
 DOMAIN,datacollection.uve.weibo.com,REJECT
 DOMAIN,adpinpai.video.weibocdn.com,REJECT
+DOMAIN, huodong.weibo.cn, REJECT
+DOMAIN-SUFFIX,api.touch-moblie.com,REJECT
+DOMAIN-SUFFIX,beacon.sina.com.cn,REJECT,pre-matching
+DOMAIN-SUFFIX,datacollection.uve.weibo.com,REJECT,pre-matching
+DOMAIN,dns.weibo.cn,DIRECT
+DOMAIN-SUFFIX,huodong.weibo.cn,REJECT,pre-matching
+DOMAIN-SUFFIX,adpinpai.video.weibocdn.com,REJECT,pre-matching
+DOMAIN-SUFFIX,sax.sina.com.cn,REJECT,pre-matching
+DOMAIN-SUFFIX,saxn.sina.com.cn,REJECT,pre-matching
+DOMAIN-SUFFIX,saxs.sina.com.cn,REJECT,pre-matching
+DOMAIN-SUFFIX,u1.img.mobile.sina.cn,REJECT,pre-matching
+DOMAIN,preload-click.uve.weibo.com,REJECT,pre-matching
+DOMAIN,preload-impression.uve.weibo.com,REJECT,pre-matching
+AND,((DOMAIN-SUFFIX,api.weibo.cn),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,api.weibo.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,mapi.weibo.cn),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,mapi.weibo.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,uve.weibo.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN,bootrealtime.uve.weibo.com,DIRECT
 
 [URL Rewrite]
 ^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/(get-lbs-cell-info\.php|sdkconfig\.php) _ reject
 ^https:\/\/api\.weibo\.cn\/2\/logservice\/service\? _ reject
+^https?:\/\/(preload-click|preload-impression)\.uve\.weibo\.com\/(interface\/wbpullad\/wbpullad_click\.php|wbapplua\/get_wbpullad_log\.lua) _ reject
+^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkconfig\.php _ reject
+
+[Header Rewrite]
+http-request ^https?://m?api\.weibo\.c(?:n|om)/\d/(?:cardlist(?:\?|$)|checkin/show|client/publisher_list|comments/build_comments|container/asyn|direct_messages/user_list|flow(?:list|page)(?:\?|$)|friendships/|groups/allgroups/v2|messageflow/notice|page\?|profile/(?:container_timeline|dealatt|me(?:\?|$)|statuses/tab|userinfo)|push/active|search/(?:container_timeline|finder(?:\?|$))|searchall(?:\?|$)|shproxy/chaohua/discovery/searchactive|statuses/(?:comments_expand_child|container_detail\?|container_detail_comment|container_timeline|extend(?:\?|$)|repost_timeline|show(?:\?|$)|unread_hot_timeline)|ug/checkin/stream|video/(?:full_screen_stream|tiny_stream_mid_detail|tiny_stream_video_list)|!/huati/discovery_home_bottom_channels) header-replace Accept-Encoding gzip
+
+[Body Rewrite]
+http-response-jq ^https?:\/\/api\.weibo\.cn\/\d\/ug\/checkin\/stream '.items |= map(select(.category != "card"))'
+http-response-jq ^https?://m?api\.weibo\.c(?:n|om)/\d/ug/checkin/stream 'if (type == "object" and (.items? | type) == "array") then .items |= map(select(type != "object" or .category? != "card")) else . end'
 
 [Map Local]
 ^https?:\/\/api\.weibo\.c(n|om)\/\d\/(cardlist\?v_f=\d|ad\/weibointl\?) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -60,6 +89,65 @@ DOMAIN,adpinpai.video.weibocdn.com,REJECT
 ^https:\/\/m?api\.weibo\.c(n|om)\/2\/!\/chaohua\/discovery\/home_bottom\/switch data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/m?api\.weibo\.c(n|om)\/2\/!\/was\/finder\/searchbarchange\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/m?api\.weibo\.c(n|om)\/2\/push\/info\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://api\.weibo\.cn/2/(?:ug/checkin/list|push/daily|push/info) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.weibo\.cn/2/!/live/media_homelist\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.weibo\.cn/2/comments/bullet_screens\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.weibo\.cn/2/photo/info\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.weibo\.cn/2/statuses/(?:container_positive|push_info) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.weibo\.cn/2/vote/get_vote_detail\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.weibo\.cn/2/!/chaohua/discovery/home_bottom/switch\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.weibo\.cn/2/!/huati/(?:discovery_home_bottom_getdotinfo|mobile_discovery_searchchange) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.weibo\.cn/2/!/wbox/\w+/(?:home_bottom_modal|interest_category) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.weibo\.cn/2/search/(?:container_discover|finder_nav_polling)\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.weibo\.cn/2/hot/hours_spotlight\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.weibo\.cn/2/video/redpacket\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.weibo\.cn/2/!/(?:search/finder_nav_polling|sug/list/finderchange|was/finder/searchbarchange)\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api\.weibo\.cn/2/video/tiny_video_info_show\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://bootrealtime\.uve\.weibo\.com/v[23]/ad/realtime data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://sdkapp\.uve\.weibo\.com/interface/sdk/(?:get-lbs-cell-info\.php|sdkconfig\.php) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://card\.weibo\.com/article/m/aj/(?:reward|uvead) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://weibo\.com/ttarticle/x/m/aj/(?:reward|uvead) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_positive data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.weibo\.cn\/\d\/push\/info data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.weibo\.cn\/.*account\/recommend_interesttags data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.weibo\.cn\/.*\/media_homelist data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.weibo\.cn\/.*finder\/searchbarchange data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.weibo\.cn\/\d\/ad\/preload data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.weibo\.cn\/\d\/profile\/recommend_popuser data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/boot.*weibo\.com\/v\d\/ad\/realtime data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.weibo\.cn\/.*discovery_home_bottom_getdotinfo data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/m?api\.weibo\.c(n|om)\/\d/push/daily data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/hot\/hours_spotlight data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.weibo\.cn\/\d\/cardlist\?v_f=.*Weibo_intl data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/ad\/weibointl\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?://[^/]+\.uve\.weibo\.com/wbapplua/wbpullad\.lua data-type=base64 data="eyJjYWNoZWRfYWQiOnsiYWRzIjpbXSwiZGVsZXRlX2RheXMiOjd9fQ==" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://[^/]+\.uve\.weibo\.com/v[12]/ad/preload data-type=base64 data="eyJjb2RlIjoyMDAsImJhY2tncm91bmRfaW50ZXJ2YWwiOjUsImxhc3RfYWRfc2hvd19pbnRlcnZhbCI6MTgwMCwicmVhbHRpbWVfYXBpX3RpbWVvdXQiOjEwMDAsInJlYWx0aW1lX3ZpZGVvX3N0YWxsX3RpbWUiOjMwMCwiZm9yZWdyb3VuZF9yZXFfcHJlbG9hZCI6dHJ1ZSwiZGlzYWJsZV9zaG93X2xmaWRfbGlzdCI6W10sInJlYWx0aW1lX3N0b3BfY29uZiI6eyJhcGlfdGltZW91dCI6MTAwMCwicmVxdWVzdF9pbnRlcnZhbCI6ODY0MDB9LCJhZHMiOltdfQ==" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://[^/]+\.uve\.weibo\.com/(?:v\d/ad/realtime|.*preload/get_ad) data-type=base64 data="eyJjb2RlIjoyMDAsImFkcyI6W10sInJlYWx0aW1lX3N0b3BfY29uZiI6eyJhcGlfdGltZW91dCI6MTAwMCwicmVxdWVzdF9pbnRlcnZhbCI6ODY0MDB9fQ==" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://[^/]+\.uve\.weibo\.com/interface/sdk/sdkad\.php data-type=base64 data="eyJhZHMiOltdLCJzaG93X3B1c2hfc3BsYXNoX2FkIjpmYWxzZSwibmVlZGxvY2F0aW9uIjpmYWxzZSwiYmFja2dyb3VuZF9kZWxheV9kaXNwbGF5X3RpbWUiOjMxNTM2MDAwLCJsYXN0QWRTaG93X2RlbGF5X2Rpc3BsYXlfdGltZSI6MzE1MzYwMDAsInJlYWx0aW1lX2FkX3ZpZGVvX3N0YWxsX3RpbWUiOjAsInJlYWx0aW1lX2FkX3RpbWVvdXRfZHVyYXRpb24iOjB9" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://(?:m?api\.weibo\.c(?:n|om)/(?:\d/(?:statuses/(?:container_positive|push_info)|push/info|!/(?:search/finder_nav_polling|sug/list/finderchange|was/finder/searchbarchange)\?)|.*media_homelist|.*finder/searchbarchange)) data-type=base64 data="" status-code=200
+^https?://sdkapp\.uve\.weibo\.com/interface/sdk/(?:sdkconfig\.php|get-lbs-cell-info\.php) data-type=base64 data="" status-code=404
+^https?://m?api\.weibo\.c(?:n|om)/(?:.*(?:account/recommend_interesttags|discovery_home_bottom_getdotinfo)|\d/(?:ad/(?:preload|weibointl\?)|profile/recommend_popuser|push/daily|hot/hours_spotlight|cardlist\?v_f=.*Weibo_intl|ug/checkin/list\?|!/live/media_homelist\?|comments/bullet_screens\?|video/(?:redpacket|tiny_video_info_show)\?)) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://m?api\.weibo\.c(?:n|om)/\d/(?:!/chaohua/discovery/home_bottom/switch\?|!/huati/(?:discovery_home_bottom_getdotinfo|mobile_discovery_searchchange)|!/wbox/\w+/(?:home_bottom_modal|interest_category)|search/finder_nav_polling\?) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://(?:weibointl\.api\.weibo\.c(?:n|om)/portal\.php\?a=(?:hot_search_users|treehole&auth=|get_searching_info)|card\.weibo\.com/article/m/aj/(?:reward|uvead)|weibo\.com/ttarticle/x/m/aj/(?:reward|uvead)) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https:\/\/bootrealtime\.uve\.weibo\.com\/v[23]\/ad\/realtime data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkad\.php data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/wbapp\.uve\.weibo\.com\/(?:preload\/get_ad|wbapplua\/wbpullad\.lua) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/ad\.weibo\.com\/.*$ data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/img\.tuicool\.com\/.*ad.*$ data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.weibo\.cn\/2\/search\/container_discover\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.weibo\.cn\/2\/hot\/hours_spotlight\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.weibo\.cn\/2\/video\/redpacket\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.weibo\.cn\/2\/!\/(?:sug\/list\/finderchange|was\/finder\/searchbarchange)\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.weibo\.cn\/2\/statuses\/(?:container_positive|push_info) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.weibo\.cn\/2\/!\/live\/media_homelist\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.weibo\.cn\/2\/comments\/bullet_screens\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.weibo\.cn\/2\/photo\/info\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.weibo\.cn\/2\/vote\/get_vote_detail\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.weibo\.cn\/2\/!\/chaohua\/discovery\/home_bottom\/switch\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.weibo\.cn\/2\/!\/huati\/(?:discovery_home_bottom_getdotinfo|mobile_discovery_searchchange) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/api\.weibo\.cn\/2\/!\/wbox\/\w+\/(?:home_bottom_modal|interest_category) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/card\.weibo\.com\/article\/m\/aj\/(?:reward|uvead) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/weibo\.com\/ttarticle\/x\/m\/aj\/(?:reward|uvead) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
 微博移除发现页广告 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/2\/search\/(finder|container_timeline|container_discover)\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js, requires-body=true, timeout=60
@@ -79,6 +167,65 @@ DOMAIN,adpinpai.video.weibocdn.com,REJECT
 自定义tab皮肤 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/2\/!\/client\/light_skin, script-path=https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_main.js, requires-body=true, timeout=60
 非会员设置tab皮肤 = type=http-response, pattern=^https?:\/\/new\.vip\.weibo\.c(n|om)\/littleskin\/preview, script-path=https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_main.js, requires-body=true, timeout=60
 解锁微博会员APP图标 = type=http-response, pattern=^https?:\/\/new\.vip\.weibo\.c(n|om)\/aj\/appicon\/list, script-path=https://github.com/fmz200/wool_scripts/raw/main/Scripts/weibo/weibo_vip.js, requires-body=true, timeout=60
+Weibo_remove_ads = type=http-response, pattern=^https://api\.weibo\.cn/2/(?:checkin/show|client/publisher_list|push/active), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_2 = type=http-response, pattern=^https://api\.weibo\.cn/2/groups/allgroups/v2\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_3 = type=http-response, pattern=^https://api\.weibo\.cn/2/(?:cardlist|page), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_4 = type=http-response, pattern=^https://api\.weibo\.cn/2/comments/build_comments\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_5 = type=http-response, pattern=^https://api\.weibo\.cn/2/(?:container/asyn|flowlist|flowpage), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_6 = type=http-response, pattern=^https://api\.weibo\.cn/2/friendships/(?:create|destroy), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_7 = type=http-response, pattern=^https://api\.weibo\.cn/2/profile/(?:container_timeline|dealatt|me|statuses/tab|userinfo), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_8 = type=http-response, pattern=^https://api\.weibo\.cn/2/shproxy/chaohua/discovery/searchactive\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_9 = type=http-response, pattern=^https://api\.weibo\.cn/2/statuses/(?:comments_expand_child|container_detail_comment), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_10 = type=http-response, pattern=^https://api\.weibo\.cn/2/statuses/(?:container_detail\?|container_timeline(?:_hot|_topic|_topicpage|_unread)?|repost_timeline|unread_hot_timeline), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_11 = type=http-response, pattern=^https://api\.weibo\.cn/2/statuses/(?:extend|show)\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_12 = type=http-response, pattern=^https://api\.weibo\.cn/2/video/(?:full_screen_stream|tiny_stream_mid_detail|tiny_stream_video_list)\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_13 = type=http-response, pattern=^https://api\.weibo\.cn/2/!/huati/discovery_home_bottom_channels\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_14 = type=http-response, pattern=^https://api\.weibo\.cn/2/direct_messages/user_list\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_15 = type=http-response, pattern=^https://api\.weibo\.cn/2/messageflow/notice\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_16 = type=http-response, pattern=^https://api\.weibo\.cn/2/search/(?:container_timeline|finder)\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_17 = type=http-response, pattern=^https://api\.weibo\.cn/2/searchall\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_18 = type=http-response, pattern=^https://bootpreload\.uve\.weibo\.com/v[12]/ad/preload, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_19 = type=http-response, pattern=^https://sdkapp\.uve\.weibo\.com/interface/sdk/sdkad\.php, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_20 = type=http-response, pattern=^https://wbapp\.uve\.weibo\.com/(?:preload/get_ad|wbapplua/wbpullad\.lua), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+weibo_json = type=http-response, pattern=^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_detail, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_2 = type=http-response, pattern=^https?:\/\/api\.weibo\.cn\/\d\/groups\/allgroups\/v\d, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_3 = type=http-response, pattern=^https?:\/\/boot.*weibo\.com\/v\d\/ad\/preload, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_4 = type=http-response, pattern=^https?:\/\/api\.weibo\.cn\/\d\/\w{5}\/(statuses_unread_hot_timeline|timeline), script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_5 = type=http-response, pattern=^https?:\/\/api\.weibo\.cn\/\d\/video\/tiny_stream_mid_detail, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_6 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/\w{5}\/cardlist, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_7 = type=http-response, pattern=^https://api.weibo.cn/2/!/client/light_skin, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_8 = type=http-response, pattern=^https://new.vip.weibo.cn/littleskin/preview, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_9 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/(searchall|page\?|0flowpage), script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_10 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/statuses/(unread_)?friends(/|_)timeline, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_11 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/groups/timeline, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_12 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/statuses/(container_timeline|unread_hot_timeline|extend|video_mixtimeline|unread_topic_timeline), script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_13 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/profile/(me|container_timeline), script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_14 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/video/(community_tab|remind_info|tiny_stream_video_list), script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_15 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/search/(finder|container_timeline|container_discover), script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_16 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/(checkin/show|\!/live/media_homelist|container/get_item), script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_17 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/cardlist, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_18 = type=http-response, pattern=^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=open_app, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_search_info = type=http-response, pattern=^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php.*a=get_searching_info, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_search_info.json, requires-body=true
+weibo_search_topic = type=http-response, pattern=^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php.*feed&a=search_topic, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_search_topic.json, requires-body=true
+weibo_json_19 = type=http-response, pattern=^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php.*get_coopen_ads, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_20 = type=http-response, pattern=^https?://(sdk|wb)app\.uve\.weibo\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua), script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_21 = type=http-response, pattern=^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php.*a=trends, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_22 = type=http-response, pattern=^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=user_center, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo_json_23 = type=http-response, pattern=^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=search_topic, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
+weibo-clean = type=http-response,pattern=^https?://m?api\.weibo\.c(?:n|om)/\d/(?:cardlist(?:\?|$)|checkin/show|client/publisher_list|comments/build_comments|container/asyn|direct_messages/user_list|flow(?:list|page)(?:\?|$)|friendships/|groups/allgroups/v2|messageflow/notice|page\?|profile/(?:container_timeline|dealatt|me(?:\?|$)|statuses/tab|userinfo)|push/active|search/(?:container_timeline|finder(?:\?|$))|searchall(?:\?|$)|shproxy/chaohua/discovery/searchactive|statuses/(?:comments_expand_child|container_detail\?|container_detail_comment|container_timeline|extend(?:\?|$)|repost_timeline|show(?:\?|$)|unread_hot_timeline)|video/(?:full_screen_stream|tiny_stream_mid_detail|tiny_stream_video_list)|!/huati/discovery_home_bottom_channels),requires-body=true,max-size=4194304,timeout=5,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/WeiBo.weibo-clean.js,argument='{"splash":{{{splash}}},"detail_extra":{{{detail_extra}}},"comment_related":{{{comment_related}}},"interest_user":{{{interest_user}}},"home_vip":{{{home_vip}}},"lvzhou":{{{lvzhou}}},"main_tab":{{{main_tab}}},"debug":{{{debug}}}}'
+weibo-clean_2 = type=http-response,pattern=^https?://[^/]+\.uve\.weibo\.com/(?:interface/sdk/sdkad\.php|v[12]/ad/preload|wbapplua/wbpullad\.lua|.*preload/get_ad),requires-body=true,max-size=2097152,timeout=5,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/WeiBo.weibo-clean.js,argument='{"splash":{{{splash}}},"detail_extra":{{{detail_extra}}},"comment_related":{{{comment_related}}},"interest_user":{{{interest_user}}},"home_vip":{{{home_vip}}},"lvzhou":{{{lvzhou}}},"main_tab":{{{main_tab}}},"debug":{{{debug}}}}'
+weibo-clean_3 = type=http-response,pattern=^https?://new\.vip\.weibo\.cn/aj/appicon/list,requires-body=true,max-size=2097152,timeout=5,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/WeiBo.weibo-clean.js,argument='{"splash":{{{splash}}},"detail_extra":{{{detail_extra}}},"comment_related":{{{comment_related}}},"interest_user":{{{interest_user}}},"home_vip":{{{home_vip}}},"lvzhou":{{{lvzhou}}},"main_tab":{{{main_tab}}},"debug":{{{debug}}}}'
+weibo-clean_4 = type=http-response,pattern=^https?://weibointl\.api\.weibo\.c(?:n|om)/portal\.php\?(?:[^#]*&)?a=(?:open_app|get_coopen_ads|search_topic|trends)(?:&|$),requires-body=true,max-size=2097152,timeout=5,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/WeiBo.weibo-clean.js,argument='{"splash":{{{splash}}},"detail_extra":{{{detail_extra}}},"comment_related":{{{comment_related}}},"interest_user":{{{interest_user}}},"home_vip":{{{home_vip}}},"lvzhou":{{{lvzhou}}},"main_tab":{{{main_tab}}},"debug":{{{debug}}}}'
+weibo_comment = type=http-response, pattern=^https://(api\.weibo\.cn|mapi\.weibo\.com)/2/comments/build_comments\?, script-path=https://raw.githubusercontent.com/yjqiang/surge_scripts/main/scripts/weibo/weibo_comment.js, requires-body=true, max-size=0
+weibo_statuses = type=http-response, pattern=^https://(api\.weibo\.cn|mapi\.weibo\.com)/2/(statuses/unread_hot_timeline|statuses/friends/timeline|video/tiny_stream_video_list|statuses/unread_friends_timeline)\?, script-path=https://raw.githubusercontent.com/yjqiang/surge_scripts/main/scripts/weibo/weibo_statuses.js, requires-body=true, max-size=0
+weibo_cardlist = type=http-response, pattern=^https://(api\.weibo\.cn|mapi\.weibo\.com)/2/(searchall|page)\?, script-path=https://raw.githubusercontent.com/yjqiang/surge_scripts/main/scripts/weibo/weibo_cardlist.js, requires-body=true, max-size=0
+weibo_cardlist_discover = type=http-response, pattern=^https://(api\.weibo\.cn|mapi\.weibo\.com)/2/cardlist\?, script-path=https://raw.githubusercontent.com/yjqiang/surge_scripts/main/scripts/weibo/weibo_cardlist_discover.js, requires-body=true, max-size=0
+weibo_statuses_extend = type=http-response, pattern=^https://(api\.weibo\.cn|mapi\.weibo\.com)/2/statuses/extend\?, script-path=https://raw.githubusercontent.com/yjqiang/surge_scripts/main/scripts/weibo/weibo_statuses_extend.js, requires-body=true, max-size=0
+weibo_sdkad = type=http-response, pattern=^https://sdkapp\.uve\.weibo\.com/interface/sdk/sdkad\.php$, script-path=https://raw.githubusercontent.com/yjqiang/surge_scripts/main/scripts/weibo/weibo_sdkad.js, requires-body=true, max-size=0
+微博去广告 = type=http-response, pattern=^https?://m?api\.weibo\.c(n|om)/2/(cardlist|searchall|page|messageflow|statuses/(unread_)?friends(/|_)timeline|groups/timeline|statuses/(unread_hot_timeline|extend|video_mixtimeline)|profile/(me|statuses)|video/(community_tab|remind_info|tiny_stream_video_list)|checkin/show|\!/live/media_homelist|comments/build_comments|container/get_item|search/(finder|container_timeline|container_discover)), script-path=https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_main.js, requires-body=true
+微博去广告1 = type=http-response, pattern=^https?://(sdk|wb)app\.uve\.weibo\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua), script-path=https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_launch.js, requires-body=true
+微博去广告2 = type=http-response, pattern=^https://api.weibo.cn/2/!/client/light_skin, script-path=https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_main.js, requires-body=true
+微博去广告3 = type=http-response, pattern=^https://new.vip.weibo.cn/littleskin/preview, script-path=https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_main.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% *.weibo.cn, *.weibo.com, weibo.com
+hostname = %APPEND% *.weibo.cn, *.weibo.com, weibo.com, api.weibo.*, *.api.weibo.*, mapi.weibo.*

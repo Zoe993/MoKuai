@@ -1,9 +1,8 @@
 #!name=看理想 去广告
 #!desc=看理想 去广告，清理开屏、弹窗与会员页购买区，修正音频下载与播放链路。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）
+#!category=去广告
 #!author=your98k
 #!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Vistopia.png
-#!category=去广告
-# 转换说明：Stash http.mock / reject-dict 等非官方 reject 变体已转为官方 [Map Local]（data-type=text 返回空 JSON/空响应、tiny-gif 返回 1px 图），语义等价。
 
 [Map Local]
 ^https?://api\.vistopia\.com\.cn/api/v2/home/advertisement(\?|$) data-type=base64 data="eyJzdGF0dXMiOiJzdWNjZXNzIiwiZGF0YSI6W119" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29u"

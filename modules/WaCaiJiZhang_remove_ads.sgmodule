@@ -13,6 +13,8 @@
 ^https://jz\.wacaijizhang\.com/sensor/config/iOS\.conf\? data-type=base64 data=anNvbiIsICJ7XCJ2XCI6XCJ2MlwiLFwiY29uZmlnc1wiOntcImRpc2FibGVTREtcIjp0cnVlLFwiZGlzYWJsZURlYnVnTW9kZVwiOnRydWUsXCJzdXBwb3J0VHJhbnNwb3J0RW5jcnlwdFwiOmZhbHNlfX0iLCAyMDA= status-code=200
 ^https://jz\.wacaijizhang\.com/api/banners/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://jz\.wacaijizhang\.com/api/resource/universal/fetch$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://jz\.wacaijizhang\.com/api/banners/ribbon\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://jz\.wacaijizhang\.com/api/banners/list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [MITM]
 hostname = %APPEND% jz.wacaijizhang.com

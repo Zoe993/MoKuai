@@ -1,5 +1,5 @@
 #!name=爱美剧
-#!desc=爱美剧解锁部分功能+去广告
+#!desc=爱美剧解锁部分功能+去广告 融合来源：yfamilys.com、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=NobyDa
 #!homepage=https://yfamilys.com
@@ -7,10 +7,13 @@
 
 [URL Rewrite]
 ^https?://api.bjxkhc.com/index.php/app/ios/ver/index_ios$ _ reject
+^https?:\/\/api\.bjxkhc\.com\/index\.php\/app\/ios\/ver/index_ios$ _ reject
+^https?:\/\/api\.bjxkhc\.com\/index\.php\/app\/ios\/ads\/ _ reject
 
 [Map Local]
 ^https?://api.bjxkhc.com/index.php/app/ios/ads/index data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https?://api.bjxkhc.com/index.php/app/ios/pay/ok$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.bjxkhc\.com\/index\.php\/app\/ios\/pay/ok$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
 爱美剧 = type=http-response, pattern=^https?:\/\/api.bjxkhc.com\/index\.php\/app\/ios\/(vod\/show|(user|vod|topic|type)\/index), script-path=https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/File/aimeiju.js, requires-body=true
