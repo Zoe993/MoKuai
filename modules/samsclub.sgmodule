@@ -1,5 +1,5 @@
 #!name=samsclub
-#!desc=samsclub：重写请求与响应，覆盖 1 个域名。
+#!desc=samsclub：重写请求与响应，覆盖 api-sams.walmartmobile.cn。
 #!category=去广告
 #!author=androidcn
 

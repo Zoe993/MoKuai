@@ -1,5 +1,5 @@
 #!name=大众点评去广告
-#!desc=大众点评去广告：重写请求与响应，覆盖 10 个域名，引用 2 个脚本。 融合来源：son.zhiaon.top（MeChenCC）、son.zhiaon.top（奶思）。
+#!desc=大众点评去广告：重写请求与响应，覆盖 103.37.155.60 等 10 个域名，引用 2 个脚本。 融合来源：son.zhiaon.top（MeChenCC）、son.zhiaon.top（奶思）。
 #!category=APP Adblock
 #!author=MeChenCC
 #!arguments=davsdmpk_enable:true

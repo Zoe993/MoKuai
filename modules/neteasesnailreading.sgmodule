@@ -1,5 +1,5 @@
 #!name=网易蜗牛读书
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、yfamilys.com。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -9,9 +9,6 @@
 [Map Local]
 ^https?:\/\/easyreadfs\.nosdn\.127\.net\/ad-material\/ data-type=base64 data=IA== status-code=200
 ^https?:\/\/p\.du\.163\.com\/ad\/ data-type=base64 data=IA== status-code=200
-
-[Script]
-网易蜗牛读书 = type=http-response, pattern=^https?:\/\/p\.du\.163\.com\/gain\/readtime\/info\.json, script-path=https://raw.githubusercontent.com/deezertidal/private/main/wnds.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% easyreadfs.nosdn.127.net, p.du.163.com

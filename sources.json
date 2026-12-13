@@ -182,9 +182,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/1blocker.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/1blocker.module"
@@ -580,9 +578,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/7dong.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/7dong.module"
@@ -684,9 +680,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/absqgs.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/absqgs.module"
@@ -910,9 +904,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/adguard.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/adguard.module"
@@ -1098,9 +1090,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/agenda.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/agenda.module"
@@ -1116,9 +1106,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ai.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ai.module"
@@ -1169,9 +1157,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aihh.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/aihh.module"
@@ -1280,13 +1266,11 @@
   "fused_sources": [
    "son.zhiaon.top（@KELI@litieyin）",
    "hub.kelee.one（可莉🅥）",
-   "yfamilys.com",
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aiqicha.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/aiqicha.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/aiqicha.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/aiqicha.lpx"
   }
  },
  {
@@ -1333,9 +1317,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aisjs.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/aisjs.module"
@@ -1368,9 +1350,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aitxg.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/aitxg.module"
@@ -1538,19 +1518,18 @@
  {
   "name": "阿里云盘签到",
   "output": "modules/aliyunpancheckin.sgmodule",
-  "url": "https://yfamilys.com/module/aliyun.module",
-  "site": "yfamilys.com",
+  "url": "https://son.zhiaon.top/m/aliyunpancheckin.sgmodule",
+  "site": "son.zhiaon.top",
   "kind": "阿里云盘签到",
-  "updated_at": null,
+  "updated_at": "2026-11-10",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "yfamilys.com"
+   "son.zhiaon.top（yxjxx）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aliyunpancheckin.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/aliyunpancheckin.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aliyunpancheckin.sgmodule"
   }
  },
  {
@@ -1671,14 +1650,13 @@
    "ddgksf2013.top（ddgksf2013）",
    "son.zhiaon.top（奶思）",
    "Rule-Hub",
-   "yfamilys.com"
+   "son.zhiaon.top（bunizao）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Amap.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Amap.lpx",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Amap.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Amap.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Amap.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Amap.stoverride"
   }
  },
  {
@@ -2193,9 +2171,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aptv.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/aptv.module"
@@ -2229,9 +2205,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/arpdfbj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/arpdfbj.module"
@@ -2247,9 +2221,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/artp.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/artp.module"
@@ -2265,9 +2237,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/artwidget.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/artwidget.module"
@@ -2334,9 +2304,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/atc.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/atc.module"
@@ -2352,9 +2320,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/atlcz.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/atlcz.module"
@@ -2459,9 +2425,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/axtq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/axtq.module"
@@ -2495,9 +2459,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/azj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/azj.module"
@@ -2881,13 +2843,11 @@
   "candidates_count": 3,
   "fused_sources": [
    "hub.kelee.one（可莉🅥）",
-   "yfamilys.com",
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduWenku_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/BaiduWenku_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/BaiduWenku_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/BaiduWenku_remove_ads.lpx"
   }
  },
  {
@@ -3261,9 +3221,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/beelinguapp.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/beelinguapp.module"
@@ -3367,9 +3325,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bgds.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/bgds.module"
@@ -3402,9 +3358,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bili-region.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/bili-region.module"
@@ -3958,12 +3912,10 @@
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "son.zhiaon.top（奶思）",
-   "yfamilys.com"
+   "son.zhiaon.top（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/biquge.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/biquge.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/biquge.sgmodule"
   }
  },
  {
@@ -4167,9 +4119,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bmxj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/bmxj.module"
@@ -4279,13 +4229,11 @@
   "candidates_count": 3,
   "fused_sources": [
    "son.zhiaon.top（奶思）",
-   "hub.kelee.one（可莉🅥）",
-   "yfamilys.com"
+   "hub.kelee.one（可莉🅥）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bohehealth.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/bohehealth.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/bohehealth.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/bohehealth.lpx"
   }
  },
  {
@@ -4442,9 +4390,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bsxm.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/bsxm.module"
@@ -4494,9 +4440,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bzdsrf.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/bzdsrf.module"
@@ -4768,9 +4712,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/calm.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/calm.module"
@@ -4977,9 +4919,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/cdzs.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/cdzs.module"
@@ -5047,9 +4987,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ceo.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ceo.module"
@@ -5330,9 +5268,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/chic.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/chic.module"
@@ -5707,9 +5643,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/cjjl.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/cjjl.module"
@@ -5760,9 +5694,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/clica.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/clica.module"
@@ -5899,9 +5831,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/collart.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/collart.module"
@@ -6069,9 +5999,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/cp.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/cp.module"
@@ -6087,9 +6015,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/cpp.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/cpp.module"
@@ -6105,9 +6031,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/craft.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/craft.module"
@@ -6124,13 +6048,11 @@
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "hub.kelee.one（可莉🅥）",
-   "yfamilys.com"
+   "hub.kelee.one（可莉🅥）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CrazyRope_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/CrazyRope_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/CrazyRope_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/CrazyRope_remove_ads.lpx"
   }
  },
  {
@@ -6211,9 +6133,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/cstk.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/cstk.module"
@@ -6229,9 +6149,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ctpj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ctpj.module"
@@ -6317,9 +6235,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/currency.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/currency.module"
@@ -6335,9 +6251,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/cxs.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/cxs.module"
@@ -6353,9 +6267,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/czz.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/czz.module"
@@ -6445,9 +6357,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/danbo.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/danbo.module"
@@ -6497,9 +6407,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dangran.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/dangran.module"
@@ -6603,9 +6511,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dayone.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/dayone.module"
@@ -6672,9 +6578,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dcgj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/dcgj.module"
@@ -6690,9 +6594,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dcxc.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/dcxc.module"
@@ -6708,9 +6610,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ddsyxj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ddsyxj.module"
@@ -6726,9 +6626,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/deepfaker.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/deepfaker.module"
@@ -6799,9 +6697,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dftz.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/dftz.module"
@@ -6817,9 +6713,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dgjsj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/dgjsj.module"
@@ -6853,12 +6747,10 @@
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "son.zhiaon.top（奶思）",
-   "yfamilys.com"
+   "son.zhiaon.top（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dianshijia.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/dianshijia.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dianshijia.sgmodule"
   }
  },
  {
@@ -7499,9 +7391,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/doc.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/doc.module"
@@ -7517,9 +7407,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/documents.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/documents.module"
@@ -7535,9 +7423,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dofm.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/dofm.module"
@@ -7782,9 +7668,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/drafts.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/drafts.module"
@@ -7877,9 +7761,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dssy.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/dssy.module"
@@ -7895,9 +7777,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dsy.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/dsy.module"
@@ -8135,13 +8015,11 @@
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "hub.kelee.one（可莉🅥）",
-   "yfamilys.com"
+   "hub.kelee.one（可莉🅥）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DuiTang_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/DuiTang_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/DuiTang_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/DuiTang_remove_ads.lpx"
   }
  },
  {
@@ -8206,9 +8084,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/duoman.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/duoman.module"
@@ -8224,9 +8100,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dvd.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/dvd.module"
@@ -8242,9 +8116,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dxyk.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/dxyk.module"
@@ -8278,9 +8150,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dygdj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/dygdj.module"
@@ -8296,9 +8166,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dzqj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/dzqj.module"
@@ -8420,9 +8288,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/efekt.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/efekt.module"
@@ -8456,9 +8322,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ego.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ego.module"
@@ -8580,9 +8444,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/emote.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/emote.module"
@@ -8598,9 +8460,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/endel.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/endel.module"
@@ -8788,9 +8648,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/faintv.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/faintv.module"
@@ -8858,9 +8716,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fanju.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/fanju.module"
@@ -9015,9 +8871,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fenbeiyi.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/fenbeiyi.module"
@@ -9173,9 +9027,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fileball.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/fileball.module"
@@ -9316,9 +9168,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fkbdc.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/fkbdc.module"
@@ -9352,9 +9202,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/flomo.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/flomo.module"
@@ -9370,9 +9218,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/flowkey.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/flowkey.module"
@@ -9406,9 +9252,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fnv.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/fnv.module"
@@ -9442,9 +9286,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fomz.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/fomz.module"
@@ -9461,13 +9303,11 @@
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "hub.kelee.one（可莉🅥）",
-   "yfamilys.com"
+   "hub.kelee.one（可莉🅥）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Foodie_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Foodie_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Foodie_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Foodie_remove_ads.lpx"
   }
  },
  {
@@ -9724,9 +9564,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fyjh.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/fyjh.module"
@@ -9742,9 +9580,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fyqnw.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/fyqnw.module"
@@ -9931,9 +9767,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gdrj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/gdrj.module"
@@ -10187,9 +10021,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gglqm.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/gglqm.module"
@@ -10222,9 +10054,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ghzw.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ghzw.module"
@@ -10346,9 +10176,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gjlahs.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/gjlahs.module"
@@ -10472,6 +10300,23 @@
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gongkaoleida.sgmodule"
+  }
+ },
+ {
+  "name": "Hey公考雷达！",
+  "output": "modules/gongkaoleidapure.sgmodule",
+  "url": "https://son.zhiaon.top/m/gongkaoleidapure.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "hey公考雷达",
+  "updated_at": "2026-12-13",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（Hey-sayiwanna）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gongkaoleidapure.sgmodule"
   }
  },
  {
@@ -11248,9 +11093,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gql.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/gql.module"
@@ -11319,9 +11162,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gscdq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/gscdq.module"
@@ -11337,9 +11178,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gsfc.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/gsfc.module"
@@ -11475,9 +11314,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/guga.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/guga.module"
@@ -11512,9 +11349,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/guitartuner.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/guitartuner.module"
@@ -11547,9 +11382,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gzrj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/gzrj.module"
@@ -11803,9 +11636,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/happydays.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/happydays.module"
@@ -11838,9 +11669,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hbetgs.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/hbetgs.module"
@@ -11856,9 +11685,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hbgc.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/hbgc.module"
@@ -12092,14 +11919,12 @@
    "hub.kelee.one（可莉🅥）",
    "son.zhiaon.top（奶思）",
    "ddgksf2013.top（ddgksf2013）",
-   "yfamilys.com",
    "Rule-Hub"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HimalayaFM.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/HimalayaFM.lpx",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/HimalayaFM.conf",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/HimalayaFM.module",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/HimalayaFM.stoverride"
   }
  },
@@ -12217,9 +12042,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hkzx.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/hkzx.module"
@@ -12235,9 +12058,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hlai.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/hlai.module"
@@ -12253,9 +12074,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hljx.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/hljx.module"
@@ -12393,9 +12212,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hsfs.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/hsfs.module"
@@ -12411,9 +12228,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/htetyy.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/htetyy.module"
@@ -12502,9 +12317,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/https.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/https.module"
@@ -12589,12 +12402,10 @@
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "son.zhiaon.top（奶思）",
-   "yfamilys.com"
+   "son.zhiaon.top（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huangyouxiangji.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/huangyouxiangji.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huangyouxiangji.sgmodule"
   }
  },
  {
@@ -12658,9 +12469,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huashijie.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/huashijie.module"
@@ -12907,9 +12716,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hx.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/hx.module"
@@ -12925,9 +12732,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hxlx.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/hxlx.module"
@@ -12943,9 +12748,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hxxzj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/hxxzj.module"
@@ -12979,9 +12782,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hyxc.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/hyxc.module"
@@ -12997,9 +12798,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hyzm.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/hyzm.module"
@@ -13015,9 +12814,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hzk.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/hzk.module"
@@ -13116,9 +12913,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iconkiller.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/iconkiller.module"
@@ -13257,9 +13052,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/imagex.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/imagex.module"
@@ -13784,13 +13577,11 @@
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "hub.kelee.one（可莉🅥）",
-   "yfamilys.com"
+   "hub.kelee.one（可莉🅥）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iReaderDejian_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/iReaderDejian_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/iReaderDejian_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/iReaderDejian_remove_ads.lpx"
   }
  },
  {
@@ -14058,9 +13849,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iscreen.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/iscreen.module"
@@ -14370,9 +14159,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jfsp.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/jfsp.module"
@@ -14388,9 +14175,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jgjsq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/jgjsq.module"
@@ -14399,19 +14184,18 @@
  {
   "name": "简讯",
   "output": "modules/jianxun.sgmodule",
-  "url": "https://yfamilys.com/module/jianxun.module",
-  "site": "yfamilys.com",
+  "url": "https://son.zhiaon.top/m/jianxun.sgmodule",
+  "site": "son.zhiaon.top",
   "kind": "简讯",
-  "updated_at": null,
+  "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "yfamilys.com"
+   "son.zhiaon.top（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jianxun.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/jianxun.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jianxun.sgmodule"
   }
  },
  {
@@ -14424,9 +14208,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jianying.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/jianying.module"
@@ -14583,9 +14365,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jihu.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/jihu.module"
@@ -14766,9 +14546,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jjrj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/jjrj.module"
@@ -14784,9 +14562,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jjsz.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/jjsz.module"
@@ -14802,9 +14578,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jjyc.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/jjyc.module"
@@ -14857,9 +14631,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jpds.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/jpds.module"
@@ -14892,9 +14664,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jsgx.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/jsgx.module"
@@ -14910,9 +14680,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jssmy.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/jssmy.module"
@@ -14981,9 +14749,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jybg.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/jybg.module"
@@ -14999,9 +14765,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jzdj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/jzdj.module"
@@ -15034,9 +14798,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kailian.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/kailian.module"
@@ -15052,9 +14814,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kaipai.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/kaipai.module"
@@ -15070,9 +14830,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kaixinpai.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/kaixinpai.module"
@@ -15093,6 +14851,23 @@
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kandongfang.sgmodule"
+  }
+ },
+ {
+  "name": "看理想",
+  "output": "modules/kanlixiang.sgmodule",
+  "url": "https://son.zhiaon.top/m/kanlixiang.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "看理想",
+  "updated_at": "2026-12-09",
+  "popularity": 202,
+  "sites_count": 2,
+  "candidates_count": 2,
+  "fused_sources": [
+   "son.zhiaon.top（奶思）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kanlixiang.sgmodule"
   }
  },
  {
@@ -15187,8 +14962,7 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Keep.sgmodule",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Keep.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Keep.lpx",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Keep.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Keep.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Keep.stoverride"
   }
  },
  {
@@ -15219,9 +14993,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kepai.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/kepai.module"
@@ -15325,9 +15097,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kjxyy.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/kjxyy.module"
@@ -15348,25 +15118,6 @@
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/klx-2.sgmodule"
-  }
- },
- {
-  "name": "看理想",
-  "output": "modules/klx.sgmodule",
-  "url": "https://yfamilys.com/module/klx.module",
-  "site": "yfamilys.com",
-  "kind": "看理想",
-  "updated_at": null,
-  "popularity": 202,
-  "sites_count": 2,
-  "candidates_count": 2,
-  "fused_sources": [
-   "yfamilys.com",
-   "son.zhiaon.top（奶思）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/klx.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/klx.module"
   }
  },
  {
@@ -15397,9 +15148,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/koan.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/koan.module"
@@ -15467,9 +15216,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kprj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/kprj.module"
@@ -15864,13 +15611,11 @@
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "hub.kelee.one（可莉🅥）",
-   "yfamilys.com"
+   "hub.kelee.one（可莉🅥）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/KwaiVideoeditor_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/KwaiVideoeditor_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/KwaiVideoeditor_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/KwaiVideoeditor_remove_ads.lpx"
   }
  },
  {
@@ -15883,9 +15628,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ky.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ky.module"
@@ -15952,9 +15695,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/laika.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/laika.module"
@@ -15988,12 +15729,10 @@
   "sites_count": 2,
   "candidates_count": 3,
   "fused_sources": [
-   "son.zhiaon.top（奶思）",
-   "yfamilys.com"
+   "son.zhiaon.top（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/lanjiyin-2.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/lanjiyin-2.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/lanjiyin-2.sgmodule"
   }
  },
  {
@@ -16074,9 +15813,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ldgdw.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ldgdw.module"
@@ -16211,9 +15948,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/lgtcq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/lgtcq.module"
@@ -16229,9 +15964,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/lgzj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/lgzj.module"
@@ -16281,9 +16014,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/lifeindex.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/lifeindex.module"
@@ -16299,9 +16030,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/lifeviewer.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/lifeviewer.module"
@@ -16405,9 +16134,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/lingokids.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/lingokids.module"
@@ -16423,9 +16150,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/lingvist.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/lingvist.module"
@@ -16528,9 +16253,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ljtq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ljtq.module"
@@ -16702,9 +16425,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/lsdj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/lsdj.module"
@@ -16794,9 +16515,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/luv.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/luv.module"
@@ -16846,9 +16565,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ly.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ly.module"
@@ -16881,9 +16598,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/lyj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/lyj.module"
@@ -16899,9 +16614,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/lyzyb.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/lyzyb.module"
@@ -17293,9 +17006,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mbdt.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/mbdt.module"
@@ -17415,9 +17126,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mdsz.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/mdsz.module"
@@ -17747,9 +17456,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/memrise.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/memrise.module"
@@ -17977,9 +17684,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mindkit.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/mindkit.module"
@@ -18048,9 +17753,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mint.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/mint.module"
@@ -18148,9 +17851,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mjc.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/mjc.module"
@@ -18200,9 +17901,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mksp.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/mksp.module"
@@ -18607,9 +18306,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/moji.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/moji.module"
@@ -18699,9 +18396,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mondly.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/mondly.module"
@@ -18717,9 +18412,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/moneythings.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/moneythings.module"
@@ -18769,9 +18462,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/motivation.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/motivation.module"
@@ -18805,9 +18496,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/motu.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/motu.module"
@@ -18858,9 +18547,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mtywj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/mtywj.module"
@@ -18980,9 +18667,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/myfyq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/myfyq.module"
@@ -19304,12 +18989,10 @@
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "son.zhiaon.top（奶思）",
-   "yfamilys.com"
+   "son.zhiaon.top（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/neteasesnailreading.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule"
   }
  },
  {
@@ -19529,9 +19212,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/nfc.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/nfc.module"
@@ -19811,9 +19492,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/nt.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/nt.module"
@@ -19898,9 +19577,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/oil.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/oil.module"
@@ -20020,9 +19697,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/onetodo.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/onetodo.module"
@@ -20328,9 +20003,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/paike.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/paike.module"
@@ -20363,9 +20036,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/panda.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/panda.module"
@@ -20399,9 +20070,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pandora.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/pandora.module"
@@ -20520,9 +20189,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pdfviewer.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/pdfviewer.module"
@@ -20556,9 +20223,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/peakvisor.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/peakvisor.module"
@@ -20608,9 +20273,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/peiyin.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/peiyin.module"
@@ -20664,12 +20327,10 @@
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "son.zhiaon.top（奶思）",
-   "yfamilys.com"
+   "son.zhiaon.top（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/peoplesdaily.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/peoplesdaily.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/peoplesdaily.sgmodule"
   }
  },
  {
@@ -20682,9 +20343,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/percento.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/percento.module"
@@ -20788,9 +20447,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/photoroom.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/photoroom.module"
@@ -21219,12 +20876,10 @@
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "son.zhiaon.top（@89996462）",
-   "yfamilys.com"
+   "son.zhiaon.top（@89996462）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pixelanceai.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/pixelanceai.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pixelanceai.sgmodule"
   }
  },
  {
@@ -21272,9 +20927,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/planny.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/planny.module"
@@ -21412,9 +21065,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/prettyup.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/prettyup.module"
@@ -21482,9 +21133,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/proknockout.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/proknockout.module"
@@ -21534,9 +21183,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pthcs.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/pthcs.module"
@@ -21552,9 +21199,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ptj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ptj.module"
@@ -21640,9 +21285,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pure.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/pure.module"
@@ -21727,9 +21370,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qbbj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/qbbj.module"
@@ -21857,9 +21498,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qingtu.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/qingtu.module"
@@ -21999,9 +21638,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/qj.module"
@@ -22017,9 +21654,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qlfxq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/qlfxq.module"
@@ -22053,9 +21688,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qmxfs.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/qmxfs.module"
@@ -22071,9 +21704,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qnhb.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/qnhb.module"
@@ -22409,9 +22040,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/quling.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/quling.module"
@@ -22462,9 +22091,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/quyan.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/quyan.module"
@@ -22805,9 +22432,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/relens.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/relens.module"
@@ -23089,9 +22714,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/rq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/rq.module"
@@ -23125,9 +22748,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/rsm.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/rsm.module"
@@ -23178,9 +22799,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/rwws.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/rwws.module"
@@ -23196,9 +22815,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/rzxj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/rzxj.module"
@@ -23332,9 +22949,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sc.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/sc.module"
@@ -23440,9 +23055,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/seven.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/seven.module"
@@ -23545,9 +23158,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sgx.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/sgx.module"
@@ -23651,9 +23262,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sharp.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/sharp.module"
@@ -24047,9 +23656,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/silimini.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/silimini.module"
@@ -24236,9 +23843,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sjsmy.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/sjsmy.module"
@@ -24254,9 +23859,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sjthly.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/sjthly.module"
@@ -24289,9 +23892,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sketchar.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/sketchar.module"
@@ -24428,9 +24029,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/smartai.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/smartai.module"
@@ -24464,9 +24063,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/smbq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/smbq.module"
@@ -24500,9 +24097,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/smxcgj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/smxcgj.module"
@@ -24662,9 +24257,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/soda.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/soda.module"
@@ -24733,9 +24326,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sogreat.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/sogreat.module"
@@ -24768,9 +24359,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sorted.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/sorted.module"
@@ -24823,14 +24412,12 @@
   "fused_sources": [
    "son.zhiaon.top（奶思）",
    "Rule-Hub",
-   "hub.kelee.one（ZenmoFeiShi, RuCu6, 可莉🅥）",
-   "yfamilys.com"
+   "hub.kelee.one（ZenmoFeiShi, RuCu6, 可莉🅥）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Soul.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Soul.stoverride",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Soul.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Soul.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Soul.lpx"
   }
  },
  {
@@ -24865,8 +24452,7 @@
    "son.zhiaon.top（@chxm1023）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/soutushenqi.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/soutushenqi.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/soutushenqi.sgmodule"
   }
  },
  {
@@ -24879,9 +24465,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/spark.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/spark.module"
@@ -24897,9 +24481,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/spbj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/spbj.module"
@@ -24949,9 +24531,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/spjjsq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/spjjsq.module"
@@ -25082,9 +24662,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ssa.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ssa.module"
@@ -25117,9 +24695,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ssti.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ssti.module"
@@ -25256,9 +24832,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/styleart.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/styleart.module"
@@ -26782,9 +26356,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/thly.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/thly.module"
@@ -27141,9 +26713,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tljp.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/tljp.module"
@@ -27228,9 +26798,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/todo.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/todo.module"
@@ -27315,9 +26883,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/toonme.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/toonme.module"
@@ -27367,9 +26933,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/touchretouch.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/touchretouch.module"
@@ -27385,9 +26949,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tpp.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/tpp.module"
@@ -27455,9 +27017,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ttd.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ttd.module"
@@ -28219,13 +27779,11 @@
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "Rule-Hub",
-   "yfamilys.com"
+   "Rule-Hub"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/usAgePro.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/usAgePro.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/usAgePro.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/usAgePro.stoverride"
   }
  },
  {
@@ -28359,9 +27917,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/varlens.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/varlens.module"
@@ -28377,9 +27933,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vcus.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vcus.module"
@@ -28535,9 +28089,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vivacut.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vivacut.module"
@@ -28587,9 +28139,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vn.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vn.module"
@@ -28733,9 +28283,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wakeyj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wakeyj.module"
@@ -28922,9 +28470,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/watchout.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/watchout.module"
@@ -28958,9 +28504,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wdfq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wdfq.module"
@@ -29012,9 +28556,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/weatherfit.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/weatherfit.module"
@@ -29229,9 +28771,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatread.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wechatread.module"
@@ -29327,9 +28867,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/weibolitead.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/weibolitead.module"
@@ -29559,9 +29097,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/whqsy.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/whqsy.module"
@@ -29646,9 +29182,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wink.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wink.module"
@@ -29716,9 +29250,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wnrjb.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wnrjb.module"
@@ -29734,9 +29266,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wnyd.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wnyd.module"
@@ -29786,9 +29316,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wozi.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wozi.module"
@@ -29894,9 +29422,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wpzn.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wpzn.module"
@@ -29912,9 +29438,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wscsds.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wscsds.module"
@@ -29930,9 +29454,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wsgj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wsgj.module"
@@ -29984,9 +29506,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wxds.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wxds.module"
@@ -30002,9 +29522,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wxts.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wxts.module"
@@ -30037,9 +29555,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wzbz.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wzbz.module"
@@ -30055,9 +29571,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xblxsx.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xblxsx.module"
@@ -30073,9 +29587,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xbst.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xbst.module"
@@ -30143,9 +29655,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xggj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xggj.module"
@@ -30765,9 +30275,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xiaoying.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xiaoying.module"
@@ -30793,20 +30301,18 @@
  {
   "name": "西窗烛",
   "output": "modules/xichuangzhu.sgmodule",
-  "url": "https://yfamilys.com/module/xcz.module",
-  "site": "yfamilys.com",
+  "url": "https://son.zhiaon.top/m/xichuangzhu.sgmodule",
+  "site": "son.zhiaon.top",
   "kind": "西窗烛",
-  "updated_at": null,
+  "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "yfamilys.com",
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xichuangzhu.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule"
   }
  },
  {
@@ -30989,9 +30495,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xjd.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xjd.module"
@@ -31024,9 +30528,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xjsp.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xjsp.module"
@@ -31042,9 +30544,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xjzz.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xjzz.module"
@@ -31060,9 +30560,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xlsw.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xlsw.module"
@@ -31078,9 +30576,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xmind.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xmind.module"
@@ -31096,9 +30592,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xmsm.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xmsm.module"
@@ -31149,9 +30643,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xrk.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xrk.module"
@@ -31259,9 +30751,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xxbq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xxbq.module"
@@ -31277,9 +30767,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xxg.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xxg.module"
@@ -31295,9 +30783,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xxlp.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xxlp.module"
@@ -31313,9 +30799,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xxyh.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xxyh.module"
@@ -31331,9 +30815,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xxyq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xxyq.module"
@@ -31349,9 +30831,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xykk.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xykk.module"
@@ -31367,9 +30847,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xyts.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xyts.module"
@@ -31385,9 +30863,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xzj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xzj.module"
@@ -31403,9 +30879,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xzjhz.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xzjhz.module"
@@ -31421,9 +30895,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xzwsdt.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xzwsdt.module"
@@ -31490,9 +30962,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yase.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/yase.module"
@@ -31508,9 +30978,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yczjz.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/yczjz.module"
@@ -31526,9 +30994,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ydcd.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ydcd.module"
@@ -31544,9 +31010,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ydjl.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ydjl.module"
@@ -31647,9 +31111,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yifeigif.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/yifeigif.module"
@@ -31701,13 +31163,11 @@
   "candidates_count": 3,
   "fused_sources": [
    "son.zhiaon.top（奶思）",
-   "hub.kelee.one（可莉🅥）",
-   "yfamilys.com"
+   "hub.kelee.one（可莉🅥）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yikaobang.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/yikaobang.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/yikaobang.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/yikaobang.lpx"
   }
  },
  {
@@ -31840,13 +31300,11 @@
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "hub.kelee.one（可莉🅥）",
-   "yfamilys.com"
+   "hub.kelee.one（可莉🅥）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Yitian_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Yitian_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Yitian_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Yitian_remove_ads.lpx"
   }
  },
  {
@@ -31878,9 +31336,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yiyan.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/yiyan.module"
@@ -31913,9 +31369,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yjhl.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/yjhl.module"
@@ -31931,9 +31385,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yjt2.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/yjt2.module"
@@ -31949,9 +31401,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ymjz.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ymjz.module"
@@ -31992,22 +31442,20 @@
   }
  },
  {
-  "name": "有道云笔记",
+  "name": "有道云笔记去广告",
   "output": "modules/YoudaoNote_remove_ads.sgmodule",
-  "url": "https://yfamilys.com/module/ydybj.module",
-  "site": "yfamilys.com",
+  "url": "https://kelee.one/Tool/Loon/Lpx/YoudaoNote_remove_ads.lpx",
+  "site": "hub.kelee.one",
   "kind": "有道云笔记",
-  "updated_at": null,
+  "updated_at": "2026-10-02",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "yfamilys.com",
    "hub.kelee.one（可莉🅥）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YoudaoNote_remove_ads.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/YoudaoNote_remove_ads.module",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/YoudaoNote_remove_ads.lpx"
   }
  },
@@ -32128,9 +31576,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/youshi.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/youshi.module"
@@ -32366,9 +31812,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ypjj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ypjj.module"
@@ -32384,9 +31828,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yqqc.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/yqqc.module"
@@ -32402,9 +31844,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ysyk.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ysyk.module"
@@ -32437,9 +31877,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ytyd.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ytyd.module"
@@ -32489,9 +31927,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yuanqi.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/yuanqi.module"
@@ -32612,9 +32048,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yunting.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/yunting.module"
@@ -32664,9 +32098,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ywnrj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ywnrj.module"
@@ -32682,9 +32114,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ywqpy.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ywqpy.module"
@@ -32770,9 +32200,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yzqds.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/yzqds.module"
@@ -32825,9 +32253,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zebra.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/zebra.module"
@@ -33132,7 +32558,6 @@
   "fused_sources": [
    "son.zhiaon.top（奶思）",
    "son.zhiaon.top（MeChenCC）",
-   "yfamilys.com",
    "son.zhiaon.top（zqzess）",
    "hub.kelee.one（可莉🅥）",
    "son.zhiaon.top（@blackmatrix7）",
@@ -33156,9 +32581,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ZhihuOpt.sgmodule"
   }
@@ -33193,9 +32616,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zhitiao.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/zhitiao.module"
@@ -33351,9 +32772,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zhrl.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/zhrl.module"
@@ -33369,9 +32788,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zhsck.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/zhsck.module"
@@ -33512,9 +32929,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zjbj.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/zjbj.module"
@@ -33530,9 +32945,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zjsg.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/zjsg.module"
@@ -33548,9 +32961,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zjzgqb.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/zjzgqb.module"
@@ -33566,9 +32977,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zkggs.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/zkggs.module"
@@ -33584,9 +32993,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zmjh.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/zmjh.module"
@@ -33602,9 +33009,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/znspkt.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/znspkt.module"
@@ -33620,9 +33025,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/znz.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/znz.module"
@@ -33638,9 +33041,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/znzdw.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/znzdw.module"
@@ -33691,9 +33092,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ztbl.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ztbl.module"
@@ -33709,9 +33108,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ztc.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ztc.module"
@@ -33747,12 +33144,10 @@
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "son.zhiaon.top（@89996462）",
-   "yfamilys.com"
+   "son.zhiaon.top（@89996462）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zuotangall.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/zuotangall.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zuotangall.sgmodule"
   }
  },
  {
@@ -33782,9 +33177,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zxhdmx.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/zxhdmx.module"
@@ -33800,9 +33193,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zymk.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/zymk.module"
@@ -33818,9 +33209,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zztx.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/zztx.module"

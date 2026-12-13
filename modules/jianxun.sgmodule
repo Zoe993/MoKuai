@@ -1,15 +1,13 @@
 #!name=简讯
-#!desc=简讯解锁会员
-#!category=去广告
-#!author=89996462
-#!homepage=https://yfamilys.com
-#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/jianxun.png
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/JianXun.png
+#!date=2026-11-11 21:17:23
 
 [Map Local]
 ^https?:\/\/api\.tipsoon\.com\/api\/v1\/top\/ad data-type=tiny-gif status-code=200
-
-[Script]
-简讯 = type=http-response, pattern=^https:\/\/api\.tipsoon\.com\/api\/v1\/user\/info, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/JX.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% api.tipsoon.com

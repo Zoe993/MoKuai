@@ -1,13 +1,10 @@
 #!name=阿里云盘签到
-#!desc=阿里云盘定时签到
-#!category=去广告
-#!author=lowking
-#!homepage=https://yfamilys.com
-#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/aliyun.png
+#!desc=阿里云盘签到
+#!category=功能增强
+#!author=yxjxx
 
 [Script]
-阿里云盘签到 = type=cron, cronexp=0 10 0 * * *, script-path=https://raw.githubusercontent.com/lowking/Scripts/master/ali/aliYunPanCheckIn.js, wake-system=true
-阿里云盘签到cookie = type=http-response, pattern=https:\/\/auth.aliyundrive.com\/v2\/account\/token, script-path=https://raw.githubusercontent.com/lowking/Scripts/master/ali/aliYunPanCheckIn.js, requires-body=true
+阿里云盘签到 = type=cron, cronexp=0 11 0 * * *, script-path=https://raw.githubusercontent.com/lowking/Scripts/master/ali/aliYunPanCheckIn.js, wake-system=true
 
 [MITM]
 hostname = %APPEND% auth.aliyundrive.com

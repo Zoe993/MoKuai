@@ -1124,17 +1124,16 @@
  {
   "file": "aiqicha.sgmodule",
   "name": "爱企查",
-  "desc": "爱企查去广告及VIP 融合来源：son.zhiaon.top（@KELI@litieyin）、hub.kelee.one（可莉🅥）、yfamilys.com、son.zhiaon.top（奶思）。",
+  "desc": "爱企查去广告及VIP 融合来源：son.zhiaon.top（@KELI@litieyin）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。",
   "category": "会员解锁",
-  "source": "son.zhiaon.top（@KELI@litieyin）、hub.kelee.one（可莉🅥）、yfamilys.com、son.zhiaon.top（奶思）",
+  "source": "son.zhiaon.top（@KELI@litieyin）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）",
   "updated_at": "2026-11-11",
   "popularity": 304,
   "sites_count": 3,
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aiqicha.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/aiqicha.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/aiqicha.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/aiqicha.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aiqicha.sgmodule"
  },
@@ -1357,16 +1356,15 @@
  {
   "file": "aliyunpancheckin.sgmodule",
   "name": "阿里云盘签到",
-  "desc": "阿里云盘定时签到",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "updated_at": null,
+  "desc": "阿里云盘签到",
+  "category": "功能增强",
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-11-10",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aliyunpancheckin.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/aliyunpancheckin.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aliyunpancheckin.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aliyunpancheckin.sgmodule"
  },
@@ -1464,9 +1462,9 @@
  {
   "file": "Amap.sgmodule",
   "name": "高德地图去广告",
-  "desc": "移除开屏广告、首页推荐、搜索推荐、打车广告、地点推荐及广告，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）、Rule-Hub、yfamilys.com。",
+  "desc": "移除开屏广告、首页推荐、搜索推荐、打车广告、地点推荐及广告，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）、Rule-Hub、son.zhiaon.top（bunizao）。",
   "category": "去广告",
-  "source": "hub.kelee.one（可莉🅥）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）、Rule-Hub、yfamilys.com",
+  "source": "hub.kelee.one（可莉🅥）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）、Rule-Hub、son.zhiaon.top（bunizao）",
   "updated_at": "2026-10-19",
   "popularity": 506,
   "sites_count": 5,
@@ -1475,8 +1473,7 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Amap.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Amap.lpx",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Amap.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Amap.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Amap.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Amap.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Amap.sgmodule"
  },
@@ -2523,17 +2520,16 @@
  {
   "file": "BaiduWenku_remove_ads.sgmodule",
   "name": "百度文库去广告",
-  "desc": "移除开屏广告、横幅广告、弹窗广告、信息流推广、搜索发现、热门搜索、资料库搜索推荐，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、yfamilys.com、son.zhiaon.top（奶思）。",
+  "desc": "移除开屏广告、横幅广告、弹窗广告、信息流推广、搜索发现、热门搜索、资料库搜索推荐，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。",
   "category": "去广告",
-  "source": "hub.kelee.one（可莉🅥）、yfamilys.com、son.zhiaon.top（奶思）",
+  "source": "hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）",
   "updated_at": "2026-10-02",
   "popularity": 303,
   "sites_count": 3,
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduWenku_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/BaiduWenku_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/BaiduWenku_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/BaiduWenku_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduWenku_remove_ads.sgmodule"
  },
@@ -3464,16 +3460,15 @@
  {
   "file": "biquge.sgmodule",
   "name": "笔趣阁",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、yfamilys.com。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、yfamilys.com",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/biquge.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/biquge.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/biquge.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/biquge.sgmodule"
  },
@@ -3742,17 +3737,16 @@
  {
   "file": "bohehealth.sgmodule",
   "name": "薄荷健康",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）、yfamilys.com。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）、yfamilys.com",
+  "source": "son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）",
   "updated_at": "2026-12-09",
   "popularity": 303,
   "sites_count": 3,
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bohehealth.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/bohehealth.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/bohehealth.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/bohehealth.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bohehealth.sgmodule"
  },
@@ -5365,17 +5359,16 @@
  {
   "file": "CrazyRope_remove_ads.sgmodule",
   "name": "天天跳绳去广告",
-  "desc": "移除开屏广告、横幅广告、弹窗广告、活动推广，精简首页标签和搜索页面。 融合来源：hub.kelee.one（可莉🅥）、yfamilys.com。",
+  "desc": "移除开屏广告、横幅广告、弹窗广告、活动推广，精简首页标签和搜索页面。",
   "category": "去广告",
-  "source": "hub.kelee.one（可莉🅥）、yfamilys.com",
+  "source": "hub.kelee.one",
   "updated_at": "2026-10-02",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CrazyRope_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/CrazyRope_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/CrazyRope_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/CrazyRope_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CrazyRope_remove_ads.sgmodule"
  },
@@ -6009,16 +6002,15 @@
  {
   "file": "dianshijia.sgmodule",
   "name": "电视家",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、yfamilys.com。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、yfamilys.com",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dianshijia.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/dianshijia.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dianshijia.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dianshijia.sgmodule"
  },
@@ -7131,17 +7123,16 @@
  {
   "file": "DuiTang_remove_ads.sgmodule",
   "name": "堆糖去广告",
-  "desc": "移除开屏广告、信息流广告、热搜排行榜广告、我的页面横幅广告，移除关注推荐，精简底部导航栏。 融合来源：hub.kelee.one（可莉🅥）、yfamilys.com。",
+  "desc": "移除开屏广告、信息流广告、热搜排行榜广告、我的页面横幅广告，移除关注推荐，精简底部导航栏。",
   "category": "去广告",
-  "source": "hub.kelee.one（可莉🅥）、yfamilys.com",
+  "source": "hub.kelee.one",
   "updated_at": "2026-10-02",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DuiTang_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/DuiTang_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/DuiTang_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/DuiTang_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DuiTang_remove_ads.sgmodule"
  },
@@ -8302,17 +8293,16 @@
  {
   "file": "Foodie_remove_ads.sgmodule",
   "name": "Foodie去广告",
-  "desc": "移除开屏广告和弹窗广告 融合来源：hub.kelee.one（可莉🅥）、yfamilys.com。",
+  "desc": "移除开屏广告和弹窗广告",
   "category": "去广告",
-  "source": "hub.kelee.one（可莉🅥）、yfamilys.com",
+  "source": "hub.kelee.one",
   "updated_at": "2026-10-02",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Foodie_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Foodie_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Foodie_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Foodie_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Foodie_remove_ads.sgmodule"
  },
@@ -9198,6 +9188,21 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gongkaoleida.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gongkaoleida.sgmodule"
+ },
+ {
+  "file": "gongkaoleidapure.sgmodule",
+  "name": "Hey公考雷达！",
+  "desc": "v1：支持公考雷达 6.8.0。主要功能：去除开屏、弹窗和右下角浮窗广告，去掉首页和我的页面的角标，精简我的页面（去掉活动、帮助中心和省考横条）；精选考试、推荐公告等内容不动。",
+  "category": "去广告",
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-12-13",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gongkaoleidapure.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gongkaoleidapure.sgmodule"
  },
  {
   "file": "gongshijilu.sgmodule",
@@ -10607,9 +10612,9 @@
  {
   "file": "HimalayaFM.sgmodule",
   "name": "喜马拉雅去广告",
-  "desc": "移除开屏广告、播放器广告、各类推荐内容，精简频道和我的页面。 融合来源：son.zhiaon.top（MeChenCC）、son.zhiaon.top（@ClydeTime）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、yfamilys.com、Rule-Hub。",
+  "desc": "移除开屏广告、播放器广告、各类推荐内容，精简频道和我的页面。 融合来源：son.zhiaon.top（MeChenCC）、son.zhiaon.top（@ClydeTime）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、Rule-Hub。",
   "category": "去广告",
-  "source": "son.zhiaon.top（MeChenCC）、son.zhiaon.top（@ClydeTime）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、yfamilys.com、Rule-Hub",
+  "source": "son.zhiaon.top（MeChenCC）、son.zhiaon.top（@ClydeTime）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、Rule-Hub",
   "updated_at": "2026-11-17",
   "popularity": 507,
   "sites_count": 5,
@@ -10618,7 +10623,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HimalayaFM.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/HimalayaFM.lpx",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/HimalayaFM.conf",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/HimalayaFM.module",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/HimalayaFM.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HimalayaFM.sgmodule"
@@ -11060,16 +11064,15 @@
  {
   "file": "huangyouxiangji.sgmodule",
   "name": "黄油相机",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、yfamilys.com。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、yfamilys.com",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huangyouxiangji.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/huangyouxiangji.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huangyouxiangji.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huangyouxiangji.sgmodule"
  },
@@ -12111,17 +12114,16 @@
  {
   "file": "iReaderDejian_remove_ads.sgmodule",
   "name": "得间小说去广告",
-  "desc": "移除开屏广告、章末广告，移除扉页广告提示、听书界面广告提示、搜索栏填充词。 融合来源：hub.kelee.one（可莉🅥）、yfamilys.com。",
+  "desc": "移除开屏广告、章末广告，移除扉页广告提示、听书界面广告提示、搜索栏填充词。",
   "category": "去广告",
-  "source": "hub.kelee.one（可莉🅥）、yfamilys.com",
+  "source": "hub.kelee.one",
   "updated_at": "2026-10-02",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iReaderDejian_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/iReaderDejian_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/iReaderDejian_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/iReaderDejian_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iReaderDejian_remove_ads.sgmodule"
  },
@@ -12673,16 +12675,15 @@
  {
   "file": "jianxun.sgmodule",
   "name": "简讯",
-  "desc": "简讯解锁会员",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "yfamilys.com",
-  "updated_at": null,
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jianxun.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/jianxun.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jianxun.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jianxun.sgmodule"
  },
@@ -13282,6 +13283,21 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kandongfang.sgmodule"
  },
  {
+  "file": "kanlixiang.sgmodule",
+  "name": "看理想",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "category": "去广告",
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-12-09",
+  "popularity": 202,
+  "sites_count": 2,
+  "candidates_count": 2,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kanlixiang.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kanlixiang.sgmodule"
+ },
+ {
   "file": "kantianxia.sgmodule",
   "name": "看天下",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -13357,8 +13373,7 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Keep.sgmodule",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Keep.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Keep.lpx",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Keep.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Keep.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Keep.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Keep.sgmodule"
  },
@@ -13502,22 +13517,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/klx-2.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/klx-2.sgmodule"
- },
- {
-  "file": "klx.sgmodule",
-  "name": "看理想",
-  "desc": "看理想解锁会员 融合来源：yfamilys.com、son.zhiaon.top（奶思）。",
-  "category": "去广告",
-  "source": "yfamilys.com、son.zhiaon.top（奶思）",
-  "updated_at": null,
-  "popularity": 202,
-  "sites_count": 2,
-  "candidates_count": 2,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/klx.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/klx.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/klx.sgmodule"
  },
  {
   "file": "km.sgmodule",
@@ -13943,17 +13942,16 @@
  {
   "file": "KwaiVideoeditor_remove_ads.sgmodule",
   "name": "快影去广告",
-  "desc": "移除开屏广告、信息流推广、横幅推广，移除悬浮部件。 融合来源：hub.kelee.one（可莉🅥）、yfamilys.com。",
+  "desc": "移除开屏广告、信息流推广、横幅推广，移除悬浮部件。",
   "category": "去广告",
-  "source": "hub.kelee.one（可莉🅥）、yfamilys.com",
+  "source": "hub.kelee.one",
   "updated_at": "2026-10-02",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/KwaiVideoeditor_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/KwaiVideoeditor_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/KwaiVideoeditor_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/KwaiVideoeditor_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/KwaiVideoeditor_remove_ads.sgmodule"
  },
@@ -14052,16 +14050,15 @@
  {
   "file": "lanjiyin-2.sgmodule",
   "name": "蓝基因",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、yfamilys.com。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、yfamilys.com",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-12-09",
   "popularity": 203,
   "sites_count": 2,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/lanjiyin-2.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/lanjiyin-2.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/lanjiyin-2.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/lanjiyin-2.sgmodule"
  },
@@ -16251,7 +16248,7 @@
  {
   "file": "module-4.sgmodule",
   "name": "大众点评去广告",
-  "desc": "大众点评去广告：重写请求与响应，覆盖 10 个域名，引用 2 个脚本。 融合来源：son.zhiaon.top（MeChenCC）、son.zhiaon.top（奶思）。",
+  "desc": "大众点评去广告：重写请求与响应，覆盖 103.37.155.60 等 10 个域名，引用 2 个脚本。 融合来源：son.zhiaon.top（MeChenCC）、son.zhiaon.top（奶思）。",
   "category": "去广告",
   "source": "son.zhiaon.top（MeChenCC）、son.zhiaon.top（奶思）",
   "updated_at": "2026-11-17",
@@ -16998,16 +16995,15 @@
  {
   "file": "neteasesnailreading.sgmodule",
   "name": "网易蜗牛读书",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、yfamilys.com。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、yfamilys.com",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/neteasesnailreading.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule"
  },
@@ -18212,16 +18208,15 @@
  {
   "file": "peoplesdaily.sgmodule",
   "name": "人民日报",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、yfamilys.com。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、yfamilys.com",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/peoplesdaily.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/peoplesdaily.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/peoplesdaily.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/peoplesdaily.sgmodule"
  },
@@ -18694,16 +18689,15 @@
  {
   "file": "pixelanceai.sgmodule",
   "name": "Pixelance",
-  "desc": "Pixelance解锁会员 融合来源：son.zhiaon.top（@89996462）、yfamilys.com。",
+  "desc": "Pixelance解锁会员",
   "category": "会员解锁",
-  "source": "son.zhiaon.top（@89996462）、yfamilys.com",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-11-10",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pixelanceai.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/pixelanceai.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pixelanceai.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pixelanceai.sgmodule"
  },
@@ -20517,7 +20511,7 @@
  {
   "file": "samsclub.sgmodule",
   "name": "samsclub",
-  "desc": "samsclub：重写请求与响应，覆盖 1 个域名。",
+  "desc": "samsclub：重写请求与响应，覆盖 api-sams.walmartmobile.cn。",
   "category": "去广告",
   "source": "son.zhiaon.top",
   "updated_at": "2026-11-14",
@@ -21875,9 +21869,9 @@
  {
   "file": "Soul.sgmodule",
   "name": "Soul",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、Rule-Hub、hub.kelee.one（ZenmoFeiShi, RuCu6, 可莉🅥）、yfamilys.com。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、Rule-Hub、hub.kelee.one（ZenmoFeiShi, RuCu6, 可莉🅥）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、Rule-Hub、hub.kelee.one（ZenmoFeiShi, RuCu6, 可莉🅥）、yfamilys.com",
+  "source": "son.zhiaon.top（奶思）、Rule-Hub、hub.kelee.one（ZenmoFeiShi, RuCu6, 可莉🅥）",
   "updated_at": "2026-12-09",
   "popularity": 404,
   "sites_count": 4,
@@ -21885,8 +21879,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Soul.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Soul.stoverride",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Soul.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Soul.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Soul.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Soul.sgmodule"
  },
@@ -21917,8 +21910,7 @@
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/soutushenqi.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/soutushenqi.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/soutushenqi.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/soutushenqi.sgmodule"
  },
@@ -23339,7 +23331,7 @@
  {
   "file": "tencentvideoadblock.sgmodule",
   "name": "Hey腾讯视频！",
-  "desc": "v1.29：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心。自定义：模块参数里可隐藏个人中心「更多功能」。",
+  "desc": "v1.30：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心（去掉「更多功能」），按版本自动改底栏：9.04.66 及以前开着模块冷启动两次，底栏只有首页、会员、我的三个图标；之后的版本把「好物」换成「好片」。自定义：模块参数 tabbar。",
   "category": "功能增强",
   "source": "son.zhiaon.top",
   "updated_at": "2026-12-13",
@@ -24896,17 +24888,16 @@
  {
   "file": "usAgePro.sgmodule",
   "name": "usAge Pro",
-  "desc": "解锁 usAge Pro 的账号权益字段。（由 Stash 覆写转换，源版本 1.0.1，2026-11-14） 融合来源：Rule-Hub、yfamilys.com。",
+  "desc": "解锁 usAge Pro 的账号权益字段。（由 Stash 覆写转换，源版本 1.0.1，2026-11-14）",
   "category": "会员解锁",
-  "source": "Rule-Hub、yfamilys.com",
+  "source": "Rule-Hub",
   "updated_at": "2026-11-14",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/usAgePro.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/usAgePro.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/usAgePro.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/usAgePro.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/usAgePro.sgmodule"
  },
@@ -27179,16 +27170,15 @@
  {
   "file": "xichuangzhu.sgmodule",
   "name": "西窗烛",
-  "desc": "西窗烛会员解锁 融合来源：yfamilys.com、son.zhiaon.top（奶思）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "yfamilys.com、son.zhiaon.top（奶思）",
-  "updated_at": null,
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xichuangzhu.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule"
  },
@@ -27971,17 +27961,16 @@
  {
   "file": "yikaobang.sgmodule",
   "name": "医考帮",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）、yfamilys.com。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）、yfamilys.com",
+  "source": "son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）",
   "updated_at": "2026-12-09",
   "popularity": 303,
   "sites_count": 3,
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yikaobang.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/yikaobang.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/yikaobang.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/yikaobang.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yikaobang.sgmodule"
  },
@@ -28093,17 +28082,16 @@
  {
   "file": "Yitian_remove_ads.sgmodule",
   "name": "一甜相机去广告",
-  "desc": "移除开屏广告、悬浮广告及图片选择器横幅广告。 融合来源：hub.kelee.one（可莉🅥）、yfamilys.com。",
+  "desc": "移除开屏广告、悬浮广告及图片选择器横幅广告。",
   "category": "去广告",
-  "source": "hub.kelee.one（可莉🅥）、yfamilys.com",
+  "source": "hub.kelee.one",
   "updated_at": "2026-10-02",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Yitian_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Yitian_remove_ads.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Yitian_remove_ads.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Yitian_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Yitian_remove_ads.sgmodule"
  },
@@ -28234,17 +28222,16 @@
  },
  {
   "file": "YoudaoNote_remove_ads.sgmodule",
-  "name": "有道云笔记",
-  "desc": "有道云笔记VIP 融合来源：yfamilys.com、hub.kelee.one（可莉🅥）。",
+  "name": "有道云笔记去广告",
+  "desc": "移除开屏广告、弹窗广告及横幅广告。",
   "category": "去广告",
-  "source": "yfamilys.com、hub.kelee.one（可莉🅥）",
-  "updated_at": null,
+  "source": "hub.kelee.one",
+  "updated_at": "2026-10-02",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YoudaoNote_remove_ads.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/YoudaoNote_remove_ads.module",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/YoudaoNote_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YoudaoNote_remove_ads.sgmodule"
@@ -29225,9 +29212,9 @@
  {
   "file": "ZhiHu.sgmodule",
   "name": "知乎",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、yfamilys.com、son.zhiaon.top（zqzess）、hub.kelee.one（可莉🅥）、son.zhiaon.top（@blackmatrix7）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、son.zhiaon.top（zqzess）、hub.kelee.one（可莉🅥）、son.zhiaon.top（@blackmatrix7）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、yfamilys.com、son.zhiaon.top（zqzess）、hub.kelee.one（可莉🅥）、son.zhiaon.top（@blackmatrix7）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）",
+  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、son.zhiaon.top（zqzess）、hub.kelee.one（可莉🅥）、son.zhiaon.top（@blackmatrix7）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）",
   "updated_at": "2026-12-09",
   "popularity": 511,
   "sites_count": 5,
@@ -29759,16 +29746,15 @@
  {
   "file": "zuotangall.sgmodule",
   "name": "佐糖",
-  "desc": "佐糖全家桶解锁会员 融合来源：son.zhiaon.top（@89996462）、yfamilys.com。",
+  "desc": "佐糖全家桶解锁会员",
   "category": "会员解锁",
-  "source": "son.zhiaon.top（@89996462）、yfamilys.com",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-11-10",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zuotangall.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/zuotangall.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zuotangall.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zuotangall.sgmodule"
  },

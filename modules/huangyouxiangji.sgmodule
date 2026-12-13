@@ -1,5 +1,5 @@
 #!name=黄油相机
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、yfamilys.com。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -13,9 +13,6 @@ DOMAIN-SUFFIX,mob.com,REJECT
 
 [URL Rewrite]
 ^https?:\/\/api4\.bybutter\.com\/v\d\/app\/placements\/\d\/advertisements _ reject
-
-[Script]
-黄油相机 = type=http-response, pattern=https:\/\/api4\.bybutter\.com\/v4\/*, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/hy.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% api4.bybutter.com
