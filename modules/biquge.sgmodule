@@ -1,5 +1,5 @@
 #!name=笔趣阁
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、yfamilys.com。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -10,9 +10,3 @@
 DOMAIN-SUFFIX,j.biquge520.cc,REJECT
 DOMAIN-SUFFIX,m.biquge5200.cc,REJECT
 DOMAIN-SUFFIX,tt.biquge.la,REJECT
-
-[Script]
-xgkjdytt = type=http-response, pattern=^http[s]?:\/\/api.xgkjdytt.cn\/xly\/webcloud\/user\/login, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/xgkjdytt.js, requires-body=true
-
-[MITM]
-hostname = %APPEND% api.xgkjdytt.cn

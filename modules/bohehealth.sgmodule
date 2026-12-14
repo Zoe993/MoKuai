@@ -1,5 +1,5 @@
 #!name=薄荷健康
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）、yfamilys.com。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -31,7 +31,6 @@ http-response-jq ^https://api\.boohee\.com/open-interface/v1/string/market_page\
 薄荷健康_2 = type=http-response, pattern=^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/plaza\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/bohe/bohe_ads.js, requires-body=true, timeout=60,enable={{{bohejmkh_enable}}}
 薄荷健康_3 = type=http-response, pattern=^https:\/\/api\.boohee\.com\/open-interface\/v1\/string\/market_page\?title=metabolism_config$, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/bohe/bohe_ads.js, requires-body=true, timeout=60,enable={{{bohejmkh_enable}}}
 BooHee_remove_ads = type=http-response, pattern=^https://api\.boohee\.com/meta-interface/v1/index/plaza-flow\?, script-path=https://kelee.one/Resource/JavaScript/BooHee/BooHee_remove_ads.js, requires-body=true
-bhjk = type=http-response, pattern=^https?:\/\/api\.boohee\.com\/app-interface\/.+\/user\/user_info, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/bhjk.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% api.boohee.com, bohe.sfo-tx-shanghai-01.saas.sensorsdata.cn, lego.boohee.com, status.boohee.com

@@ -1,10 +1,11 @@
 #!name=红果短剧广告拦截
-#!desc=拦截红果短剧及字节系相关广告请求，同时直连内容服务器避免加载异常。由 Loon 插件 hgdj.lpx 转换而来。 融合来源：手工、son.zhiaon.top（许舟）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub。
+#!desc=拦截红果短剧及字节系相关广告请求，同时直连内容服务器避免加载异常。由 Loon 插件 hgdj.lpx 转换而来。
 #!category=去广告
-#!author=Tartarus2014
 #!icon=https://raw.githubusercontent.com/Tartarus2014/For-own-use/refs/heads/master/Color/HongGuoDuanJu.png
+#!author=Tartarus2014
 
 [Rule]
+# 红果核心广告拦截（必加）
 DOMAIN-SUFFIX,hongguoapp.com,REJECT
 DOMAIN-SUFFIX,hongguosdk.com,REJECT
 DOMAIN-KEYWORD,pangolin,REJECT
@@ -18,105 +19,15 @@ DOMAIN-KEYWORD,ads5-normal,REJECT
 DOMAIN-KEYWORD,ad-union-sdk,REJECT
 DOMAIN-KEYWORD,be-pack,REJECT
 DOMAIN-KEYWORD,hongguo.ad,REJECT
+
+# 字节系广告兜底（红果隶属字节）
 DOMAIN-SUFFIX,ad.pangle.cn,REJECT
 DOMAIN-SUFFIX,ad.pangolin.cn,REJECT
 DOMAIN-KEYWORD,tnc.snssdk,REJECT
+
+# 红果内容直连（避免加载异常）
 DOMAIN-SUFFIX,hongguo.com,DIRECT
 DOMAIN-SUFFIX,hongguo.douyin.com,DIRECT
 DOMAIN-SUFFIX,byteimg.com,DIRECT
 DOMAIN-SUFFIX,pstatp.com,DIRECT
-DOMAIN-WILDCARD,v*-reading-ad.qznovelvod.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,v*-bd-daily-reading-ad.qznovelvod.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,v*-se-daily-reading-ad.qznovelvod.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,v*-se-sjy-daily-reading-ad.qznovelvod.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,p*-ad-sign.byteimg.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,p*-mgsdk-sign.byteimg.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,p*-luckycat*.byteimg.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,p*-developer-sign.bytemaimg.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,qznovelvod.com,DIRECT,extended-matching
-DOMAIN-WILDCARD,*-novel-sign.byteimg.com,DIRECT,extended-matching
-DOMAIN-SUFFIX,fqnovelpic.com,DIRECT,extended-matching
-DOMAIN-SUFFIX,fqnovelstatic.com,DIRECT,extended-matching
-DOMAIN-SUFFIX,douyinvod.com,DIRECT,extended-matching
-DOMAIN-SUFFIX,idouyinvod.com,DIRECT,extended-matching
-DOMAIN-SUFFIX,douyinpic.com,DIRECT,extended-matching
-DOMAIN-SUFFIX,douyinstatic.com,DIRECT,extended-matching
-DOMAIN-SUFFIX,bytegecko.com,DIRECT,extended-matching
-DOMAIN-SUFFIX,hongguoduanju.com,DIRECT,extended-matching
-DOMAIN-WILDCARD,api*-normal.fqnovel.com,DIRECT,extended-matching
-DOMAIN-WILDCARD,api*-normal-*.fqnovel.com,DIRECT,extended-matching
-DOMAIN-KEYWORD,pglstatp-toutiao,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,pangle.io,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,i18n-pglstatp.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,ads*-normal.zijieapi.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,ads*-normal-*.zijieapi.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,minigame*-normal.zijieapi.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,minigame*-normal-*.zijieapi.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,ad.zijieapi.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,ads.zijieapi.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,ad.toutiao.com,REJECT,extended-matching,pre-matching
-DOMAIN-KEYWORD,live-player-log.zijieapi.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,tnc*-alisc*.zijieapi.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,tnc*-aliec*.zijieapi.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,tnc*-bjlgy*.zijieapi.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,tnc*-alisc*.snssdk.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,tnc*-aliec*.snssdk.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,tnc*-bjlgy*.bytedance.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,praisewindow.ugsdk.cn,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,chengzijianzhan.com,REJECT,extended-matching,pre-matching
-DOMAIN,activity-ag.awemeughun.com,REJECT,extended-matching,pre-matching
-DOMAIN,dig.bdurl.net,REJECT,extended-matching,pre-matching
-DOMAIN,dig.zjurl.cn,REJECT,extended-matching,pre-matching
-DOMAIN,l2-toutiao-quic-ipv6-ml.gslb.ksyuncdn.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,webcast*-open*.douyin.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,webcast*-open*.cdnbuild.net,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,webcast*-open*.cdn.dsa.cdnbuild.net,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,comfylink.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,ndcpp.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,ydycdn.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,qrstuvwxyzab.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,wuchuyun.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,xinqiucc.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,jomoxc.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,wmzfylgdsz.com,REJECT,extended-matching,pre-matching
-DOMAIN,mon.toutiaocloud.net,REJECT,extended-matching,pre-matching
-DOMAIN,mon.toutiaocloud.com,REJECT,extended-matching,pre-matching
-DOMAIN,mon.zijieapi.com,REJECT,extended-matching,pre-matching
-DOMAIN,applog.zijieapi.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,log*-applog*.fqnovel.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,rtlog*-applog*.fqnovel.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,mon*-misc*.fqnovel.com,REJECT,extended-matching,pre-matching
-DOMAIN-WILDCARD,log*-misc*.fqnovel.com,REJECT,extended-matching,pre-matching
-DOMAIN-KEYWORD,reading-ad,REJECT
-DOMAIN-KEYWORD,qznovelvod-ad,REJECT
-DOMAIN-KEYWORD,ads0-normal-,REJECT
-DOMAIN-KEYWORD,ads1-normal-,REJECT
-DOMAIN-KEYWORD,ads2-normal-,REJECT
-DOMAIN-KEYWORD,ads4-normal-,REJECT
-DOMAIN-KEYWORD,minigame,REJECT
-DOMAIN-SUFFIX,dig.bdurl.net,REJECT
-DOMAIN-KEYWORD,applog.zijieapi.com,REJECT
-DOMAIN,feedback-c.zijieapi.com,REJECT
 
-[Map Local]
-^https:\/\/[^\/]*\.snssdk\.com\/api\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https:\/\/[^\/]*pangolin-sdk-toutiao[^\/]*\/api\/ad\/union\/sdk\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-
-[Host]
-ads3-normal-lf.zijieapi.com = 127.0.0.1
-ads3-normal-hl.zijieapi.com = 127.0.0.1
-ads3-normal-lq.zijieapi.com = 127.0.0.1
-ads5-normal-lf.zijieapi.com = 127.0.0.1
-ads5-normal-hl.zijieapi.com = 127.0.0.1
-ads5-normal-lq.zijieapi.com = 127.0.0.1
-webcast-open.douyin.com = 127.0.0.1
-content-open.douyin.com = 127.0.0.1
-zlink.ugsdk.cn = 127.0.0.1
-praisewindow.ugsdk.cn = 127.0.0.1
-dig.bdurl.net = 127.0.0.1
-activity-ag.awemeughun.com = 127.0.0.1
-hongguoapp.com = 127.0.0.1
-hongguosdk.com = 127.0.0.1
-
-[MITM]
-hostname = %APPEND% *.snssdk.com, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao-b.com, *.pangolin-sdk-toutiao1.com

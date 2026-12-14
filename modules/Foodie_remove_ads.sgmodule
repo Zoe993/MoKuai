@@ -1,5 +1,5 @@
 #!name=Foodie去广告
-#!desc=移除开屏广告和弹窗广告 融合来源：hub.kelee.one（可莉🅥）、yfamilys.com。
+#!desc=移除开屏广告和弹窗广告
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
@@ -10,9 +10,3 @@
 DOMAIN, api-ad.kajicam.com, REJECT
 DOMAIN, zjres-ad.kajicam.com, REJECT
 DOMAIN, popup-api.b612kaji.com, REJECT
-
-[Script]
-yiruikecorp = type=http-response, pattern=^https:\/\/purchase-foodiecn-api\.yiruikecorp\.com\/v1\/purchase\/subscription\/subscriber\/status, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/yiruikecorp.js, requires-body=true
-
-[MITM]
-hostname = %APPEND% purchase-foodiecn-api.yiruikecorp.com

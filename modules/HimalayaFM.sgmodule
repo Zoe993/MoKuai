@@ -1,5 +1,5 @@
 #!name=喜马拉雅去广告
-#!desc=移除开屏广告、播放器广告、各类推荐内容，精简频道和我的页面。 融合来源：son.zhiaon.top（MeChenCC）、son.zhiaon.top（@ClydeTime）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、yfamilys.com、Rule-Hub。
+#!desc=移除开屏广告、播放器广告、各类推荐内容，精简频道和我的页面。 融合来源：son.zhiaon.top（MeChenCC）、son.zhiaon.top（@ClydeTime）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、Rule-Hub。
 #!category=去广告
 #!author=MeChenCC
 #!arguments=clean_feed_tabs:true, clean_playpage:true, clean_mine_page:true
@@ -195,8 +195,6 @@ DOMAIN-SUFFIX,upos-app.ximalaya.com,REJECT
 ^https?:\/\/.*\.xima.*\.com\/(hub)?guideWord _ reject
 ^https?:\/\/.*\.xima.*\.com\/api\/v\d\/adRealTime _ reject
 ^https?:\/\/.*\.xima.*\.com\/ting\/(loading|feed|home)? _ reject
-^https?:\/\/.*\.xima.*\.com\/hotWord _ reject
-^https?:\/\/.*\.xima.*\.com\/guideWord _ reject
 
 [Body Rewrite]
 http-response-jq ^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/discovery-feed/v\d/mix/ '.heData |= map(select(.item.list[].bizType != "SceneListenCard"))'
@@ -261,9 +259,6 @@ ximalaya_json_2 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/focus
 ximalaya_json_3 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/discovery-feed\/v\d\/mix, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ximalaya_json.js, requires-body=true
 ximalaya_json_4 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/discovery-category\/v\d/category, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ximalaya_json.js, requires-body=true
 ximalaya_json_5 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/mobile-user\/v\d\/homePage, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ximalaya_json.js, requires-body=true
-喜马拉雅去广告 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/discovery-feed\/v\d\/mix, script-path=https://raw.githubusercontent.com/deezertidal/private/master/js-backup/Script/xmly_json.js, requires-body=true
-喜马拉雅去广告1 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/discovery-category\/v\d/category, script-path=https://raw.githubusercontent.com/deezertidal/private/master/js-backup/Script/xmly_json.js, requires-body=true
-喜马拉雅去广告2 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/mobile-user\/v\d\/homePage, script-path=https://raw.githubusercontent.com/deezertidal/private/master/js-backup/Script/xmly_json.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, *.ximalaya.com, 47.100.227.85, 61.164.145.12, 61.172.194.185, 61.172.194.186, 106.41.204.126, 112.80.180.72, 112.98.170.228, 112.99.146.108, 114.80.99.*, 118.25.119.177, 180.153.140.*, 180.153.250.*, 180.153.255.*, *.xima*.*, *.xmcdn.*
