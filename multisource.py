@@ -90,7 +90,8 @@ ALIASES = {
     "闲鱼": "闲鱼", "goofish": "闲鱼", "xianyu": "闲鱼",
     "京东": "京东", "jingdong": "京东", "jd": "京东",
     "拼多多": "拼多多", "pinduoduo": "拼多多", "pdd": "拼多多",
-    "淘宝": "淘宝", "taobao": "淘宝",
+    "淘宝": "淘宝", "taobao": "淘宝", "taobaoclean": "淘宝",
+    "饿了么": "饿了么", "eleme": "饿了么",
     "美团": "美团", "meituan": "美团",
     "知乎": "知乎", "zhihu": "知乎",
     "微博": "微博", "weibo": "微博",
@@ -280,6 +281,27 @@ def catalog_longdark():
     return out
 
 
+def catalog_gholts():
+    # main is the built output (flat modules/*.sgmodule + scripts/);
+    # build holds the TypeScript sources under modules/<name>/.
+    api = ("https://api.github.com/repos/gholts/surge"
+           "/git/trees/main?recursive=1")
+    data = json.loads(fetch(api))
+    out = []
+    for item in data.get("tree", []):
+        path = item.get("path", "")
+        if (item.get("type") == "blob" and path.startswith("modules/")
+                and path.endswith(".sgmodule")):
+            hint = os.path.splitext(os.path.basename(path))[0]
+            name = re.sub(r"-(adblock|clean|enhance)$", "", hint)
+            out.append(cand(
+                "gholts/surge", name,
+                "https://raw.githubusercontent.com/gholts/surge/main/"
+                + path,
+                "surge", author="gholts", hint=hint, factor=0.95))
+    return out
+
+
 def catalog_yfamilys():
     html = fetch("https://yfamilys.com/shadowrocket")
     out, seen = [], set()
@@ -336,7 +358,7 @@ def catalog_nutrepo():
 
 CATALOGS = [catalog_rulehub, catalog_ddgksf, catalog_ree,
             catalog_zhiaon, catalog_kelee, catalog_longdark,
-            catalog_yfamilys, catalog_nutrepo]
+            catalog_gholts, catalog_yfamilys, catalog_nutrepo]
 
 
 # ------------------------------------------------------------ converters

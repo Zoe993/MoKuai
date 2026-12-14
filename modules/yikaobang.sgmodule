@@ -1,5 +1,5 @@
 #!name=医考帮
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）、yfamilys.com。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -14,6 +14,9 @@
 [Map Local]
 ^https://api\.yikaobang\.com\.cn/index\.php/client/main/ads\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.yikaobang\.com\.cn/index\.php/client/Main/startPage\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+
+[Script]
+yikaobang = type=http-response, pattern=^http[s]?:\/\/api.yikaobang.com.cn\/index.php\/curriculum\/main\/detail, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/yikaobang.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% api.yikaobang.com.cn
