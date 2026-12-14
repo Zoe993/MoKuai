@@ -287,6 +287,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Auto_Join_TF.sgmodule`
 - **汽车之家去广告** (`汽车之家去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AutoHome_remove_ads.sgmodule`
+- **AWS Lightsail Bandwidth Panel** (`aws-lightsail-bandwidth-panel`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aws-lightsail-bandwidth-panel.sgmodule`
 - **安心天气** (`安心天气`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/axtq.sgmodule`
 - **排班日历去广告** (`排班日历去广告`)
@@ -687,6 +689,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/corelvideostudio.sgmodule`
 - **小宇宙去广告** (`小宇宙去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CosmosFM.sgmodule`
+- **Coupang AdBlock** (`coupang`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/coupang-adblock.sgmodule`
 - **COVID-19面板 @zqzess** (`COVID-19面板 @zqzess`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/covid19.sgmodule`
 - **香哈菜谱大全** (`香哈菜谱大全`)
@@ -1685,6 +1689,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jjyc.sgmodule`
 - **驾考宝典 去广告** (`驾考宝典 去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jkbd-noads.sgmodule`
+- **JMS Bandwidth Panel** (`jms-bandwidth-panel`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jms-bandwidth-panel.sgmodule`
 - **捷停车签到** (`捷停车签到`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jparking.sgmodule`
 - **解剖大师** (`解剖大师`)
@@ -1715,8 +1721,6 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kaixinpai.sgmodule`
 - **看东方（百视TV）** (`看东方（百视TV）`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kandongfang.sgmodule`
-- **看理想** (`看理想`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kanlixiang.sgmodule`
 - **看天下** (`看天下`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kantianxia.sgmodule`
 - **快对答案** (`快对答案`)
@@ -1745,6 +1749,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kjxyy.sgmodule`
 - **看理想VIP解锁** (`看理想VIP解锁`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/klx-2.sgmodule`
+- **看理想** (`看理想`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/klx.sgmodule`
 - **酷狗音乐热歌榜** (`酷狗音乐热歌榜`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/km.sgmodule`
 - **Koan 提问日记** (`Koan 提问日记`)
@@ -2163,6 +2169,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/naixue.sgmodule`
 - **云鲸智能去广告** (`云鲸智能去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/NarwelRobots_remove_ads.sgmodule`
+- **Naver Map AdBlock** (`naver-map`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/naver-map-adblock.sgmodule`
 - **Naver** (`Naver`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/naver.sgmodule`
 - **NBPro净化[墨鱼版]** (`NBpro`)
@@ -2863,6 +2871,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/stripe.sgmodule`
 - **Styleart** (`Styleart`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/styleart.sgmodule`
+- **Sub Info Panel** (`sub-info-panel`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sub-info-panel.sgmodule`
 - **Sub-Sync 订阅同步** (`Sub-Sync 订阅同步`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sub-sync.sgmodule`
 - **Sub-Store** (`Sub-Store`)
@@ -3627,7 +3637,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yonganxing.sgmodule`
 - **永辉** (`永辉`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yonghui.sgmodule`
-- **有道云笔记去广告** (`有道云笔记去广告`)
+- **有道云笔记** (`有道云笔记`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YoudaoNote_remove_ads.sgmodule`
 - **有道翻译官去广告** (`有道翻译官去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YoudaoTrans_remove_ads.sgmodule`
