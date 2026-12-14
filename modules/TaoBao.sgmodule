@@ -1,11 +1,11 @@
 #!name=淘宝
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、ree.vki.im、hub.kelee.one（RuCu6）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（Minis）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、ree.vki.im、gholts/surge（gholts）、hub.kelee.one（RuCu6）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（Minis）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Taobao.png
 #!date=2026-11-11 21:17:23
-#!arguments=tcbc_enable:true
+#!arguments=tcbc_enable:true, unlock_icon:true, skip_rate_limit:true
 
 [Rule]
 DOMAIN-SUFFIX,apoll.m.taobao.com,REJECT
@@ -45,8 +45,17 @@ DOMAIN,ossgw.alicdn.com,REJECT,extended-matching,pre-matching
 DOMAIN,ems.youku.com,REJECT,extended-matching,pre-matching
 DOMAIN,hudong.alicdn.com,REJECT,extended-matching,pre-matching
 DOMAIN,ut.taobao.com,REJECT,extended-matching,pre-matching
+DOMAIN,ifs.tanx.com,REJECT
 AND,((URL-REGEX,"^http:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"%E6%B7%98%E5%AE%9D*")),REJECT
 AND,((URL-REGEX,^http://.+[/]amdc/mobileDispatch),(USER-AGENT,%E6%B7%98%E5%AE%9D.*)),REJECT
+
+[URL Rewrite]
+^https:\/\/g\.alicdn\.com\/mtb\/icart\/1\.255\.0\/weex\/cart\.v2[01]\.wlm(?:\?.*)?$ https://g.alicdn.com/mtb/icart/1.255.0/weex/cart.js?tb_clean=7 302
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get\/ _ reject
+
+[Header Rewrite]
+http-request ^https:\/\/(?:poplayer\.template\.alibaba\.com\/popcdn\/2\/config\.json|g\.alicdn\.com\/(?:mtb\/icart\/1\.255\.0\/weex\/cart\.(?:v2[01]\.wlm|js)|code\/npm\/@ali\/pegasus-project-dragon-stable\/[\d.]+\/js\/p_poplayer-index\.js|bsop-static\/sufei-punish\/[\d.]+\/build\/punishpage\.min\.js))(?:\?|$) header-del If-Modified-Since
+http-response ^https:\/\/(?:poplayer\.template\.alibaba\.com\/popcdn\/2\/config\.json|g\.alicdn\.com\/(?:mtb\/icart\/1\.255\.0\/weex\/cart\.(?:v2[01]\.wlm|js)|code\/npm\/@ali\/pegasus-project-dragon-stable\/[\d.]+\/js\/p_poplayer-index\.js|bsop-static\/sufei-punish\/[\d.]+\/build\/punishpage\.min\.js))(?:\?|$) header-del Cache-Control
 
 [Map Local]
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -107,9 +116,18 @@ AND,((URL-REGEX,^http://.+[/]amdc/mobileDispatch),(USER-AGENT,%E6%B7%98%E5%AE%9D
 移除淘宝开屏广告 = type=http-response, pattern=^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get), script-path=https://kelee.one/Resource/JavaScript/Taobao/Taobao_remove_ads.js, requires-body=true
 移除淘宝开屏广告_2 = type=http-response, pattern=^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json, script-path=https://kelee.one/Resource/JavaScript/Taobao/Taobao_remove_ads.js, requires-body=true
 移除淘宝开屏广告 2 = type=http-response, pattern=(?i)^https:\/\/poplayer\.template\.alibaba\.com(?::443)?\/[\w-]+\.json(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/taobao.js?v=a8f972ae2cdd, requires-body=true, timeout=5, max-size=2097152
+taobao.clean.cart-source = type=http-response, pattern=^https:\/\/g\.alicdn\.com\/mtb\/icart\/1\.255\.0\/weex\/cart\.js(?:\?|$), script-path=https://raw.githubusercontent.com/gholts/surge/main/scripts/taobao/cart.js?v=7, requires-body=true, engine=jsc, max-size=2097152
+taobao.clean.icon = type=http-response, pattern=^https:\/\/(?:(?:acs|guide-acs|trade-acs|h5api)\.m\.taobao\.com|acs-m\.unifycarbon\.com)\/(?:gw|h5)\/mtop\.taobao\.vipshop\.blackvip\.(?:track\.info|benefit\.manage\.page\.render)\/, script-path=https://raw.githubusercontent.com/gholts/surge/main/scripts/taobao/icon.js?v=6 #!REQUIREMENT "'{{{unlock_icon}}}' == 'true'", requires-body=true, engine=jsc, max-size=65536
+taobao.clean.vip-popup = type=http-response, pattern=^https:\/\/g\.alicdn\.com\/code\/npm\/@ali\/pegasus-project-dragon-stable\/[\d.]+\/js\/p_poplayer-index\.js(?:\?|$), script-path=https://raw.githubusercontent.com/gholts/surge/main/scripts/taobao/popup.js, requires-body=true, engine=jsc, max-size=4194304
+taobao.clean.native-encoding = type=http-request, pattern=^https:\/\/(?:(?:acs|guide-acs|trade-acs|h5api)\.m\.taobao\.com|acs-m\.unifycarbon\.com)\/(?:gw|h5)\/mtop\.(?:taobao\.(?:wireless\.home\.|mclaren\.|ferrari\.homepage\.|detail\.|poplayer\.)[^/]+|trade\.(?:query\.?[bB]ag|update\.bag|update\.structure))\/, script-path=https://raw.githubusercontent.com/gholts/surge/main/scripts/taobao/transport.js?v=3, engine=jsc
+taobao.clean.native = type=http-response, pattern=^https:\/\/(?:(?:acs|guide-acs|trade-acs|h5api)\.m\.taobao\.com|acs-m\.unifycarbon\.com)\/(?:gw|h5)\/mtop\.(?:taobao\.(?:wireless\.home\.|mclaren\.|ferrari\.homepage\.|detail\.|poplayer\.)[^/]+|trade\.(?:query\.?[bB]ag|update\.bag|update\.structure))\/, script-path=https://raw.githubusercontent.com/gholts/surge/main/scripts/taobao/native.js?v=4, requires-body=true, engine=jsc, max-size=4194304
+taobao.clean.transport-request = type=http-request, pattern=^http:\/\/(?:amdc\.m\.taobao\.com|(?:\d+\.){3}\d+)\/amdc\/mobileDispatch(?:\?|$), script-path=https://raw.githubusercontent.com/gholts/surge/main/scripts/taobao/transport.js?v=3, engine=jsc
+taobao.clean.transport-response = type=http-response, pattern=^http:\/\/(?:amdc\.m\.taobao\.com|(?:\d+\.){3}\d+)\/amdc\/mobileDispatch(?:\?|$), script-path=https://raw.githubusercontent.com/gholts/surge/main/scripts/taobao/transport.js?v=3, requires-body=true, engine=webview, max-size=262144
+taobao.clean.popups = type=http-response, pattern=^https:\/\/poplayer\.template\.alibaba\.com\/popcdn\/2\/config\.json(?:\?|$), script-path=https://raw.githubusercontent.com/gholts/surge/main/scripts/taobao/response.js, requires-body=true, engine=jsc, max-size=1048576
+taobao.clean.rate-limit = type=http-response, pattern=^https:\/\/g\.alicdn\.com\/bsop-static\/sufei-punish\/[\d.]+\/build\/punishpage\.min\.js(?:\?|$), script-path=https://raw.githubusercontent.com/gholts/surge/main/scripts/taobao/rate-limit.js #!REQUIREMENT "'{{{skip_rate_limit}}}' == 'true'", requires-body=true, engine=jsc, max-size=262144
 Taobao_remove_ads = type=http-response, pattern=^https://guide-acs\.m\.taobao\.com/gw/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get), script-path=https://kelee.one/Resource/JavaScript/Taobao/Taobao_remove_ads.js, requires-body=true
 Taobao_remove_ads_2 = type=http-response, pattern=^https://poplayer\.template\.alibaba\.com/\w+\.json, script-path=https://kelee.one/Resource/JavaScript/Taobao/Taobao_remove_ads.js, requires-body=true
 TB开屏净化 = type=http-response, pattern=^https://guide-acs\.m\.taobao\.com/gw/mtop\.taobao\.wireless\.home\.splash\.awesome\.get(?:/|\?|$), script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/taobao-clean.js, requires-body=true, timeout=10, max-size=2097152, script-update-interval=86400
 
 [MITM]
-hostname = %APPEND% acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, heic.alicdn.com, gw.alicdn.com
+hostname = %APPEND% acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, heic.alicdn.com, gw.alicdn.com, acs-m.unifycarbon.com, trade-acs.m.taobao.com, h5api.m.taobao.com, g.alicdn.com
