@@ -1,10 +1,11 @@
 #!name=饿了么
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、gholts/surge（gholts）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Eleme.png
 #!date=2026-11-11 21:17:23
+#!arguments=block_tracking:true, lite_home:false
 
 [Rule]
 DOMAIN-SUFFIX,app-monitor.ele.me,REJECT
@@ -26,6 +27,11 @@ DOMAIN-SUFFIX,newton-api.ele.me,REJECT
 
 [Map Local]
 ^https?:\/\/fuss10\.elemecdn\.com\/.+?\.mp4 data-type=tiny-gif status-code=200
+
+[Script]
+eleme.adblock.splash = type=http-request, pattern=^https:\/\/waimai-guide\.ele\.me\/gw\/mtop\.alsc\.eleme\.bootup\.screen\.data\.get\/1\.0\/?(?:\?|$), script-path=https://raw.githubusercontent.com/gholts/surge/main/scripts/eleme/request.js?v=20261115.3, engine=jsc
+eleme.adblock.tracking = type=http-request, pattern=^https?:\/\/(?:s-gm\.mmstat\.com\/arms\.1\.1|wgo\.mmstat\.com\/minitrade\.1\.200\.2)(?:\?|$), script-path=https://raw.githubusercontent.com/gholts/surge/main/scripts/eleme/request.js?v=20261115.3 #!REQUIREMENT "'{{{block_tracking}}}' == 'true'", binary-body-mode=true, engine=jsc
+eleme.adblock.response = type=http-response, pattern=^https:\/\/waimai-guide\.ele\.me\/gw\/mtop\.alsc\.eleme\.(?:miniapp\.homepagev1(?:\.meishi)?|trigger\.opportunity\.query)\/1\.0\/?(?:\?|$), script-path=https://raw.githubusercontent.com/gholts/surge/main/scripts/eleme/response.js?v=20261115.3, requires-body=true, argument={{{lite_home}}}, engine=jsc, max-size=2097152
 
 [MITM]
 hostname = %APPEND% elemecdn.com, fuss10.elemecdn.com, cube.elemecdn.com, www1.elecfans.com, nr-op.elemecdn.com
