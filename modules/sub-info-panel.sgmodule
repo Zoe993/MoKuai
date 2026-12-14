@@ -1,0 +1,12 @@
+#!name=Sub Info Panel
+#!desc=Show subscription usage and expiration.
+#!category=gholts
+#!author=gholts
+#!arguments=name:-, url:""
+#!arguments-desc=name\n  └ Panel name (optional)\nurl\n  └ Subscription URL
+
+[Script]
+sub-info-panel = type=generic, script-path=https://raw.githubusercontent.com/gholts/surge/main/scripts/sub-info-panel.js, timeout=10, argument=name={{{name}}}&url={{{url}}}
+
+[Panel]
+SubInfo = title="Sub Info",content="Loading...",style=info,script-name=sub-info-panel,update-interval=3600
