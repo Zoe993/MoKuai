@@ -44,6 +44,28 @@ UA_BROWSER = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)"
 UA_LOON = "Loon/3.3.3 CFNetwork/1568.200.51 Darwin/24.1.0"
 UA_SURGE = "surge"
 
+# kelee migrated its script directory Resource/Script/ ->
+# Resource/JavaScript/ (old path 404s in Surge, seen 2026-12-15 on
+# JingDong); normalize every emitted/fused line so stale donor or
+# skeleton rows cannot reintroduce the dead path.
+KELEE_OLD = "kelee.one/Resource/Script/"
+KELEE_NEW = "kelee.one/Resource/JavaScript/"
+
+
+def normalize_kelee(text):
+    return text.replace(KELEE_OLD, KELEE_NEW)
+
+
+def _script_key(line):
+    """(pattern, script-path) identity of a Script row, or None."""
+    pat = re.search(r"pattern=([^,]+)", line)
+    path = re.search(r"script-path=([^,]+)", line)
+    if not pat or not path:
+        return None
+    # unescape \/ so escaped/unescaped spellings of one pattern dedupe
+    return (pat.group(1).strip().replace("\\/", "/"),
+            normalize_kelee(path.group(1).strip()))
+
 # ------------------------------------------------------------------ fetch
 
 def fetch(url, ua=UA_BROWSER, timeout=30):
@@ -1273,6 +1295,22 @@ def finalize(header, arguments, b, c):
     else:
         header.pop("arguments", None)
         header.pop("arguments-desc", None)
+    # normalize stale kelee script paths everywhere, then drop
+    # Script rows duplicating an earlier pattern+script-path
+    for sec in list(b.sections):
+        b.sections[sec] = [normalize_kelee(ln)
+                           for ln in b.sections[sec]]
+    if b.sections.get("Script"):
+        keys, kept = set(), []
+        for line in b.sections["Script"]:
+            key = _script_key(line)
+            if key and key in keys:
+                continue
+            if key:
+                keys.add(key)
+            kept.append(line)
+        b.sections["Script"] = kept
+        scripts = kept
     # duplicate script names: suffix later occurrences (Panel/Host
     # references keep pointing at the first, as before)
     if scripts:
@@ -1491,7 +1529,20 @@ def _domain_covers(big_type, big_val, small_type, small_val):
 
 class _FusionState:
     def __init__(self, sections):
-        self.sections = {s: list(rows) for s, rows in sections.items()}
+        self.sections = {s: [normalize_kelee(ln) for ln in rows]
+                         for s, rows in sections.items()}
+        # skeleton may itself carry both spellings of one script
+        # (old+new kelee path); keep the first per pattern+script-path
+        if self.sections.get("Script"):
+            keys, kept = set(), []
+            for ln in self.sections["Script"]:
+                key = _script_key(ln)
+                if key and key in keys:
+                    continue
+                if key:
+                    keys.add(key)
+                kept.append(ln)
+            self.sections["Script"] = kept
         self.seen = {(s, ln) for s, rows in self.sections.items()
                      for ln in rows}
         self.rules = []          # (type, value, policy)
@@ -1507,6 +1558,9 @@ class _FusionState:
                 self.patterns[sec].setdefault(self._pattern(sec, ln), ln)
         self.script_names = set()
         self.script_types = {}
+        self.script_keys = {_script_key(ln) for ln in
+                            self.sections.get("Script", [])}
+        self.script_keys.discard(None)
         for ln in self.sections.get("Script", []):
             if "=" in ln:
                 nm = ln.split("=", 1)[0].strip()
@@ -1534,6 +1588,7 @@ class _FusionState:
 
     def try_add(self, section, line):
         """Returns 'merged' | 'duplicate' | 'conflict'."""
+        line = normalize_kelee(line)
         if (section, line) in self.seen:
             return "duplicate"
         if section == "Rule":
@@ -1561,6 +1616,11 @@ class _FusionState:
             nm = line.split("=", 1)[0].strip() if "=" in line else ""
             if not nm or nm in self.script_names:
                 return "conflict"
+            key = _script_key(line)
+            if key and key in self.script_keys:
+                return "duplicate"
+            if key:
+                self.script_keys.add(key)
             self.script_names.add(nm)
             m = re.search(r"type=([\w-]+)", line)
             self.script_types[nm] = m.group(1) if m else "generic"
