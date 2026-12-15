@@ -1606,10 +1606,19 @@ def _source_label(c):
     return "%s（%s）" % (c["site"], author) if author else c["site"]
 
 
-def fuse_modules(skeleton_text, skeleton_label, donors):
+# Manual modules whose app pins certificates on its main API domains:
+# fusing donor [MITM]/[Map Local] back in breaks login (HongGuo
+# "MitM Failed", 2026-12-14; Zoe approved removing both sections and
+# keeping domain blocking only). Donor Rule/Host lines still fuse.
+NO_MITM_FUSION = {"modules/HongGuoDuanJu.sgmodule"}
+
+
+def fuse_modules(skeleton_text, skeleton_label, donors,
+                 banned_sections=()):
     """donors: [(candidate_dict, converted_text)] best-first.
     Returns (text, stats) where stats counts merged/invalid/duplicate/
-    conflict lines and lists sources that actually contributed."""
+    conflict lines and lists sources that actually contributed.
+    banned_sections: donor sections never merged (see NO_MITM_FUSION)."""
     header, sections = parse_module_text(skeleton_text)
     arguments = _header_arguments(header)
     state = _FusionState(sections)
@@ -1634,6 +1643,8 @@ def fuse_modules(skeleton_text, skeleton_label, donors):
         label = _source_label(cand_c)
         got = 0
         for section in FUSION_SECTIONS:
+            if section in banned_sections:
+                continue
             for line in d_sections.get(section, []):
                 if stale and section != "Rule":
                     stats["stale_skipped"] += 1
@@ -2047,7 +2058,10 @@ def main():
                         key=lambda e: e[0]["score"], reverse=True)
         if not donors:
             continue
-        fused, fstats = fuse_modules(text, "手工", donors)
+        banned = ({"MITM", "Map Local"} if path in NO_MITM_FUSION
+                  else ())
+        fused, fstats = fuse_modules(text, "手工", donors,
+                                     banned_sections=banned)
         if validate_text(fused):
             continue
         manual_fused[path] = fused
