@@ -3845,9 +3845,9 @@
  {
   "file": "boxjs-2.sgmodule",
   "name": "BoxJs",
-  "desc": "http://boxjs.com 融合来源：son.zhiaon.top（ChavyLeung）、hub.kelee.one（chavyleung）、nutrepo.com（Chavy）。",
+  "desc": "http://boxjs.com 融合来源：son.zhiaon.top（ChavyLeung）、hub.kelee.one（chavyleung）。",
   "category": "功能增强",
-  "source": "son.zhiaon.top（ChavyLeung）、hub.kelee.one（chavyleung）、nutrepo.com（Chavy）",
+  "source": "son.zhiaon.top（ChavyLeung）、hub.kelee.one（chavyleung）",
   "updated_at": "2026-12-09",
   "popularity": 509,
   "sites_count": 5,
@@ -4016,17 +4016,17 @@
  {
   "file": "CaiNiao.sgmodule",
   "name": "菜鸟",
-  "desc": "菜鸟[菜鸟裹裹](支付宝小程序)净化 融合来源：son.zhiaon.top（@ddgksf2013）、hub.kelee.one（小白脸）、Rule-Hub。",
+  "desc": "菜鸟[菜鸟裹裹](支付宝小程序)净化 融合来源：son.zhiaon.top（@ddgksf2013）、Rule-Hub、hub.kelee.one（小白脸）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（@ddgksf2013）、hub.kelee.one（小白脸）、Rule-Hub",
+  "source": "son.zhiaon.top（@ddgksf2013）、Rule-Hub、hub.kelee.one（小白脸）",
   "updated_at": "2026-11-10",
   "popularity": 303,
   "sites_count": 3,
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CaiNiao.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/CaiNiao.lpx",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/CaiNiao.stoverride"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/CaiNiao.stoverride",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/CaiNiao.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CaiNiao.sgmodule"
  },
@@ -9827,9 +9827,9 @@
  {
   "file": "googlecaptcha-2.sgmodule",
   "name": "Google人机验证",
-  "desc": "Google搜索内容时并发使用多个策略/策略组，以避免可能出现的人机验证。注意：需要在模块参数填写策略/策略组名的正则表达式。 融合来源：son.zhiaon.top（NobyDa）、son.zhiaon.top（BlackSpacee）。",
+  "desc": "Google搜索内容时并发使用多个策略/策略组，以避免可能出现的人机验证。注意：需要在模块参数填写策略/策略组名的正则表达式。",
   "category": "功能增强",
-  "source": "son.zhiaon.top（NobyDa）、son.zhiaon.top（BlackSpacee）",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-11-10",
   "popularity": 204,
   "sites_count": 2,
@@ -11665,9 +11665,9 @@
  {
   "file": "ilovepdf.sgmodule",
   "name": "i Love PDF",
-  "desc": "i Love PDF解锁 融合来源：son.zhiaon.top（Marol62926）、yfamilys.com。",
+  "desc": "i Love PDF解锁",
   "category": "会员解锁",
-  "source": "son.zhiaon.top（Marol62926）、yfamilys.com",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-11-10",
   "popularity": 202,
   "sites_count": 2,
@@ -12175,9 +12175,9 @@
  {
   "file": "iringo-maps.sgmodule",
   "name": " iRingo: 🗺️ Maps",
-  "desc": "自定义 Maps app\\n添加国际版功能\\n自定义服务版本 融合来源：son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）、nutrepo.com（iRingo）。",
+  "desc": "自定义 Maps app\\n添加国际版功能\\n自定义服务版本",
   "category": "功能增强",
-  "source": "son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）、nutrepo.com（iRingo）",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-11-14",
   "popularity": 206,
   "sites_count": 2,
@@ -12365,9 +12365,9 @@
  {
   "file": "iRingo_WeatherKit.sgmodule",
   "name": " iRingo: 🌤 WeatherKit",
-  "desc": "iOS 18 & macOS 15 & watchOS 11\\n1.解锁全部天气功能\\n2.修改空气质量数据\\n3.修改下一小时降水数据\\n4.修改天气数据\\n5.修改天气预警数据 融合来源：son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM）、Rule-Hub、nutrepo.com（VirgilClyne）。",
+  "desc": "iOS 18 & macOS 15 & watchOS 11\\n1.解锁全部天气功能\\n2.修改空气质量数据\\n3.修改下一小时降水数据\\n4.修改天气数据\\n5.修改天气预警数据 融合来源：son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM）、Rule-Hub。",
   "category": "会员解锁",
-  "source": "son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM）、Rule-Hub、nutrepo.com（VirgilClyne）",
+  "source": "son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM）、Rule-Hub",
   "updated_at": "2026-11-14",
   "popularity": 307,
   "sites_count": 3,
@@ -12612,10 +12612,10 @@
  {
   "file": "jdpure.sgmodule",
   "name": "Hey京东！",
-  "desc": "v20：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」，或模块参数。",
+  "desc": "v21：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（秒送页按钮和超级补贴的开关只在这里），或模块参数。",
   "category": "去广告",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-15",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -13859,14 +13859,14 @@
  },
  {
   "file": "kugou.sgmodule",
-  "name": "酷狗音乐会员解锁",
-  "desc": "解锁酷狗音乐会员功能，包括VIP歌曲、无损音质、去广告、皮肤等 融合来源：son.zhiaon.top（bb）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、hub.kelee.one（可莉🅥）。",
-  "category": "会员解锁",
-  "source": "son.zhiaon.top（bb）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、hub.kelee.one（可莉🅥）",
-  "updated_at": "2026-11-14",
-  "popularity": 304,
+  "name": "酷狗音乐",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、hub.kelee.one（可莉🅥）。",
+  "category": "去广告",
+  "source": "son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、hub.kelee.one（可莉🅥）",
+  "updated_at": "2026-12-09",
+  "popularity": 303,
   "sites_count": 3,
-  "candidates_count": 4,
+  "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kugou.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/kugou.plugin"
@@ -15754,13 +15754,13 @@
  {
   "file": "miguvideo-2.sgmodule",
   "name": "咪咕视频",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（Yu9191）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（Yu9191）",
+  "source": "son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）",
   "updated_at": "2026-12-09",
-  "popularity": 203,
+  "popularity": 202,
   "sites_count": 2,
-  "candidates_count": 3,
+  "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/miguvideo-2.sgmodule",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/miguvideo-2.conf"
@@ -16110,9 +16110,9 @@
  {
   "file": "module-12.sgmodule",
   "name": "腾讯视频去广告",
-  "desc": "移除开屏广告、视频开头广告 融合来源：son.zhiaon.top（MeChenCC）、son.zhiaon.top（TG@ZenMoFiShi）、hub.kelee.one（RuCu6）、ddgksf2013.top（ZenmoFeiShi）。",
+  "desc": "移除开屏广告、视频开头广告 融合来源：son.zhiaon.top（MeChenCC）、hub.kelee.one（RuCu6）、son.zhiaon.top（TG@ZenMoFiShi）、ddgksf2013.top（ZenmoFeiShi）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（MeChenCC）、son.zhiaon.top（TG@ZenMoFiShi）、hub.kelee.one（RuCu6）、ddgksf2013.top（ZenmoFeiShi）",
+  "source": "son.zhiaon.top（MeChenCC）、hub.kelee.one（RuCu6）、son.zhiaon.top（TG@ZenMoFiShi）、ddgksf2013.top（ZenmoFeiShi）",
   "updated_at": "2026-11-17",
   "popularity": 305,
   "sites_count": 3,
@@ -16682,9 +16682,9 @@
  {
   "file": "musixmatch.sgmodule",
   "name": "Musixmatch",
-  "desc": "Musixmatch解锁 融合来源：son.zhiaon.top（Marol62926）、yfamilys.com。",
+  "desc": "Musixmatch解锁",
   "category": "会员解锁",
-  "source": "son.zhiaon.top（Marol62926）、yfamilys.com",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-11-10",
   "popularity": 202,
   "sites_count": 2,
@@ -17055,15 +17055,16 @@
  {
   "file": "neteasesnailreading.sgmodule",
   "name": "网易蜗牛读书",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、yfamilys.com。",
   "category": "去广告",
-  "source": "son.zhiaon.top",
+  "source": "son.zhiaon.top（奶思）、yfamilys.com",
   "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/neteasesnailreading.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule"
  },
@@ -20196,15 +20197,16 @@
  {
   "file": "renrenvideo.sgmodule",
   "name": "人人视频",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（chxm1023）、son.zhiaon.top（@Jsforbaby）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、yfamilys.com、son.zhiaon.top（chxm1023）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（chxm1023）、son.zhiaon.top（@Jsforbaby）",
+  "source": "son.zhiaon.top（奶思）、yfamilys.com、son.zhiaon.top（chxm1023）",
   "updated_at": "2026-12-09",
-  "popularity": 204,
+  "popularity": 203,
   "sites_count": 2,
-  "candidates_count": 4,
+  "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/renrenvideo.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/renrenvideo.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/renrenvideo.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/renrenvideo.sgmodule"
  },
@@ -20243,13 +20245,13 @@
  {
   "file": "RevenueCat.sgmodule",
   "name": "RevenueCat",
-  "desc": "RevenueCat 系列会员订阅解锁合集，支持按作者脚本分流开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04） 融合来源：Rule-Hub、son.zhiaon.top（Yu9191）。",
+  "desc": "RevenueCat 系列会员订阅解锁合集，支持按作者脚本分流开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
   "category": "会员解锁",
-  "source": "Rule-Hub、son.zhiaon.top（Yu9191）",
+  "source": "Rule-Hub",
   "updated_at": "2026-12-04",
-  "popularity": 202,
-  "sites_count": 2,
-  "candidates_count": 2,
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/RevenueCat.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/RevenueCat.stoverride"
@@ -21320,6 +21322,21 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/siri-beta.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/siri-beta.sgmodule"
+ },
+ {
+  "file": "siri-llm.sgmodule",
+  "name": "Siri 大模型",
+  "desc": "把 Siri 的通用问答和画图改成用你自己的大模型，写作工具和视觉智能也一并接管，每一项都能单独开关。\\n支持 Grok / Claude / GPT / Gemini / DeepSeek 和 OpenAI 兼容中转，设置面板里还能添加自己的服务商。\\n密钥和模型名可以在模块参数里填，也可以在设置面板里改：iOS 设置 > 千问 > 反馈与申诉。\\n状态看 Surge 的面板。",
+  "category": "功能增强",
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-12-15",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/siri-llm.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/siri-llm.sgmodule"
  },
  {
   "file": "siri-macos-beta.sgmodule",
@@ -22823,9 +22840,9 @@
  {
   "file": "TaoBao.sgmodule",
   "name": "淘宝",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、ree.vki.im、gholts/surge（gholts）、hub.kelee.one（RuCu6）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（Minis）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、ree.vki.im、hub.kelee.one（RuCu6）、gholts/surge（gholts）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（Minis）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、ree.vki.im、gholts/surge（gholts）、hub.kelee.one（RuCu6）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（Minis）",
+  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、ree.vki.im、hub.kelee.one（RuCu6）、gholts/surge（gholts）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（Minis）",
   "updated_at": "2026-12-09",
   "popularity": 608,
   "sites_count": 6,
@@ -23527,9 +23544,9 @@
  {
   "file": "testflightaccount-2.sgmodule",
   "name": "TestFlight账户管理",
-  "desc": "自动存储/合并多个TestFlight账户列表, 并可导出/分享TestFlight APP. 融合来源：son.zhiaon.top（BlackSpacee）、son.zhiaon.top（NobyDa）。",
+  "desc": "自动存储/合并多个TestFlight账户列表, 并可导出/分享TestFlight APP.",
   "category": "功能增强",
-  "source": "son.zhiaon.top（BlackSpacee）、son.zhiaon.top（NobyDa）",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-11-10",
   "popularity": 205,
   "sites_count": 2,
@@ -25317,11 +25334,11 @@
  },
  {
   "file": "vscopro.sgmodule",
-  "name": "vsco",
-  "desc": "vsco解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "updated_at": null,
+  "name": "VSCO",
+  "desc": "VSCO解锁Pro",
+  "category": "会员解锁",
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-11-10",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
@@ -25947,10 +25964,10 @@
  {
   "file": "weibopure.sgmodule",
   "name": "Hey微博！",
-  "desc": "v26：支持微博 16.12.0、微博轻享版 7.2.9。主要功能：去除开屏广告及点赞领钱等各类弹窗广告，去信息流、评论区广告，封掉任务中心，精简首页和我的页面。自定义：模块参数（隐藏顶栏推荐、屏蔽投票微博、精简评论区等）；轻享版另在「我 → 设置 → 极简模式」。",
+  "desc": "v28：支持微博 16.12.0、微博轻享版 7.2.9。主要功能：去除开屏广告及点赞领钱等各类弹窗广告，去信息流、评论区广告，封掉任务中心，精简首页和我的页面。自定义：模块参数（隐藏顶栏推荐、屏蔽投票微博、精简评论区等）；轻享版另在「我 → 设置 → 极简模式」。",
   "category": "去广告",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-15",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -26366,16 +26383,15 @@
  {
   "file": "wps-2.sgmodule",
   "name": "WPS会员",
-  "desc": "WPS解锁本地会员 融合来源：son.zhiaon.top（I-am-R-E）、yfamilys.com、son.zhiaon.top（奶思）。",
+  "desc": "WPS解锁本地会员 融合来源：son.zhiaon.top（I-am-R-E）、son.zhiaon.top（奶思）。",
   "category": "会员解锁",
-  "source": "son.zhiaon.top（I-am-R-E）、yfamilys.com、son.zhiaon.top（奶思）",
+  "source": "son.zhiaon.top（I-am-R-E）、son.zhiaon.top（奶思）",
   "updated_at": "2026-11-10",
   "popularity": 203,
   "sites_count": 2,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wps-2.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wps-2.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wps-2.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wps-2.sgmodule"
  },
@@ -28438,9 +28454,9 @@
  {
   "file": "youtube-3-2.sgmodule",
   "name": "Youtube (Music) Enhance",
-  "desc": "适用于 Youtube & Youtube Music 融合来源：son.zhiaon.top（elnfnoosm）、son.zhiaon.top（BlackSpacee）、son.zhiaon.top（奶思）、son.zhiaon.top（mickeu）、ree.vki.im。",
+  "desc": "适用于 Youtube & Youtube Music 融合来源：son.zhiaon.top（elnfnoosm）、son.zhiaon.top（奶思）、son.zhiaon.top（mickeu）、ree.vki.im。",
   "category": "功能增强",
-  "source": "son.zhiaon.top（elnfnoosm）、son.zhiaon.top（BlackSpacee）、son.zhiaon.top（奶思）、son.zhiaon.top（mickeu）、ree.vki.im",
+  "source": "son.zhiaon.top（elnfnoosm）、son.zhiaon.top（奶思）、son.zhiaon.top（mickeu）、ree.vki.im",
   "updated_at": "2026-11-12",
   "popularity": 206,
   "sites_count": 2,

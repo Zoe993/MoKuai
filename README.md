@@ -1789,7 +1789,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kuaisuwenyisheng.sgmodule`
 - **快压zip** (`快压zip`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kuayazip.sgmodule`
-- **酷狗音乐会员解锁** (`酷狗音乐会员解锁`)
+- **酷狗音乐** (`酷狗音乐`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kugou.sgmodule`
 - **酷狗概念版去广告** (`酷狗概念版去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/KuGouYouth_remove_ads.sgmodule`
@@ -2743,6 +2743,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SinaStock_remove_ads.sgmodule`
 - ** iRingo: ⭕ Siri & Search β** (` iRingo: ⭕ Siri & Search β`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/siri-beta.sgmodule`
+- **Siri 大模型** (`Siri 大模型`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/siri-llm.sgmodule`
 - ** iRingo: ⭕ Siri & Spotlight β** (` iRingo: ⭕ Siri & Spotlight β`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/siri-macos-beta.sgmodule`
 - ** Enable Siri Suggestions** (` Enable Siri Suggestions`)
@@ -3255,7 +3257,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vn.sgmodule`
 - **志愿汇去广告** (`Volunteer.AdBlock`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Volunteer.AdBlock.sgmodule`
-- **vsco** (`vsco`)
+- **VSCO** (`VSCO`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vscopro.sgmodule`
 - **VVebo** (`VVebo`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VVebo.sgmodule`

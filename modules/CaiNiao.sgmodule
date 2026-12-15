@@ -1,28 +1,62 @@
 #!name=菜鸟
-#!desc=菜鸟[菜鸟裹裹](支付宝小程序)净化 融合来源：son.zhiaon.top（@ddgksf2013）、hub.kelee.one（小白脸）、Rule-Hub。
+#!desc=菜鸟[菜鸟裹裹](支付宝小程序)净化 融合来源：son.zhiaon.top（@ddgksf2013）、Rule-Hub、hub.kelee.one（小白脸）。
 #!category=去广告
 #!author=@ddgksf2013
 #!homepage=https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/Cainiao.conf
 #!icon=https://raw.githubusercontent.com/BlackSpacee/icon/main/Apps/Cainiao.png
 #!date=[2024/3/20]
-#!arguments=clean_home_search:true, clean_mine_discovery:true
+#!arguments=clean_home_feeds:true, clean_home_search:true, clean_mine_discovery:true, clean_splash_ads:true, ad_sdk_policy:REJECT-DROP
+
+[General]
+force-http-engine-hosts = %APPEND% amdc.m.taobao.com:80, 119.29.29.98:80
 
 [Rule]
-AND,((URL-REGEX,^http://.+/amdc/mobileDispatch),(USER-AGENT,Cainiao4iPhone*)),REJECT
+AND,((DOMAIN-SUFFIX,cainiao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,cainiao.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((URL-REGEX,^https?://.+/amdc/mobileDispatch),(USER-AGENT,Cainiao4iPhone*)),REJECT
+DOMAIN-SUFFIX,gdt.qq.com,{{{ad_sdk_policy}}}
+DOMAIN-SUFFIX,e.qq.com,{{{ad_sdk_policy}}}
+DOMAIN-SUFFIX,gdtimg.com,{{{ad_sdk_policy}}}
+DOMAIN-SUFFIX,ugdtimg.com,{{{ad_sdk_policy}}}
+DOMAIN,us.l.qq.com,{{{ad_sdk_policy}}}
+DOMAIN,tdid.m.qq.com,{{{ad_sdk_policy}}}
+DOMAIN-KEYWORD,pangolin-sdk-toutiao,{{{ad_sdk_policy}}}
+DOMAIN-KEYWORD,pglstatp-toutiao,{{{ad_sdk_policy}}}
+DOMAIN-KEYWORD,pangolin-dsp-toutiao,{{{ad_sdk_policy}}}
+DOMAIN,ad.zijieapi.com,{{{ad_sdk_policy}}}
+DOMAIN-SUFFIX,ctobsnssdk.com,{{{ad_sdk_policy}}}
+DOMAIN-SUFFIX,adkwai.com,{{{ad_sdk_policy}}}
+DOMAIN-SUFFIX,1rtb.net,{{{ad_sdk_policy}}}
+DOMAIN-SUFFIX,ubixioe.com,{{{ad_sdk_policy}}}
+DOMAIN-SUFFIX,iytcdn.com,{{{ad_sdk_policy}}}
+DOMAIN,netflow-reply-mtop.cainiao.com,{{{ad_sdk_policy}}}
+DOMAIN,nbnetflow-reply-log.cn-wulanchabu.log.aliyuncs.com,{{{ad_sdk_policy}}}
+DOMAIN,admonitor-feedback.cn-hangzhou.log.aliyuncs.com,{{{ad_sdk_policy}}}
+DOMAIN,adtrack.qianwen.com,{{{ad_sdk_policy}}}
+DOMAIN,tr.byteurl.cn,{{{ad_sdk_policy}}}
+DOMAIN,atoken.m.taobao.com,{{{ad_sdk_policy}}}
+DOMAIN,adashx.ut.cainiao.com,{{{ad_sdk_policy}}}
+DOMAIN,h-adashx.ut.cainiao.com,{{{ad_sdk_policy}}}
+DOMAIN,report-user-online-event.cn-wulanchabu.log.aliyuncs.com,{{{ad_sdk_policy}}}
 
 [URL Rewrite]
+^http://119\.29\.29\.98/d\?(?:.*&)?id=6192(?:&|$) _ reject
 ^https://nbcps-mtop\.cainiao\.com/gw/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn _ reject
 ^https://netflow-mtop\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index _ reject
 ^https://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.adkeyword\.get\.cn _ reject
 ^https://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.m?show _ reject
 
+[Header Rewrite]
+http-response ^https://(?:netflow-mtop|nbcps-mtop|cn-acs\.m|e2e-mtop|longquan-mtop)\.cainiao\.com/ header-del alt-svc
+
 [Body Rewrite]
+http-response-jq ^https://nbcps-mtop\.cainiao\.com/gw/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn 'if ({{{clean_home_feeds}}} and type == "object") then .data = {"component":{"properties":{"visible":"false"},"type":"nbcps"}} else . end'
+http-response-jq ^https://(?:cn-acs\.m|e2e-mtop)\.cainiao\.com/gw/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch(?:/\d+\.\d+)?(?:\?|$) 'if ({{{clean_home_search}}} and type == "object" and (.data | type) == "object") then if (.data.data | type) == "object" and (.data.data.data | type) == "object" then .data.data.data |= (del(.operationList) | if (.mainSearch | type) == "object" and (.mainSearch.bizData | type) == "object" then .mainSearch.bizData |= del(.searchContents) else . end) elif (.data.data | type) == "array" then .data.data |= map(if (type == "object" and (.config | type) == "object" and .config.type == "search_2025" and (.data | type) == "object" and (.data.search | type) == "object" and (.data.search.data | type) == "object" and (.data.search.data.data | type) == "object") then .data.search.data.data.items = [] else . end) else . end else . end'
+http-response-jq ^https://e2e-mtop\.cainiao\.com/gw/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch\.cn(?:/\d+\.\d+)?(?:\?|$) 'if ({{{clean_mine_discovery}}} and type == "object" and (.data | type) == "object" and (.data.data | type) == "object") then .data.data |= del(.banner, .activity, .vip) else . end'
+http-response-jq ^https://longquan-mtop\.cainiao\.com/gw/mtop\.com\.cainiao\.longquan\.place\.getpageresourcecontent\.cn 'if ({{{clean_mine_discovery}}} and type == "object" and (.data | type) == "object" and (.data.result | type) == "object" and (.data.result.placeContentMap | type) == "object" and (.data.result.placeContentMap["780001"] | type) == "object") then .data.result.placeContentMap["780001"] |= del(.contentList) else . end'
+http-response-jq ^https://netflow-mtop\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads 'if (type == "object") then if ((.api? // "") | tostring | startswith("mtop.cainiao.guoguo.nbnetflow.ads.index")) then (if {{{clean_home_feeds}}} then .data = {"result":[]} else . end) elif ({{{clean_splash_ads}}} and ((.data?.result?[0]?.materialId? // "") | tostring) != "39017" and ((.data?.result?[0]?.pitId? // "") | tostring) != "1329") then .data = {} else . end else . end'
 http-response-jq ^https://(cn-acs\.m|e2e-mtop)\.cainiao\.com/gw/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch 'del(.data.data.data.mainSearch.bizData.searchContents, .data.data.data.operationList)'
 http-response-jq ^https://e2e-mtop\.cainiao\.com/gw/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch\.cn 'del(.data.data.banner, .data.data.activity, .data.data.vip)'
-http-response-jq ^https://longquan-mtop\.cainiao\.com/gw/mtop\.com\.cainiao\.longquan\.place\.getpageresourcecontent\.cn 'del(.data.result.placeContentMap["780001"].contentList)'
-http-response-jq ^https://netflow-mtop\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads 'if .data.result[0].materialId == "39017" then . else .data = {} end'
-http-response-jq ^https://(?:cn-acs\.m|e2e-mtop)\.cainiao\.com/gw/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch(?:\?|$) 'if ({{{clean_home_search}}} and type == "object" and (.data | type) == "object" and (.data.data | type) == "object" and (.data.data.data | type) == "object") then .data.data.data |= (del(.operationList) | if (.mainSearch | type) == "object" and (.mainSearch.bizData | type) == "object" then .mainSearch.bizData |= del(.searchContents) else . end) else . end'
-http-response-jq ^https://e2e-mtop\.cainiao\.com/gw/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch\.cn(?:\?|$) 'if ({{{clean_mine_discovery}}} and type == "object" and (.data | type) == "object" and (.data.data | type) == "object") then .data.data |= del(.banner, .activity, .vip) else . end'
 
 [Map Local]
 ^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(show|mshow)\.cn\/ data-type=base64 data=IA== status-code=200
@@ -30,9 +64,7 @@ http-response-jq ^https://e2e-mtop\.cainiao\.com/gw/mtop\.cainiao\.app\.e2e\.eng
 ^https?:\/\/acs4miniapp-inner\.m\.taobao\.com\/gw\/mtop\.alimama\.abyss\.unionpage\.get data-type=base64 data=IA== status-code=200
 ^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.adx\.flyad\.getad data-type=base64 data=IA== status-code=200
 ^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.nbmensa\.research\.researchservice\.consultmerge data-type=base64 data=IA== status-code=200
-^https://nbcps-mtop\.cainiao\.com/gw/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn data-type=base64 data="" status-code=404
-^https://netflow-mtop\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index data-type=base64 data="" status-code=404
-^https://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.(?:adkeyword\.get\.cn|guoguo\.nbnetflow\.ads\.m?show) data-type=base64 data="" status-code=404
+^https://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.(?:adkeyword\.get\.cn|guoguo\.nbnetflow\.ads\.m?show) data-type=base64 data="eyJkYXRhIjp7InJlc3VsdCI6W119LCJyZXQiOlsiU1VDQ0VTUzo66LCD55So5oiQ5YqfIl19" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uO2NoYXJzZXQ9VVRGLTgKeC1yZXRjb2RlOiBTVUNDRVNT"
 
 [Script]
 amdc = type=http-response, pattern=^http:\/\/amdc\.m\.taobao\.com, script-path=https://github.com/ddgksf2013/Scripts/raw/master/amdc.js, requires-body=true, timeout=60
@@ -43,4 +75,4 @@ amdc = type=http-response, pattern=^http:\/\/amdc\.m\.taobao\.com, script-path=h
 寄件推广 = type=http-response, pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.mshow, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cainiao_json.js, requires-body=true, timeout=60
 
 [MITM]
-hostname = %APPEND% cn-acs.m.cainiao.com, guide-acs.m.taobao.com, acs4miniapp-inner.m.taobao.com, netflow-mtop.cainiao.com, nbcps-mtop.cainiao.com, e2e-mtop.cainiao.com, longquan-mtop.cainiao.com
+hostname = %APPEND% cn-acs.m.cainiao.com, guide-acs.m.taobao.com, acs4miniapp-inner.m.taobao.com, netflow-mtop.cainiao.com, nbcps-mtop.cainiao.com, e2e-mtop.cainiao.com, longquan-mtop.cainiao.com, amdc.m.taobao.com

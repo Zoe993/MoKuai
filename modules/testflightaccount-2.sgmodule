@@ -1,5 +1,5 @@
 #!name=TestFlight账户管理
-#!desc=自动存储/合并多个TestFlight账户列表, 并可导出/分享TestFlight APP. 融合来源：son.zhiaon.top（BlackSpacee）、son.zhiaon.top（NobyDa）。
+#!desc=自动存储/合并多个TestFlight账户列表, 并可导出/分享TestFlight APP.
 #!category=🐻 NobyDa
 #!author=BlackSpacee
 #!arguments=arg_e41ce24c:30, arg_a8cf82dc:1, iOS:0, arg_bbd0ad3c:jsc, arg_0ee20898:0
@@ -10,7 +10,6 @@ skip-proxy = %APPEND% iosapps.itunes.apple.com
 
 [Script]
 TestFlight 账户管理 = type=http-request, pattern=^https:\/\/testflight\.apple\.com\/v\d\/(app|account|invite)s\/, script-path=https://raw.githubusercontent.com/NobyDa/Script/master/TestFlight/TestFlightAccount.js, requires-body=true, timeout=180, argument=timeout={{{arg_e41ce24c}}}&enableCache={{{arg_a8cf82dc}}}&forceIOSlist={{{iOS}}}&debug={{{arg_0ee20898}}}, engine={{{arg_bbd0ad3c}}}, debug={{{arg_0ee20898}}}
-TestFlight账户管理 = type=http-request, pattern=^https:\/\/testflight\.apple\.com\/v\d\/(app|account|invite)s\/, script-path=https://raw.githubusercontent.com/NobyDa/Script/master/TestFlight/TestFlightAccount.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% testflight.apple.com

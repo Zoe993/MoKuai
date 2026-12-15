@@ -9,7 +9,6 @@ http-request ^https:\/\/kinta\.ma\/surge\/utils\/surge_check\/$ header-add X-Hir
 
 [Script]
 [Surge功能檢查]修改請求 = type=http-request, pattern=^https:\/\/kinta\.ma\/surge\/utils\/surge_check\/$, script-path=https://kinta.ma/surge/scripts/surge_check.js
-[Surge功能檢查]修改回應 = type=http-response, pattern=^https:\/\/kinta\.ma\/surge\/utils\/surge_check\/$, script-path=https://kinta.ma/surge/scripts/surge_check.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% kinta.ma
