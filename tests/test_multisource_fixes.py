@@ -228,3 +228,50 @@ class FusionTests(unittest.TestCase):
         self.assertIn("oldads.example.com", text)
         self.assertNotIn("old.js", text)
         self.assertEqual(stats["stale_skipped"], 1)
+
+
+class UpstreamFollowTest(unittest.TestCase):
+    """Semi-sync: verbatim follow of one upstream original."""
+
+    CURRENT = ("#!name=红果短剧去广告\n#!desc=x\n#!version=v1\n\n[Rule]\n"
+               "DOMAIN-SUFFIX,ads.example.com,REJECT\n")
+    UPDATED = ("#!name=红果短剧去广告\n#!desc=x\n#!version=v2\n\n[Rule]\n"
+               "DOMAIN-SUFFIX,ads.example.com,REJECT\n"
+               "DOMAIN-SUFFIX,newads.example.com,REJECT\n")
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="follow-test-")
+        self.addCleanup(self.temp.cleanup)
+        self.path = os.path.join(self.temp.name, "HongGuoDuanJu.sgmodule")
+        Path(self.path).write_text(self.CURRENT, encoding="utf-8")
+
+    def test_unchanged_when_upstream_matches(self):
+        status, text = m.follow_upstream(
+            self.path, "https://example.test/hongguo.sgmodule",
+            fetch_fn=lambda url: self.CURRENT)
+        self.assertEqual((status, text), ("unchanged", None))
+
+    def test_updated_verbatim_when_upstream_changes(self):
+        status, text = m.follow_upstream(
+            self.path, "https://example.test/hongguo.sgmodule",
+            fetch_fn=lambda url: self.UPDATED)
+        self.assertEqual(status, "updated")
+        self.assertEqual(text, self.UPDATED)
+
+    def test_kept_on_fetch_failure(self):
+        def boom(url):
+            raise OSError("network down")
+        status, text = m.follow_upstream(
+            self.path, "https://example.test/hongguo.sgmodule",
+            fetch_fn=boom)
+        self.assertEqual((status, text), ("kept", None))
+        self.assertEqual(Path(self.path).read_text(encoding="utf-8"),
+                         self.CURRENT)
+
+    def test_kept_on_invalid_upstream(self):
+        for bad in ("<html>not a module</html>",
+                    "#!name=x\n\n[Rule]\nBOGUSLINE\n"):
+            status, text = m.follow_upstream(
+                self.path, "https://example.test/hongguo.sgmodule",
+                fetch_fn=lambda url, bad=bad: bad)
+            self.assertEqual((status, text), ("kept", None))

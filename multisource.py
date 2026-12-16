@@ -1674,8 +1674,54 @@ NO_MITM_FUSION = set()
 # Manual modules published verbatim as the upstream original (Zoe
 # 2026-12-16: HongGuo = native Surge module by 许舟 via son.zhiaon.top,
 # most complete version, no fusion/conversion/editing). Daily sync
-# must neither fuse donor lines into nor overwrite these files.
+# must never fuse donor lines into these files.
 NO_FUSION = {"modules/HongGuoDuanJu.sgmodule"}
+
+# Semi-sync (Zoe 2026-12-16: 同步的时候跟随他这个半半同步): NO_FUSION
+# modules listed here follow ONE upstream original verbatim -- daily
+# sync pulls the upstream file and, if it changed and validates,
+# replaces the local copy byte-for-byte. No fusion, no conversion,
+# no editing. Fetch/validation failure keeps the existing file.
+UPSTREAM_FOLLOW = {
+    "modules/HongGuoDuanJu.sgmodule":
+        "https://son.zhiaon.top/m/hongguo.sgmodule",
+}
+
+
+def follow_upstream(path, url, fetch_fn=None):
+    """Pull one upstream original for verbatim semi-sync.
+
+    Returns (status, text): ("unchanged", None) when upstream matches
+    the current file, ("updated", text) when upstream changed and is
+    a valid sgmodule, ("kept", None) on fetch/validation failure
+    (existing file must be left untouched)."""
+    fetch_fn = fetch_fn or fetch
+    try:
+        text = fetch_fn(url)
+    except Exception as exc:
+        print("WARNING upstream follow %s: fetch failed (%s); "
+              "keeping existing file" % (path, exc), file=sys.stderr)
+        return "kept", None
+    if not re.search(r"^#!name=.+", text, re.M) \
+            or "<html" in text[:500].lower():
+        print("WARNING upstream follow %s: upstream is not a "
+              "sgmodule; keeping existing file" % path,
+              file=sys.stderr)
+        return "kept", None
+    errors = validate_text(text)
+    if errors:
+        print("WARNING upstream follow %s: upstream failed "
+              "validation (%s); keeping existing file"
+              % (path, errors[0]), file=sys.stderr)
+        return "kept", None
+    try:
+        with open(path, encoding="utf-8") as fh:
+            current = fh.read()
+    except OSError:
+        current = None
+    if current == text:
+        return "unchanged", None
+    return "updated", text
 
 
 def fuse_modules(skeleton_text, skeleton_label, donors,
@@ -2117,6 +2163,23 @@ def main():
             manual_by_kind.setdefault(kind_key(m.group(1).strip()),
                                       (path, text))
     for kind, (path, text) in manual_by_kind.items():
+        if path in UPSTREAM_FOLLOW:
+            # Semi-sync: follow the single upstream original verbatim.
+            url = UPSTREAM_FOLLOW[path]
+            status, followed = follow_upstream(path, url)
+            if status == "updated":
+                manual_fused[path] = followed
+            print("manual upstream follow %s <- %s: %s"
+                  % (path, url, status))
+            dedupe[kind] = {
+                "output": path,
+                "winner": {"site": "上游跟随", "name": kind,
+                           "url": url, "manual": True},
+                "reason": ("verbatim semi-sync from upstream (%s); "
+                           "no fusion/conversion" % status),
+                "losers": [brief(c)
+                           for c, _ in results.get(kind, [])]}
+            continue
         if path in NO_FUSION:
             print("manual verbatim (no fusion) %s" % path)
             continue
