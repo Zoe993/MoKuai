@@ -1666,11 +1666,16 @@ def _source_label(c):
     return "%s（%s）" % (c["site"], author) if author else c["site"]
 
 
-# Manual modules whose app pins certificates on its main API domains:
-# fusing donor [MITM]/[Map Local] back in breaks login (HongGuo
-# "MitM Failed", 2026-12-14; Zoe approved removing both sections and
-# keeping domain blocking only). Donor Rule/Host lines still fuse.
-NO_MITM_FUSION = {"modules/HongGuoDuanJu.sgmodule"}
+# Manual modules where donor [MITM]/[Map Local] must never fuse in
+# (certificate-pinned main API domains). Currently empty: HongGuo
+# moved to NO_FUSION verbatim publishing 2026-12-16.
+NO_MITM_FUSION = set()
+
+# Manual modules published verbatim as the upstream original (Zoe
+# 2026-12-16: HongGuo = native Surge module by 许舟 via son.zhiaon.top,
+# most complete version, no fusion/conversion/editing). Daily sync
+# must neither fuse donor lines into nor overwrite these files.
+NO_FUSION = {"modules/HongGuoDuanJu.sgmodule"}
 
 
 def fuse_modules(skeleton_text, skeleton_label, donors,
@@ -2112,6 +2117,9 @@ def main():
             manual_by_kind.setdefault(kind_key(m.group(1).strip()),
                                       (path, text))
     for kind, (path, text) in manual_by_kind.items():
+        if path in NO_FUSION:
+            print("manual verbatim (no fusion) %s" % path)
+            continue
         entries = results.get(kind, [])
         donors = sorted([(c, p[0], p[1]) for c, p in entries
                          if p is not None],
