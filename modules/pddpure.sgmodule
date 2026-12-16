@@ -1,9 +1,9 @@
 #!name=Hey拼多多！
-#!desc=v16：支持拼多多 8.34.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
+#!desc=v17：支持拼多多 8.34.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
 #!category=Surge去广告
 #!author=Hey-sayiwanna
-#!date=2026-12-10
-#!version=16
+#!date=2026-12-16
+#!version=17
 #!arguments=arg_bbd0ad3c:jsc
 #!arguments-desc=开关都在拼多多 App 里：个人中心 → 服务区最后一个「去广告设置」。\n脚本引擎：jsc=极速低内存（默认推荐），webview=兼容备用
 
@@ -91,11 +91,11 @@ DOMAIN-SUFFIX,pddugc.com,DIRECT
 ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/light\/live_tab\/query\/live_red_dot(?:\?|$) data-type=base64 data=e1wic3VjY2Vzc1wiOnRydWUsXCJlcnJvcl9jb2RlXCI6MTAwMDAwMCxcInJlc3VsdFwiOntcInJlZF9kb3RfcmVzdWx0X2xpc3RcIjpbXX19 status-code=200 header="Content-Type:application/json"
 ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\/ data-type=base64 data=e1wicmVzdWx0XCI6e1wibGlzdFwiOltdfSxcImxpc3RcIjpbXX0= status-code=200 header="Content-Type:application/json"
 ^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_express_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|tyrion\/arec_list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|tyrion\/arec_list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-PDDPure-Settings = type=http-request, pattern=^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/, script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v13.js, requires-body=false, timeout=10, engine=webview
-PDDPure-Core = type=http-response, pattern=^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$), script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v13.js, requires-body=true, timeout=8, engine={{{arg_bbd0ad3c}}}, max-size=2097152, script-update-interval=86400
+PDDPure-Settings = type=http-request, pattern=^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/, script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js, requires-body=false, timeout=10, engine=webview
+PDDPure-Core = type=http-response, pattern=^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$), script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js, requires-body=true, timeout=8, engine={{{arg_bbd0ad3c}}}, max-size=2097152, script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net

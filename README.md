@@ -2937,6 +2937,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TaoBao.sgmodule`
 - **Hey淘宝闪购！** (`Hey淘宝闪购！`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/taobaoflashpure-2.sgmodule`
+- **Hey淘宝Global！** (`Hey淘宝Global！`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/taobaoglobal.sgmodule`
 - **飞猪** (`飞猪`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TaobaoTravel.sgmodule`
 - **飞猪旅行去广告** (`飞猪旅行去广告`)
@@ -3639,7 +3641,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yonganxing.sgmodule`
 - **永辉** (`永辉`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yonghui.sgmodule`
-- **有道云笔记去广告** (`有道云笔记去广告`)
+- **有道云笔记** (`有道云笔记`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YoudaoNote_remove_ads.sgmodule`
 - **有道翻译官去广告** (`有道翻译官去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YoudaoTrans_remove_ads.sgmodule`

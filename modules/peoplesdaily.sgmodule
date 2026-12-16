@@ -1,5 +1,5 @@
 #!name=人民日报
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、yfamilys.com。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -12,6 +12,9 @@
 
 [Map Local]
 ^https?:\/\/adstatic\.peopleapp\.com\/upload\/AppLoad\/.*.(jpg|png) data-type=base64 data=IA== status-code=200
+
+[Script]
+人民日报去广告 = type=http-response, pattern=^https:\/\/app\.peopleapp\.com\/Api\/\d+\/HomeApi\/getContentList, script-path=https://raw.githubusercontent.com/irenemsIrenes/profiles/master/Quantumult/X/js/people-news.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% app.peopleapp.com, stat.peopleapp.com, adstatic.peopleapp.com
