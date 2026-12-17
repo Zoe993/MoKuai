@@ -1,5 +1,5 @@
 #!name=百度文库去广告
-#!desc=移除开屏广告、横幅广告、弹窗广告、信息流推广、搜索发现、热门搜索、资料库搜索推荐，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、yfamilys.com、son.zhiaon.top（奶思）。
+#!desc=移除开屏广告、横幅广告、弹窗广告、信息流推广、搜索发现、热门搜索、资料库搜索推荐，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
@@ -22,9 +22,6 @@ http-response-jq ^https://appwk\.baidu\.com/appapi/forum/feed\?reqMode=wenkuapp_
 ^https://appwk\.baidu\.com/naapi/recommend/recommenddoc\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://appwk\.baidu\.com/naapi/recommend/vipdoccard\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https?:\/\/appwk\.baidu\.com\/xpage\/interface\/wknaad data-type=base64 data=IA== status-code=200
-
-[Script]
-百度文库 = type=http-response, pattern=^https:\/\/appwk\.baidu\.com\/naapi\/user\/getinfo, script-path=https://github.com/deezertidal/private/raw/master/js-backup/Crack/baidulibrary.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% appwk.baidu.com, tanbi.baidu.com

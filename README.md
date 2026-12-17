@@ -3641,7 +3641,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yonganxing.sgmodule`
 - **永辉** (`永辉`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/yonghui.sgmodule`
-- **有道云笔记** (`有道云笔记`)
+- **有道云笔记去广告** (`有道云笔记去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YoudaoNote_remove_ads.sgmodule`
 - **有道翻译官去广告** (`有道翻译官去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YoudaoTrans_remove_ads.sgmodule`

@@ -1,5 +1,5 @@
 #!name=Soul
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、Rule-Hub、hub.kelee.one（ZenmoFeiShi, RuCu6, 可莉🅥）、yfamilys.com。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、Rule-Hub、hub.kelee.one（ZenmoFeiShi, RuCu6, 可莉🅥）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -70,7 +70,6 @@ soul_ads_11 = type=http-response, pattern=^https?:\/\/gateway-mobile-gray\.soula
 soul_ads_12 = type=http-response, pattern=^https?:\/\/47\.110\.187\.87\/winterfell\/v2\/getIpByDomain, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js, requires-body=true, timeout=60,enable={{{soul_enable}}}
 soul-clean = type=http-response,pattern=^https://(?:api-user\.soulapp\.cn/user/homepage/metrics|api-chat\.soulapp\.cn/(?:chat/limitInfo|snapchat/url)),requires-body=true,max-size=8388608,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/Soul.js,script-update-interval=86400
 Soul_remove_ads = type=http-response, pattern=^https://(?:api-\w+|chat-live|post)\.soulapp\.cn/(?:chat/limitInfo|chatroom/chatClassifyRoomList|homepage/diamond/position/info|v2/post/recSquare/subTabs|v6/planet/config), script-path=https://kelee.one/Resource/JavaScript/Soul/Soul_remove_ads.js, requires-body=true
-Soul = type=http-response, pattern=^http[s]?:\/\/(api-chat.soulapp.cn|.*)\/(chat/limitInfo|vip/meet/userInfo|loveBell/queryMatchSpeedupConf), script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/Soul.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% 47.110.187.87, ssp.soulapp.cn, chat-live.soulapp.cn, api-chat.soulapp.cn, api-account.soulapp.cn, api-global.soulapp.me, api-a.soulapp.cn, api-pay.soulapp.cn, gateway-mobile-gray.soulapp.cn, post.soulapp.cn, api-user.soulapp.cn, increase-openapi.soulapp.cn, activity.soulapp.cn, 47.75.72.47, 47.96.7.91, 47.96.11.46, 47.96.20.45, 47.97.215.55, 47.98.54.106, 47.98.137.249, 47.99.42.29, 114.215.255.94, 116.62.28.7, 116.62.47.28, 118.31.7.235, 118.31.112.221, 120.27.235.201, 120.55.55.115, 120.55.62.124, 121.196.197.147, 121.196.203.183, api*.soulapp.cn
