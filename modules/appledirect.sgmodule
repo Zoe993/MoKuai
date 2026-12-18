@@ -1,23 +1,10 @@
 #!name=Hey苹果直连！
-#!desc=v8：支持 iPadOS 17.4（只给 iPad 用）。主要功能：App Store、Apple Music、图书和云上贵州 iCloud 直连提速，拦掉苹果搜索广告。
+#!desc=v9：支持 iPadOS 17.4（只给 iPad 用）。主要功能：App Store、Apple Music、图书和云上贵州 iCloud 纯白名单直连提速。
 #!category=功能增强
 #!author=Hey-sayiwanna
 
 [Rule]
 DOMAIN,fides-pol.apple.com,REJECT-NO-DROP,pre-matching
-DOMAIN,api-adservices.apple.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,qwapi.com,REJECT-NO-DROP,pre-matching
-DOMAIN,qwapi.apple.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,iadsdk.apple.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,iad.apple.com,REJECT-NO-DROP,pre-matching
-DOMAIN,prd-usw2-requestattribution-iad.apple.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,iad-apple.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,advp.apple.com,REJECT-NO-DROP,pre-matching
-DOMAIN,iadcontent.apple.com,REJECT-NO-DROP,pre-matching
-DOMAIN,iadmoo.apple.com,REJECT-NO-DROP,pre-matching
-DOMAIN,iadworkbench.apple.com,REJECT-NO-DROP,pre-matching
-DOMAIN,banners.itunes.apple.com,REJECT-NO-DROP,pre-matching
-DOMAIN,apple.comscoreresearch.com,REJECT-NO-DROP,pre-matching
 DOMAIN-SUFFIX,apps.apple.com,DIRECT
 DOMAIN,itunes.apple.com,DIRECT
 DOMAIN,iosapps.itunes.apple.com,DIRECT

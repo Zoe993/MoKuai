@@ -1462,9 +1462,9 @@
  {
   "file": "Amap.sgmodule",
   "name": "高德地图去广告",
-  "desc": "移除开屏广告、首页推荐、搜索推荐、打车广告、地点推荐及广告，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）、Rule-Hub、son.zhiaon.top（bunizao）。",
+  "desc": "移除开屏广告、首页推荐、搜索推荐、打车广告、地点推荐及广告，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、ddgksf2013.top（ddgksf2013）、Rule-Hub、son.zhiaon.top（奶思）、son.zhiaon.top（bunizao）。",
   "category": "去广告",
-  "source": "hub.kelee.one（可莉🅥）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）、Rule-Hub、son.zhiaon.top（bunizao）",
+  "source": "hub.kelee.one（可莉🅥）、ddgksf2013.top（ddgksf2013）、Rule-Hub、son.zhiaon.top（奶思）、son.zhiaon.top（bunizao）",
   "updated_at": "2026-10-19",
   "popularity": 506,
   "sites_count": 5,
@@ -1766,10 +1766,10 @@
  {
   "file": "appledirect.sgmodule",
   "name": "Hey苹果直连！",
-  "desc": "v8：支持 iPadOS 17.4（只给 iPad 用）。主要功能：App Store、Apple Music、图书和云上贵州 iCloud 直连提速，拦掉苹果搜索广告。",
+  "desc": "v9：支持 iPadOS 17.4（只给 iPad 用）。主要功能：App Store、Apple Music、图书和云上贵州 iCloud 纯白名单直连提速。",
   "category": "功能增强",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-18",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -3303,11 +3303,11 @@
  },
  {
   "file": "bilibilicomics.sgmodule",
-  "name": "哔哩哔哩漫画",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、hub.kelee.one（可莉🅥）。",
+  "name": "哔哩哔哩漫画净化[墨鱼版]",
+  "desc": "如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、hub.kelee.one（可莉🅥）",
-  "updated_at": "2026-12-09",
+  "source": "ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）",
+  "updated_at": "2026-06-14",
   "popularity": 303,
   "sites_count": 3,
   "candidates_count": 3,
@@ -5198,10 +5198,10 @@
  {
   "file": "ColorfulCloudsWeatherPro.sgmodule",
   "name": "彩云天气Pro",
-  "desc": "彩云天气广告域名拦截、营销入口屏蔽与 SVIP 权益解锁（适配 7.20.2 以下版本），支持策略开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.1，2026-12-06）",
+  "desc": "彩云天气及 Pro 版纯声明式去广告、弹窗与卡片流净化及底栏精简（7.20.2+ 因证书固定不支持解锁 SVIP），需 MitM。（由 Stash 覆写转换，源版本 2.1.0，2026-12-18）",
   "category": "去广告",
   "source": "Rule-Hub",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-18",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -17055,16 +17055,15 @@
  {
   "file": "neteasesnailreading.sgmodule",
   "name": "网易蜗牛读书",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、yfamilys.com。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、yfamilys.com",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/neteasesnailreading.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule"
  },
@@ -18812,7 +18811,7 @@
  {
   "file": "PluginHub.sgmodule",
   "name": "适配可莉插件中心",
-  "desc": "支持可莉插件中心的插件给Surge使用; 非Loon用户切勿反馈插件任何问题，尊重原创; 使用前请先添加ScriptHub模块. 插件中心网址 https://pluginhub.kelee.one",
+  "desc": "支持可莉插件中心的插件给Surge使用; 非Loon用户切勿反馈插件任何问题，尊重原创; 使用前请先添加ScriptHub模块. 插件中心网址 https://hub.kelee.one",
   "category": "功能增强",
   "source": "手工",
   "updated_at": null,
@@ -18830,7 +18829,7 @@
   "desc": "调用 po0 防火墙 API 将本机当前出口 IP 加入白名单。支持多 token（英文逗号分割，对应多台机器），network-changed 事件与每 10 分钟 cron 自动触发，附带手动刷新面板。",
   "category": "功能增强",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-17",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -22857,7 +22856,7 @@
  {
   "file": "taobaoflashpure-2.sgmodule",
   "name": "Hey淘宝闪购！",
-  "desc": "v28：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。",
+  "desc": "v29：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。",
   "category": "去广告",
   "source": "son.zhiaon.top",
   "updated_at": "2026-12-17",
@@ -22872,7 +22871,7 @@
  {
   "file": "taobaoglobal.sgmodule",
   "name": "Hey淘宝Global！",
-  "desc": "v10：支持淘宝 10.69.16，使用前必须在淘宝「我的淘宝 → 设置 → 国家与地区/语言/货币」把地区改成「全球」。主要功能：集成淘宝闪购（首页顶栏加「闪购」频道）；去掉首页活动横幅、秒杀直播新品栏，我的淘宝「双旦礼遇季」促销卡，购物车底部降价条，购物车、订单列表、我的淘宝底部商品推荐，闪购频道的红包条和悬浮红包。自定义：「我的淘宝」订单下面那排图标的第一个「去广告设置」，或「设置」最上面；首页顶栏、首页图标栏、我的淘宝图标都能自选，搜索页「猜你想搜」可关，还能一键跳到淘宝闪购的设置，淘宝和淘宝闪购一起管。",
+  "desc": "v12：只拦淘宝海外接口网关两段地址上的私有协议，范围更小、不误伤别的 App；v11：修复淘宝直连阿里海外服务器、绕开脚本导致去广告全部失效；支持淘宝 10.69.16，使用前必须在淘宝「我的淘宝 → 设置 → 国家与地区/语言/货币」把地区改成「全球」。主要功能：集成淘宝闪购（首页顶栏加「闪购」频道）；去掉首页活动横幅、秒杀直播新品栏，我的淘宝「双旦礼遇季」促销卡，购物车底部降价条，购物车、订单列表、我的淘宝底部商品推荐，闪购频道的红包条和悬浮红包。自定义：「我的淘宝」订单下面那排图标的第一个「去广告设置」，或「设置」最上面；首页顶栏、首页图标栏、我的淘宝图标都能自选，搜索页「猜你想搜」可关，还能一键跳到淘宝闪购的设置，淘宝和淘宝闪购一起管。",
   "category": "去广告",
   "source": "son.zhiaon.top",
   "updated_at": "2026-12-17",
@@ -26406,8 +26405,7 @@
   "sites_count": 2,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wps-2.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wps-2.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wps-2.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wps-2.sgmodule"
  },
@@ -27276,16 +27274,15 @@
  {
   "file": "xichuangzhu.sgmodule",
   "name": "西窗烛",
-  "desc": "西窗烛会员解锁 融合来源：yfamilys.com、son.zhiaon.top（奶思）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "yfamilys.com、son.zhiaon.top（奶思）",
-  "updated_at": null,
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xichuangzhu.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule"
  },

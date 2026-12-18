@@ -433,7 +433,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Bilibili_CC.sgmodule`
 - **哔哩哔哩广告净化[残缺版]** (`哔哩哔哩Lite`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliBiliAdsLite.sgmodule`
-- **哔哩哔哩漫画** (`哔哩哔哩漫画`)
+- **哔哩哔哩漫画净化[墨鱼版]** (`哔哩哔哩漫画`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibilicomics.sgmodule`
 - **🐻 哔哩哔哩漫画 [签到]** (`🐻 哔哩哔哩漫画 [签到]`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliComicsDailyBonus.sgmodule`

@@ -1,10 +1,8 @@
-#!name=哔哩哔哩漫画
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、hub.kelee.one（可莉🅥）。
-#!category=奶思的模块
-#!author=奶思
-#!homepage=https://github.com/fmz200/wool_scripts
-#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/BilibiliComics.png
-#!date=2026-11-11 21:17:23
+#!name=哔哩哔哩漫画净化[墨鱼版]
+#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）。
+#!category=去广告
+#!author=@ddgksf2013
+#!date=2026-06-14
 #!arguments=bilimanhua_enable:true
 
 [Body Rewrite]

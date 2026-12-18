@@ -1640,8 +1640,8 @@
   "fused_sources": [
    "hub.kelee.one（可莉🅥）",
    "ddgksf2013.top（ddgksf2013）",
-   "son.zhiaon.top（奶思）",
    "Rule-Hub",
+   "son.zhiaon.top（奶思）",
    "son.zhiaon.top（bunizao）"
   ],
   "formats": {
@@ -1981,7 +1981,7 @@
   "url": "https://son.zhiaon.top/m/appledirect.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "hey苹果直连",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-18",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -3713,16 +3713,16 @@
  {
   "name": "哔哩哔哩漫画",
   "output": "modules/bilibilicomics.sgmodule",
-  "url": "https://son.zhiaon.top/m/bilibilicomics.sgmodule",
-  "site": "son.zhiaon.top",
+  "url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/BiliBiliComicsAds.conf",
+  "site": "ddgksf2013.top",
   "kind": "哔哩哔哩漫画",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-06-14",
   "popularity": 303,
   "sites_count": 3,
   "candidates_count": 3,
   "fused_sources": [
-   "son.zhiaon.top（奶思）",
    "ddgksf2013.top（ddgksf2013）",
+   "son.zhiaon.top（奶思）",
    "hub.kelee.one（可莉🅥）"
   ],
   "formats": {
@@ -5843,7 +5843,7 @@
   "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/ColorfulCloudsWeatherPro.stoverride",
   "site": "Rule-Hub",
   "kind": "colorfulcloudsweather",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-18",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -18996,12 +18996,10 @@
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "son.zhiaon.top（奶思）",
-   "yfamilys.com"
+   "son.zhiaon.top（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/neteasesnailreading.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule"
   }
  },
  {
@@ -20946,7 +20944,7 @@
   "url": "https://son.zhiaon.top/m/po0-firewall-offset.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "po0防火墙自动加白",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-17",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -29375,8 +29373,7 @@
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wps-2.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wps-2.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wps-2.sgmodule"
   }
  },
  {
@@ -30308,9 +30305,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xiaoying.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xiaoying.module"
@@ -30336,20 +30331,18 @@
  {
   "name": "西窗烛",
   "output": "modules/xichuangzhu.sgmodule",
-  "url": "https://yfamilys.com/module/xcz.module",
-  "site": "yfamilys.com",
+  "url": "https://son.zhiaon.top/m/xichuangzhu.sgmodule",
+  "site": "son.zhiaon.top",
   "kind": "西窗烛",
-  "updated_at": null,
+  "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "yfamilys.com",
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xichuangzhu.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule"
   }
  },
  {
@@ -30563,9 +30556,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xjsp.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xjsp.module"
