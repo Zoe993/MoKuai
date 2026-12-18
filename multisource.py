@@ -552,6 +552,10 @@ def fix_rule(line, b, arguments):
     m = re.match(r"IP-CIDR,([^,]*:[^,]*),(.*)$", s)
     if m:
         s = "IP-CIDR6,%s,%s" % (m.group(1), m.group(2))
+    # IP rules before domain rules trigger DNS lookups in Surge unless
+    # no-resolve is set (Surge warns about this in its event log).
+    if re.match(r"IP-CIDR6?,", s) and "no-resolve" not in s:
+        s = s.rstrip() + ",no-resolve"
     return s
 
 

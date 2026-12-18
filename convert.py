@@ -493,6 +493,8 @@ def convert(data, source_name=""):
         line = re.sub(r"\bNETWORK(?=,(?:TCP|UDP)\b)", "PROTOCOL", line)
         # IP-CIDR carrying an IPv6 range is IP-CIDR6 in Surge
         line = re.sub(r"\bIP-CIDR(?=,[0-9A-Fa-f]*:)", "IP-CIDR6", line)
+        if re.match(r"IP-CIDR6?,", line) and "no-resolve" not in line:
+            line = line.rstrip() + ",no-resolve"
         if ",no-track" in line:
             no_track += line.count(",no-track")
             line = line.replace(",no-track", "")
