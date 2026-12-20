@@ -257,7 +257,9 @@ def catalog_zhiaon():
     out = []
     for mod in data:
         out.append(cand("son.zhiaon.top", mod.get("name", mod["slug"]),
-                        mod["rawUrl"], "surge",
+                        mod.get("rawUrl") or
+                        f"https://son.zhiaon.top/m/{mod['slug']}.sgmodule",
+                        "surge",
                         updated=mod.get("updatedAt"),
                         author=mod.get("author", ""),
                         category=(mod.get("category") or {}).get("name", ""),
