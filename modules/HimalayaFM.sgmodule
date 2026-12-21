@@ -1,5 +1,5 @@
 #!name=喜马拉雅去广告
-#!desc=移除开屏广告、播放器广告、各类推荐内容，精简频道和我的页面。 融合来源：son.zhiaon.top（MeChenCC）、son.zhiaon.top（@ClydeTime）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、Rule-Hub。
+#!desc=移除开屏广告、播放器广告、各类推荐内容，精简频道和我的页面。 融合来源：son.zhiaon.top（MeChenCC）、son.zhiaon.top（@ClydeTime）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（Servant9527）、Rule-Hub、BOBO Module Hub（伟人WeiGiegie）。
 #!category=去广告
 #!author=MeChenCC
 #!arguments=clean_feed_tabs:true, clean_playpage:true, clean_mine_page:true
@@ -195,6 +195,12 @@ DOMAIN-SUFFIX,upos-app.ximalaya.com,REJECT
 ^https?:\/\/.*\.xima.*\.com\/(hub)?guideWord _ reject
 ^https?:\/\/.*\.xima.*\.com\/api\/v\d\/adRealTime _ reject
 ^https?:\/\/.*\.xima.*\.com\/ting\/(loading|feed|home)? _ reject
+^https?://ad\.ximalaya\.com _ reject
+^https?://adse\.ximalaya\.com _ reject
+^https?://adse\.wsa\.ximalaya\.com _ reject
+^https?://ulogs\.umeng\.com\/unify_logs _ reject
+^https?://xdcs-collector\.ximalaya\.com/api/v1/realtime _ reject
+^https?://passport\.ximalaya\.com/friendship-mobile/v1/findFriendsBanner/show/ _ reject
 
 [Body Rewrite]
 http-response-jq ^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/discovery-feed/v\d/mix/ '.heData |= map(select(.item.list[].bizType != "SceneListenCard"))'
@@ -240,12 +246,28 @@ http-response-jq ^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/mobile-use
 ^https://(live|livewsa)\.ximalaya\.com/lamia/v1/subscribe/status$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/subscribe/v\d/subscribe/recommend\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://(mobile|mobilehera|mobwsa)\.ximalaya\.com/mobile-user/v\d/purchased/recommend/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/(search|searchwsa)\.ximalaya\.com\/hub\/(guideWord|hotWord)V\d\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-feed\/v\d\/scene\/listen\/refresh\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/(m|mwsa)\.ximalaya\.com\/x-web-activity\/signIn\/getHomePageSignInInfo\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/subscribe\/v\d\/subscribe\/tagAlbumList$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/track-feed\/v\d\/chase\/recommend\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/social-web\/follow-stream\/category\/\d+$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-playpage\/playpage\/recommendContentV\d\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-playpage\/playpage\/recommend\/resource\/allocation\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/firework-portal\/v\d+\/sync\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/business-sale-promotion-guide-mobile-web\/popup\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/app-skin-service\/skin\/setting\/info\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/(live|livewsa)\.ximalaya\.com\/lamia\/v1\/subscribe\/status$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/subscribe\/v\d\/subscribe\/recommend\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/purchased\/recommend\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://(?:search|searchwsa)\.ximalaya\.com/hub/(?:guideWord|hotWord)V\d/ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https://(?:m|mwsa)\.ximalaya\.com/x-web-activity/signIn/getHomePageSignInInfo/ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https://(?:live|livewsa)\.ximalaya\.com/lamia/v1/subscribe/status$ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/(?:discovery-feed/v\d/scene/listen/refresh\?|track-feed/v\d/chase/recommend/|social-web/follow-stream/category/\d+$|subscribe/v\d/subscribe/(?:tagAlbumList$|recommend\?)) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/(?:mobile-playpage/playpage/recommend(?:ContentV\d|/resource/allocation)/|firework-portal/v\d+/sync\?|business-sale-promotion-guide-mobile-web/popup/|app-skin-service/skin/setting/info/|mobile-user/v\d/purchased/recommend/) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https://(?:m|mwsa)\.ximalaya\.com/community/square/v\d/stream\? data-type=base64 data="eyJkYXRhIjp7ImNhcmRzIjpbeyJjb250ZW50Ijp7fSwidHlwZSI6IlJFQ09NTUVORFMifV19LCJyZXQiOjB9" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://.+ximalaya\.com/product/promotion/v1/album/price data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?://.+ximalaya\.com/x-web-activity/signIn/getHomePageSignInInfo/ data-type=text data="" status-code=200 header="Content-Type: application/json"
 
 [Script]
 专辑音频 = type=http-response, pattern=^https?:\/\/(mobile(hera)?|m(ob)?wsa|m)\.ximalaya\.com\/mobile(-user\/v\d\/homePage|-playpage\/(track\/v\d\/baseInfo|playpage\/(tabs\/v\d|recommend(\/resource\/allocation|ContentV\d)))|\/(album\/paid\/info|playlist\/album\/new)|\/v\d\/album\/track), script-path=https://raw.githubusercontent.com/ClydeTime/Surge/main/Script/XMLY/xmly.js, requires-body=true, max-size=0
@@ -259,6 +281,7 @@ ximalaya_json_2 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/focus
 ximalaya_json_3 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/discovery-feed\/v\d\/mix, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ximalaya_json.js, requires-body=true
 ximalaya_json_4 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/discovery-category\/v\d/category, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ximalaya_json.js, requires-body=true
 ximalaya_json_5 = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/mobile-user\/v\d\/homePage, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ximalaya_json.js, requires-body=true
+XMLYVIP = type=http-response, pattern=^https?:\/\/.+((ximalaya)|(xmcdn)).+(mobile-user\/v2\/homePage|product\/detail\/v1|v1\/album\/track\/ts|mobile-playpage\/track\/v4\/baseInfo\/ts|mobile-playpage\/playpage\/tabs\/v2|mobile-playpage\/playpage\/track\/qualityAndEffect|mobile\/download\/v2\/track|mobile-user-grade\/decoratorV2\/decorationDetails\/page), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Ximalaya/JS/JS-1/XMLYVIP.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, *.ximalaya.com, 47.100.227.85, 61.164.145.12, 61.172.194.185, 61.172.194.186, 106.41.204.126, 112.80.180.72, 112.98.170.228, 112.99.146.108, 114.80.99.*, 118.25.119.177, 180.153.140.*, 180.153.250.*, 180.153.255.*, *.xima*.*, *.xmcdn.*
+hostname = %APPEND% gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, *.ximalaya.com, 47.100.227.85, 61.164.145.12, 61.172.194.185, 61.172.194.186, 106.41.204.126, 112.80.180.72, 112.98.170.228, 112.99.146.108, 114.80.99.*, 118.25.119.177, 180.153.140.*, 180.153.250.*, 180.153.255.*, *.xima*.*, *.xmcdn.*, apisg.himalaya.com, 36.150.215.*, 61.172.194.*, 180.153.*.*, 114.80.139.2*, 61.162.174.*, 119.188.123.*, 59.83.227.*, 114.80.161.29, 1.62.62.64, 1.194.255.171, 23.236.99.89, 36.99.200.135, 42.81.4.198, 42.81.26.128, 42.81.120.58, 43.152.24.12, 43.152.24.18, 43.152.25.127, 43.152.29.38, 43.175.16.34, 43.175.22.25, 43.175.44.15, 49.7.69.197, 49.51.224.95, 101.33.11.32, 101.33.11.106, 101.33.20.34, 101.33.29.110, 103.105.60.99, 140.249.84.135, 140.249.85.189, 150.109.90.80, 150.109.91.35, 150.138.47.94, 150.138.136.145, 203.205.13*.*, 203.205.250.*, 211.152.137.*, 223.111.231.198, 120.22*.2*.*, 43.132.8*.*, 101.33.27.*, 43.141.11.*, 117.34.49.212, 36.103.197.65, 198.18.1*.*, 198.18.2*.*, 101.91.13*, 36.42.77.*, 118.180.43.252, 49.119.120.*, 58.144.235.61, 58.251.62*, 221.204.4*.*, 112.84.131.*, 116.136.188.184, 116.162.203.111, 116.177.225.247, 123.138.8.*, 183.204.35.*, 183.201.114.*, 101.91.135.*, 101.91.133.*, 101.91.134.*, 61.170.88.*, 42.56.64.*, *.xmcdn.com, 101.89.53.*, 36.131.221.*, 111.42.194.*, 111.6.56.*, 111.6.56.228, 120.232.165.228, 43.159.71.*, ulogs.umeng.com, www.taobao.com, 43.132.81.*, 61.172.1*.*, 114.80.99.86, *.mysteel.*, 61.172.194.196, *xima*, *xmcdn*, 114.80.139.237, 51*.com, 43.132.80.77, 43.132.83.175, 43.132.84.11, 114.80.99.90, 114.80.99.70, 114.80.99.71, 114.80.99.89, 114.80.99.91, 114.80.99.88, 114.80.99.87, 203.205.136.87, 203.205.136.100, 203.205.136.102, 203.205.136.159, 203.205.137.27, 203.205.137.87, 203.205.137.241, 203.205.250.111, 203.205.250.113, 211.152.137.25, 116.153.*.*, 39.156.8.*, 183.204.64.*, 61.241.178.*, 112.64.213.*, 43.174.54.*, 27.152.187.*, 117.161.*.*, 182.242.50.*, 123.12.235.*, 85.211.193.*, 111.12.187.*, 117.161.169.*

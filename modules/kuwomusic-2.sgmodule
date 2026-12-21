@@ -1,5 +1,5 @@
 #!name=酷我音乐
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）、yfamilys.com。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、BOBO Module Hub（𝐎𝐍𝐙𝟑𝐕）、son.zhiaon.top（Kefat）、BOBO Module Hub（伟人WeiGiegie）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -25,25 +25,36 @@ DOMAIN-SUFFIX,webstat.kuwo.cn,REJECT
 DOMAIN-SUFFIX,mobilead.kuwo.cn,REJECT
 DOMAIN-SUFFIX,rich.kuwo.cn,REJECT
 DOMAIN-SUFFIX,ad.kuwo.cn,REJECT
-URL-REGEX,"^http:\/\/rich\.kuwo\.cn\/AdService\/",REJECT
-URL-REGEX,"^http:\/\/wapi\.kuwo\.cn\/openapi\/v\d\/user\/freeMode\/",REJECT
-URL-REGEX,"^http:\/\/wapi\.kuwo\.cn\/openapi\/v\d\/app\/pasterAdvert\/",REJECT
-URL-REGEX,"^http:\/\/wapi\.kuwo\.cn\/openapi\/v\d\/app\/startup\/config",REJECT
-URL-REGEX,"^http:\/\/rich\.kuwo\.cn\/EcomResourceServer\/",REJECT
+URL-REGEX,"^http:\/\/rich\.kuwo\.cn\/AdService\/", REJECT
+URL-REGEX,"^http:\/\/wapi\.kuwo\.cn\/openapi\/v\d\/user\/freeMode\/", REJECT
+URL-REGEX,"^http:\/\/wapi\.kuwo\.cn\/openapi\/v\d\/app\/pasterAdvert\/", REJECT
+URL-REGEX,"^http:\/\/wapi\.kuwo\.cn\/openapi\/v\d\/app\/startup\/config", REJECT
+URL-REGEX,"^http:\/\/rich\.kuwo\.cn\/EcomResourceServer\/", REJECT
 IP-CIDR,111.206.98.63/32, REJECT, no-resolve
-URL-REGEX,"^http:\/\/searchrecterm\.kuwo\.cn\/recterm\.s",REJECT
-URL-REGEX,"^http:\/\/wapi\.kuwo\.cn\/openapi\/v\d\/app\/newMenuList\/menuListInfo",REJECT
-URL-REGEX,"^http:\/\/vip\d\.kuwo\.cn\/vip\/v\d\/sysinfo\?op=getRePayAndDoPayBox",REJECT
-URL-REGEX,"^http:\/\/wapi\.kuwo\.cn\/openapi\/v\d\/album\/adBar\/",REJECT
+URL-REGEX,"^http:\/\/searchrecterm\.kuwo\.cn\/recterm\.s", REJECT
+URL-REGEX,"^http:\/\/wapi\.kuwo\.cn\/openapi\/v\d\/app\/newMenuList\/menuListInfo", REJECT
+URL-REGEX,"^http:\/\/vip\d\.kuwo\.cn\/vip\/v\d\/sysinfo\?op=getRePayAndDoPayBox", REJECT
+URL-REGEX,"^http:\/\/wapi\.kuwo\.cn\/openapi\/v\d\/album\/adBar\/", REJECT
+
+[URL Rewrite]
+^https?:\/\/h5s.kuwo.cn\/pay\/vip_recall_popup\/ _ reject
 
 [Body Rewrite]
 http-response-jq ^http://wapi\.kuwo\.cn/openapi/v\d/tingshu/index/radio 'walk(if type == "object" and .type == "stripAdvert" then del(.child) else . end)'
 
 [Map Local]
 ^https?:\/\/audiobookpay\.kuwo\.cn\/a\.p\?op=get_advertright_endtime data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/vip\d\.kuwo\.cn\/commercia\/vipconf\/projectPage\/getPageContent data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/tingshu\.kuwo\.cn\/v2\/api\/pay\/user\/info data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/appi\.kuwo\.cn\/kuwopay\/personal\/cells data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://vip\d\.kuwo\.cn/commercia/vipconf/projectPage/getPageContent data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://tingshu\.kuwo\.cn/v2/api/pay/user/info data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://appi\.kuwo\.cn/kuwopay/personal/cells data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/mobilead\.kuwo\.cn\/EcomResourceServer\/get(IOSIsHideAd|Motor)\.do data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/rich\.kuwo\.cn\/(AdService|ecom)\/kaiping\/ad[iI]nfo data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/wapi\.kuwo\.cn\/openapi\/v\d+\/(?:user\/)?(?:(?:config|adVip|pop|freeMode(?:\/h5)?)(?:\/))?(?:info|text|homePage|message|give\/time)(?:[/?#]|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/appi\.kuwo\.cn\/kuwopay\vip-tab\/setting data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^.*?(ad(.*)?\.tencentmusic\.com|kuwo\.cn\/((EcomResource|(Mobile)?Ad)Serv(er|ice)|(vip|(open)?api)?\/(setting\/sidebar\/menus|v\d\/(operate\/((adVip\/)?text|pop\/info)|online\/homepage\/homepageBanner|user\/freeMode|album\/adBar|app\/(newMenuList\/menuListInfo|pasterAdvert\/config)))|kuwopay\/vip-tab\/page\/floatbox|commercia\/eproxy\/boot\/recommend\/fee\/config)) data-type=base64 data=IA== status-code=200
 
 [Script]
 酷我音乐 = type=http-response, pattern=^https?:\/\/(mgxhtj|nmobi|searchrecterm)\.kuwo\.cn\/(mgxh|mobi|recterm)\.s, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/kuwo/kuwo.js, requires-body=true, timeout=60,enable={{{kuwoybyt_enable}}}
@@ -51,6 +62,8 @@ http-response-jq ^http://wapi\.kuwo\.cn/openapi/v\d/tingshu/index/radio 'walk(if
 酷我音乐_3 = type=http-response, pattern=^https?:\/\/musicpay\.kuwo\.cn\/music\.pay, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/kuwo/kuwo.js, requires-body=true, timeout=60,enable={{{kuwoybyt_enable}}}
 酷我音乐_4 = type=http-response, pattern=^https?:\/\/vip1\.kuwo\.cn\/vip\/(enc\/user\/vip\?op=ui|v\d\/theme\?op=gd), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/kuwo/kuwo.js, requires-body=true, timeout=60,enable={{{kuwoybyt_enable}}}
 酷我音乐_5 = type=http-response, pattern=^https?:\/\/vip1\.kuwo\.cn\/vip\/v\d\/user\/vip\?op=ui, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/kuwo/kuwo.js, requires-body=true, timeout=60,enable={{{kuwoybyt_enable}}}
+KuWo = type=http-request, pattern=^https?:\/\/vip1\.kuwo\.cn\/commercia\/vip\/player\/getStyleListByModel, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuWoMusic/JS/JS-3/KuWo.js
+KuWo_2 = type=http-response, pattern=^https?:\/\/(?:musicpay|nmobi|vip1|audiobookpay|tingshu|anymatch|mobilebasedata|rich|mobilead|wapi)\.kuwo\.cn\/(?:music\.pay\?newver=\d+|mobi.s\?f=kwxs|vip\/(?:enc\/user\/vip\?op=ui&uid=|v2\/theme\?op=gd)|a\.p|v2\/api\/pay\/user\/info|api\/music\/info|AdService\/kaiping\/adinfo|EcomResourceServer\/(?:adEarnGuajian\/adinfo|getMotor\.do)|openapi\/v1\/(?:operate\/homePage|user\/freeMode\/h5\/text|operate\/message\/info|user\/dolby\/text)|commercia\/(?:vipTab\/myTab\/base|userAssets\/downloadCoupon\/reduce|recall\/pop\/jxhGearInfo|vip\/(?:dressCenter\/getResourceList|player\/getStyleListByModel))|api\/v2\/pay\/app\/getConfigInfo(?:\?configType)?|vip\/v2\/sysinfo|commercia\/recall\/pop\/jxhMultiGearInfo), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuWoMusic/JS/JS-3/KuWo.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% audiobookpay.kuwo.cn, mgxhtj.kuwo.cn, nmobi.kuwo.cn, searchrecterm.kuwo.cn, musicpay.kuwo.cn, vip1.kuwo.cn, appi.kuwo.cn, mc.tencentmusic.com, vip*.kuwo.cn, tingshu.kuwo.cn, *.kuwo.cn
+hostname = %APPEND% audiobookpay.kuwo.cn, mgxhtj.kuwo.cn, nmobi.kuwo.cn, searchrecterm.kuwo.cn, musicpay.kuwo.cn, vip1.kuwo.cn, appi.kuwo.cn, mc.tencentmusic.com, vip*.kuwo.cn, tingshu.kuwo.cn, *.kuwo.cn, abt-kuwo.tencentmusic.com, ad.tencentmusic.com:443

@@ -1,0 +1,13 @@
+#!name=便利蜂
+#!desc=- 开屏广告（由 Stash 覆写转换）
+#!category=ad
+#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/bilbee.png
+
+[General]
+force-http-engine-hosts = %APPEND% cvsnotify-api.blibee.com
+
+[Body Rewrite]
+http-response-jq ^https?://cvsnotify-api.blibee.com/cvs/notify/app/banner/v4 '.data.HomeLoadNew.adItems=[]'
+
+[MITM]
+hostname = %APPEND% cvsnotify-api.blibee.com

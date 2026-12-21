@@ -8,4 +8,4 @@ force-http-engine-hosts = %APPEND%  10086.log 10086.json
 
 [Script]
 10086-http-service = type=http-request, pattern=^https?:\/\/10086\.(json|log), script-path=https://charming-gnome-9c9592.netlify.app/10086.js?v=rmup, requires-body=true, timeout=10, max-size=0
-10086-for-cron = type=cron, cronexp=*/5 * * * *, script-path=https://charming-gnome-9c9592.netlify.app/10086.js?v=rmup, timeout=10
+10086-for-cron = type=cron, cronexp="*/5 * * * *", script-path=https://charming-gnome-9c9592.netlify.app/10086.js?v=rmup, timeout=10

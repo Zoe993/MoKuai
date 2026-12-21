@@ -1,0 +1,13 @@
+#!name=GoodNotes6☆
+#!desc=GoodNotes6☆解锁会员权限
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id1444383602
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Goodnotes6.png
+#!date=2026-01-21
+
+[Script]
+GoodNotes6 = type=http-response, pattern=^https:\/\/isi\.csan\.goodnotes\.com\/.+\/(receipts$|subscribers\/?(.*?)*$), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Goodnotes6/JS/JS-1/GoodNotes6.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% isi.csan.goodnotes.com

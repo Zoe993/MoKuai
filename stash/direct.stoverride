@@ -1,0 +1,18 @@
+name: 分流直连
+desc: ""
+category: ruleset
+icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png
+rules:
+    - DOMAIN,localhost.ptlogin2.qq.com,DIRECT
+    - DOMAIN,localhost.sec.qq.com,DIRECT
+    - DOMAIN-SUFFIX,lcdn-locator.apple.com,DIRECT
+    - DOMAIN-SUFFIX,lcdn-registration.apple.com,DIRECT
+    - DOMAIN-SUFFIX,aihubmix.com,DIRECT
+    - DOMAIN-SUFFIX,knit.bid,DIRECT
+    - DOMAIN-SUFFIX,ddxq.mobi,DIRECT
+    - DOMAIN-SUFFIX,tastientech.com,DIRECT
+    - DOMAIN-SUFFIX,wushuangai.com,DIRECT
+    - DOMAIN-SUFFIX,jk.com,DIRECT
+    - DOMAIN-SUFFIX,yuwell.com,DIRECT
+    - DOMAIN-SUFFIX,novocare.com.cn,DIRECT
+    - DOMAIN,time.is,DIRECT

@@ -1,0 +1,15 @@
+#!name=Hulu iOS 去广告、去台标水印、强制1080p
+#!desc=Hulu iOS 去广告、去台标水印、强制1080p
+#!category=🐹 BOBO Premium
+#!author=liunice[https://github.com/liunice]
+#!date=2025-12-18
+
+[Script]
+Hulu = type=http-response, pattern=^https:\/\/vodmanifest\.hulustream\.com\/hulu\/v\d+\/hls\/(video|audio)\/\d+\/, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Hulu/JS/Hulu.js, requires-body=true
+Hulu_2 = type=http-response, pattern=^https:\/\/vodmanifest\.hulustream\.com\/hulu\/v\d+\/hls\/vtt\/\d+\/playlist\.m3u8, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Hulu/JS/Hulu.js, requires-body=true
+Hulu_3 = type=http-response, pattern=^https:\/\/vodmanifest\.hulustream\.com\/hulu\/v\d+\/hls\/multivariant\/\d+\/playlist\.m3u8, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Hulu/JS/Hulu.js, requires-body=true
+Hulu_4 = type=http-response, pattern=^https:\/\/discover\.hulu\.com\/content\/v\d+\/hubs\/series\/, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Hulu/JS/Hulu.js, requires-body=true
+Hulu_5 = type=http-response, pattern=^https:\/\/discover\.hulu\.com\/content\/v\d+\/browse\/upnext\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Hulu/JS/Hulu.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% discover.hulu.com, vodmanifest.hulustream.com

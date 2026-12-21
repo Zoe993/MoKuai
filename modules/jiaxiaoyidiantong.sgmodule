@@ -1,5 +1,5 @@
 #!name=驾校一点通
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）、ddgksf2013.top（ddgksf2013）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、ddgksf2013.top（ddgksf2013）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -33,6 +33,11 @@ http-response-jq ^https?:\/\/api\.ksedt\.com\/appSearch\/getDefaultWord '.result
 ^https://richmanrules\.ksedt\.com/intellectWaterfallBidding/find$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://op\.ksedt\.com/jxedtLive/liveIntroduceResource data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://richmanrules\.ksedt\.com/intellectWaterfall/find$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/richmanrules\.ksedt\.com\/serverConfig\/3\/adConfig\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/gouche\.ksedt\.com\/config\/popup\/info$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/richmanrules\.ksedt\.com\/intellectWaterfallBidding\/find$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/op\.ksedt\.com\/jxedtLive\/liveIntroduceResource data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/richmanrules\.ksedt\.com\/intellectWaterfall\/find$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
 hostname = %APPEND% richmanrules.ksedt.com, api.jxedt.com, richmanapi.jxedt.com, gouche.ksedt.com, muses.ksedt.com, op.ksedt.com, api.ksedt.com, gw-api.jxedt.com, vip.zeusai.xin

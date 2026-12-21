@@ -1,5 +1,5 @@
 #!name=智联招聘净化[墨鱼版]
-#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、hub.kelee.one（可莉🅥）。
+#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。
 #!category=去广告
 #!author=@ddgksf2013
 #!date=2026-03-09
@@ -14,7 +14,7 @@ URL-REGEX,"^https:\/\/(ask|cgate)\.zhaopin\.com\/operation\/ad\/", REJECT
 ^https?:\/\/223\.5\.5\.5\/resolve _ reject
 ^https?:\/\/cgate\.zhaopin\.com\/campusbusiness\/.*getAdvertisement _ reject
 ^https?:\/\/cgate\.zhaopin\.com\/bdp\/tips-calc\/getSchoolHomePageTips _ reject
-^https://cgate\.zhaopin\.com/bdp/commercial/queryLinkData$ _ reject
+(?i)^https:\/\/cgate\.zhaopin\.com\/bdp\/commercial\/queryLinkData$ _ reject
 
 [Body Rewrite]
 http-response-jq ^https?:\/\/cgate\.zhaopin\.com\/bdp\/my\/homepageMainModule 'del(.data.commercialModule, .data.commercialModuleV5, .data.vipModule, .data.vipModuleCardNew)'
@@ -22,6 +22,8 @@ http-response-jq ^https://ask\.zhaopin\.com/plat-zqa-server/home/\d\.\d\.\d/getH
 
 [Map Local]
 ^https://cgate\.zhaopin\.com/resumeapi/resumeCheck/positionDetailBottomTipCheck$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://cgate\.zhaopin\.com/bdp/commercial/queryLinkData$ data-type=text data="" status-code=404
+(?i)^https:\/\/cgate\.zhaopin\.com\/resumeapi\/resumeCheck\/positionDetailBottomTipCheck$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
 hostname = %APPEND% cgate.zhaopin.com, ask.zhaopin.com

@@ -1,0 +1,19 @@
+#!name=NGA优化
+#!desc=- apple-itunes-app\n- App 收藏夹\n    - 移除已过期或权限不足的帖子\n- Web帖子详情页\n    - 手势左滑跳转下一页\n    - 自动显示图片\n    - App 阅读\n    - 移除外链确认弹窗\n- 页脚备案信息（由 Stash 覆写转换）
+#!category=enhance
+#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/nga.png
+
+[General]
+force-http-engine-hosts = %APPEND% bbs.nga.cn, ngabbs.com
+
+[URL Rewrite]
+https://img4.nga.178.com/common_res/js_box.js https://raw.githubusercontent.com/qsoyq/shell/main/tampermonkey/nga/js_box.js header
+
+[Body Rewrite]
+http-response-jq https://ngabbs.com/app_api.php\?__lib=favor&__act=all '.result.data|=map(select(.postdate!=0))'
+
+[Script]
+nga = type=http-response,pattern=https://bbs.nga.cn/,requires-body=true,binary-body-mode=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/qsoyq/stash/main/script/enhance/nga.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% bbs.nga.cn, ngabbs.com

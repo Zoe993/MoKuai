@@ -1,10 +1,34 @@
-#!name=番茄小说去广告
-#!desc=番茄小说去广告：拦截广告素材、广告 SDK 与统计回传域名，保留正文、书架与抖音商城等共享电商链路。番茄存在证书固定，模块以域名与规则集为主，不依赖脚本改写接口。 融合来源：son.zhiaon.top（许舟）、son.zhiaon.top（zqzess）、son.zhiaon.top（奶思）、yfamilys.com、Rule-Hub。
-#!category=去广告
-#!author=许舟
-#!version=v1.27.2
+#!name=番茄小说
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（许舟）、son.zhiaon.top（zqzess）、yfamilys.com、Rule-Hub。
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/FanQieNovel.png
+#!date=2026-11-11 21:17:23
 
 [Rule]
+DOMAIN,i-lq.snssdk.com,REJECT
+DOMAIN,is-lq.snssdk.com,REJECT
+DOMAIN,ug-sinfonlinea.bytedance.com,REJECT
+DOMAIN,dig.bdurl.net,REJECT
+DOMAIN,activity-ag.awemeughun.com,REJECT
+DOMAIN,mcs.snssdk.com,REJECT
+DOMAIN,tnc3-alisc1.snssdk.com,REJECT
+DOMAIN,security-lq.snssdk.com,REJECT
+DOMAIN,tnc3-aliec2.snssdk.com,REJECT
+DOMAIN,v6-novelapp.ixigua.com,REJECT
+DOMAIN,msync-im1-vip6-std.easemob.com,REJECT
+DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net,REJECT
+DOMAIN,api.iegadp.qq.com,REJECT
+DOMAIN-SUFFIX,novelapp.ixigua.com,REJECT
+DOMAIN-SUFFIX,default.ixigua.com,REJECT
+DOMAIN-SUFFIX,byteorge.com,REJECT
+IP-CIDR,49.71.37.101/32,REJECT,no-resolve
+IP-CIDR,117.71.105.23/32,REJECT,no-resolve
+IP-CIDR,218.94.207.205/32,REJECT,no-resolve
+IP-CIDR,117.92.229.188/32,REJECT,no-resolve
+IP-CIDR,101.36.166.16/32,REJECT,no-resolve
+IP-CIDR,180.96.2.114/32,REJECT,no-resolve
 DOMAIN,frontier-aweme.snssdk.com,REJECT,extended-matching
 DOMAIN,mon.snssdk.com,REJECT,extended-matching
 DOMAIN,toblog.ctobsnssdk.com,REJECT,extended-matching
@@ -18,34 +42,16 @@ DOMAIN,gurd.snssdk.com,DIRECT,extended-matching
 DOMAIN,security.snssdk.com,DIRECT,extended-matching
 DOMAIN,reading.snssdk.com,DIRECT,extended-matching
 DOMAIN,ichannel.snssdk.com,DIRECT,extended-matching
-DOMAIN-KEYWORD,applog-lf.fqnovel.com,REJECT,extended-matching
-DOMAIN-KEYWORD,applog-hl.fqnovel.com,REJECT,extended-matching
-DOMAIN-KEYWORD,applog-lq.fqnovel.com,REJECT,extended-matching
-DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT,extended-matching
-DOMAIN-KEYWORD,misc-hl.fqnovel.com,REJECT,extended-matching
-DOMAIN-KEYWORD,misc-lq.fqnovel.com,REJECT,extended-matching
-DOMAIN-KEYWORD,applog.zijieapi.com,REJECT,extended-matching
-DOMAIN-KEYWORD,-misc-lf.amemv.com,REJECT,extended-matching
-DOMAIN-KEYWORD,applog-lf.amemv.com,REJECT,extended-matching
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT,extended-matching
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT,extended-matching
 DOMAIN-SUFFIX,toutiaocloud.com,REJECT,extended-matching
 DOMAIN-SUFFIX,toutiaocloud.net,REJECT,extended-matching
-DOMAIN-KEYWORD,webcast-gr-sourcecdn,REJECT,extended-matching
-DOMAIN-KEYWORD,gr-sourcecdn,REJECT,extended-matching
-DOMAIN-KEYWORD,dy-sourcecdn,REJECT,extended-matching
-DOMAIN-KEYWORD,webcastcdn-tos,REJECT,extended-matching
-DOMAIN-KEYWORD,webcast-cdn-tos,REJECT,extended-matching
 DOMAIN,lf26-cdn-tos.bytegecko.com,REJECT,extended-matching
 DOMAIN-SUFFIX,sjxydc.com,REJECT,extended-matching
 DOMAIN-SUFFIX,fqnovelvod.com,REJECT,extended-matching
-DOMAIN-SUFFIX,bytegecko.com,DIRECT,extended-matching
 DOMAIN,p6-ad-sign.byteimg.com,REJECT-DROP,extended-matching
 DOMAIN,p9-ad-sign.byteimg.com,REJECT-DROP,extended-matching
 DOMAIN,zlink.ugsdk.cn,REJECT-DROP,extended-matching
-DOMAIN,dig.bdurl.net,REJECT-DROP,extended-matching
-DOMAIN,activity-ag.awemeughun.com,REJECT,extended-matching
-DOMAIN-KEYWORD,-ad.ecombdimg.com,REJECT,extended-matching
 DOMAIN,ads5-normal-hl.zijieapi.com,REJECT,extended-matching
 DOMAIN,ads3-normal-hl.zijieapi.com,REJECT,extended-matching
 DOMAIN,ads5-normal.zijieapi.com,REJECT,extended-matching
@@ -53,8 +59,6 @@ DOMAIN,ads3-normal.zijieapi.com,REJECT,extended-matching
 DOMAIN,abtest3-misc.zijieapi.com,REJECT,extended-matching
 DOMAIN,abtest3-misc-hl.zijieapi.com,REJECT,extended-matching
 DOMAIN,abtest3-misc-lf.zijieapi.com,REJECT,extended-matching
-DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT,extended-matching
-DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT,extended-matching
 DOMAIN,mssdk3-normal-lf.zijieapi.com,REJECT-DROP,extended-matching
 DOMAIN,ads5-normal-lf.zijieapi.com,REJECT-DROP,extended-matching
 DOMAIN,ads3-normal-lf.zijieapi.com,REJECT-DROP,extended-matching
@@ -65,9 +69,7 @@ DOMAIN-SUFFIX,ad.toutiao.com,REJECT,extended-matching
 DOMAIN-SUFFIX,ad.zijieapi.com,REJECT,extended-matching
 DOMAIN-SUFFIX,ads.zijieapi.com,REJECT,extended-matching
 DOMAIN-SUFFIX,mon.zijieapi.com,REJECT,extended-matching
-DOMAIN-SUFFIX,log-api.pangolin-sdk-toutiao.com,REJECT,extended-matching
 DOMAIN-SUFFIX,log-api.pangolin-sdk-toutiao-b.com,REJECT,extended-matching
-DOMAIN-SUFFIX,gromore.pangolin-sdk-toutiao.com,REJECT,extended-matching
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao1.com,REJECT,extended-matching
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao-b.com,REJECT,extended-matching
 DOMAIN-SUFFIX,pangolin.snssdk.com,REJECT,extended-matching
@@ -77,37 +79,16 @@ DOMAIN-SUFFIX,ccc-x.jd.com,REJECT,extended-matching
 DOMAIN-SUFFIX,knicks.jd.com,REJECT,extended-matching
 DOMAIN-SUFFIX,p3-ad-sign.byteimg.com,REJECT,extended-matching
 DOMAIN,frontier100-toutiao-lf.fqnovel.com,REJECT,extended-matching
-DOMAIN-KEYWORD,-open.douyin.com,REJECT,extended-matching
-DOMAIN-KEYWORD,-open-lf.douyin.com,REJECT,extended-matching
 DOMAIN-SUFFIX,yingt.fun,REJECT,extended-matching
 DOMAIN-SUFFIX,ndcpp.com,REJECT,extended-matching
 DOMAIN-WILDCARD,lf-fe*.fqnovelstatic.com,REJECT,pre-matching,extended-matching
 USER-AGENT,ttplayer*,REJECT
-DOMAIN,i-lq.snssdk.com,REJECT
 DOMAIN,imapi3-normal-lf.zijieapi.com,DIRECT
-DOMAIN,mcs.snssdk.com,REJECT
-DOMAIN,tnc3-alisc1.snssdk.com,REJECT
-DOMAIN,security-lq.snssdk.com,REJECT
-DOMAIN,tnc3-aliec2.snssdk.com,REJECT
-DOMAIN,msync-im1-vip6-std.easemob.com,REJECT
-DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net,REJECT
-DOMAIN,api.iegadp.qq.com,REJECT
 DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT
-DOMAIN-SUFFIX,default.ixigua.com,REJECT
-DOMAIN,v6-novelapp.ixigua.com,REJECT
-DOMAIN-SUFFIX,novelapp.ixigua.com,REJECT
-DOMAIN-SUFFIX,byteorge.com,REJECT
 DOMAIN-SUFFIX,bytegoofy.com,REJECT
 DOMAIN-SUFFIX,bytedance.com,REJECT
-IP-CIDR,49.71.37.101/32,REJECT,no-resolve
-IP-CIDR,117.71.105.23/32,REJECT,no-resolve
-IP-CIDR,218.94.207.205/32,REJECT,no-resolve
-IP-CIDR,117.92.229.188/32,REJECT,no-resolve
-IP-CIDR,101.36.166.16/32,REJECT,no-resolve
-IP-CIDR,180.96.2.114/32,REJECT,no-resolve
 URL-REGEX,^http:\/\/.+\.byteimg\.com\/ad-app-package,REJECT
 URL-REGEX,^http:\/\/.+\.byteimg\.com\/web\.business\.image,REJECT
-DOMAIN,is-lq.snssdk.com,REJECT
 DOMAIN-SUFFIX,pangle.io,REJECT
 DOMAIN-SUFFIX,sgsnssdk.com,REJECT
 DOMAIN-SUFFIX,byteactivity.com,REJECT
@@ -117,6 +98,7 @@ DOMAIN,vcs.zijieapi.com,REJECT
 DOMAIN-KEYWORD,-ad-sign.fqnovelpic.com,REJECT
 DOMAIN-KEYWORD,-applog.fqnovel.com,REJECT
 DOMAIN,mon11-misc.fqnovel.com,REJECT
+DOMAIN,mon11-misc-lq.fqnovel.com,REJECT
 DOMAIN,mon3-misc.fqnovel.com,REJECT
 DOMAIN,feedback-c.zijieapi.com,REJECT
 DOMAIN,log.snssdk.com,REJECT
@@ -127,34 +109,37 @@ DOMAIN,minigame3-normal.zijieapi.com,REJECT
 DOMAIN,minigame5-normal.zijieapi.com,REJECT
 DOMAIN,timon.zijieapi.com,REJECT
 DOMAIN,lf-ad-ies.bytecdn.cn,REJECT
+DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com,REJECT
+DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com,REJECT
 DOMAIN,p3-developer.bytemaimg.com,REJECT
 DOMAIN,bds.snssdk.com,REJECT
+DOMAIN,webcast-open.douyin.com,REJECT
 DOMAIN,p11-webcast-sign.douyinpic.com,REJECT
 DOMAIN,p3-webcast-sign.douyinpic.com,REJECT
 
 [URL Rewrite]
 ^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ _ reject
-^https?:\/\/api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ _ reject
 ^https?:\/\/.+\.pglstatp-toutiao\.com\/.+\/toutiao\.mp4 _ reject
 ^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/(ad-app-package|ad)\/.+ _ reject
 ^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/web\.business\.image\/.+ _ reject
 ^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/obj\/ad-pattern\/renderer _ reject
-^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(ad-app-package|ad)\/.+ _ reject
+^https?:\/\/gurd\.snssdk\.com\/src\/server\/v3\/package _ reject
+^https?:\/\/.+\.byteimg.com/tos-cn-i-1yzifmftcy\/(.+)-jpeg\.jpeg _ reject
 ^https?:\/\/.+\.pstatp\.com\/obj\/mosaic-legacy\/.+\?from\=ad _ reject
 ^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track_log\/src\/.+ _ reject
-^https?:\/\/gurd\.snssdk\.com\/src\/server\/v3\/package _ reject
 ^https?:\/\/.+\.snssdk\.com\/video\/play\/1\/toutiao\/.+\/mp4 _ reject
-^https?:\/\/.+\.snssdk\.com\/api\/ad\/.+ _ reject
-^https?:\/\/.+?\.snssdk\.com\/motor\/operation\/activity\/display\/config\/V2\/ _ reject
-^https?:\/\/.+\.byteimg.com/tos-cn-i-1yzifmftcy\/(.+)-jpeg\.jpeg _ reject
 ^https?:\/\/.+\.snssdk.com\/api\/ad\/.+ _ reject
-^https?:\/\/adim\.pinduoduo\.com\/.+\/toutiao\?.+ _ reject
-^https?:\/\/v(\d)+-novelapp\.fqnovelvod\.com\/.+\/video\/.+ _ reject
 ^https?:\/\/.+\.byteimg\.com\/ad-app-package _ reject
 ^https?:\/\/.+\.byteimg\.com\/web\.business\.image _ reject
+^https?:\/\/api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ _ reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(ad-app-package|ad)\/.+ _ reject
+^https?:\/\/.+\.snssdk\.com\/api\/ad\/.+ _ reject
+^https?:\/\/.+?\.snssdk\.com\/motor\/operation\/activity\/display\/config\/V2\/ _ reject
+^https?:\/\/adim\.pinduoduo\.com\/.+\/toutiao\?.+ _ reject
+^https?:\/\/v(\d)+-novelapp\.fqnovelvod\.com\/.+\/video\/.+ _ reject
 ^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track-log\/src\/.+ _ reject
 ^http:\/\/.+\.byteimg\.com\/ad-app-package _ reject
 ^http:\/\/.+\.byteimg\.com\/web\.business\.image _ reject
 
 [MITM]
-hostname = %APPEND% reading.snssdk.com, ichannel.snssdk.com, *.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao.com, *.pglstatp-toutiao.com, *.pstatp.com, *.pangolin-sdk-toutiao, *.pangolin-sdk-toutiao.*, *.pstatp.com.*, *.pglstatp-toutiao.com.*, gurd.snssdk.com, gurd.snssdk.com.*, *default.ixigua.com, adim.pinduoduo.com, *.fqnovelvod.com, i-lq.snssdk.com, i-lq.snssdk.com.*
+hostname = %APPEND% *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao.*, *.pstatp.com, *.pstatp.com.*, *.pglstatp-toutiao.com.*, *.pglstatp-toutiao.com, gurd.snssdk.com, gurd.snssdk.com.*, i-lq.snssdk.com, i-lq.snssdk.com.*, *default.ixigua.com, reading.snssdk.com, ichannel.snssdk.com, *.pangolin-sdk-toutiao, adim.pinduoduo.com, *.fqnovelvod.com

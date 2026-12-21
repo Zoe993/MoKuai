@@ -1,0 +1,13 @@
+#!name=Flow & VN-视频&图片编辑套装
+#!desc=Flow & VN-视频&图片编辑套装-解锁Premium
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id1721279833
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Flow.png
+#!date=2026-01-21
+
+[Script]
+Flow = type=http-response, pattern=^https?:\/\/.*\.vlognow\.me\/.*-pay\/api\/v\d\/(user\/subscriptions|public\/iap\/receipt\/status), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Flow/JS/Flow.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% *.vlognow.me

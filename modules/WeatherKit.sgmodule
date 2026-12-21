@@ -1,0 +1,21 @@
+#!name=Apple天气增强-Loon联调版
+#!desc=包含 dev 上的 iOS 27 兼容修复：root 与降水、AQ scale 无版本稳定别名、非注入数据集透传、新 capability 透传、QWeather 时间单位及天气枚举保护。Loon 与 Surge 共用同一 bundle；本插件保留固定入口，启用时请停用其他 Apple天气增强插件。
+#!category= iRingo
+#!author=VirgilClyne[https://github.com/VirgilClyne], WordlessEcho[https://github.com/WordlessEcho], 001[https://github.com/001ProMax], hhh2210[https://github.com/hhh2210]
+#!homepage=https://gist.github.com/hhh2210/dc95c3e9ecc870a78138d0a67942d037
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/IMG/iRingo/WeatherKit.png
+#!date=2026-07-30
+#!arguments=Weather_Provider:"ColorfulClouds", NextHour_Provider:"ColorfulClouds", AirQuality_Calculate_Algorithm:"EU_EAQI", API_ColorfulClouds_Token:"", API_QWeather_Host:"devapi.qweather.com", API_QWeather_Token:"", API_WAQI_Token:"", Storage:"Argument", LogLevel:"WARN"
+
+[Rule]
+DOMAIN, weather-analytics-events.apple.com, REJECT-DROP
+DOMAIN, tether.edge.apple, REJECT-DROP
+DOMAIN-SUFFIX, tthr.apple.com, REJECT-DROP
+AND, ((OR, ((IP-ASN, 714, no-resolve), (IP-ASN, 6185, no-resolve))), (PROTOCOL, QUIC)), REJECT-DROP
+
+[Script]
+response_bundle = type=http-response, pattern=^https?:\/\/weatherkit\.apple\.com\/api\/v1\/availability\/, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/iRingo/WeatherKit/JS/JS-2/response.bundle.js, requires-body=true, argument=Weather_Provider={{{Weather_Provider}}}&NextHour_Provider={{{NextHour_Provider}}}&AirQuality_Calculate_Algorithm={{{AirQuality_Calculate_Algorithm}}}&API_ColorfulClouds_Token={{{API_ColorfulClouds_Token}}}&API_QWeather_Host={{{API_QWeather_Host}}}&API_QWeather_Token={{{API_QWeather_Token}}}&API_WAQI_Token={{{API_WAQI_Token}}}&Storage={{{Storage}}}&LogLevel={{{LogLevel}}}
+response_bundle_2 = type=http-response, pattern=^https?:\/\/weatherkit\.apple\.com\/api\/v2\/weather\/, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/iRingo/WeatherKit/JS/JS-2/response.bundle.js, requires-body=true, argument=Weather_Provider={{{Weather_Provider}}}&NextHour_Provider={{{NextHour_Provider}}}&AirQuality_Calculate_Algorithm={{{AirQuality_Calculate_Algorithm}}}&API_ColorfulClouds_Token={{{API_ColorfulClouds_Token}}}&API_QWeather_Host={{{API_QWeather_Host}}}&API_QWeather_Token={{{API_QWeather_Token}}}&API_WAQI_Token={{{API_WAQI_Token}}}&Storage={{{Storage}}}&LogLevel={{{LogLevel}}}, binary-body-mode=true
+
+[MITM]
+hostname = %APPEND% weatherkit.apple.com

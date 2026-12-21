@@ -1,0 +1,10 @@
+#!name=喜马拉雅去顶部直播
+#!desc=AdBlock Rules
+#!category=影音
+#!author=网络收集
+
+[Script]
+ximalaya_json = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/discovery-category\/customCategories, script-path=https://github.com/ddgksf2013/Scripts/raw/master/ximalaya_json.js, requires-body=true, max-size=0
+
+[MITM]
+hostname = %APPEND% *.xima*.*

@@ -4,4 +4,4 @@
 #!homepage=https://yfamilys.com
 
 [Script]
-Billboard公告牌 = type=cron, cronexp=0 0 12 * * WED, script-path=https://raw.githubusercontent.com/deezertidal/private/main/bb100.js, argument=songCount=&sort=, wake-system=true
+Billboard公告牌 = type=cron, cronexp="0 0 12 * * WED", script-path=https://raw.githubusercontent.com/deezertidal/private/main/bb100.js, argument=songCount=&sort=, wake-system=true

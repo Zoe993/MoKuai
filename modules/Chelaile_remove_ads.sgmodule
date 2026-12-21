@@ -1,8 +1,8 @@
 #!name=车来了去广告
-#!desc=清洗配置，移除开屏广告、首页金刚位、文章推荐，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）。
+#!desc=清洗配置，移除开屏广告、首页金刚位、文章推荐，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（Servant9527）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id667831823
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Chelaile.png
 #!date=2026-10-02 13:57:49
 
@@ -12,18 +12,20 @@ DOMAIN-SUFFIX,atrace.chelaile.net.cn,REJECT
 DOMAIN,logs.chelaile.net.cn,REJECT
 
 [URL Rewrite]
-^https://cdn\.web\.chelaile\.net\.cn/info-flow/index\.html\? _ reject
 ^https?:\/\/pic1\.chelaile\.net\.cn\/adv\/ _ reject
 ^https?:\/\/(api|atrace)\.chelaile\.net\.cn\/adpub\/ _ reject
 ^https?:\/\/api\.chelaile\.net\.cn\/goocity\/advert\/ _ reject
 ^https?:\/\/web\.chelaile\.net\.cn\/api\/adpub\/ad _ reject
 ^https?:\/\/cdn\.\w{3}\.chelaileapp\.cn\/(api\/)?adpub _ reject
 ^https?:\/\/.*chelaile\.net\.cn\/goocity\/flowPos\/listByPos _ reject
+(?i)^https:\/\/cdn\.web\.chelaile\.net\.cn\/info-flow\/index\.html\? _ reject
+(?i)^https:\/\/image3\.chelaile\.net\.cn\/hw6u6LYY\.png$ _ reject
 
 [Map Local]
 ^https://api\.chelaile\.net\.cn/goocity/flowPos/home\? data-type=base64 data=anNvbiIsICIqKllHS0p7XCJqc29uclwiOntcInN0YXR1c1wiOlwiMDBcIixcImRhdGFcIjp7XCJhZHZlcnRMaXN0XCI6W3tcImlkXCI6MTA2LFwidGl0bGVcIjpcIuermeeCueWcsOWbvlwiLFwiaWNvblVybFwiOlwiaHR0cHM6Ly9pbWFnZTMuY2hlbGFpbGUubmV0LmNuLzg5aUlxeGFNLnBuZ1wiLFwibGlua1VybFwiOlwiXCIsXCJhZFR5cGVcIjo1LFwic2hvd1JlZERvdFwiOjAsXCJ1cGRhdGVUaW1lXCI6MCxcImFwcElkXCI6XCJcIixcImFwcFBhdGhcIjpcIlwiLFwiYnViYmxlT3JkZXJcIjowLFwiaDVUeXBlXCI6MH0se1wiaWRcIjoxLFwidGl0bGVcIjpcIuWcsOmTgVwiLFwiaWNvblVybFwiOlwiaHR0cHM6Ly9pbWFnZTMuY2hlbGFpbGUubmV0LmNuL3Jld3JMQ1dZLnBuZ1wiLFwibGlua1VybFwiOlwiaHR0cHM6Ly93ZWIuY2hlbGFpbGUubmV0LmNuL21ldHJvL2luZGV4Lmh0bWw/aDVfc3RhdHNfcmVmZXJlcj1pY29uXCIsXCJhZFR5cGVcIjoyLFwic2hvd1JlZERvdFwiOjAsXCJ1cGRhdGVUaW1lXCI6MCxcImFwcElkXCI6XCJcIixcImFwcFBhdGhcIjpcIlwiLFwiYnViYmxlT3JkZXJcIjowLFwiaDVUeXBlXCI6MH1dfX19WUdLSiMjIiwgMjAw status-code=200
 ^https://api\.chelaile\.net\.cn/goocity/flowPos/listByPos\? data-type=base64 data=anNvbiIsICIqKllHS0p7fVlHS0ojIyIsIDIwMA== status-code=200
 ^https://web\.chelaile\.net\.cn/api/operative_position/infoflow/getInfo\? data-type=base64 data=anNvbiIsICIqKllHS0p7fVlHS0ojIyIsIDIwMA== status-code=200
+^https://cdn\.web\.chelaile\.net\.cn/info-flow/index\.html\? data-type=text data="" status-code=404
 ^https://image3\.chelaile\.net\.cn/hw6u6LYY\.png$ data-type=tiny-gif status-code=200
 ^https://api\.chelaile\.net\.cn/led-weather/v\d/condition_brief\? data-type=base64 data=anNvbiIsICIqKllHS0p7fVlHS0ojIyIsIDIwMA== status-code=200
 ^https://api\.chelaile\.net\.cn/goocity/config/notices\? data-type=base64 data=anNvbiIsICIqKllHS0p7fVlHS0ojIyIsIDIwMA== status-code=200
@@ -40,6 +42,7 @@ DOMAIN,logs.chelaile.net.cn,REJECT
 [Script]
 Chelaile_remove_ads = type=http-response, pattern=^https://api\.chelaile\.net\.cn/bus-side/appToggle/getStatus\?, script-path=https://kelee.one/Resource/JavaScript/Chelaile/Chelaile_remove_ads.js, requires-body=true
 chelaile = type=http-response, pattern=^https?:\/\/.*chelaile\.net\.cn\/goocity\/city!, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/chelaile.js, requires-body=true
+清洗配置 = type=http-response, pattern=^https:\/\/api\.chelaile\.net\.cn\/bus-side\/appToggle\/getStatus\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Chelaile_Chelaile_remove_ads.js, requires-body=true, max-size=-1
 
 [MITM]
 hostname = %APPEND% api.chelaile.net.cn, web.chelaile.net.cn, cdn.web.chelaile.net.cn, image3.chelaile.net.cn, pic1.chelaile.net.cn, atrace.chelaile.net.cn, cdn.*.chelaileapp.cn, cdn.api.chelaile.net.cn

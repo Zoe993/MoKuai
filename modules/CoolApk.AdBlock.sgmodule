@@ -1,5 +1,5 @@
 #!name=酷安
-#!desc=过滤酷安 App 广告（开屏 SDK 广告域名 / 热搜 / 首页信息流 / 帖子详情推广卡 / 回复楼层 / 页面卡片 / 我的页面入口）；纯本地规则，零远程脚本、不上报、不联网。开屏部分免 MITM，其余需开启 Loon MITM 并信任证书。 融合来源：Thelongdarkorg/loon-plugins（FFDNS）、hub.kelee.one（RuCu6, 可莉🅥）、son.zhiaon.top（奶思）、Rule-Hub、son.zhiaon.top（@RuCu6）、son.zhiaon.top（zhiaon）。
+#!desc=过滤酷安 App 广告（开屏 SDK 广告域名 / 热搜 / 首页信息流 / 帖子详情推广卡 / 回复楼层 / 页面卡片 / 我的页面入口）；纯本地规则，零远程脚本、不上报、不联网。开屏部分免 MITM，其余需开启 Loon MITM 并信任证书。 融合来源：Thelongdarkorg/loon-plugins（FFDNS）、hub.kelee.one（RuCu6, 可莉🅥）、son.zhiaon.top（奶思）、Rule-Hub、son.zhiaon.top（@RuCu6）、son.zhiaon.top（zhiaon）、son.zhiaon.top（Servant9527）。
 #!category=去广告
 #!author=FFDNS[https://github.com/Thelongdarkorg/loon-plugins]
 #!icon=https://raw.githubusercontent.com/Thelongdarkorg/loon-plugins/main/icons/coolapk.jpg
@@ -54,6 +54,7 @@ http-response-jq ^https://api\.coolapk\.com/v6/main/init '.data |= map(select(.e
 ^https:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.coolapk\.com/v6/search\?.*type=hotSearch data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.coolapk\.com/v6/search\?.*type=hot[Ss]earch data-type=base64 data="eyJkYXRhIjpbXX0=" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+(?i)^https:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
 酷安 = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v6\/feed\/(detail|replyList)\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/coolapk.js, requires-body=true, timeout=60,enable={{{kuan_enable}}}

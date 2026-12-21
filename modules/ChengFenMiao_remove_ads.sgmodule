@@ -1,8 +1,8 @@
 #!name=成分喵去广告
-#!desc=移除首页推广活动、广告组件请求、移除被查商品购买链接、搜索发现。
+#!desc=移除首页推广活动、广告组件请求、移除被查商品购买链接、搜索发现。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id6444000785
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ChengFenMiao.png
 #!date=2026-10-02 13:57:49
 
@@ -14,6 +14,10 @@ http-response-jq ^https://app\.chengfenmiao\.com/helper/setting\? 'del(.detail_b
 ^https://app\.chengfenmiao\.com/helper/VersionCheck\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://app\.chengfenmiao\.com/item/closet\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://app\.chengfenmiao\.com/Helper/HotWords\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/app\.chengfenmiao\.com\/Listing\/LiveHots\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/app\.chengfenmiao\.com\/helper\/VersionCheck\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/app\.chengfenmiao\.com\/item\/closet\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/app\.chengfenmiao\.com\/Helper\/HotWords\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
 hostname = %APPEND% app.chengfenmiao.com

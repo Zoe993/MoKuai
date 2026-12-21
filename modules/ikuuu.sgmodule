@@ -11,8 +11,8 @@
 
 [Script]
 iKuuu Cookie 抓取 = type=http-request, pattern=^https:\/\/(?:[a-z0-9-]+\.)*ikuuu\.(?:org|pw|me)\/user(?:[/?]|$), script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/ikuuu-cookie.js, timeout=10, argument={{{capture}}}|{{{notify}}}, script-update-interval=86400
-iKuuu 定时签到 = type=cron, cronexp={{{cron}}}, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/ikuuu-checkin.js, timeout=60, argument={{{cookie}}}|{{{notify}}}|{{{node}}}|{{{enabled}}}|{{{site}}}, wake-system=true, script-update-interval=86400
-iKuuu 补签检查 = type=cron, cronexp=*/10 * * * *, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/ikuuu-checkin.js, timeout=60, argument={{{cookie}}}|{{{notify}}}|{{{node}}}|{{{enabled}}}|{{{site}}}|loop|{{{cron}}}, wake-system=true, script-update-interval=86400
+iKuuu 定时签到 = type=cron, cronexp="{{{cron}}}", script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/ikuuu-checkin.js, timeout=60, argument={{{cookie}}}|{{{notify}}}|{{{node}}}|{{{enabled}}}|{{{site}}}, wake-system=true, script-update-interval=86400
+iKuuu 补签检查 = type=cron, cronexp="*/10 * * * *", script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/ikuuu-checkin.js, timeout=60, argument={{{cookie}}}|{{{notify}}}|{{{node}}}|{{{enabled}}}|{{{site}}}|loop|{{{cron}}}, wake-system=true, script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% ikuuu.org, *.ikuuu.org, ikuuu.pw, *.ikuuu.pw, ikuuu.me, *.ikuuu.me

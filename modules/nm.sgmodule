@@ -4,4 +4,4 @@
 #!homepage=https://yfamilys.com
 
 [Script]
-网易云热歌榜 = type=cron, cronexp=19 19 19 * * *, script-path=https://raw.githubusercontent.com/deezertidal/private/main/nm.js, wake-system=true
+网易云热歌榜 = type=cron, cronexp="19 19 19 * * *", script-path=https://raw.githubusercontent.com/deezertidal/private/main/nm.js, wake-system=true

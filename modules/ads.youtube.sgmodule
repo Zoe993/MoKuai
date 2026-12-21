@@ -1,0 +1,22 @@
+#!name=YouTube
+#!desc=- 页脚\n- Web 端首页\n    - 赞助商广告\n    - 短视频\n    - 你对这个视频的看法\n    - 会员订阅介绍: 6 位家庭成员，1 笔费用，超实惠\n    - 合辑视频\n- Web 端播放页\n    - 赞助商广告\n    - 下拉自动翻译评论\n    - 画质自动选择｜自动选择不包含 8k｜当前画质 8k 时不会自动切换        \n        - 画质自动选择来源: https://greasyfork.org/zh-CN/scripts/544945-youtube-%E8%87%AA%E5%8A%A8%E9%80%89%E6%8B%A9%E6%9C%80%E9%AB%98%E7%94%BB%E8%B4%A8-%E8%87%AA%E5%8A%A8%E8%B7%B3%E8%BF%87%E5%B9%BF%E5%91%8A\n- Web 端搜索页\n    - 赞助商广告\n    - 网格短视频（由 Stash 覆写转换）
+#!category=ad
+#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/youtube.png
+
+[General]
+force-http-engine-hosts = %APPEND% www.youtube.com
+
+[Body Rewrite]
+http-response-jq https://www.youtube.com/youtubei/v1/browse 'walk(if type == "object" and has("continuationItems") then .continuationItems|=map(select(.richItemRenderer?.content?.adSlotRenderer==null)) else . end)'
+http-response-jq https://www.youtube.com/youtubei/v1/browse 'walk(if type == "object" and has("richShelfRenderer") then .richShelfRenderer.contents|=map(select(.richItemRenderer?.content?.shortsLockupViewModel==null)) else . end)'
+http-response-jq https://www.youtube.com/youtubei/v1/browse 'walk(if type == "object" and has("tabRenderer") then .tabRenderer.content.richGridRenderer.contents|=map(select(.richItemRenderer?.content?.adSlotRenderer==null)) else . end)'
+http-response-jq https://www.youtube.com/youtubei/v1/browse 'walk(if type == "object" and has("richShelfRenderer") then .richShelfRenderer.contents|=map(select(.richItemRenderer?.content?.shortsLockupViewModel==null)) else . end)'
+http-response-jq https://www.youtube.com/youtubei/v1/search 'walk(if type == "object" and has("ads") then .ads = [] else . end)'
+http-response-jq https://www.youtube.com/youtubei/v1/search 'walk(if type == "object" and has("adSlotRenderer") then .adSlotRenderer = {} else . end)'
+http-response-jq https://www.youtube.com/youtubei/v1/search 'walk(if type == "object" and has("itemSectionRenderer") then .itemSectionRenderer.contents|=map(select(.gridShelfViewModel==null)) else . end)'
+
+[Script]
+youtube = type=http-response,pattern=https://www.youtube.com/,requires-body=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/qsoyq/stash/main/script/ad/youtube.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% www.youtube.com

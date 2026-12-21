@@ -1,15 +1,20 @@
 #!name=e充电去广告
-#!desc=移除开屏广告、活动及发现页面，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
+#!desc=移除开屏广告、活动及发现页面，精简我的页面。（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/EasyCharge.png
-#!date=2026-10-02 13:57:49
+#!author=Servant9527
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/EasyCharge.png
+#!date=2026-12-17 21:33
 
 [Rule]
 DOMAIN, adash-evone.echargenet.com, REJECT
 
 [Map Local]
+(?i)^https:\/\/aserver-evone\.echargenet\.com\/orange\/datacenter\/snapshot-meta\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api-evone\.echargenet\.com\/gw\/evone\.echargeapi\.open\.ad\.getadmaterials\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api-evone\.echargenet\.com\/gw\/evone\.appsns\.open\.efriend\.topic\.listrecommenttopic\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api-evone\.echargenet\.com\/gw\/evone\.appsns\.open\.efriend\.post\.listapppost\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api-evone\.echargenet\.com\/gw\/evone\.appsns\.open\.merchant\.merchant\.list\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api-evone\.echargenet\.com\/gw\/evone\.appsns\.open\.merchant\.news\.pagelistapp\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://aserver-evone\.echargenet\.com/orange/datacenter/snapshot-meta\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api-evone\.echargenet\.com/gw/evone\.echargeapi\.open\.ad\.getadmaterials/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api-evone\.echargenet\.com/gw/evone\.appsns\.open\.efriend\.topic\.listrecommenttopic/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"

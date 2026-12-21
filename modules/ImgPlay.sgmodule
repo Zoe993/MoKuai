@@ -1,0 +1,13 @@
+#!name=ImgPlay
+#!desc=ImgPlay gif制作器 & 表情包制作 & 动图  年度会员订阅
+#!category=🐹 BOBO Premium
+#!author=XiaoMao[https://github.com/xiaomaoJT/QxScript]
+#!homepage=https://apps.apple.com/app/id989843523
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/ImgPlay.png
+#!date=2026-01-21
+
+[Script]
+ImgPlay = type=http-response, pattern=https:\/\/buy\.itunes\.apple\.com\/verifyReceipt, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/ImgPlay/JS/ImgPlay.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% buy.itunes.apple.com

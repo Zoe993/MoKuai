@@ -8,7 +8,7 @@
 
 [Script]
 episode-watch-panel = type=generic, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/episode-watch.js, timeout=75, argument=panel|{{{arg_9bc719c9}}}, engine=jsc, script-update-interval=86400
-episode-watch-cron = type=cron, cronexp=*/30 * * * *, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/episode-watch.js, timeout=75, argument=cron|{{{arg_9bc719c9}}}, engine=jsc, wake-system=true, script-update-interval=86400
+episode-watch-cron = type=cron, cronexp="*/30 * * * *", script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/episode-watch.js, timeout=75, argument=cron|{{{arg_9bc719c9}}}, engine=jsc, wake-system=true, script-update-interval=86400
 
 [Panel]
 追更提醒 = title=追更提醒,content=只填剧名即可自动追更；首次静默，之后新集通知,script-name=episode-watch-panel,update-interval=1800

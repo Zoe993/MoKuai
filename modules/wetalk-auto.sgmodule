@@ -11,8 +11,8 @@
 [Script]
 WeTalk获取Cookie = type=http-request, pattern=^https:\/\/api\.wetalkapp\.com\/app\/(?:queryBalanceAndBonus|checkIn), script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/wetalk-getcookie.js, requires-body=true, timeout=15, argument=enable_cookie={{{enable_cookie}}}, max-size=1048576, script-update-interval=86400
 WeTalk解锁登录 = type=http-request, pattern=^https:\/\/api\.wetalkapp\.com\/app\/(?:log(?:in)?Out|sign[oO]ut|disconnect|exit|log?in|sign[iI]n|send(?:Code|_code|Sms)|register|signUp), script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/wetalk-unlocklogin.js, requires-body=true, timeout=20, max-size=1048576, script-update-interval=86400
-WeTalk签到 = type=cron, cronexp={{{cron_time}}}, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/wetalk-task.js, timeout=1000, argument={{{task_arg}}}, wake-system=true, script-update-interval=86400
-WeTalk夜间汇总 = type=cron, cronexp={{{settle_time}}}, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/wetalk-task.js, timeout=1000, argument={{{task_arg}}}, wake-system=true, script-update-interval=86400
+WeTalk签到 = type=cron, cronexp="{{{cron_time}}}", script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/wetalk-task.js, timeout=1000, argument={{{task_arg}}}, wake-system=true, script-update-interval=86400
+WeTalk夜间汇总 = type=cron, cronexp="{{{settle_time}}}", script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/wetalk-task.js, timeout=1000, argument={{{task_arg}}}, wake-system=true, script-update-interval=86400
 WeTalk清空账号 = type=generic, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/wetalk-clean.js, timeout=10, script-update-interval=86400
 
 [MITM]

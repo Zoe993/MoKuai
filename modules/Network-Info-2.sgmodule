@@ -1,0 +1,16 @@
+#!name=网络信息
+#!desc=包含国内和国外. 自己设置对应域名的分流. 默认: IP 相同时不通知, 可设置 IP 前三段相同时不通知
+#!category=🐹 BOBO面板模块
+#!author=xream[https://github.com/xream/scripts]
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Surge.png
+#!date=2026-01-21
+#!arguments=policy:Proxy
+
+[Rule]
+DOMAIN,ip-api.com,{{{policy}}}
+DOMAIN,wtfismyip.com,{{{policy}}}
+DOMAIN,api-ipv6.ip.sb,{{{policy}}}
+DOMAIN,v6.ident.me,{{{policy}}}
+
+[Script]
+event = type=event, event-name=network-changed, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Network/JS/event.js

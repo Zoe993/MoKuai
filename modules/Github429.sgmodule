@@ -1,0 +1,13 @@
+#!name=GitHub Error 429
+#!desc=解决GitHub速率限制返回429问题
+#!category=🐹 BOBO Enhance
+#!homepage=https://apps.apple.com/app/id1477376905
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/GitHub.png
+#!date=2026-01-21
+
+[Header Rewrite]
+http-request ^https:\/\/(raw|gist)\.githubusercontent\.com\/ header-replace Accept-Language en-us
+http-request ^https:\/\/github\.com\/ header-replace Accept-Language en-us
+
+[MITM]
+hostname = %APPEND% raw.githubusercontent.com, gist.githubusercontent.com, github.com

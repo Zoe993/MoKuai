@@ -1,0 +1,12 @@
+#!name=起点读书自动签到
+#!desc=签到结果通知（含账号昵称、时间、状态）
+#!category=🐹 BOBO Task
+#!author=桂林仔Yuheng0101[https://github.com/Yuheng0101/X]
+#!date=2026-05-30
+
+[Script]
+QDReader = type=http-response, pattern=^https?:\/\/h5\.if\.qidian\.com\/argus\/api\/v1\/user\/getlogininfo, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/QDReader/JS/QDReader.js, requires-body=true
+QDReader_2 = type=cron, cronexp="30 9 * * *", script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/QDReader/JS/QDReader.js,
+
+[MITM]
+hostname = %APPEND% h5.if.qidian.com

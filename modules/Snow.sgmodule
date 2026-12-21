@@ -1,0 +1,13 @@
+#!name=Snow解锁Pro
+#!desc=Snow解锁Pro.SNOW-系列解锁
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id1022267439
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/SNOW.png
+#!date=2026-01-21
+
+[Script]
+Snow = type=http-response, pattern=^https?:\/\/.*\.snow\.me\/v\d\/purchase\/subscription\/subscriber\/status, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Snow/JS/Snow.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% *.snow.me

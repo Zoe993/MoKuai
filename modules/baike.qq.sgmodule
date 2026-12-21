@@ -1,0 +1,13 @@
+#!name=腾讯医典
+#!desc=- 小程序首页弹窗（由 Stash 覆写转换）
+#!category=ad
+#!icon=https://baike.qq.com/favicon.ico
+
+[General]
+force-http-engine-hosts = %APPEND% wechat.wecity.qq.com
+
+[Body Rewrite]
+http-response-jq https?://wechat.wecity.qq.com/trpcapi/ActivityManageService1/getAdsByBannerId '.rep.data.activityList=[]'
+
+[MITM]
+hostname = %APPEND% wechat.wecity.qq.com

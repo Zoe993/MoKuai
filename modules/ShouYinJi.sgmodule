@@ -1,0 +1,13 @@
+#!name=收音机－FM广播电台·收音机－FM广播电台·爱听收音机
+#!desc=爱听收音机解锁会员
+#!category=🐹 BOBO Premium
+#!author=伟人WeiGiegie[https://github.com/WeiGiegie/666]
+#!homepage=https://apps.apple.com/app/id1631465003
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/FM-ShouYinJi.png
+#!date=2026-01-21
+
+[Script]
+FM = type=http-response, pattern=^https?:\/\/tuoba.dida110.com\/(LRGetVipItem|LRGetMeCount).ashx, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/FM-ShouYinJi/JS/FM.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% tuoba.dida110.com

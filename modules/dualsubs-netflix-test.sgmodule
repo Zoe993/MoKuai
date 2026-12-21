@@ -1,8 +1,8 @@
 #!name=🍿️ DualSubs: 🇳 Netflix
-#!desc=(TEST) Netflix字幕增强及双语模块 融合来源：son.zhiaon.top（VirgilClyne）、son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）、nutrepo.com（DualSubs）。
+#!desc=(TEST) Netflix字幕增强及双语模块 融合来源：son.zhiaon.top（VirgilClyne）、son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）、nutrepo.com（DualSubs）、BOBO Module Hub（VirgilClyne）。
 #!category=🍿️ DualSubs
 #!author=VirgilClyne
-#!homepage=https://github.com/DualSubs
+#!homepage=http://boxjs.com/#/app/DualSubs.Netflix.beta
 #!icon=https://github.com/DualSubs/Netflix/raw/main/database/icon_rounded.png
 #!arguments=Type:"Translate", Languages_0:"AUTO", Languages_1:"ZH", Position:"Forward", Vendor:"Google", ShowOnly:false, Storage:"PersistentStore", LogLevel:"WARN"
 
@@ -17,6 +17,7 @@ DualSubs.Netflix.SUB.TTML = type=http-response, pattern=https?:\/\/.+\.nflxvideo
 PreferencePanes.API = type=http-request, pattern=^https:\/\/dualsubs\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$, script-path=https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js, requires-body=true, max-size=65536
 🍿️ DualSubs.Netflix.Translate.Subtitles.response = type=http-response, pattern=^https?:\/\/(.+)\.oca\.nflxvideo\.net\/\?o=\d+&v=\d+&e=\d+&t=.+, script-path=https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js, requires-body=true, argument=Type="{{{Type}}}"&Languages[0]="{{{Languages_0}}}"&Languages[1]="{{{Languages_1}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
 📺 DualSubs.Netflix.Config = type=http-request,pattern=^https:\/\/dualsubs\.github\.io\/api\/Netflix(?:\?.*)?$,script-path=https://github.com/DualSubs/Netflix/releases/download/v0.6.1/config.bundle.js,script-update-interval=86400
+Translate_response_bundle = type=http-response, pattern=^https?:\/\/(.+)\.oca\.nflxvideo\.net\/\?o=\d+&v=\d+&e=\d+&t=.+, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/DualSubs/Universal/JS/Translate.response.bundle.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% www.netflix.com, *.prod.ftl.netflix.com, *.prod.http1.netflix.com, *.nflxvideo.net, dualsubs.github.io

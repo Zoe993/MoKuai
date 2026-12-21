@@ -1,0 +1,13 @@
+#!name=Google搜索人机验证解决方案
+#!desc=Google搜索内容时并发使用多个代理策略、策略组尝试搜索内容，并返回最优结果。具体细节可查看脚本注释。
+#!category=🐹 BOBO Premium
+#!author=野比大佬NobyDa[https://github.com/NobyDa/Script]
+#!homepage=www.google.com
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Google.png
+#!date=2026-01-21
+
+[Script]
+Google_CAPTCHA = type=http-response, pattern=^https:\/\/www\.google\.com(?:\.[a-z]+|)\/(?:search\?(?:|.+?&)q=|$), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/GoogleCAPTCHA/JS/Google_CAPTCHA.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% www.google.com*

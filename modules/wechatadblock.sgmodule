@@ -1,5 +1,5 @@
 #!name=微信公众号去广告
-#!desc=不包含公众号信息流AD、朋友圈AD , 推荐开启青少年模式可去除朋友圈AD或换区 融合来源：son.zhiaon.top（@RuCu6）、hub.kelee.one（RuCu6）、yfamilys.com、son.zhiaon.top（奶思）。
+#!desc=不包含公众号信息流AD、朋友圈AD , 推荐开启青少年模式可去除朋友圈AD或换区 融合来源：son.zhiaon.top（@RuCu6）、hub.kelee.one（RuCu6）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=@RuCu6
 #!icon=https://raw.githubusercontent.com/BlackSpacee/icon/main/Apps/WeChat.png
@@ -8,7 +8,7 @@
 [Rule]
 DOMAIN,wxsnsdy.wxs.qq.com,REJECT
 DOMAIN,wxsnsdythumb.wxs.qq.com,REJECT
-URL-REGEX,^http:\/\/[\d\.]+(:49155)?\/finderpdd\.video\.qq\.com\/\d+\/\d+\/stodownload\?,REJECT
+URL-REGEX,^http:\/\/[\d\.]+(:49155)?\/finderpdd\.video\.qq\.com\/\d+\/\d+\/stodownload\?,REJECT-TINYGIF
 DOMAIN-SUFFIX, wxs.qq.com, REJECT
 
 [Map Local]
@@ -16,9 +16,6 @@ DOMAIN-SUFFIX, wxs.qq.com, REJECT
 ^https://mp\.weixin\.qq\.com/mp/(cps_product_info|getappmsgad|jsmonitor|masonryfeed|relatedarticle)\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://mp\.weixin\.qq\.com/mp/relatedsearchword data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https?:\/\/mp\.weixin\.qq\.com\/mp\/cps_product_info\?action data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-
-[Script]
-微信公众号去广告 = type=http-response, pattern=^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad, script-path=https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/File/Wechat.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% mp.weixin.qq.com

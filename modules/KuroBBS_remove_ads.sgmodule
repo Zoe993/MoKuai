@@ -1,12 +1,15 @@
 #!name=库街区去广告
-#!desc=移除开屏广告、弹窗广告、搜索页面的热搜及话题热榜。
+#!desc=移除开屏广告、弹窗广告、搜索页面的热搜及话题热榜。（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KuroBBS.png
-#!date=2026-10-02 13:57:49
+#!author=Servant9527
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/KuroBBS.png
+#!date=2026-12-17 21:33
 
 [Map Local]
+(?i)^https:\/\/api\.kurobbs\.com\/config\/getOpenScreen$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.kurobbs\.com\/config\/index\/windows$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.kurobbs\.com\/config\/search\/getSearchConfig\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.kurobbs\.com\/forum\/app\/topic\/hotlist\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://api\.kurobbs\.com/config/getOpenScreen$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.kurobbs\.com/config/index/windows$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.kurobbs\.com/config/search/getSearchConfig\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"

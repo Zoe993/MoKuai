@@ -8,7 +8,7 @@
 
 [Script]
 rss-reader-panel = type=generic, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/rss-reader.js, timeout=55, argument={{{arg_e06b562a}}}|{{{arg_7a66c0d0}}}|{{{arg_7da00b8d}}}|{{{arg_2f2478f5}}}, engine=webview, script-update-interval=86400
-rss-reader-cron = type=cron, cronexp=0 */2 * * *, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/rss-reader.js, timeout=55, argument={{{arg_e06b562a}}}|{{{arg_7a66c0d0}}}|{{{arg_7da00b8d}}}|{{{arg_2f2478f5}}}, engine=webview, wake-system=true, script-update-interval=86400
+rss-reader-cron = type=cron, cronexp="0 */2 * * *", script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/rss-reader.js, timeout=55, argument={{{arg_e06b562a}}}|{{{arg_7a66c0d0}}}|{{{arg_7da00b8d}}}|{{{arg_2f2478f5}}}, engine=webview, wake-system=true, script-update-interval=86400
 
 [Panel]
 RSS订阅 = title="RSS订阅",content="正在读取订阅…\n\n如长时间无内容，请检查订阅地址\n例：https://sspai.com/feed",style=info,script-name=rss-reader-panel,update-interval=1800

@@ -1,5 +1,5 @@
 #!name=顺丰速运
-#!desc=同时包含了一些其他的微信小程序去广告 融合来源：son.zhiaon.top（@ddgksf2013）、hub.kelee.one（可莉🅥）。
+#!desc=同时包含了一些其他的微信小程序去广告 融合来源：son.zhiaon.top（@ddgksf2013）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。
 #!category=去广告
 #!author=@ddgksf2013
 #!homepage=https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/Applet.conf
@@ -15,6 +15,8 @@ http-response-jq ^https://ccsp-egmas\.sf-express\.com/cx-app-base/base/app/appHo
 ^https://ccsp-egmas\.sf-express\.com/cx-app-base/base/app/ad/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://ucmp\.sf-express\.com/proxy/esgcempcore/memberGoods/pointMallService/goodsList$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://ucmp(-static)?\.sf-express\.com/proxy/ccspBase/module-config/(login/)?query\? data-type=base64 data=anNvbiIsICJ7XCJ2ZXJzaW9uXCI6XCIyLjBcIixcInN1Y2Nlc3NcIjp0cnVlLFwib2JqXCI6W3tcInBvc2l0aW9uTmFtZVwiOlwiQVBQMjAyNVwiLFwicG9zaXRpb25DaGFubmVsXCI6XCJhcHBcIixcInNjZW5lTGlzdFwiOlt7XCJ1cmxUeXBlXCI6XCJ3ZWJ2aWV3XCIsXCJzY2VuZUNvZGVcIjpcImRkY2IzNjI5NWQ1ZDI5MzliYTRiYmUyZTVlMDJhNGQ4XCIsXCJleHRlbmRGaWVsZDFcIjpcIntcXFwiYm91bmRBcHBcXFwiOlxcXCJBbmRyb2lkLGlPU1xcXCJ9XCIsXCJpZFwiOjI5MTMwLFwiZXh0ZW5kRmllbGRPbmVEVE9cIjp7XCJib3VuZEFwcFwiOlwiQW5kcm9pZCxpT1NcIn0sXCJzZXFcIjowLFwic2NlbmVOYW1lXCI6XCLlr4Tlv6vpgJJcIixcInVwZGF0ZVRpbWVcIjpcIjIwMjYtMDItMDYgMTg6NTU6MTVcIixcInVybFwiOlwieyBcXFwibmVlZExvZ2luXFxcIjogdHJ1ZSwgXFxcImNsYXNzaWZ5XFxcIjogXFxcIk1ZX1NFUlZJQ0VcXFwiLCBcXFwicGFyYW1zXFxcIjogeyBcXFwianVtcE5hbWVcXFwiOiBcXFwi5b+r6YCf5a+E5Lu2XFwiLCAyMDA= status-code=200
+(?i)^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
 公众号 = type=http-response, pattern=^(http|https):\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/scripts/replace-body.js, requires-body=true, timeout=30, argument=advertisement-%3Eddgksf2013, max-size=-1

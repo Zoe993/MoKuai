@@ -1,10 +1,11 @@
 #!name=京东比价
-#!desc=首次使用需安装慢慢买应用，之后点击进入[我的]页面以捕获Cookie，捕获成功后方可在商品详情页面查看比价内容。 融合来源：son.zhiaon.top（wf021325, githubdulong, mw418（原作者）；mickeu（脚本自托管））、son.zhiaon.top（BlackSpacee）、hub.kelee.one（wf021325, githubdulong, mw418）、son.zhiaon.top（Rabbit-Spec）。
+#!desc=首次使用需安装慢慢买应用，之后点击进入[我的]页面以捕获Cookie，捕获成功后方可在商品详情页面查看比价内容。（修正：删掉 [Rule] 里那条以 // 开头的行，Surge 只认 # 为注释，// 会被当成规则加载。） 融合来源：son.zhiaon.top（wf021325, githubdulong, mw418（原作者）；mickeu（脚本自托管）；修正 LHC）、son.zhiaon.top（BlackSpacee）、hub.kelee.one（wf021325, githubdulong, mw418）、son.zhiaon.top（Rabbit-Spec）。
 #!category=mickeu
-#!author=wf021325, githubdulong, mw418（原作者）；mickeu（脚本自托管）
-#!homepage=https://hub.kelee.one
+#!author=wf021325, githubdulong, mw418（原作者）；mickeu（脚本自托管）；修正 LHC
+#!homepage=https://apps.apple.com/app/id414245413
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JD.png
 #!date=2026-11-25 23:10:00
+#!version=2
 #!arguments=MMMCK_SCRIPT:慢慢买CK
 
 [Rule]

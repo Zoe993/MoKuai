@@ -2,6 +2,7 @@
 #!desc=Block Apple / AMap Wi-Fi+Cell location verification (gs-loc, gsp-ssl, bluedot) so long-distance virtual GPS stays put without breaking Apple Maps.
 #!category=mickeu
 #!author=mickeu
+#!icon=https://raw.githubusercontent.com/Semporia/Hand-Painted-icon/master/Universal/Map.png
 
 [Rule]
 DOMAIN,gs-loc.apple.com,REJECT

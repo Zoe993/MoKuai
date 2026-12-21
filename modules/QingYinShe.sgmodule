@@ -1,0 +1,13 @@
+#!name=轻音社
+#!desc=轻音社解锁VIP
+#!category=🐹 BOBO Premium
+#!author=伟人WeiGiegie[https://github.com/WeiGiegie/666]
+#!homepage=https://apps.apple.com/app/id1584504085
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/QingYinShe.png
+#!date=2026-01-21
+
+[Script]
+QYS = type=http-response, pattern=^https?:\/\/fuciyuanbang.ciyuans.com\/fuciyuanphp\/community\/social, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/QingYinShe/JS/QYS.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% fuciyuanbang.ciyuans.com

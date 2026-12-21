@@ -1,0 +1,13 @@
+#!name=地震预警-倒计时警报
+#!desc=地震预警-解锁会员
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id713947342
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/DiZhenYuJing.png
+#!date=2026-01-21
+
+[Script]
+DZYJ = type=http-response, pattern=^https?:\/\/mobile-new\.chinaeew\.cn\/v\d\/order\/apple\/vip, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/DiZhenYuJing/JS/DZYJ.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% mobile-new.chinaeew.cn

@@ -1,0 +1,11 @@
+#!name=QX版网络打断请求
+#!desc=脚本添加重写，捷径设置自动化. \n根据樱花佬脚本配置自用版本.
+#!category=🐹 BOBO Enhance
+#!author=樱花佬Sliverkiss[https://github.com/Sliverkiss/QuantumultX]
+#!date=2026-02-04
+
+[Script]
+switchMode = type=http-request, pattern=http://bobolaoshiv587.qx/kill, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/QuantumultX/Scripts/switchMode/JS/switchMode.js
+
+[MITM]
+hostname = %APPEND% bobolaoshiv587.qx

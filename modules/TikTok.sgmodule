@@ -1,0 +1,114 @@
+#!name=TikTok 解鎖
+#!desc=移除 TikTok 視頻水印並自定義區域解鎖，需要設定此插件對應區域的節點。
+#!category=🐹 BOBO TikTok
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/TikTok.png
+#!arguments=policy:Proxy
+
+[Rule]
+DOMAIN, api.snapkit.com,{{{policy}}}
+DOMAIN, cocacola.co.jp,{{{policy}}}
+DOMAIN, courses.snapsolve.com,{{{policy}}}
+DOMAIN, engagements.appsflyer.com,{{{policy}}}
+DOMAIN, lf16-campaign.ttlstatic.com,{{{policy}}}
+DOMAIN, lf16-csp.oecstatic.com,{{{policy}}}
+DOMAIN, lf16-pkgcdn.pitaya-clientai.com,{{{policy}}}
+DOMAIN, lf16-scmcdn.oecstatic.com,{{{policy}}}
+DOMAIN, lf19-csp.oecstatic.com,{{{policy}}}
+DOMAIN, lf19-pkgcdn.pitaya-clientai.com,{{{policy}}}
+DOMAIN, lf19-scmcdn.oecstatic.com,{{{policy}}}
+DOMAIN, musically-alternate.app.link,{{{policy}}}
+DOMAIN, musically.app.link,{{{policy}}}
+DOMAIN, p1-tt-ipv6.byteimg.com,{{{policy}}}
+DOMAIN, p1-tt.byteimg.com,{{{policy}}}
+DOMAIN, p26-tt.byteimg.com,{{{policy}}}
+DOMAIN, p3-tt-ipv6.byteimg.com,{{{policy}}}
+DOMAIN, p9-tt.byteimg.com,{{{policy}}}
+DOMAIN, pull-f3-hs.pstatp.com,{{{policy}}}
+DOMAIN, pull-f5-hs.flive.pstatp.com,{{{policy}}}
+DOMAIN, pull-f5-hs.pstatp.com,{{{policy}}}
+DOMAIN, pull-f5-mus.pstatp.com,{{{policy}}}
+DOMAIN, pull-flv-f1-hs.pstatp.com,{{{policy}}}
+DOMAIN, pull-flv-f6-hs.pstatp.com,{{{policy}}}
+DOMAIN, pull-flv-l1-hs.pstatp.com,{{{policy}}}
+DOMAIN, pull-flv-l1-mus.pstatp.com,{{{policy}}}
+DOMAIN, pull-flv-l6-hs.pstatp.com,{{{policy}}}
+DOMAIN, pull-hls-l1-mus.pstatp.com,{{{policy}}}
+DOMAIN, pull-l3-hs.pstatp.com,{{{policy}}}
+DOMAIN, pull-rtmp-f1-hs.pstatp.com,{{{policy}}}
+DOMAIN, pull-rtmp-f6-hs.pstatp.com,{{{policy}}}
+DOMAIN, pull-rtmp-l1-hs.pstatp.com,{{{policy}}}
+DOMAIN, pull-rtmp-l1-mus.pstatp.com,{{{policy}}}
+DOMAIN, pull-rtmp-l6-hs.pstatp.com,{{{policy}}}
+DOMAIN, roovza-launches.appsflyersdk.com,{{{policy}}}
+DOMAIN-SUFFIX, bytedance.com,{{{policy}}}
+DOMAIN-SUFFIX, bytedance.net,{{{policy}}}
+DOMAIN-SUFFIX, bytedapm.com,{{{policy}}}
+DOMAIN-SUFFIX, bytefcdn-oversea.com,{{{policy}}}
+DOMAIN-SUFFIX, bytefcdn-ttpeu.com,{{{policy}}}
+DOMAIN-SUFFIX, bytegecko-i18n.com,{{{policy}}}
+DOMAIN-SUFFIX, byteglb.com,{{{policy}}}
+DOMAIN-SUFFIX, byteicdn.com,{{{policy}}}
+DOMAIN-SUFFIX, byteigtm.com,{{{policy}}}
+DOMAIN-SUFFIX, byteintl.com,{{{policy}}}
+DOMAIN-SUFFIX, byteintl.net,{{{policy}}}
+DOMAIN-SUFFIX, byteoversea.com,{{{policy}}}
+DOMAIN-SUFFIX, byteoversea.net,{{{policy}}}
+DOMAIN-SUFFIX, bytetcdn.com,{{{policy}}}
+DOMAIN-SUFFIX, capcut.com,{{{policy}}}
+DOMAIN-SUFFIX, ibytedtos.com,{{{policy}}}
+DOMAIN-SUFFIX, ibyteimg.com,{{{policy}}}
+DOMAIN-SUFFIX, ipstatp.com,{{{policy}}}
+DOMAIN-SUFFIX, isnssdk.com,{{{policy}}}
+DOMAIN-SUFFIX, muscdn.com,{{{policy}}}
+DOMAIN-SUFFIX, musemuse.cn,{{{policy}}}
+DOMAIN-SUFFIX, musical.ly,{{{policy}}}
+DOMAIN-SUFFIX, sgpstatp.com,{{{policy}}}
+DOMAIN-SUFFIX, sgsnssdk.com,{{{policy}}}
+DOMAIN-SUFFIX, tik-tokapi.com,{{{policy}}}
+DOMAIN-SUFFIX, tiktok-usts.net,{{{policy}}}
+DOMAIN-SUFFIX, tiktok.com,{{{policy}}}
+DOMAIN-SUFFIX, tiktok.in,{{{policy}}}
+DOMAIN-SUFFIX, tiktokcdn-eu.com,{{{policy}}}
+DOMAIN-SUFFIX, tiktokcdn-eu.net,{{{policy}}}
+DOMAIN-SUFFIX, tiktokcdn-in.com,{{{policy}}}
+DOMAIN-SUFFIX, tiktokcdn-us.com,{{{policy}}}
+DOMAIN-SUFFIX, tiktokcdn.com,{{{policy}}}
+DOMAIN-SUFFIX, tiktokd.net,{{{policy}}}
+DOMAIN-SUFFIX, tiktokd.org,{{{policy}}}
+DOMAIN-SUFFIX, tiktokglobalshop.com,{{{policy}}}
+DOMAIN-SUFFIX, tiktokglobalshopv.com,{{{policy}}}
+DOMAIN-SUFFIX, tiktokmusic.app,{{{policy}}}
+DOMAIN-SUFFIX, tiktokshop.com,{{{policy}}}
+DOMAIN-SUFFIX, tiktokstaticb.com,{{{policy}}}
+DOMAIN-SUFFIX, tiktokv.com,{{{policy}}}
+DOMAIN-SUFFIX, tiktokv.eu,{{{policy}}}
+DOMAIN-SUFFIX, tiktokv.us,{{{policy}}}
+DOMAIN-SUFFIX, tiktokw.us,{{{policy}}}
+DOMAIN-SUFFIX, tlivecdn.com,{{{policy}}}
+DOMAIN-SUFFIX, tlivepush.com,{{{policy}}}
+DOMAIN-SUFFIX, ttadsmanager.com,{{{policy}}}
+DOMAIN-SUFFIX, ttapis.com,{{{policy}}}
+DOMAIN-SUFFIX, ttdns2.com,{{{policy}}}
+DOMAIN-SUFFIX, ttlivecdn.com,{{{policy}}}
+DOMAIN-SUFFIX, ttoversea.net,{{{policy}}}
+DOMAIN-SUFFIX, ttoverseaus.net,{{{policy}}}
+DOMAIN-SUFFIX, ttwstatic.com,{{{policy}}}
+DOMAIN-SUFFIX, tzvbfs.com,{{{policy}}}
+DOMAIN-KEYWORD, bytedance.map.,{{{policy}}}
+DOMAIN-KEYWORD, musical.ly.,{{{policy}}}
+DOMAIN-KEYWORD, tiktokcdn-,{{{policy}}}
+DOMAIN-KEYWORD, tiktokcdn.com.,{{{policy}}}
+DOMAIN-KEYWORD, tiktokv.com.,{{{policy}}}
+DOMAIN-KEYWORD, ttcdn-tos.,{{{policy}}}
+DOMAIN-KEYWORD, ttlivecdn.com.,{{{policy}}}
+
+[URL Rewrite]
+^https:\/\/api-va\.tiktokv\.com\/api\/ad\/ _ reject
+^https:\/\/tnc\d+-platform-\w+\.tiktokv\.com\/get_domains\/ _ reject
+^(https?:\/\/(dm|tnc)[\w-]+\.\w+\.com\/.+)(\?)(.+) $1$3 302
+
+[Script]
+TikTok = type=http-request, pattern=https?:\/\/.+.(tiktokv|tiktokcdn).com\/.+(region\d?=CN|&mcc_mnc=\d+), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Loon/TikTok/JS/TikTok.js, tag = TikTok 解鎖, requires-body=true
+
+[MITM]
+hostname = %APPEND% *.byteoversea.com, *.tik-tokapi.com, *.tiktokv.com, *.tiktokcdn.com

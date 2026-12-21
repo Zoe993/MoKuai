@@ -1,0 +1,13 @@
+#!name=猫头鹰文件 - 文件管理器
+#!desc=管理和浏览存储在电脑、NAS上的文档、视频和音乐--登陆后解锁VIP
+#!category=🐹 BOBO Premium
+#!author=Mikephie[https://github.com/Mikephie/Script]
+#!homepage=https://apps.apple.com/app/id1638657012
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Owlfiles.png
+#!date=2026-01-21
+
+[Script]
+Owlfiles = type=http-response, pattern=^https?:\/\/www\.skyjos\.com(?::58080)?\/ws\/(?:validate|loadaccountinfo)\b, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Owlfiles/JS/Owlfiles.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% www.skyjos.com, *.skyjos.com:58080, *.skyjos.com

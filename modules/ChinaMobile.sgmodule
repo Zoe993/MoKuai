@@ -1,9 +1,12 @@
 #!name=中国移动净化[墨鱼版]
-#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、Rule-Hub、son.zhiaon.top（BlackSpacee）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）。
+#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、Rule-Hub、son.zhiaon.top（BlackSpacee）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）。
 #!category=去广告
 #!author=@ddgksf2013
 #!date=2026-12-04
 #!arguments=BottomClean:true, SearchPageClean:true, HomeBasicClean:true, HideTopFamily:false, HideTopAge:false, HideTopPhone:false, HideTopNearby:false, HideTopAI:false, HideTopEnterprise:false, CommunicationAdClean:true, MineClean:true, ServicePageClean:true, HideMyCheckIn:false, HideMyMarketing:false, HideMyServices:false, HideMyFamilyCube:false, HideMyDevicesCube:false, HideMyMiniProgram:false, HideMyDigitalHuman:false, HideMySelections:false, HideMyGroup:false, HideMyRingtone:false, HideMyCloudDrive:false, HideMyToolbox:false, HideMyLifeServices:false, CMCC_Cookie:false
+
+[General]
+force-http-engine-hosts = %APPEND% client.app.coc.10086.cn
 
 [Rule]
 AND,((DOMAIN,client.app.coc.10086.cn),(PROTOCOL,QUIC)),REJECT
@@ -15,6 +18,9 @@ IP-CIDR,120.240.95.37/32,REJECT,no-resolve
 [URL Rewrite]
 ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/explorePage\/getAdverList _ reject
 ^https?:\/\/(client\.app\.coc|app)\.10086\.cn\/biz-orange\/DN\/emotionMarket _ reject
+https://client.app.coc.10086.cn/biz-orange/DN/init/startInit _ reject
+https://client.app.coc.10086.cn/biz-orange/DN/multipleInterfaces/aggregationData _ reject
+https://client.app.coc.10086.cn/biz-orange/DN/toast/august/sortToast _ reject
 
 [Body Rewrite]
 http-response-jq ^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos 'if (.body? | type) == "array" then .body |= map(select(.adPosId != 66283)) else . end'
@@ -33,8 +39,8 @@ http-response-jq ^https?:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-fi
 ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit data-type=base64 data=IA== status-code=200
 
 [Script]
-chinamobile_ads = type=http-request, pattern=^https:\/\/ddgksf2013\.top\/__qx_chinamobile_blank__\/(aigou|entertainment)(\?|$), script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
-chinamobile_ads_2 = type=http-request, pattern=^https:\/\/dev\.coc\.10086\.cn\/coc3\/canvas\/rightsmarket-h5-canvas\/online\/home\?([^#]*&)?channelCode=P00000008211(&|$), script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
+chinamobile_ads = type=http-request, pattern=^https:\/\/ddgksf2013\.top\/__qx_chinamobile_blank__\/(aigou|entertainment)(\?|$), script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js
+chinamobile_ads_2 = type=http-request, pattern=^https:\/\/dev\.coc\.10086\.cn\/coc3\/canvas\/rightsmarket-h5-canvas\/online\/home\?([^#]*&)?channelCode=P00000008211(&|$), script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js
 chinamobile_ads_3 = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
 chinamobile_ads_4 = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/bottomNavigationService\/getNavigationInfo, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true
 chinamobile_ads_5 = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/getNavigation, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true

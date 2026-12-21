@@ -1,13 +1,13 @@
 #!name=百度翻译去广告
-#!desc=移除开屏广告、横幅广告，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
+#!desc=移除开屏广告、横幅广告，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id605670941
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BaiduTranslate.png
 #!date=2026-10-02 13:57:49
 
 [URL Rewrite]
-^https://fanyi-app\.baidu\.com/static/react-activity/page/courseBoutique\.html\? _ reject
+(?i)^https:\/\/fanyi-app\.baidu\.com\/static\/react-activity\/page\/courseBoutique\.html\? _ reject
 ^https?:\/\/mime\.baidu\.com\/v\d\/IosStart\/getStartInfo _ reject
 ^https?:\/\/mime\.baidu\.com\/v\d\/activity\/advertisement _ reject
 
@@ -17,6 +17,8 @@ http-response-jq ^https://fanyi-app\.baidu\.com/transapp/recitewd/myplan\? 'del(
 
 [Map Local]
 ^https://fanyi-app\.baidu\.com/transapp/v2/api/launch/config\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://fanyi-app\.baidu\.com/static/react-activity/page/courseBoutique\.html\? data-type=text data="" status-code=404
+(?i)^https:\/\/fanyi-app\.baidu\.com\/transapp\/v2\/api\/launch\/config\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
 hostname = %APPEND% fanyi-app.baidu.com, mime.baidu.com

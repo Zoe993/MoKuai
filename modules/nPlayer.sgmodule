@@ -1,0 +1,11 @@
+#!name=nPlayer 中文元数据修复
+#!desc=修复 nPlayer 在获取影片中文元数据时得到英文的问题
+#!category=🐹 BOBO Premium
+#!author=rartv[https://github.com/rartv/SurgeScript]
+#!date=2026-01-21
+
+[Script]
+nPlayer 中文元数据修复 = type=http-request, pattern=api_key=6829be025de07f56845fbb450f96dc0d, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/nPlayer/JS/nPlayer.js, requires-body=false, debug=false
+
+[MITM]
+hostname = %APPEND% api.themoviedb.org

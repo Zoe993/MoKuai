@@ -1,0 +1,9 @@
+#!name=网盘追剧 & 玩偶资源站直连
+#!desc=国内主流追剧网盘（115/阿里夸克UC/百度/天翼/迅雷/123/移动云盘/光鸭）与玩偶系资源站域名强制直连；规则源自 eulac-dev/Proxy，上游更新自动生效；模块规则位于主配置规则之前
+#!category=功能增强
+#!author=eulac-dev
+#!homepage=https://github.com/eulac-dev/Proxy
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/eulac-dev/Proxy/refs/heads/main/Loon/Rules/PanVod.lsr,DIRECT
+RULE-SET,https://raw.githubusercontent.com/eulac-dev/Proxy/refs/heads/main/Loon/Rules/ResourceSite.lsr,DIRECT

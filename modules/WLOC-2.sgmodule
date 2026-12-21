@@ -1,0 +1,17 @@
+#!name=ShadowLocPro
+#!desc=Apple修改定位；地图选点自动保存到代理工具本地持久化存储，WLOC 脚本直接读取。选点页面: https://shadowloc.ericvip.workers.dev/
+#!category=🐹 BOBO Enhance
+#!author=Mr.Eric[https://t.me/Mr_Alex]
+#!homepage=https://shadowloc.ericvip.workers.dev/
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Apple_WLOC/JS/JS-1/IMG/wloc.png
+#!date=2026-07-11
+
+[Script]
+ShadowLocPro = type=http-response, pattern=https:\/\/gs-loc(-cn)?\.apple\.com\/clls\/wloc, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Apple_WLOC/JS/JS-2/JS/QX/ShadowLocPro.js, requires-body=true
+ShadowLocClear = type=http-response, pattern=https:\/\/shadowloc\.ericvip\.workers\.dev\/api\/clear-location, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Apple_WLOC/JS/JS-2/JS/QX/ShadowLocClear.js, requires-body=true
+ShadowLocStatus = type=http-response, pattern=^https:\/\/shadowloc\.ericvip\.workers\.dev\/api\/location-status, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Apple_WLOC/JS/JS-2/JS/QX/ShadowLocStatus.js, requires-body=true
+ShadowLocSaveLocation = type=http-response, pattern=^https:\/\/shadowloc\.ericvip\.workers\.dev\/api\/save-location, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Apple_WLOC/JS/JS-2/JS/QX/ShadowLocSaveLocation.js, requires-body=true
+ShadowLoc = type=http-response, pattern=^https:\/\/gs-loc(-cn)?\.apple\.com\/clls\/wloc, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Apple_WLOC/JS/JS-3/JS/ShadowLoc.js, requires-body=true, binary-body-mode=true, timeout=30, max-size=0
+
+[MITM]
+hostname = %APPEND% shadowloc.ericvip.workers.dev, gs-loc.apple.com, gs-loc-cn.apple.com

@@ -1,0 +1,13 @@
+#!name=AGC Video Player
+#!desc=AGC解锁会员1-17
+#!category=🐹 BOBO Premium
+#!author=baby[https://github.com/Yu9191]
+#!homepage=https://apps.apple.com/app/id6670426427
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/AGC.png
+#!date=2026-01-21
+
+[Script]
+AGC = type=http-response, pattern=https://api.agcplayer.com/, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/AGC/JS/AGC.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.agcplayer.com

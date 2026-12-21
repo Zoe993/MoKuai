@@ -1,12 +1,12 @@
 #!name=酷狗铃声去广告
-#!desc=移除开屏广告，移除歌曲列表、播放器、搜索界面广告，移除悬浮广告和弹窗广告。
+#!desc=移除开屏广告，移除歌曲列表、播放器、搜索界面广告，移除悬浮广告和弹窗广告。（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KGRing.png
-#!date=2026-10-02 13:57:49
+#!author=Servant9527
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/KGRing.png
+#!date=2026-12-17 21:33
 
 [Map Local]
+(?i)^http:\/\/api\.ring\.kugou\.com\/user\/notice\/recommend$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^http://api\.ring\.kugou\.com/user/notice/recommend$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [MITM]

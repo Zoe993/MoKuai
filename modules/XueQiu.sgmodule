@@ -1,10 +1,9 @@
 #!name=雪球去广告
-#!desc=移除开屏广告、各类横幅广告、信息流广告、帖内广告、新用户定向广告、各类弹窗、股票精选推荐、基金精选推荐、聪明的投资者推荐、私募推荐、直播推荐。 融合来源：hub.kelee.one（可莉🅥）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、Rule-Hub。
+#!desc=移除开屏广告、各类横幅广告、信息流广告、帖内广告、新用户定向广告、各类弹窗、股票精选推荐、基金精选推荐、聪明的投资者推荐、私募推荐、直播推荐。（2026-12-16 10:08:29 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、Rule-Hub。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Snowball.png
-#!date=2026-10-02 13:57:49
+#!author=Servant9527
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Snowball.png
+#!date=2026-12-17 21:33
 #!arguments=clean_search_rec:true
 
 [Rule]
@@ -24,6 +23,22 @@ http-response-jq ^https?:\/\/open\.xueqiu\.com\/mpaas\/config\/content 'del(.dat
 http-response-jq ^https?://api\.xueqiu\.com/query/search/ai/v\d/recommend_search\.json 'if ({{{clean_search_rec}}} and type == "object" and (.data? | type) == "object") then .data.list = [] else . end'
 
 [Map Local]
+(?i)^https:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.+home_visitor_relation_config data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xueqiu\.com\/ucprofile\/api\/user\/batchGetUserBasicInfo\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xueqiu\.com\/lightsnow\/launch\/plan\/bee\/query\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xueqiu\.com\/lightsnow\/optional\/banner\/query\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xueqiu\.com\/snowflake-theme\/query\/v1\/hot_event\/rich_tag_new\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xueqiu\.com\/query\/search\/ai\/v2\/recommend_search\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xueqiu\.com\/query\/v1\/hot_event\/tag\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.+cube_detail_bottom_operation_trade_button data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xueqiu\.com\/recommend-proxy\/card\/zj_card\.json\?feed_id=207 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xueqiu\.com\/recommend-proxy\/card\/portfolio_tab_symbol\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/stock\.xueqiu\.com\/v5\/stock\/group\/recommend\/default\/list\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xueqiu\.com\/livestream\/structure\/live\/hotCard\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/fund\.xueqiu\.com\/fundx\/activity\/x\/web\/c\/index\/dataByCode\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xueqiu\.com\/analysis\/status\/v4\/underlying_product\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xueqiu\.com\/rainbow\/ai\/question\/generate\/status_question\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://api\.xueqiu\.com/snowpard/launch_strategy/query\.json\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://open\.xueqiu\.com/mpaas/config/content\?.+home_visitor_relation_config data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.xueqiu\.com/ucprofile/api/user/batchGetUserBasicInfo\.json data-type=text data="{}" status-code=200 header="Content-Type: application/json"

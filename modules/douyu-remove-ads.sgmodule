@@ -1,0 +1,26 @@
+#!name=斗鱼去广告
+#!desc=移除开屏、首页视频流、首页轮播图广告，移除直播间悬浮窗。（2026-12-16 11:01:25 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）。
+#!category=去广告
+#!author=Servant9527
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Douyu.png
+#!date=2026-12-17 21:33
+
+[Rule]
+URL-REGEX,"^http:\/\/linkmicschedule\.douyucdn\.cn\/im_schedule\/im_gate_list", REJECT
+AND, ((DEST-PORT, 18000), (PROTOCOL, STUN)), REJECT
+DOMAIN, stun1.douyucdn.cn, REJECT
+DOMAIN, stun1.qvb.qcloud.com, REJECT
+
+[Body Rewrite]
+http-response-jq ^https://apiv2\.douyucdn\.cn/japi/entrance/roomRes/nc/m/list 'del(.data.pendant_a, .data.entrance_d)'
+
+[Map Local]
+(?i)^https:\/\/rtbapi\.douyucdn\.cn\/japi\/sign\/app\/getinfo data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://rtbapi\.douyucdn\.cn/japi/sign/app/getinfo data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+
+[Script]
+移除首页轮播图和视频流广告 = type=http-response, pattern=^https:\/\/apiv2\.douyucdn\.cn\/mgapi\/livenc\/home\/getRecV3, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Douyu_Douyu_remove_ads.js, requires-body=true, max-size=-1
+Douyu_remove_ads = type=http-response, pattern=^https://apiv2\.douyucdn\.cn/mgapi/livenc/home/getRecV3, script-path=https://kelee.one/Resource/JavaScript/Douyu/Douyu_remove_ads.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% rtbapi.douyucdn.cn, apiv2.douyucdn.cn, venus.douyucdn.cn

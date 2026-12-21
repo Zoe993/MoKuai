@@ -4,5 +4,5 @@
 #!homepage=https://yfamilys.com
 
 [Script]
-AppStore限免APP = type=cron, cronexp=17 17 17 * * *, script-path=https://raw.githubusercontent.com/deezertidal/private/main/appsdoor.js, wake-system=true
+AppStore限免APP = type=cron, cronexp="17 17 17 * * *", script-path=https://raw.githubusercontent.com/deezertidal/private/main/appsdoor.js, wake-system=true
 Gofans = type=generic, script-path=https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/appsdoor.js, argument=icon=applelogo&color=#b8b8b8&appCount=

@@ -1,0 +1,13 @@
+#!name=Prisma-照片编辑器
+#!desc=解锁VIP
+#!category=🐹 BOBO Premium
+#!author=Yarmukhamedov[https://github.com/Yarmukhamedov/mitm],作者TG[https://t.me/+BVA7-Vq6FA9hZTNi]
+#!homepage=https://apps.apple.com/app/id1122649984
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Prisma.png
+#!date=2026-01-16
+
+[Script]
+Prisma = type=http-response, pattern=https://api.neuralprisma.com/receipt/ios, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Prisma/JS/Prisma.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.neuralprisma.com

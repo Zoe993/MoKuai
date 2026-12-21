@@ -1,12 +1,16 @@
 #!name=PICOOC去广告
-#!desc=移除开屏广告、悬浮广告，拦截发现页，精简我的页面。
+#!desc=移除开屏广告、悬浮广告，拦截发现页，精简我的页面。（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PICOOC.png
-#!date=2026-10-02 13:57:49
+#!author=Servant9527
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/PICOOC.png
+#!date=2026-12-17 21:33
 
 [Map Local]
+(?i)^https:\/\/api2\.picooc\.com\/v\d\/api\/focus\/strategy\/execute\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api2\.picooc\.com\/v\d\/api\/dietGuide\/query\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api2\.picooc\.com\/program\/listMainProgram\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/a\.picooc\.com\/v\d\/api\/camp\/sys\/config\/coupon\/pattern\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api2\.picooc\.com\/v\d\/api\/account\/getTabsInfo\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://api2\.picooc\.com/v\d/api/focus/strategy/execute\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api2\.picooc\.com/v\d/api/dietGuide/query\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api2\.picooc\.com/program/listMainProgram\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"

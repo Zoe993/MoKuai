@@ -4,4 +4,4 @@
 #!author=Black-Magic-Lab
 
 [Script]
-[遠傳心生活]每日簽到 = type=cron, cronexp=25 0 * * *, script-path=https://kinta.ma/surge/scripts/fet_checkin.js, timeout=10, wake-system=true
+[遠傳心生活]每日簽到 = type=cron, cronexp="25 0 * * *", script-path=https://kinta.ma/surge/scripts/fet_checkin.js, timeout=10, wake-system=true

@@ -1,8 +1,8 @@
 #!name=堆糖去广告
-#!desc=移除开屏广告、信息流广告、热搜排行榜广告、我的页面横幅广告，移除关注推荐，精简底部导航栏。
+#!desc=移除开屏广告、信息流广告、热搜排行榜广告、我的页面横幅广告，移除关注推荐，精简底部导航栏。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id533415763
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DuiTang.png
 #!date=2026-10-02 13:57:49
 
@@ -15,6 +15,9 @@ http-response-jq ^https://api-2\.duitang\.com/napi/settings/ 'del(.data.SPLASH_S
 ^https://xapi\.duitang\.com/napi/ads/\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api-2\.duitang\.com/napi/vienna/daren/daren/recommend/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://www\.duitang\.com/napi/hot/search/list/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/xapi\.duitang\.com\/napi\/ads\/\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api-2\.duitang\.com\/napi\/vienna\/daren\/daren\/recommend\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/www\.duitang\.com\/napi\/hot\/search\/list\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
-hostname = %APPEND% www.duitang.com, api-2.duitang.com, meta.duitang.com
+hostname = %APPEND% www.duitang.com, api-2.duitang.com, meta.duitang.com, xapi.duitang.com

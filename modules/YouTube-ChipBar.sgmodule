@@ -1,0 +1,22 @@
+#!name=YouTube 首页标签调控
+#!desc=首页标签重排、去广告、后台播放、画中画、默认开启原声字幕全部在本地处理。
+#!category=🐹 BOBO Enhance
+#!author=Hey-sayiwanna[https://github.com/Hey-sayiwanna/YouTube-ChipBar-Surge]
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/YouTube.png
+#!date=2026-12-21
+#!arguments=arg_d15b6491:IOS, arg_c19a2d35:true, arg_a8bb8923:true, arg_5e3474dd:true, NewToYou:second, arg_3c92b9d0:false, arg_c4f98077:Recently uploaded|最新上传, arg_2de358f5:Watched|已观看, arg_627d8f46:true, arg_4d7dbe88:false, arg_0069ee66:true, arg_13c0342c:true, arg_221dcbd4:true, Shorts:false, arg_f68c4753:false
+#!arguments-desc=1. 起播加速：IOS=开启（默认，YouTube 与 YouTube Music 都生效）；off=关闭（填 IOS 以外任何值都算关闭）。开启后起播不再经过 Maasea 的 Cloudflare 中转，由本模块在本地去广告、开后台播放与画中画。\n1b. 精简起播：true=起播时只向 YouTube 要播放信息（约 70 KB），推荐列表和评论由 App 随后加载，起播更快（默认）；false=一次要全（1～4 MB）。YouTube Music 始终一次要全。\n2. 自动开启字幕：true=进入视频默认打开原声字幕（配合双语字幕模块即为双语）；false=手动点 CC。\n3. 本地去广告：true=首页信息流、播放器广告、相关推荐与播放结束画面广告、搜索结果广告、Shorts 广告由本模块在本地删除，并开启后台播放与画中画（规则与 Maasea 一致，共用其缓存）；false=不处理。\n4. NewToYou位置：second（All 第1、New to you 第2）/ first / keep。仅保留核心标签：true 时只留 All、New to you 与置顶标签。\n5. 置顶标签 / 隐藏标签：多个关键词用竖线 | 分隔，填 off 关闭。\n6. 模块排序：越靠下优先级越高。只需两个模块：双语字幕在上，本模块在最底部；不再需要 Youtube (Music) Enhance（开着也不冲突，本模块会接管它的页面）。\n7. 歌词翻译：true=YouTube Music 歌词是日语、韩语、英语等外语时，每行下面加一行简体中文翻译（Google 翻译）；整首是中文（简体或繁体）原样不动；翻译失败就显示原歌词；false=不处理。\n8. 隐藏上传按钮：true=隐藏 YouTube 底栏中间的「+」；隐藏选段按钮：true=隐藏 YouTube Music 底栏「选段」；隐藏Shorts按钮：true=隐藏底栏 Shorts。YouTube Music 底栏的「升级」始终隐藏。\n9. 启用调试模式=true 时：把精简起播诊断信息写进 get_watch 返回数据末尾（App 会忽略），并把视频页请求的界面语言临时改为中文，用于测试请求改动是否生效；测完改回 false。
+
+[Rule]
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT
+
+[Map Local]
+^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback\?(?=.*[?&]c={{{arg_d15b6491}}}(?:_MUSIC)?&)(?=.*[?&]ack=) data-type=text data="" status-code=200 header="Content-Type:text/plain"
+
+[Script]
+youtube.chipbar.response = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(?:browse|next|search|guide|reel\/reel_watch_sequence)(\?.*)?$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/YouTube/JS/JS-7/JS/YouTube-Chipbar.v12.js, requires-body=true, binary-body-mode=true, timeout=10, argument="{\'ntyPos\':\'{{{NewToYou}}}\',\'coreOnly\':{{{arg_3c92b9d0}}},\'pinKeywords\':\'{{{arg_c4f98077}}}\',\'hideKeywords\':\'{{{arg_2de358f5}}}\',\'hideFeedback\':{{{arg_627d8f46}}},\'hideCompass\':{{{arg_4d7dbe88}}},\'adBlock\':{{{arg_5e3474dd}}},\'blockUpload\':{{{arg_13c0342c}}},\'blockImmersive\':{{{arg_221dcbd4}}},\'blockShorts\':{{{Shorts}}},\'autoCC\':{{{arg_a8bb8923}}},\'slimStart\':{{{arg_c19a2d35}}},\'debug\':{{{arg_f68c4753}}}}", engine=jsc, max-size=-1
+youtube.chipbar.watch.request = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(?:player|get_watch)(\?.*)?$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/YouTube/JS/JS-7/JS/YouTube-Chipbar.v12.js, requires-body=true, binary-body-mode=true, timeout=5, argument="{\'ntyPos\':\'{{{NewToYou}}}\',\'coreOnly\':{{{arg_3c92b9d0}}},\'pinKeywords\':\'{{{arg_c4f98077}}}\',\'hideKeywords\':\'{{{arg_2de358f5}}}\',\'hideFeedback\':{{{arg_627d8f46}}},\'hideCompass\':{{{arg_4d7dbe88}}},\'adBlock\':{{{arg_5e3474dd}}},\'blockUpload\':{{{arg_13c0342c}}},\'blockImmersive\':{{{arg_221dcbd4}}},\'blockShorts\':{{{Shorts}}},\'autoCC\':{{{arg_a8bb8923}}},\'slimStart\':{{{arg_c19a2d35}}},\'debug\':{{{arg_f68c4753}}}}", engine=webview, max-size=262144
+youtube.music.lyrics.response = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/get_panel(\?.*)?$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/YouTube/JS/JS-7/JS/YouTube-Music-Lyrics.v9.js, requires-body=true, binary-body-mode=true, timeout=10, argument={\"lyricsTranslate\":{{{arg_0069ee66}}}}, engine=webview, max-size=2097152
+
+[MITM]
+hostname = %APPEND% youtubei.googleapis.com, *.googlevideo.com

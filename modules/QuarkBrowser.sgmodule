@@ -1,8 +1,8 @@
 #!name=夸克去广告
-#!desc=移除阅读广告、各页面弹窗及横幅，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、Rule-Hub、son.zhiaon.top（奶思）。
+#!desc=移除阅读广告、各页面弹窗及横幅，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id1160172628
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QuarkBrowser.png
 #!date=2026-10-02 13:57:49
 #!arguments=kxke_enable:true
@@ -13,6 +13,8 @@ http-response-jq ^https://open-cms-api\.quark\.cn/open-cms\? 'del(.result.cms_ho
 [Map Local]
 ^https://stars\.shuqireader\.com/kkios/render/load/resource/app$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://stars\.shuqireader\.com/kkios/render/load/resource/appConfig$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/stars\.shuqireader\.com\/kkios\/render\/load\/resource\/app$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/stars\.shuqireader\.com\/kkios\/render\/load\/resource\/appConfig$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://stars\.shuqireader\.com/kkios/render/load/resource/app(?:Config)?$ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [Script]

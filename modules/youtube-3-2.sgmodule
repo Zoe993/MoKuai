@@ -1,8 +1,8 @@
 #!name=Youtube (Music) Enhance
-#!desc=适用于 Youtube & Youtube Music 融合来源：son.zhiaon.top（elnfnoosm）、son.zhiaon.top（奶思）、son.zhiaon.top（mickeu）、ree.vki.im。
+#!desc=适用于 Youtube & Youtube Music 融合来源：son.zhiaon.top（elnfnoosm）、son.zhiaon.top（mickeu）、son.zhiaon.top（Servant9527）、ree.vki.im。
 #!category=影音
 #!author=elnfnoosm
-#!arguments=arg_1c62dce7:true, arg_9193a7ed:true, arg_d063b53f:zh-Hans, arg_64c4fefc:zh-Hans, arg_7239f64a:jsc, arg_f68c4753:false, youtube_enable:true, policy:Proxy
+#!arguments=arg_1c62dce7:true, arg_9193a7ed:true, arg_d063b53f:zh-Hans, arg_64c4fefc:zh-Hans, arg_7239f64a:jsc, arg_f68c4753:false, policy:Proxy
 #!arguments-desc=- 屏蔽参数：[true, false] \n- 翻译参数：[语言代码, off] \n- 脚本引擎：[auto, jsc, webview]\n\n1. 语言代码遵循 Google Translate Languages Codes, 当填入 off 时关闭翻译\n2. 推荐使用 jsc 引擎，但你仍可以切换成 webview 体验 Surge 新特性\n3. 开启调试模式用于输出更多日志
 
 [Rule]
@@ -16,9 +16,9 @@ AND,((SRC-IP,100.64.0.0/10),(DOMAIN,youtubei.googleapis.com)),{{{policy}}}
 
 [Script]
 youtube.request = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|reel\/reel_watch_sequence|get_watch), script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js, requires-body=true, binary-body-mode=true, engine={{{arg_7239f64a}}}, max-size=-1
-youtube.response = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch), script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js, requires-body=true, binary-body-mode=true, argument={"lyricLang":"{{{arg_64c4fefc}}}","captionLang":"{{{arg_d063b53f}}}","blockUpload":{{{arg_1c62dce7}}},"blockImmersive":{{{arg_9193a7ed}}},"debug":{{{arg_f68c4753}}}}, engine={{{arg_7239f64a}}}, max-size=-1
-youtube.request.init = type=http-request, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*, script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js, requires-body=true, binary-body-mode=true, argument={"captionLang":"{{{arg_d063b53f}}}"}, max-size=-1,enable={{{youtube_enable}}}
-youtube.request.log_event = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event, script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js, requires-body=true, binary-body-mode=true, max-size=-1,enable={{{youtube_enable}}}
+youtube.response = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch), script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js, requires-body=true, binary-body-mode=true, argument="{'lyricLang':'{{{arg_64c4fefc}}}','captionLang':'{{{arg_d063b53f}}}','blockUpload':{{{arg_1c62dce7}}},'blockImmersive':{{{arg_9193a7ed}}},'debug':{{{arg_f68c4753}}}}", engine={{{arg_7239f64a}}}, max-size=-1
+youtube.request.init = type=http-request, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*, script-path=https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/youtube.request.js, requires-body=true, binary-body-mode=true, argument={"captionLang":"{{{arg_d063b53f}}}"}, max-size=-1
+youtube.request.log_event = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event, script-path=https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/youtube.request.js, requires-body=true, binary-body-mode=true, max-size=-1
 ytmusic-init = type=http-request, pattern=^https:\/\/[\w-]+\.googlevideo\.com(?::443)?\/initplayback\?, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/YouTubeMusic.js?v=b3d79b662087, timeout=3
 ytmusic-player = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com(?::443)?\/youtubei\/v1\/(?:player|next|get_watch|guide)(?:\?|$), script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/YouTubeMusic.js?v=b3d79b662087, requires-body=true, binary-body-mode=true, timeout=5, max-size=4194304
 

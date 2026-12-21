@@ -1,16 +1,21 @@
-#!name=Twitch去廣告
-#!desc=Avoid Twitch ads by grabbing video playlists from Russia 融合来源：ddgksf2013.top（Yswag）、son.zhiaon.top（奶思）。
-#!category=去广告
-#!author=Yswag
+#!name=Twitch
+#!desc=- 直播页｜置顶消息（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、ddgksf2013.top（Yswag）、son.zhiaon.top（奶思）。
+#!category=ad
+#!icon=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Twitch.png
 #!arguments=luminous:https://as.luminous.dev
-#!arguments-desc=預設使用luminous-ttv作者提供的實例，更多請參考作者repo或者自建\nhttps://lb-eu.cdn-perfprod.com\nhttps://lb-eu2.cdn-perfprod.com\nhttps://lb-na.cdn-perfprod.com\nhttps://lb-as.cdn-perfprod.com\nhttps://lb-sa.cdn-perfprod.com\nhttps://twitch.zzls.xyz\nhttps://eu.luminous.dev\nhttps://eu2.luminous.dev\nhttps://as.luminous.dev
+
+[General]
+force-http-engine-hosts = %APPEND% gql.twitch.tv
 
 [Rule]
 DOMAIN-SUFFIX,fan.twitch.tv,REJECT
 DOMAIN-SUFFIX,spade.twitch.tv,REJECT
 
+[Body Rewrite]
+http-response-jq https://gql.twitch.tv/gql 'walk(if type == "object" and has("pinnedChatMessages") then .pinnedChatMessages.edges = [] else . end)'
+
 [Script]
 Twitch去廣告 = type=http-response, pattern=https://usher.ttvnw.net/(api/channel/hls|vod), script-path=https://raw.githubusercontent.com/Yswag/for-own-use/main/js/twitchAdBlock.js, requires-body=true, binary-body-mode=false, argument={{{luminous}}}, max-size=0
 
 [MITM]
-hostname = %APPEND% usher.ttvnw.net
+hostname = %APPEND% gql.twitch.tv, usher.ttvnw.net

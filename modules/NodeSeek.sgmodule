@@ -1,21 +1,29 @@
 #!name=NodeSeek & DeepFlood
-#!desc=NodeSeek、DeepFlood 每日签到，可设奖励模式。（由 Stash 覆写转换）
+#!desc=NodeSeek、DeepFlood 每日签到，可设奖励模式。（由 Stash 覆写转换） 融合来源：Rule-Hub、qsoyq/stash（qsoyq）。
 #!category=定时任务
 #!author=your98k
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/nodeseek.png
-#!arguments=Cookie_NodeSeek:true, Task_NodeSeek:true, Cron_NodeSeek:0 0 1 * * *, Mode_NodeSeek:default, Cookie_DeepFlood:true, Task_DeepFlood:true, Cron_DeepFlood:0 0 1 * * *, Mode_DeepFlood:default, policy:Proxy
+#!arguments=Cookie_NodeSeek:true, Task_NodeSeek:true, Cron_NodeSeek:0 0 1 * * *, Mode_NodeSeek:default, Cookie_DeepFlood:true, Task_DeepFlood:true, Cron_DeepFlood:0 0 1 * * *, Mode_DeepFlood:default, policy:Proxy, block_ads:true, hide_carousel:true, hide_sidebar_panels:true, hide_fast_nav:true, hide_signature:true, hide_footer:true, direct_external_links:true, show_inside_nav:true, navigation_order:"[\"日常\",\"技术\",\"情报\",\"拼车\",\"内版\"]", enable_swipe:true, fix_nnw_avatar:false, auto_checkin:off
 #!arguments-desc=Cookie_NodeSeek: [NodeSeek]每日签到Cookie，true 开 / false 关。 Task_NodeSeek: [NodeSeek]每日签到Task，true 开 / false 关。 Cron_NodeSeek: [NodeSeek]定时参数Cron，默认 0 0 1 * * *。 Mode_NodeSeek: [NodeSeek]奖励模式Mode，可选 default / random，默认 default。填错值会报错。 Cookie_DeepFlood: [DeepFlood]每日签到Cookie，true 开 / false 关。 Task_DeepFlood: [DeepFlood]每日签到Task，true 开 / false 关。 Cron_DeepFlood: [DeepFlood]定时参数Cron，默认 0 0 1 * * *。 Mode_DeepFlood: [DeepFlood]奖励模式Mode，可选 default / random，默认 default。填错值会报错。 policy: 代理策略组（改成你配置里的代理策略组名），默认 Proxy。
+
+[General]
+force-http-engine-hosts = %APPEND% www.nodeseek.com
 
 [Rule]
 DOMAIN-SUFFIX,nodeseek.com,{{{policy}}}
 DOMAIN-SUFFIX,deepflood.com,{{{policy}}}
+
+[Body Rewrite]
+http-response-jq https://www.nodeseek.com/api/promotion/list 'if {{{block_ads}}} then .data=[] else . end'
 
 [Script]
 NodeSeek_checkin = type=http-request,pattern=^https://www\.nodeseek\.com/api/account/getInfo/\d+\?readme=1$,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/NodeSeek.checkin.js,script-update-interval=86400,argument=Cookie_NodeSeek={{{Cookie_NodeSeek}}}&Task_NodeSeek={{{Task_NodeSeek}}}&Cron_NodeSeek={{{Cron_NodeSeek}}}&Mode_NodeSeek={{{Mode_NodeSeek}}}&Cookie_DeepFlood={{{Cookie_DeepFlood}}}&Task_DeepFlood={{{Task_DeepFlood}}}&Cron_DeepFlood={{{Cron_DeepFlood}}}&Mode_DeepFlood={{{Mode_DeepFlood}}}
 DeepFlood_checkin = type=http-request,pattern=^https://www\.deepflood\.com/api/account/getInfo/\d+\?readme=1$,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/DeepFlood.checkin.js,script-update-interval=86400,argument=Cookie_NodeSeek={{{Cookie_NodeSeek}}}&Task_NodeSeek={{{Task_NodeSeek}}}&Cron_NodeSeek={{{Cron_NodeSeek}}}&Mode_NodeSeek={{{Mode_NodeSeek}}}&Cookie_DeepFlood={{{Cookie_DeepFlood}}}&Task_DeepFlood={{{Task_DeepFlood}}}&Cron_DeepFlood={{{Cron_DeepFlood}}}&Mode_DeepFlood={{{Mode_DeepFlood}}}
 NodeSeek_checkin_2 = type=cron,cronexp="0 9 * * *",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/NodeSeek.checkin.js,script-update-interval=86400,argument=Cookie_NodeSeek={{{Cookie_NodeSeek}}}&Task_NodeSeek={{{Task_NodeSeek}}}&Cron_NodeSeek={{{Cron_NodeSeek}}}&Mode_NodeSeek={{{Mode_NodeSeek}}}&Cookie_DeepFlood={{{Cookie_DeepFlood}}}&Task_DeepFlood={{{Task_DeepFlood}}}&Cron_DeepFlood={{{Cron_DeepFlood}}}&Mode_DeepFlood={{{Mode_DeepFlood}}}
 DeepFlood_checkin_2 = type=cron,cronexp="0 9 * * *",timeout=60,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/DeepFlood.checkin.js,script-update-interval=86400,argument=Cookie_NodeSeek={{{Cookie_NodeSeek}}}&Task_NodeSeek={{{Task_NodeSeek}}}&Cron_NodeSeek={{{Cron_NodeSeek}}}&Mode_NodeSeek={{{Mode_NodeSeek}}}&Cookie_DeepFlood={{{Cookie_DeepFlood}}}&Task_DeepFlood={{{Task_DeepFlood}}}&Cron_DeepFlood={{{Cron_DeepFlood}}}&Mode_DeepFlood={{{Mode_DeepFlood}}}
+nodeseek = type=http-request,pattern=https://www.nodeseek.com/avatar/,requires-body=true,max-size=1048576,timeout=20,script-path=https://raw.githubusercontent.com/qsoyq/stash/main/script/ad/nodeseek.js,script-update-interval=86400,argument={"fix_nnw_avatar":{{{fix_nnw_avatar}}}}
+nodeseek_2 = type=http-response,pattern=https://www.nodeseek.com/(post-.*|categories.*|space.*|$),requires-body=true,max-size=1048576,timeout=20,script-path=https://raw.githubusercontent.com/qsoyq/stash/main/script/ad/nodeseek.js,script-update-interval=86400,argument='{"hide_carousel":{{{hide_carousel}}},"hide_sidebar_panels":{{{hide_sidebar_panels}}},"hide_fast_nav":{{{hide_fast_nav}}},"hide_signature":{{{hide_signature}}},"hide_footer":{{{hide_footer}}},"direct_external_links":{{{direct_external_links}}},"show_inside_nav":{{{show_inside_nav}}},"navigation_order":"{{{navigation_order}}}","enable_swipe":{{{enable_swipe}}},"auto_checkin":"{{{auto_checkin}}}"}'
 
 [MITM]
 hostname = %APPEND% www.nodeseek.com, www.deepflood.com

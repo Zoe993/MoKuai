@@ -1,0 +1,13 @@
+#!name=山丘阅读解锁Vip
+#!desc=山丘阅读解锁Vip.
+#!category=🐹 BOBO Premium
+#!author=Mike-offers[https://github.com/Mike-offers/Rewrite]
+#!homepage=https://apps.apple.com/app/id1307517930
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/SQYD.png
+#!date=2026-01-21
+
+[Script]
+SQYD = type=http-response, pattern=^https?:\/\/(((m|i)\.815616\.xyz)|175\.178\.52\.149:88)\/api\/v\d\/myinfo, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/SQYD/JS/SQYD.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% m.815616.xyz, i.815616.xyz, 175.178.52.149

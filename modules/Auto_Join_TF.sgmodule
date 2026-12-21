@@ -1,8 +1,8 @@
 #!name=自动加入TestFlight
-#!desc=自动监控TestFlight名额，一旦有新的名额即刻加入。
+#!desc=自动监控TestFlight名额，一旦有新的名额即刻加入。 融合来源：hub.kelee.one（奶思, DecoAri, xream）、son.zhiaon.top（Servant9527）。
 #!category=定时任务
 #!author=奶思[https://github.com/fmz200], DecoAri[https://github.com/DecoAri], xream[https://github.com/xream]
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id899247664
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TestFlight.png
 #!date=2026-10-02 13:57:49
 #!arguments=CaptureAccountToken:false, RunTask:"false", RunMonitor:"true", TaskCron:"0 0/2 * * * *", TaskMonitor:"0 * * * * *", policy:Proxy
@@ -14,3 +14,7 @@ DOMAIN, testflight.apple.com,{{{policy}}}
 CaptureAccountToken = type=http-request, pattern=^https?://testflight\.apple\.com/v3/accounts/.*/apps$, script-path=https://kelee.one/Resource/JavaScript/TestFlight/CaptureAccountToken.js, requires-body=true, enable={{{CaptureAccountToken}}}
 AutoJoinTF = type=cron, cronexp="{{{TaskCron}}}", script-path=https://kelee.one/Resource/JavaScript/TestFlight/AutoJoinTF.js, enable={{{RunTask}}}, timeout=600
 AutoMonitorTF = type=cron, cronexp="{{{TaskMonitor}}}", script-path=https://kelee.one/Resource/JavaScript/TestFlight/AutoMonitorTF.js, enable={{{RunMonitor}}}, timeout=30
+{{{CaptureAccountToken}}}获取账号令牌 = type=http-request, pattern=^https?:\/\/testflight\.apple\.com\/v3\/accounts\/.*\/apps$, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/TestFlight_CaptureAccountToken.js
+
+[MITM]
+hostname = %APPEND% testflight.apple.com

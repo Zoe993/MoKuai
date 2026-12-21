@@ -5,4 +5,4 @@
 #!icon=https://raw.githubusercontent.com/Orz-3/mini/master/Color/MovieCalendar.png
 
 [Script]
-热映电影 = type=cron, cronexp=9 9 9 * * *, script-path=https://yfamilys.com/plugin/movie.js, timeout=10, wake-system=true, enable=true, script-update-interval=0
+热映电影 = type=cron, cronexp="9 9 9 * * *", script-path=https://yfamilys.com/plugin/movie.js, timeout=10, wake-system=true, enable=true, script-update-interval=0

@@ -1,0 +1,70 @@
+#!name=Fuck Telegram bad IPs
+#!desc=将 tg 的垃圾 IP 转移到好的 IP 上 融合来源：BOBO Module Hub（Repcz）、BOBO Module Hub（Repcz, sooyaaabo）。
+#!category=⚙️ ▸ Function
+#!author=Repcz[https://github.com/Repcz/Tool]
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Telegram-01.png
+#!date=2026-01-21
+#!arguments=t_me_redirect:"Telegram", policy:Proxy
+
+[General]
+use-local-host-item-for-proxy = true
+
+[Rule]
+DOMAIN-SUFFIX, swiftgram.app,{{{policy}}}
+DOMAIN-SUFFIX, iturrit.com,{{{policy}}}
+DOMAIN-SUFFIX, imem.app,{{{policy}}}
+DOMAIN-SUFFIX, nicegram.app,{{{policy}}}
+DOMAIN-SUFFIX, nicegram.cloud,{{{policy}}}
+DOMAIN-SUFFIX, intentchat.app,{{{policy}}}
+DOMAIN-SUFFIX, comments.app,{{{policy}}}
+DOMAIN-SUFFIX, mbrx.app,{{{policy}}}
+DOMAIN-SUFFIX, contest.com,{{{policy}}}
+DOMAIN-SUFFIX, stel.com,{{{policy}}}
+DOMAIN-SUFFIX, tdesktop.com,{{{policy}}}
+DOMAIN-SUFFIX, telegramdownload.com,{{{policy}}}
+DOMAIN-SUFFIX, tg.dev,{{{policy}}}
+DOMAIN-SUFFIX, usercontent.dev,{{{policy}}}
+DOMAIN-SUFFIX, quiz.directory,{{{policy}}}
+DOMAIN-SUFFIX, telegram.dog,{{{policy}}}
+DOMAIN-SUFFIX, t.me,{{{policy}}}
+DOMAIN-SUFFIX, telegram.me,{{{policy}}}
+DOMAIN-SUFFIX, tx.me,{{{policy}}}
+DOMAIN-SUFFIX, telega.one,{{{policy}}}
+DOMAIN-SUFFIX, cdn-telegram.org,{{{policy}}}
+DOMAIN-SUFFIX, graph.org,{{{policy}}}
+DOMAIN-SUFFIX, telegram.org,{{{policy}}}
+DOMAIN-SUFFIX, telegram-cdn.org,{{{policy}}}
+DOMAIN-SUFFIX, telesco.pe,{{{policy}}}
+DOMAIN-SUFFIX, legra.ph,{{{policy}}}
+DOMAIN-SUFFIX, telegra.ph,{{{policy}}}
+DOMAIN-SUFFIX, telegram.space,{{{policy}}}
+DOMAIN-KEYWORD, nicegram,{{{policy}}}
+IP-CIDR,5.28.192.0/18,{{{policy}}}, no-resolve
+IP-CIDR,91.108.0.0/16,{{{policy}}}, no-resolve
+IP-CIDR,109.239.140.0/24,{{{policy}}}, no-resolve
+IP-CIDR,149.154.160.0/20,{{{policy}}}, no-resolve
+IP-CIDR6,2001:67c:4e8::/48,{{{policy}}}, no-resolve
+IP-CIDR6,2001:b28:f23c::/47,{{{policy}}}, no-resolve
+IP-CIDR6,2001:b28:f23f::/48,{{{policy}}}, no-resolve
+IP-CIDR6,2a0a:f280::/29,{{{policy}}}, no-resolve
+IP-ASN, 44907,{{{policy}}}, no-resolve
+IP-ASN, 59930,{{{policy}}}, no-resolve
+IP-ASN, 62014,{{{policy}}}, no-resolve
+IP-ASN, 62041,{{{policy}}}, no-resolve
+IP-ASN, 211157,{{{policy}}}, no-resolve
+
+[Script]
+t_me_redirect_js_requires_body_false_tag_Telegram_t = type=http-response, pattern=(https:\/\/)?t\.me\/(.+), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/FuckTelegram/JS/t.me_redirect.js, requires-body = false, tag = [Telegram]t.me重定向, requires-body=true, argument=t_me_redirect={{{t_me_redirect}}}
+
+[Host]
+91.108.56.100 = 91.108.56.147,91.108.56.135,91.108.56.130
+91.108.56.101 = 91.108.56.147,91.108.56.135,91.108.56.130
+91.108.56.104 = 91.108.56.147,91.108.56.135,91.108.56.130
+91.108.56.107 = 91.108.56.147,91.108.56.135,91.108.56.130
+91.108.56.125 = 91.108.56.147,91.108.56.135,91.108.56.130
+91.108.56.126 = 91.108.56.147,91.108.56.135,91.108.56.130
+91.108.56.128 = 91.108.56.147,91.108.56.135,91.108.56.130
+91.108.56.156 = 91.108.56.147,91.108.56.135,91.108.56.130
+
+[MITM]
+hostname = %APPEND% t.me

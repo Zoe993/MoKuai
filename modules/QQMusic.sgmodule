@@ -1,5 +1,5 @@
 #!name=QQ音乐
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、BOBO Module Hub（奶思）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -54,6 +54,7 @@ DOMAIN, tp2p.kg.qq.com, REJECT
 DOMAIN, twns.p2ptun.qq.com, REJECT
 AND,((DOMAIN,y.gtimg.cn),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,music.y.qq.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN-SUFFIX,beacon.qq.com,REJECT
 
 [URL Rewrite]
 ^https?:\/\/us\.l\.qq\.com\/exapp _ reject

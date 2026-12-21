@@ -4,4 +4,4 @@
 #!author=Black-Magic-Lab
 
 [Script]
-[物流機器人]登記蝦皮包裹 = type=cron, cronexp=0 0 * * *, script-path=https://kinta.ma/surge/scripts/shopee_delivery_bot_query.js, timeout=30, wake-system=true
+[物流機器人]登記蝦皮包裹 = type=cron, cronexp="0 0 * * *", script-path=https://kinta.ma/surge/scripts/shopee_delivery_bot_query.js, timeout=30, wake-system=true

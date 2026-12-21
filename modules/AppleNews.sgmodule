@@ -1,0 +1,29 @@
+#!name=Apple News双语去广告
+#!desc=支持 Apple News（iOS / iPadOS / macOS，含普通新闻稿与 News+ 杂志）。\n主要功能：去除信息流与文章内动态广告，默认走微软翻译在原生排版内生成轻字重次级灰中英双语对照（保留超链接与首字下沉）。\n自定义：模块参数（可切换繁体中文）。
+#!category=🐹 BOBO Enhance
+#!author=Hey-sayiwanna[https://github.com/Hey-sayiwanna/Surge-Modules]
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/IMG/iRingo/News.png
+#!date=2026-12-21
+#!arguments=trad:false, engine:"microsoft", policy:"跟随规则", style:"双语精排"
+
+[Rule]
+DOMAIN-SUFFIX,iadsdk.apple.com,REJECT-NO-DROP
+DOMAIN,iadcontent.apple.com,REJECT-NO-DROP
+DOMAIN,iadmoo.apple.com,REJECT-NO-DROP
+DOMAIN,iadworkbench.apple.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,iad.apple.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,iad-apple.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,advp.apple.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,qwapi.com,REJECT-NO-DROP
+DOMAIN,qwapi.apple.com,REJECT-NO-DROP
+DOMAIN,banners.itunes.apple.com,REJECT-NO-DROP
+AND,((DOMAIN,c.apple.news),(PROTOCOL,QUIC)),REJECT-NO-DROP
+
+[URL Rewrite]
+^https?:\/\/(?:(?:[^\/:]+\.)?iadsdk\.apple\.com|iadcontent\.apple\.com|iadmoo\.apple\.com|iadworkbench\.apple\.com|(?:[^\/:]+\.)?iad\.apple\.com|(?:[^\/:]+\.)?iad-apple\.com|(?:[^\/:]+\.)?advp\.apple\.com|(?:[^\/:]+\.)?qwapi\.com|qwapi\.apple\.com|banners\.itunes\.apple\.com)(?::\d+)?\/ _ reject
+
+[Script]
+AppleNews_v3 = type=http-response, pattern=^https?:\/\/c\.apple\.news\/(?:(?!AgEk)AgE[A-Za-z0-9_-]+|P\/1\/[^/?#]+\/imgfile(?:\?|$)), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/AppleNews/JS/AppleNews.v3.js, requires-body=true, timeout=15, binary-body-mode=true,argument=trad={{{trad}}}&engine={{{engine}}}&policy={{{policy}}}&style={{{style}}}
+
+[MITM]
+hostname = %APPEND% c.apple.news, iadsdk.apple.com, *.iadsdk.apple.com, iadcontent.apple.com, iadmoo.apple.com, iadworkbench.apple.com, *.iad.apple.com, *.iad-apple.com, *.advp.apple.com, *.qwapi.com, qwapi.apple.com, banners.itunes.apple.com

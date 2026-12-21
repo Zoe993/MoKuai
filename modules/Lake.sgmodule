@@ -1,0 +1,13 @@
+#!name=Lake涂色书
+#!desc=Lake涂色书-解锁订阅
+#!category=🐹
+#!author=枫叶afengye[https://github.com/afengye/QX]
+#!homepage=https://apps.apple.com/app/id1183717726
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Lake.png
+#!date=2026-01-21
+
+[Script]
+Lake = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/.+$), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Lake/JS/Lake.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.revenuecat.com

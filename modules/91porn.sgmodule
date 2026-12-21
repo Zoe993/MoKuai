@@ -1,0 +1,17 @@
+#!name=91porn
+#!desc=- 视频播放页\n    - 视频播放支持方向键左右前进/退后\n- 页面图片广告\n- 页面页脚\n- 顶部用户信息（由 Stash 覆写转换）
+#!category=enhance
+#!icon=https://91porn.com/favicon.ico
+
+[General]
+force-http-engine-hosts = %APPEND% 91porn.com, mp4.blkj58.com, vthumb.killcovid2021.com
+
+[URL Rewrite]
+https://vthumb.killcovid2021.com/300vip_and_yqm.mp4 _ reject
+https://mp4.blkj58.com/fh.mp4 _ reject
+
+[Script]
+91porn = type=http-response,pattern=https://91porn.com/.*\.php,requires-body=true,binary-body-mode=true,max-size=1048576,timeout=20,script-path=https://raw.githubusercontent.com/qsoyq/stash/main/script/ad/91porn.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% 91porn.com, vthumb.killcovid2021.com, mp4.blkj58.com

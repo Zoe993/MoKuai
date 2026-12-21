@@ -4,7 +4,7 @@
 #!author=Black-Magic-Lab
 
 [Script]
-[蝦蝦果園]自動種植 = type=cron, cronexp=0 0 * * *, script-path=https://kinta.ma/surge/scripts/shopee_auto_crop.js, timeout=30, wake-system=true
+[蝦蝦果園]自動種植 = type=cron, cronexp="0 0 * * *", script-path=https://kinta.ma/surge/scripts/shopee_auto_crop.js, timeout=30, wake-system=true
 
 [MITM]
 hostname = %APPEND% games.shopee.tw

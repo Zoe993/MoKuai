@@ -1,0 +1,11 @@
+#!name=节点检测工具 𝕂
+#!desc=节点网速测试、节点解锁状况、节点风险查询、节点入口落地查询
+#!category=🐹 BOBO面板模块
+#!author=KOP-XIAO[https://github.com/KOP-XIAO], xream[https://github.com/xream], Keywos[https://github.com/Keywos], dcpengx[https://github.com/dcpengx], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!date=2025-12-23
+
+[Script]
+NodeSpeedtest = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Loon/NodeTools/JS/NodeSpeedtest.js, timeout = 10, tag = 节点网速测试 𝕂, img-url = speedometer
+NodeUnlockDetection_js_timeout_20_tag_节点解锁查询_𝕂_img_url_play = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Loon/NodeTools/JS/NodeUnlockDetection.js, timeout = 20, tag = 节点解锁查询 𝕂, img-url = play.circle
+NodeLocation_js_timeout_10_tag_节点风险查询_𝕂_img_url_asterisk = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Loon/NodeTools/JS/NodeLocation.js, timeout = 10, tag = 节点风险查询 𝕂, img-url = asterisk.circle
+NodeInfo = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Loon/NodeTools/JS/NodeInfo.js, tag = 入口落地查询 𝕂, img-url = network

@@ -1,27 +1,30 @@
 #!name= iRingo: 📰 News
-#!desc=1.自定义解锁News的地区\n2.Coming Soon… 融合来源：son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）、nutrepo.com（iRingo）。
+#!desc=1.自定义解锁News的地区\n2.Coming Soon…\n注：该插件包含代理规则，安装过程中需要匹配代理策略组为🇺🇸🇬🇧🇨🇦🇦🇺线路，使用过程中gateway.icloud.com会走与News相同的代理线路。 融合来源：nutrepo.com（iRingo）、son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）、BOBO Module Hub（VirgilClyne）。
 #!category= iRingo
 #!author=VirgilClyne[https://github.com/VirgilClyne]
-#!homepage=https://NSRingo.github.io/guide/apple-news
+#!homepage=http://boxjs.com/#/app/iRingo.News
 #!icon=https://developer.apple.com/assets/elements/icons/news/news-128x128.png
 #!date=2024-12-10 04:32:39
 #!version=3.2.1
-#!arguments=Proxy:🇺🇸美国, CountryCode:"US", NewsPlusUser:true, LogLevel:"WARN", policy:Proxy
-#!arguments-desc=Proxy: News 分流规则使用的策略名\nCountryCode: 国家或地区代码\n    ├ AUTO: 🇺🇳自动（跟随地区检测结果）\n    ├ CN: 🇨🇳中国大陆\n    ├ HK: 🇭🇰香港\n    ├ TW: 🇹🇼台湾\n    ├ SG: 🇸🇬新加坡\n    ├ US: 🇺🇸美国\n    ├ JP: 🇯🇵日本\n    ├ AU: 🇦🇺澳大利亚\n    ├ GB: 🇬🇧英国\n    ├ KR: 🇰🇷韩国\n    ├ CA: 🇨🇦加拿大\n    └ IE: 🇮🇪爱尔兰\n不同国家或地区提供的内容或有差别。\n\nNewsPlusUser: [搜索]显示News+内容\n是否显示News+搜索结果。\n\nLogLevel: [调试] 日志等级\n    ├ OFF: 关闭\n    ├ ERROR: ❌ 错误\n    ├ WARN: ⚠️ 警告\n    ├ INFO: ℹ️ 信息\n    ├ DEBUG: 🅱️ 调试\n    └ ALL: 全部\n选择脚本日志的输出等级，低于所选等级的日志将全部输出。\n
+#!arguments=CountryCode:"US", NewsPlusUser:true, LogLevel:"WARN", policy:Proxy, Proxy:🇺🇸美国
 
 [Rule]
-DOMAIN,gateway.icloud.com,{{{Proxy}}}
-RULE-SET,https://github.com/NSRingo/News/releases/download/v3.2.1/News.list,{{{Proxy}}}
+DOMAIN,gateway.icloud.com,{{{policy}}}
 DOMAIN,news-edge.apple.com,{{{policy}}}
 DOMAIN,news-events.apple.com,{{{policy}}}
 DOMAIN,apple.comscoreresearch.com,{{{policy}}}
 URL-REGEX,^https?:\/\/news-assets\.apple\.com\/(audio-narrative|podcast\/audio)\/.*,{{{policy}}}
+RULE-SET,https://github.com/NSRingo/News/releases/download/v3.2.1/News.list,{{{Proxy}}}
 DOMAIN,news-assets.apple.com,{{{policy}}}
+RULE-SET,https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/iRingo/News/JS/News.list,{{{Proxy}}}
 
 [Script]
-📰 News.v1.configs.request = type=http-request, pattern=^https?:\/\/news(-todayconfig)?-edge\.apple\.com\/v1\/configs, script-path=https://github.com/NSRingo/News/releases/download/v3.2.1/request.bundle.js, requires-body=true, argument=CountryCode="{{{CountryCode}}}"&NewsPlusUser="{{{NewsPlusUser}}}"&LogLevel="{{{LogLevel}}}"
-📰 News.analyticseventsv2.async.request = type=http-request, pattern=^https?:\/\/news(-sports)?-events\.apple\.com\/analyticseventsv2\/async, script-path=https://github.com/NSRingo/News/releases/download/v3.2.1/request.bundle.js, requires-body=true, argument=CountryCode="{{{CountryCode}}}"&NewsPlusUser="{{{NewsPlusUser}}}"&LogLevel="{{{LogLevel}}}"
-📰 News.v1.search.request = type=http-request, pattern=^https?:\/\/news-client-search\.apple\.com\/v1\/search, script-path=https://github.com/NSRingo/News/releases/download/v3.2.1/request.bundle.js, requires-body=false, argument=CountryCode="{{{CountryCode}}}"&NewsPlusUser="{{{NewsPlusUser}}}"&LogLevel="{{{LogLevel}}}"
+request_bundle = type=http-request, pattern=^https?:\/\/news(-todayconfig)?-edge\.apple\.com\/v1\/configs, script-path=https://github.com/NSRingo/News/releases/download/v3.2.1/request.bundle.js, requires-body=true, argument=CountryCode={{{CountryCode}}}&NewsPlusUser={{{NewsPlusUser}}}&LogLevel={{{LogLevel}}}
+request_bundle_2 = type=http-request, pattern=^https?:\/\/news(-sports)?-events\.apple\.com\/analyticseventsv2\/async, script-path=https://github.com/NSRingo/News/releases/download/v3.2.1/request.bundle.js, requires-body=true, argument=CountryCode={{{CountryCode}}}&NewsPlusUser={{{NewsPlusUser}}}&LogLevel={{{LogLevel}}}
+request_bundle_3 = type=http-request, pattern=^https?:\/\/news-client-search\.apple\.com\/v1\/search, script-path=https://github.com/NSRingo/News/releases/download/v3.2.1/request.bundle.js, requires-body=true, argument=CountryCode={{{CountryCode}}}&NewsPlusUser={{{NewsPlusUser}}}&LogLevel={{{LogLevel}}}
+📰 News.v1.configs.request = type=http-request, pattern=^https?:\/\/news(-todayconfig)?-edge\.apple\.com\/v1\/configs, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/iRingo/News/JS/request.bundle.js, requires-body=true, argument=CountryCode="{{{CountryCode}}}"&NewsPlusUser="{{{NewsPlusUser}}}"&LogLevel="{{{LogLevel}}}"
+📰 News.analyticseventsv2.async.request = type=http-request, pattern=^https?:\/\/news(-sports)?-events\.apple\.com\/analyticseventsv2\/async, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/iRingo/News/JS/request.bundle.js, requires-body=true, argument=CountryCode="{{{CountryCode}}}"&NewsPlusUser="{{{NewsPlusUser}}}"&LogLevel="{{{LogLevel}}}"
+📰 News.v1.search.request = type=http-request, pattern=^https?:\/\/news-client-search\.apple\.com\/v1\/search, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/iRingo/News/JS/request.bundle.js, requires-body=false, argument=CountryCode="{{{CountryCode}}}"&NewsPlusUser="{{{NewsPlusUser}}}"&LogLevel="{{{LogLevel}}}"
 
 [MITM]
 hostname = %APPEND% news-edge.apple.com, news-todayconfig-edge.apple.com, news-events.apple.com, news-sports-events.apple.com, news-client.apple.com, news-client-search.apple.com

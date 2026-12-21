@@ -1,8 +1,8 @@
 #!name=5EPlay去广告
-#!desc=移除开屏广告、弹窗广告、活动角标、商城。
+#!desc=移除开屏广告、弹窗广告、活动角标、商城。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id1149334962
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/5EPlay.png
 #!date=2026-10-02 13:57:49
 
@@ -13,6 +13,7 @@ http-response-jq ^https://ya-api-app\.5eplay\.com/v\d/search/config$ 'del(.data.
 
 [Map Local]
 ^https://ya-api-app\.5eplay\.com/v\d/search/kwd_top$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/ya-api-app\.5eplay\.com\/v\d\/search\/kwd_top$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
 hostname = %APPEND% app.5eplay.com, ya-api-app.5eplay.com

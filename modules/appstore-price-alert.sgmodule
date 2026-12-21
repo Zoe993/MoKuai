@@ -8,7 +8,7 @@
 
 [Script]
 appstore-price-panel = type=generic, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/appstore-price-alert.js, timeout=60, argument={{{arg_548a8ebf}}}|{{{arg_2f2ab50e}}}|{{{arg_7a66c0d0}}}|{{{arg_2f2478f5}}}|{{{arg_ac3e6ed8}}}, engine=webview, script-update-interval=86400
-appstore-price-cron = type=cron, cronexp=0 9 * * *, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/appstore-price-alert.js, timeout=60, argument={{{arg_548a8ebf}}}|{{{arg_2f2ab50e}}}|{{{arg_7a66c0d0}}}|{{{arg_2f2478f5}}}|{{{arg_ac3e6ed8}}}, engine=webview, wake-system=true, script-update-interval=86400
+appstore-price-cron = type=cron, cronexp="0 9 * * *", script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/appstore-price-alert.js, timeout=60, argument={{{arg_548a8ebf}}}|{{{arg_2f2ab50e}}}|{{{arg_7a66c0d0}}}|{{{arg_2f2478f5}}}|{{{arg_ac3e6ed8}}}, engine=webview, wake-system=true, script-update-interval=86400
 
 [Panel]
 App Store降价提醒 = title="App Store降价提醒",content="尚未配置应用\n\n打开模块 → 参数 → 应用列表\n格式：名称=App Store ID@地区\n首次只记录价格，后续降价才通知",style=info,script-name=appstore-price-panel,update-interval=21600

@@ -1,0 +1,13 @@
+#!name=SwiftyCompiler
+#!desc=SwiftyCompiler解锁Premium Lifetime
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id1544749600
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/SwiftyCompiler.png
+#!date=2026-01-21
+
+[Script]
+SwiftyCompiler = type=http-response, pattern=^https?:\/\/api\.qonversion\.io\/v\d\/user\/(init|purchase), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/SwiftyCompiler/JS/SwiftyCompiler.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.qonversion.io

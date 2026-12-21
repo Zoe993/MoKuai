@@ -1,0 +1,13 @@
+#!name=Httpbot解锁永久订阅
+#!desc=Httpbot解锁永久订阅,进软件恢复购买  强大的网络调试工具，类似Anubis
+#!category=🐹 BOBO Premium
+#!author=Zoo[https://github.com/Zoo]
+#!homepage=https://apps.apple.com/app/id1232603544
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/HTTPBot.png
+#!date=2026-01-21
+
+[Script]
+Httpbot = type=http-request, pattern=^https?:\/\/api\.revenuecat\.com/v\d/(subscribers/(\$RCAnonymousID\%)?(\w)+|receipts)$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/HTTPBot/JS/Httpbot.js
+
+[MITM]
+hostname = %APPEND% api.revenuecat.com

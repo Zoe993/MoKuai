@@ -4,4 +4,4 @@
 #!author=zqzess
 
 [Script]
-阿里网盘签到测试 = type=cron, cronexp=10 7 * * *, script-path=https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/debug/aDriveCheckIn/aDriveCheckin_test.js
+阿里网盘签到测试 = type=cron, cronexp="10 7 * * *", script-path=https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/debug/aDriveCheckIn/aDriveCheckin_test.js

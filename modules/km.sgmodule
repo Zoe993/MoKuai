@@ -4,4 +4,4 @@
 #!homepage=https://yfamilys.com
 
 [Script]
-酷狗音乐热歌榜 = type=cron, cronexp=20 20 20 * * *, script-path=https://raw.githubusercontent.com/deezertidal/private/main/km.js, wake-system=true
+酷狗音乐热歌榜 = type=cron, cronexp="20 20 20 * * *", script-path=https://raw.githubusercontent.com/deezertidal/private/main/km.js, wake-system=true

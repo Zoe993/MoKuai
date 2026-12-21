@@ -4,4 +4,4 @@
 #!homepage=https://yfamilys.com
 
 [Script]
-今日辟谣 = type=cron, cronexp=17 17 17 * *, script-path=https://raw.githubusercontent.com/deezertidal/private/main/rumors.js, wake-system=true
+今日辟谣 = type=cron, cronexp="17 17 17 * *", script-path=https://raw.githubusercontent.com/deezertidal/private/main/rumors.js, wake-system=true

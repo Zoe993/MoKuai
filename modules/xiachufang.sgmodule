@@ -1,8 +1,8 @@
 #!name=下厨房去广告
-#!desc=移除开屏广告、页面推广及横幅，精简首页标签。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
+#!desc=移除开屏广告、页面推广及横幅，精简首页标签。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id460979760
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XiaChuFang.png
 #!date=2026-10-02 13:57:49
 
@@ -23,6 +23,10 @@ http-response-jq ^https://api\.xiachufang\.com/v2/homepage/ranking_list/paged_ho
 ^https?:\/\/images\.cib\.com\.cn\/commons\/uploads\/commons\/[a-zA-Z0-9]{32}\.jpg\?ver=20230[1-9]{1} data-type=base64 data=IA== status-code=200
 ^http?:\/\/.*\.pglstatp-toutiao\.com data-type=base64 data=IA== status-code=200
 ^http:\/\/res1\.hubcloud\.com\.cn data-type=base64 data=IA== status-code=200
+(?i)^https:\/\/api\.xiachufang\.com\/v2\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xiachufang\.com\/v2\/account\/feeds_v7\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xiachufang\.com\/v2\/homepage1810\/init_page\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xiachufang\.com\/v2\/mark_mission\/get_sticker_info\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
 hostname = %APPEND% api.xiachufang.com, *.pglstatp-toutiao.com, res1.hubcloud.com.cn

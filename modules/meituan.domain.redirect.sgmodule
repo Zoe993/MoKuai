@@ -1,0 +1,10 @@
+#!name=美团域名重定向
+#!desc=https://www.blueskyxn.com/202311/6919.html（由 Stash 覆写转换）
+#!category=enhance
+#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/waimai.meituan.png
+
+[General]
+force-http-engine-hosts = %APPEND% maplocatesdksnapshot.d.meituan.net, metrics-picture.d.meituan.net, route-stats.d.meituan.net
+
+[MITM]
+hostname = %APPEND% route-stats.d.meituan.net, maplocatesdksnapshot.d.meituan.net, metrics-picture.d.meituan.net

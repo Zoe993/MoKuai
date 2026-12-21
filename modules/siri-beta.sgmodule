@@ -2,7 +2,7 @@
 #!desc=BETA: V1️⃣ & iOS 17.6⬇️\n全面自定义「Siri与搜索」中的「Siri 建议」功能。\n⚠️本模块不含自定义「Siri与搜索」中的「询问 Siri」功能。
 #!category= iRingo
 #!author=VirgilClyne[https://github.com/VirgilClyne]
-#!homepage=https://github.com/NSRingo
+#!homepage=http://boxjs.com/#/app/iRingo.Siri.Beta
 #!icon=https://raw.githubusercontent.com/NSRingo/Siri/main/images/icon/v1/Siri%20-%20Icon.png
 #!system=ios
 #!arguments=CountryCode:SG

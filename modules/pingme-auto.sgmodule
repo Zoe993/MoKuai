@@ -13,8 +13,8 @@ DOMAIN-SUFFIX,api.pingmeapp.net,{{{policy}}}
 [Script]
 PingMe获取Cookie = type=http-request, pattern=^https:\/\/api\.pingmeapp\.net\/app\/(?:queryBalanceAndBonus|checkIn), script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-getcookie.js, requires-body=true, timeout=15, argument=capture={{{capture}}}, max-size=1048576, script-update-interval=86400
 PingMe解锁登录 = type=http-request, pattern=^https:\/\/api\.pingmeapp\.net\/app\/(?:log(?:in)?Out|sign[oO]ut|disconnect|exit|log?in|sign[iI]n|send(?:Code|_code|Sms)|register|signUp), script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-unlock.js, requires-body=true, timeout=20, max-size=1048576, script-update-interval=86400
-PingMe签到 = type=cron, cronexp={{{cron_time}}}, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-task.js, timeout=1000, argument={{{task_arg}}}, wake-system=true, script-update-interval=86400
-PingMe夜间汇总 = type=cron, cronexp={{{settle_time}}}, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-task.js, timeout=1000, argument={{{task_arg}}}, wake-system=true, script-update-interval=86400
+PingMe签到 = type=cron, cronexp="{{{cron_time}}}", script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-task.js, timeout=1000, argument={{{task_arg}}}, wake-system=true, script-update-interval=86400
+PingMe夜间汇总 = type=cron, cronexp="{{{settle_time}}}", script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-task.js, timeout=1000, argument={{{task_arg}}}, wake-system=true, script-update-interval=86400
 PingMe清空账号 = type=generic, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-clean.js, timeout=10, script-update-interval=86400
 
 [MITM]

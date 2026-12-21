@@ -1,5 +1,5 @@
 #!name=书旗小说
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、BOBO Module Hub（baby）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -25,15 +25,22 @@ DOMAIN, render-web.11222.cn, REJECT
 ^https?:\/\/101\.91\.69\.26:8080\/.+ _ reject
 ^https?:\/\/feedback\.uc\.cn\/feedback\/api\/get_unread_status _ reject
 ^https?:\/\/.+\.shuqireader\.com\/sapi\/.+ _ reject
-^https://ocean\.shuqireader\.com/api/render/load/resource _ reject
+(?i)^https:\/\/ocean\.shuqireader\.com\/api\/render\/load\/resource _ reject
 
 [Map Local]
+(?i)^https:\/\/huichuan\.sm\.cn\/nativead data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/ocean\.shuqireader\.com\/api\/route\/iosReadPage\/adV2 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/ocean\.shuqireader\.com\/api\/route\/ios\/readPage$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://huichuan\.sm\.cn/nativead data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://ocean\.shuqireader\.com/api/route/iosReadPage/adV2 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://ocean\.shuqireader\.com/api/route/ios/readPage$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://ocean\.shuqireader\.com/api/render/load/resource data-type=text data="" status-code=404
 
 [Script]
+移除书城横幅和阅读广告 = type=http-response, pattern=^https:\/\/ocean\.shuqireader\.com\/sqios\/render\/render\/page\/bookstore$, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/ShuQiCenterReader_ShuQiCenterReader_remove_ads.js, requires-body=true, max-size=-1
 ShuQiCenterReader_remove_ads = type=http-response, pattern=^https://ocean\.shuqireader\.com/sqios/render/render/page/bookstore$, script-path=https://kelee.one/Resource/JavaScript/ShuQiCenterReader/ShuQiCenterReader_remove_ads.js, requires-body=true
+ShuQi = type=http-response, pattern=^https:\/\/ocean\.shuqireader\.com\/sqios\/render\/render\/page\/bookstore, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/ShuQi/JS/ShuQi.js, requires-body=true
+ShuQi_2 = type=http-request, pattern=^https:\/\/ocean\.shuqireader\.com\/api\/jspend\/iosapi\/userinfo\/info, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/ShuQi/JS/ShuQi.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% ut2.shuqistat.com, dsp.toutiao.com, sf3-be-pack.pglstatp-toutiao.com, api-access.pangolin-sdk-toutiao.com, sq.sljkj.com, ocean.shuqireader.com, img-tailor.11222.cn, message.shuqireader.com, feedback.uc.cn, *.shuqireader.com, 101.91.69.26, huichuan.sm.cn

@@ -1,18 +1,23 @@
 #!name=挖财记账去广告
-#!desc=移除开屏广告、横幅广告，顶部推广、活动配置。
+#!desc=移除开屏广告、横幅广告，顶部推广、活动配置。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id1544045905
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Wacai.png
 #!date=2026-10-02 13:57:49
 
 [URL Rewrite]
-^https://jz\.wacaijizhang\.com/activity/ _ reject
+(?i)^https:\/\/jz\.wacaijizhang\.com\/activity\/ _ reject
 
 [Map Local]
 ^https://jz\.wacaijizhang\.com/sensor/config/iOS\.conf\? data-type=base64 data=anNvbiIsICJ7XCJ2XCI6XCJ2MlwiLFwiY29uZmlnc1wiOntcImRpc2FibGVTREtcIjp0cnVlLFwiZGlzYWJsZURlYnVnTW9kZVwiOnRydWUsXCJzdXBwb3J0VHJhbnNwb3J0RW5jcnlwdFwiOmZhbHNlfX0iLCAyMDA= status-code=200
 ^https://jz\.wacaijizhang\.com/api/banners/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://jz\.wacaijizhang\.com/api/resource/universal/fetch$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://jz\.wacaijizhang\.com/activity/ data-type=text data="" status-code=404
+(?i)^https:\/\/jz\.wacaijizhang\.com\/api\/banners\/ribbon\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/jz\.wacaijizhang\.com\/api\/banners\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/jz\.wacaijizhang\.com\/api\/resource\/universal\/fetch$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/jz\.wacaijizhang\.com\/api\/banners\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://jz\.wacaijizhang\.com/api/banners/ribbon\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://jz\.wacaijizhang\.com/api/banners/list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 

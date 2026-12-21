@@ -1,8 +1,8 @@
 #!name=配音秀去广告
-#!desc=移除开屏广告、弹窗、横幅、各类关注推荐。 融合来源：hub.kelee.one（可莉🅥）、yfamilys.com。
+#!desc=移除开屏广告、弹窗、横幅、各类关注推荐。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、yfamilys.com。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id746925035
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DubbingShow.png
 #!date=2026-10-02 13:57:49
 
@@ -14,6 +14,7 @@ http-response-jq ^https://iosapi\.peiyinxiu\.com/api/Union/HomeData 'del(.obj.da
 
 [Script]
 DubbingShow_remove_ads = type=http-response, pattern=^https://iosapi\.peiyinxiu\.com/Api/Film/GetConfigValue, script-path=https://kelee.one/Resource/JavaScript/DubbingShow/DubbingShow_remove_ads.js, requires-body=true
+移除首页底部弹窗 = type=http-response, pattern=^https:\/\/iosapi\.peiyinxiu\.com\/Api\/Film\/GetConfigValue, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/DubbingShow_DubbingShow_remove_ads.js, requires-body=true, max-size=-1
 配音秀 = type=http-response, pattern=^https?:\/\/iosapi.peiyinxiu.com, script-path=https://raw.githubusercontent.com/lutqhysky/quantumultx/mylove/peiyinxiu/Script/peiyinxiu.js, requires-body=true
 
 [MITM]

@@ -1,0 +1,14 @@
+#!name=追读小说
+#!desc=解锁会员..注意事项：需登录.
+#!category=🐹 BOBO Premium
+#!author=枫叶afengye[https://github.com/afengye/QX]
+#!homepage=https://apps.apple.com/app/id1205865478
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/ZhuiDuXiaoShuo.png
+#!date=2026-01-21
+
+[Script]
+palmestore = type=http-response, pattern=^http[s]?:\/\/dj.palmestore.com\/zyuc\/api\/user\/accountInfo, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/ZhuiDuXiaoShuo/JS/JS-1/palmestore.js, requires-body=true
+zdxs = type=http-response, pattern=^https:\/\/dj\.palmestore\.com\/zyuc\/api\/user\/accountInfo(.?)+, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/ZhuiDuXiaoShuo/JS/JS-2/zdxs.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% dj.palmestore.com

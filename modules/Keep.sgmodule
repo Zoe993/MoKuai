@@ -1,5 +1,5 @@
 #!name=Keep
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（@Maasea）、hub.kelee.one（可莉🅥）、Rule-Hub、son.zhiaon.top（89996462）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（@Maasea）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（89996462）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -68,6 +68,14 @@ http-response-jq ^https://api\.gotokeep\.com/pencil-webapp/play/v\d/games\? 'if 
 ^https://api\.gotokeep\.com/search/v5/hotCourse/list$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.gotokeep\.com/search/v4/hotHashtag/list$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.gotokeep\.com/search/v4/hotword/list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.gotokeep\.com\/search\/v6\/default\/keyword\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/followPage\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.gotokeep\.com\/twins\/union\/feed\/function\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.gotokeep\.com\/guide-webapp\/v1\/popup\/getPopUp\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.gotokeep\.com\/search\/v5\/hotCourse\/list$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.gotokeep\.com\/search\/v4\/hotHashtag\/list$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.gotokeep\.com\/search\/v4\/hotword\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://(?:api|kad)\.gotokeep\.com/op-engine-webapp/v\d/ad/ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https://api\.gotokeep\.com/(?:search/v\d/(?:default/keyword/list\?|hotword/list\?|hot(?:Course|Hashtag)/list$)|twins/(?:v\d/feed/followPage|union/feed/function)\?|guide-webapp/v\d/popup/getPopUp\?|anno/v1/upgrade/check$|messenger/v\d/conversations/unread) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 

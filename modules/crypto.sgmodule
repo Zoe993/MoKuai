@@ -4,4 +4,4 @@
 #!homepage=https://yfamilys.com
 
 [Script]
-加密货币汇率 = type=cron, cronexp=10 10 10 * * *, script-path=https://raw.githubusercontent.com/deezertidal/private/main/crypto.js, timeout=10, wake-system=true, enable=true, script-update-interval=0
+加密货币汇率 = type=cron, cronexp="10 10 10 * * *", script-path=https://raw.githubusercontent.com/deezertidal/private/main/crypto.js, timeout=10, wake-system=true, enable=true, script-update-interval=0

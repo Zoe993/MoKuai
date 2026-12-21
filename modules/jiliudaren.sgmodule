@@ -1,0 +1,13 @@
+#!name=鸡柳大人
+#!desc=- 小程序首页｜模态弹窗（由 Stash 覆写转换）
+#!category=ad
+#!icon=http://www.jiliudaren.cn/uploads/allimg/20230927/1-23092G12451343.png
+
+[General]
+force-http-engine-hosts = %APPEND% rms.meituan.com
+
+[Body Rewrite]
+http-response-jq https://rms.meituan.com/api/v1/rmsmina/c/queryPortalInfo '.data.modules|=map(select(.name!="limo-modal"))'
+
+[MITM]
+hostname = %APPEND% rms.meituan.com

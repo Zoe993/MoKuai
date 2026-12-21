@@ -1,0 +1,23 @@
+#!name= iRingo: 📺 TV app
+#!desc=全面自定义「TV app」功能
+#!category= iRingo
+#!author=VirgilClyne[https://github.com/VirgilClyne]
+#!homepage=https://NSRingo.github.io/guide/apple-tv
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/IMG/iRingo/TV.png
+#!date=2026-07-30
+#!arguments=ThirdParty:false, isWorkaroundSSLPinning:true, LogLevel:"WARN"
+
+[Rule]
+DOMAIN,known-issues.apple.com,REJECT-DROP
+
+[URL Rewrite]
+^https?:\/\/play-cdn\.itunes\.apple\.com https://play.itunes.apple.com header
+^https?:\/\/play-edge-cdn\.itunes\.apple\.com https://play-edge.itunes.apple.com header
+
+[Script]
+request_bundle = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/iRingo/TV/JS/request.bundle.js, requires-body=true, argument=ThirdParty={{{ThirdParty}}}&isWorkaroundSSLPinning={{{isWorkaroundSSLPinning}}}&LogLevel={{{LogLevel}}}
+response_bundle = type=http-response, pattern=^https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/iRingo/TV/JS/response.bundle.js, requires-body=true, argument=ThirdParty={{{ThirdParty}}}&isWorkaroundSSLPinning={{{isWorkaroundSSLPinning}}}&LogLevel={{{LogLevel}}}
+request_bundle_2 = type=http-request, pattern=^https?:\/\/umc-tempo-api\.apple\.com\/(v1|v2|v3)\/, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/iRingo/TV/JS/request.bundle.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% uts-api.itunes.apple.com, umc-tempo-api.apple.com, play-cdn.itunes.apple.com, play-edge-cdn.itunes.apple.com

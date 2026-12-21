@@ -1,0 +1,13 @@
+#!name=Documents文件管理器+解锁订阅
+#!desc=Documents文件管理器+解锁订阅  软件版本：v8.5
+#!category=🐹 BOBO Premium
+#!author=baby[https://github.com/Yu9191]
+#!homepage=https://apps.apple.com/app/id364901807
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Documents.png
+#!date=2026-01-21
+
+[Script]
+Documents = type=http-request, pattern=https://license.pdfexpert.com/api/2.0/documents/subscription/refresh, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Documents/JS/Documents.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% *.pdfexpert.com

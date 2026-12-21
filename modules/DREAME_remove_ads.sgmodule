@@ -1,8 +1,8 @@
 #!name=DREAME去广告
-#!desc=移除开屏广告、首页大图推广、横幅推广，精简底栏，阻止桌面图标替换。仅支持2.5.1版。
+#!desc=移除开屏广告、首页大图推广、横幅推广，精简底栏，阻止桌面图标替换。仅支持2.5.1版。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id1564419343
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DREAME.png
 #!date=2026-10-02 13:57:49
 
@@ -14,6 +14,9 @@ http-response-jq ^https://cn\.iot\.dreame\.tech:13267/dreame-system/dreame-app/s
 ^https://cn-mall\.dreame\.tech/dreame-mall/api/v1/tag/list$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://cn-wxmall\.dreame\.tech/main/goods/get-topgoods$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://cn\.iot\.dreame\.tech:\d+/dreame-product/public/common-plugin$ data-type=base64 data=anNvbiIsICJ7XCJjb2RlXCI6MCxcInN1Y2Nlc3NcIjp0cnVlLFwiZGF0YVwiOntcInZlcnNpb25cIjoxMTQ0LFwiYXBwVmVyXCI6MjAsXCJ1cmxcIjpcImh0dHBzOi8va2VsZWUub25lL1Jlc291cmNlL1ppcC9EUkVBTUUvZDY5OTZmZWU5NTM4MGFmZmRmNzQwZWU0NGE4NWZiZTlfX19VTklfX0VEQjkyMkUuemlwXCIsXCJtZDVcIjpcImUwY2M5Y2I3N2Q5ZTBjZjI3NWU0MWU3M2RiYTNmOTg4XCIsXCJ2YWxpZERhdGVcIjpcIlwiLFwiY2hhbmdlTG9nXCI6XCJcIixcInN0YXR1c1wiOlwiXCJ9LFwibXNnXCI6XCLmk43kvZzmiJDlip9cIn0iLCAyMDA= status-code=200
+(?i)^https:\/\/cn\.iot\.dreame\.tech:\d+\/dreame-product\/public\/advertisement\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/cn-mall\.dreame\.tech\/dreame-mall\/api\/v1\/tag\/list$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/cn-wxmall\.dreame\.tech\/main\/goods\/get-topgoods$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
 hostname = %APPEND% cn-mall.dreame.tech, cn-wxmall.dreame.tech, cn.iot.dreame.tech

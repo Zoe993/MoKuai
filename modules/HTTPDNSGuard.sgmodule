@@ -2,7 +2,6 @@
 #!desc=此插件是所有去广告插件的依赖，拦截常见的HTTPDNS服务，以确保这些请求都能够在Loon的DNS框架下工作。 融合来源：hub.kelee.one（可莉🅥, VirgilClyne）、ree.vki.im、Rule-Hub。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md], VirgilClyne[https://github.com/VirgilClyne]
-#!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/HTTPDNS.png
 #!date=2026-10-02 13:57:49
 #!arguments=block_app_dns:REJECT
@@ -181,13 +180,11 @@ URL-REGEX,"(?i)^http:\/\/\[(?:240e:928:1400:10::25|2402:4e00:8030:1::17|2402:4e0
 DOMAIN,amdc.m.taobao.com,{{{block_app_dns}}}
 DOMAIN,gslbali.ximalaya.com,{{{block_app_dns}}}
 
-[URL Rewrite]
-^https?://cdn\.wup\.huya\.com/monitor/monitor\.jsp _ reject
-^https://gslbali\.ximalaya\.com/linkeye-cloud/httpdns/ _ reject
-
 [Map Local]
 ^https?://appconf\.mail\.163\.com/mailmaster/api/http/urlConfig\.do$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?://cdn\.wup\.huya\.com/monitor/monitor\.jsp data-type=text data="" status-code=404
 ^https://msglb\.91160\.com/msg/outer/broker/get$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gslbali\.ximalaya\.com/linkeye-cloud/httpdns/ data-type=text data="" status-code=404
 ^https://ucdc\d?-upaas\.uc\.cn/api/v\d/dns_query\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://gw-cn\.jiaoliuqu\.com/taqu-im-broadcast-srv/v\d/Comet/get\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 (?i)^https?:\/\/appconf\.mail\.163\.com(?::(?:80|443))?\/mailmaster\/api\/http\/urlConfig\.do(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"

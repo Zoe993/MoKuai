@@ -1,0 +1,13 @@
+#!name=小红书图床浏览器预览
+#!desc=（由 Stash 覆写转换）
+#!category=debug
+#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/rednote.png
+
+[General]
+force-http-engine-hosts = %APPEND% *.xhscdn.com
+
+[Header Rewrite]
+http-response ^https?://.*.xhscdn.com header-add Content-Disposition inline
+
+[MITM]
+hostname = %APPEND% *.xhscdn.com

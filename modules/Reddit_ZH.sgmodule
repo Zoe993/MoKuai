@@ -1,0 +1,13 @@
+#!name=Reddit 自动翻译
+#!desc=自动注入 x-reddit-translations 开启 Reddit App 翻译功能
+#!category=🐹 BOBO Premium
+#!author=RavelloH[https://github.com/RavelloH]
+#!homepage=https://apps.apple.com/app/id1064216828
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Reddit.png
+#!date=2026-05-01
+
+[Script]
+Reddit_ZH = type=http-response, pattern=^https?:\/\/gql(-fed)?\.reddit\.com, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Reddit/JS/JS-3/Reddit_ZH.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% gql.reddit.com, gql-fed.reddit.com

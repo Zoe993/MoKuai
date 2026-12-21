@@ -1,0 +1,16 @@
+#!name=Github 文件类型优化
+#!desc=- 修改 github 仓库文件资源的文件类型（由 Stash 覆写转换）
+#!category=debug
+#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/github.png
+
+[General]
+force-http-engine-hosts = %APPEND% raw.githubusercontent.com
+
+[Header Rewrite]
+http-response https://raw.githubusercontent.com/.*.js[^/]*$ header-del content-type
+http-response https://raw.githubusercontent.com/.*.js[^/]*$ header-add content-type application/javascript;charset=utf-8
+http-response https://raw.githubusercontent.com/.*.gif[^/]*$ header-del content-type
+http-response https://raw.githubusercontent.com/.*.gif[^/]*$ header-add content-type image/gif
+
+[MITM]
+hostname = %APPEND% raw.githubusercontent.com

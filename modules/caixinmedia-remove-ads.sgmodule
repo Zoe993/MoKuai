@@ -1,0 +1,49 @@
+#!name=财新去广告
+#!desc=过滤财新广告（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6）、ddgksf2013.top（ddgksf2013）。
+#!category=去广告
+#!author=Servant9527
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/CaixinMedia.png
+#!date=2026-12-17 21:33
+
+[Body Rewrite]
+http-response-jq ^https:\/\/gateway\.caixin\.com\/api\/app-api\/caixinapp\/appinfo '.data.adConfig.audio_ad=[] | .data.adConfig.article_ad=[] | .data.adConfig.channel_list_ad=[] | .data.memberCharge=null | .data.inviteFriend=null | .data.topLeftBtnList=[] | .data.userCenterSettingsConfigV2.memberCharge=[] | .data.userCenterSettingsConfigV2.topLeftBtnList=[] | .data.userCenterSettingsConfigV2.topRightBtnList=((.data.userCenterSettingsConfigV2.topRightBtnList // []) | map(select(.code!="hotSelection"))) | .data.channel.channel_show=((.data.channel.channel_show // []) | map(select(.id!="186" and .name!="AI荐读"))) | .data.channel.channel_hide=((.data.channel.channel_hide // []) | map(select(.id!="186" and .name!="AI荐读"))) | .data.channelList=((.data.channelList // []) | map(select(.id!=186 and .name!="AI荐读"))) | .data.homePageWatchingList=((.data.homePageWatchingList // []) | map(select(.title!="AI全景"))) | .data.aiConfig=null | .data.isShowAiPairedReading="0" | .data.isShowAiAbFeature="0"'
+http-response-jq ^https:\/\/gateway\.caixin\.com\/api\/app-api\/userChannelNew\/getUserChannel '.data=((.data // []) | map(select(.channelId!=186)))'
+http-response-jq ^https:\/\/gateway\.caixin\.com\/api\/app-api\/adInfoData\/getDateAdAll '.data=[]'
+http-response-jq ^https:\/\/gateway\.caixin\.com\/api\/app-api\/poster\/getAll '.data=[]'
+http-response-jq ^https:\/\/gateway\.caixin\.com\/api\/app-api\/cxBubbleInfo\/getCxBubbleInfo(?:V3)? '.data=[]'
+http-response-jq ^https:\/\/msgapi\.caixin\.com\/msg_api\/annmsg\/annlist\/ '.data=[]'
+http-response-jq ^https:\/\/gateway\.caixin\.com\/api\/app-api\/search\/getkeyword '.data.keys=[] | .data.hot_news=[]'
+http-response-jq ^https:\/\/gateway\.caixin\.com\/api\/app-api\/articlesHotRecommend\/getHotRecommendArticles '.data.hotRecommendArticleList=[]'
+
+[Map Local]
+(?i)^https:\/\/entities\.caixin\.com\/api\/(dataplus\/promotionHints|public\/push\/appIndex|public\/recommendNews) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/gateway\.caixin\.com\/api\/app-api\/cxAdInfo\/selectIndexAdInfo data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/mappsv5\.caixin\.com\/channelv5\/article_ad_ios_info\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/gg\.caixin\.com\/s\?z=caixin&slot=\d+ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/msgapi\.caixin\.com\/msg_api\/annmsg\/annlist data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://entities\.caixin\.com/api/(dataplus/promotionHints|public/push/appIndex|public/recommendNews) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gateway\.caixin\.com/api/app-api/cxAdInfo/selectIndexAdInfo data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://mappsv5\.caixin\.com/channelv5/article_ad_ios_info\.json data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://gg\.caixin\.com/s\?z=caixin&slot=\d+ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://msgapi\.caixin\.com/msg_api/annmsg/annlist data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/www\.caixin\.com\/ai\/question\/\d+\/\d+\.js data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/gg\.caixin\.com\/s data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/dolphin\.caixin\.com\/s data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/gateway\.caixin\.com\/api\/stat\/v\d\/client_data\/from_app data-type=text data="" status-code=200 header="Content-Type: application/json"
+
+[Script]
+移除财新数据通广告 = type=http-response, pattern=^https:\/\/entities\.caixin\.com\/api\/dataplus\/columns, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/CaixinMedia_CaixinMedia_remove_ads.js, requires-body=true, max-size=-1
+移除文末广告 = type=http-response, pattern=^https:\/\/gateway\.caixin\.com\/api\/app-api\/(caixinapp\/appinfo|search\/getkeyword), script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/CaixinMedia_CaixinMedia_remove_ads.js, requires-body=true, max-size=-1
+移除财新FM广告 = type=http-response, pattern=^https:\/\/gateway\.caixin\.com\/api\/app-content\/fm\/index\/list\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/CaixinMedia_CaixinMedia_remove_ads.js, requires-body=true, max-size=-1
+移除开屏广告 = type=http-response, pattern=^https:\/\/gg\.caixin\.com\/s\?z=caixin&op=\d, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/CaixinMedia_CaixinMedia_remove_ads.js, requires-body=true, max-size=-1
+移除正文广告 = type=http-response, pattern=^https:\/\/mappsv5\.caixin\.com\/articlev5\/\d+\/\d+\.json$, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/CaixinMedia_CaixinMedia_remove_ads.js, requires-body=true, max-size=-1
+移除正文广告_2 = type=http-response, pattern=^https:\/\/mapps?v5\.caixin\.com\/(channelv5\/list|\/?index_page_v5\/)\w+, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/CaixinMedia_CaixinMedia_remove_ads.js, requires-body=true, max-size=-1
+CaixinMedia_remove_ads = type=http-response, pattern=^https://entities\.caixin\.com/api/dataplus/columns, script-path=https://kelee.one/Resource/JavaScript/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
+CaixinMedia_remove_ads_2 = type=http-response, pattern=^https://gateway\.caixin\.com/api/app-api/(caixinapp/appinfo|search/getkeyword), script-path=https://kelee.one/Resource/JavaScript/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
+CaixinMedia_remove_ads_3 = type=http-response, pattern=^https://gateway\.caixin\.com/api/app-content/fm/index/list\?, script-path=https://kelee.one/Resource/JavaScript/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
+CaixinMedia_remove_ads_4 = type=http-response, pattern=^https://gg\.caixin\.com/s\?z=caixin&op=\d, script-path=https://kelee.one/Resource/JavaScript/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
+CaixinMedia_remove_ads_5 = type=http-response, pattern=^https://mappsv5\.caixin\.com/articlev5/\d+/\d+\.json$, script-path=https://kelee.one/Resource/JavaScript/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
+CaixinMedia_remove_ads_6 = type=http-response, pattern=^https://mapps?v5\.caixin\.com/(channelv5/list|/?index_page_v5/)\w+, script-path=https://kelee.one/Resource/JavaScript/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% e*.caixin.com, g*.caixin.com, m*.caixin.com, gateway.caixin.com, msgapi.caixin.com, gg.caixin.com, dolphin.caixin.com, www.caixin.com

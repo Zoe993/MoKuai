@@ -1,13 +1,13 @@
 #!name=Roborock去广告
-#!desc=移除横幅、活动推广、机器人图标，精简服务中心。
+#!desc=移除横幅、活动推广、机器人图标，精简服务中心。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id1462875428
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Roborock.png
 #!date=2026-10-02 13:57:49
 
 [URL Rewrite]
-^https://cniot\.roborock\.com/api/v1/app/theme/device/icon\? _ reject
+(?i)^https:\/\/cniot\.roborock\.com\/api\/v1\/app\/theme\/device\/icon\? _ reject
 
 [Body Rewrite]
 http-response-jq ^https://api\.roborock\.com/v2/h5\.page\.item\.info\?id=4115$ '.data |= map(select(.title == "常用功能"))'
@@ -15,6 +15,9 @@ http-response-jq ^https://api\.roborock\.com/v2/h5\.page\.item\.info\?id=4115$ '
 [Map Local]
 ^https://cniot\.roborock\.com/api/v1/activity/banner/list$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://cniot\.roborock\.com/api/v1/activity/latest$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://cniot\.roborock\.com/api/v1/app/theme/device/icon\? data-type=text data="" status-code=404
+(?i)^https:\/\/cniot\.roborock\.com\/api\/v1\/activity\/banner\/list$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/cniot\.roborock\.com\/api\/v1\/activity\/latest$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
 hostname = %APPEND% cniot.roborock.com, api.roborock.com

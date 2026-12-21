@@ -1,12 +1,13 @@
 #!name=Drafts
-#!desc=Drafts解锁会员
-#!category=去广告
-#!author=89996462
-#!homepage=https://yfamilys.com
-#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/drafts.png
+#!desc=Drafts解锁Pro
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id1236254471
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Drafts.png
+#!date=2026-01-21
 
 [Script]
-Drafts = type=http-response, pattern=^https:\/\/backend\.getdrafts\.com\/api\/v1\/verification\/verify_receipt, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/Drafts.js, requires-body=true
+Drafts = type=http-response, pattern=^https?:\/\/backend\.getdrafts\.com\/api\/v\d\/verification\/(account_status|verify_receipt), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Drafts/JS/Drafts.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% backend.getdrafts.com

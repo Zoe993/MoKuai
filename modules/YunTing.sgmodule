@@ -1,0 +1,13 @@
+#!name=云听-全国电台海量有声书
+#!desc=云听 全国电台/有声听书解锁会员
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id496145505
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/YunTing.png
+#!date=2026-01-21
+
+[Script]
+YunTing = type=http-response, pattern=(^https?:\/\/(ytmsout|ytapi|getway)\.radio\.cn|60\.205\.171\.165)\/(contentBiz|publish|rights|(user|ytsrv\/srv)\/(appUser|webPage)\/getUserInfo|app.+), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/YunTing/JS/YunTing.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% *.radio.cn, 60.205.171.165

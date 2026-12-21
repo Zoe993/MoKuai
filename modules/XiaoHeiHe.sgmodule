@@ -1,16 +1,23 @@
-#!name=小黑盒去广告
-#!desc=移除开屏广告和热点板块信息流广告
-#!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XiaoHeiHe.png
-#!date=2026-10-02 13:57:49
+#!name=小黑盒
+#!desc=- 开屏广告\n- 首页推荐推广\n- 首页下方推荐条数提醒 | 已推荐 10 条内容\n- 签到弹窗\n- 底部弹窗 | 来看看你的游戏库能折现多少？（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。
+#!category=ad
+#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/xiaoheihe.png
+
+[General]
+force-http-engine-hosts = %APPEND% api.xiaoheihe.cn
 
 [Body Rewrite]
+http-response-jq https?://api.xiaoheihe.cn/account/get_ads_info_v2.* '.result.open_screen=[]'
+http-response-jq https?://api.xiaoheihe.cn/account/get_ads_info_v2.* '.result.inner_ads=[]'
+http-response-jq https?://api.xiaoheihe.cn/bbs/app/feeds\?.* 'if .links!=null then .links|=map(select(.ad_report==null)) end'
+http-response-jq https?://api.xiaoheihe.cn/bbs/app/feeds '.result.notify_msg=null'
+http-response-jq https?://api.xiaoheihe.cn/task/sign_v3/get_sign_state '.result={}'
+http-response-jq https://api.xiaoheihe.cn/account/ad/get_overall_ad_info '.result={}'
 http-response-jq ^https://api\.xiaoheihe\.cn/bbs/app/feeds/news '.result.links |= map(if .content_type == 27 then del(.title, .ad_pm, .img_gif, .idea_id, .ad_report, .label, .source, .intranet_only, .ad_cm, .content_type, .PROTOCOL, .img, .ad_ratio) else . end)'
 
 [Map Local]
 ^https://api\.xiaoheihe\.cn/account/get_ads_info_v2 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/api\.xiaoheihe\.cn\/account\/get_ads_info_v2 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
 hostname = %APPEND% api.xiaoheihe.cn

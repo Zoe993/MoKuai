@@ -1,0 +1,13 @@
+#!name=禁漫天堂
+#!desc=- 首页｜轮播图\n- 首页｜列表页｜详情页｜搜索页 浮动签到\n- 首页｜列表页｜详情页｜搜索页 浮动人偶\n- 首页｜单行本上方广告｜页面底部广告\n- 列表页｜右侧广告\n- 列表页｜中间广告\n- 列表页｜底部广告\n- 详情页｜顶部广告\n- 详情页｜顶部广告\n- 详情页｜底部广告\n- 阅读页｜顶部广告\n- 阅读页｜中间插入广告\n- 阅读页｜底部广告\n- 阅读页｜支持方向键翻页\n- 阅读页｜滚动到底部追踪连载弹窗\n- 搜索页｜底部广告\n- 搜索页｜右侧列表广告（由 Stash 覆写转换）
+#!category=ad
+#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/18comic.png
+
+[General]
+force-http-engine-hosts = %APPEND% 18comic.vip, jmcomic-zzz.one
+
+[Script]
+18comic = type=http-response,pattern=https?://(18comic.vip|jmcomic-zzz.one)(/$|/theme/$|/search/photos|/albums|/album/\d+/|/photo/\d+),requires-body=true,max-size=1048576,timeout=20,script-path=https://raw.githubusercontent.com/qsoyq/stash/main/script/ad/18comic.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% 18comic.vip, jmcomic-zzz.one

@@ -1,0 +1,16 @@
+#!name=下载狗
+#!desc=- 移除网页弹窗（由 Stash 覆写转换）
+#!category=ad
+#!icon=https://www.xiazaitool.com/wp-content/uploads/2024/01/2024012405575119.png
+
+[General]
+force-http-engine-hosts = %APPEND% www.xiazaitool.com
+
+[Header Rewrite]
+http-response ^https?://www.xiazaitool.com/parseVideo/js/master.js.*$ header-replace Cache-Control no-store
+
+[Script]
+xiazaitool = type=http-response,pattern=^https?://www.xiazaitool.com/parseVideo/js/master.js.*$,requires-body=true,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/qsoyq/stash/main/script/debug/http-rewrite.js,script-update-interval=86400,argument='{"rewriteHttpResponseBodyRegexps":[{"search":"alert","replace":"console.log"}]}'
+
+[MITM]
+hostname = %APPEND% www.xiazaitool.com

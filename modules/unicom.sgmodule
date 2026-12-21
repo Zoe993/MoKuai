@@ -7,5 +7,5 @@
 force-http-engine-hosts = %APPEND%  10010.log 10010.json
 
 [Script]
-unicom-for-cron = type=cron, cronexp=*/5 * * * *, script-path=https://charming-gnome-9c9592.netlify.app/unicom.js?v=rmup, timeout=10
+unicom-for-cron = type=cron, cronexp="*/5 * * * *", script-path=https://charming-gnome-9c9592.netlify.app/unicom.js?v=rmup, timeout=10
 unicom-http-service = type=http-request, pattern=^https?:\/\/10010\.(json|log), script-path=https://charming-gnome-9c9592.netlify.app/unicom.js?v=rmup, requires-body=true, timeout=10, max-size=0

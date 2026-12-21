@@ -1,0 +1,14 @@
+#!name=STARZ/Lionsgate+ iOS 外挂字幕和强制1080p插件
+#!desc=STARZ/Lionsgate+ iOS 外挂字幕和强制1080p插件
+#!category=🐹 BOBO Premium
+#!author=liunice[https://github.com/liunice]
+#!date=2025-12-18
+
+[Script]
+STARZ = type=http-response, pattern=^https:\/\/playdata\.starz\.com\/metadata-service\/play\/.*?\/content\?contentIds=, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/STARZ/JS/STARZ.js, requires-body=true
+STARZ_2 = type=http-response, pattern=^https:\/\/auth(-ios)?\.starz\.com\/api\/v\d+\/play\/start$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/STARZ/JS/STARZ.js, requires-body=true
+STARZ_3 = type=http-response, pattern=^https:\/\/.*?\.starz\.com\/assets\/.*?.vtt$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/STARZ/JS/STARZ.js, requires-body=true
+STARZ_4 = type=http-response, pattern=^https:\/\/.*?\.starz\.com\/assets\/.*?\/Apple\/(spgb|dezmund|spfr)_.*?\.m3u8$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/STARZ/JS/STARZ.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% *.starz.com

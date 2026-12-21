@@ -1,0 +1,8 @@
+#!name=节点 IP 质量检测
+#!desc=对齐 IP.Check.Place 口径检测节点 IP 类型、原始风险、风险标记及流媒体与 AI 可用性
+#!category=🐹 BOBO面板模块
+#!author=MaYIHEI[https://github.com/MaYIHEI]
+#!date=2026-07-20
+
+[Script]
+IPQuality = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Loon/IPQuality/JS/IPQuality.js

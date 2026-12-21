@@ -8,7 +8,7 @@
 
 [Script]
 going-out-weather-panel = type=generic, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/going-out-weather.js, timeout=45, argument={{{arg_590157b8}}}|{{{arg_7a66c0d0}}}|{{{arg_2f2478f5}}}|{{{arg_50d2c028}}}, engine=webview, script-update-interval=86400
-going-out-weather-cron = type=cron, cronexp=30 7 * * *, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/going-out-weather.js, timeout=45, argument={{{arg_590157b8}}}|{{{arg_7a66c0d0}}}|{{{arg_2f2478f5}}}|{{{arg_50d2c028}}}, engine=webview, wake-system=true, script-update-interval=86400
+going-out-weather-cron = type=cron, cronexp="30 7 * * *", script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/going-out-weather.js, timeout=45, argument={{{arg_590157b8}}}|{{{arg_7a66c0d0}}}|{{{arg_2f2478f5}}}|{{{arg_50d2c028}}}, engine=webview, wake-system=true, script-update-interval=86400
 
 [Panel]
 出门天气卡 = title="出门天气卡",content="尚未填写城市\n\n打开模块 → 参数 → 城市\n可填城市名、经纬度或 自动\n例：杭州 / 30.94,118.75 / 自动",style=info,script-name=going-out-weather-panel,update-interval=1800

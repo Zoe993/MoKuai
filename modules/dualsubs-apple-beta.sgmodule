@@ -2,7 +2,7 @@
 #!desc=(BETA) TV 及 Fitness 字幕增强及双语模块，此模块为兼容模式版，始终强制启用字幕翻译功能
 #!category=功能增强
 #!author=VirgilClyne
-#!homepage=https://github.com/DualSubs
+#!homepage=http://boxjs.com/#/app/DualSubs.TV.beta
 #!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/TV.png
 
 [Script]

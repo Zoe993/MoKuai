@@ -1,12 +1,13 @@
-#!name=xmind思维导图
-#!desc=解锁Xmind思维导图订阅到2030年
-#!category=去广告
-#!author=@R·E https://t.me/Functional_Store_Hub
-#!homepage=https://yfamilys.com
-#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/xmind.png
+#!name=XMind思维导图+解锁VIP
+#!desc=XMind思维导图+解锁VIP  软件版本：23.06
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id1286983622
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Xmind.png
+#!date=2026-01-21
 
 [Script]
-Xmind思维导图 = type=http-response, pattern=https?:\/\/www\.xmind\.(cn|net|app)\/\_res\/devices, script-path=https://raw.githubusercontent.com/I-am-R-E/Functional-Store-Hub/Master/Xmind/Script/Xmind.js, requires-body=true, timeout=10
+Xmind = type=http-response, pattern=^https?:\/\/(?:www\.)?xmind\..*\/.+\/(devices|token\/.+), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Xmind/JS/Xmind.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% www.xmind.cn, www.xmind.net, www.xmind.app
+hostname = %APPEND% *xmind.*

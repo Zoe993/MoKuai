@@ -1,0 +1,13 @@
+#!name=PhotoQR
+#!desc=PhotoQR解锁.打开软件 > 右下角Settings > Upgrade to Pro > 点击「Restore Previous Purchases」
+#!category=🐹 BOBO Premium
+#!author=XiaoMao[https://github.com/xiaomaoJT/QxScript]
+#!homepage=https://apps.apple.com/app/id1631623358
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/PhotoQR.png
+#!date=2026-01-21
+
+[Script]
+PhotoQR = type=http-response, pattern=https:\/\/api\.revenuecat\.com\/v1\/(subscribers|receipts), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/PhotoQR/JS/PhotoQR.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.revenuecat.com

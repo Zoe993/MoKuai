@@ -1,8 +1,8 @@
 #!name=快影去广告
-#!desc=移除开屏广告、信息流推广、横幅推广，移除悬浮部件。
+#!desc=移除开屏广告、信息流推广、横幅推广，移除悬浮部件。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id1195860596
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KwaiVideoeditor.png
 #!date=2026-10-02 13:57:49
 
@@ -15,6 +15,10 @@ http-response-jq ^https://api\.kmovie\.gifshow\.com/rest/n/kmovie/app/banner/com
 ^https://api\.kmovie\.gifshow\.com/rest/n/kmovie/app/banner/common/getBannerByType\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.kmovie\.gifshow\.com/rest/n/kmovie/app/merchant/ad/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.kmovie\.gifshow\.com/rest/n/kmovie/app/resource/activity/pendant\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/api\.kmovie\.gifshow\.com\/rest\/n\/kmovie\/app\/resource\/get\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.kmovie\.gifshow\.com\/rest\/n\/kmovie\/app\/banner\/common\/getBannerByType\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.kmovie\.gifshow\.com\/rest\/n\/kmovie\/app\/merchant\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.kmovie\.gifshow\.com\/rest\/n\/kmovie\/app\/resource\/activity\/pendant\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
 hostname = %APPEND% api.kmovie.gifshow.com

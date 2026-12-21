@@ -1,0 +1,8 @@
+#!name=QUIC 屏蔽
+#!desc=（由 Stash 覆写转换）
+#!category=ruleset
+#!icon=https://stash.wiki/favicon.ico
+
+[Rule]
+PROTOCOL,QUIC,REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT,pre-matching

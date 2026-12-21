@@ -1,39 +1,79 @@
 #!name=优酷视频 去广告
-#!desc=优酷广告域建连前分层拦截与播放页广告、水印及推送弹窗配置纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!desc=优酷全场景去广告与界面净化，内置 47 项原生开关及 App 内面板，含云控接管与防绕过，需 MitM，卸载重装后冷启动至少 2 次生效。（由 Stash 覆写转换，源版本 3.0.0，2026-12-20）
 #!category=去广告
 #!author=your98k
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/youkushipin.png
-#!arguments=domain_policy:REJECT-DROP, clean_player_ads:true
-#!arguments-desc=domain_policy: 广告域建连前拦截策略，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。 clean_player_ads: 清理播放页广告与推送弹窗字段，true 开 / false 关。
+#!arguments=show_inapp_panel:true, hide_tab_short_drama:true, hide_tab_vip:true, hide_tab_find_movie:true, hide_home_study_icon:true, hide_home_float_ball:true, hide_home_promo:true, hide_sidebar_coin:true, hide_sidebar_merch:true, hide_sidebar_game:true, hide_search_preset:true, hide_search_ai_icon:true, hide_search_ai_bubble:true, hide_search_result_ai:true, hide_search_discover:true, hide_search_rank:true, hide_search_filter:true, hide_search_short_video_tab:true, hide_search_rel_search:true, hide_search_rel_works:true, hide_search_rel_short_video:true, hide_search_more_works:true, hide_mine_hot:true, hide_mine_promo:true, hide_mine_vip_benefit:true, hide_mine_activity:true, hide_mine_welfare:true, hide_mine_exclusive_rec:true, hide_mine_guess_like:true, hide_vip_coin:true, hide_play_free_flow:true, hide_play_vip_banner:true, hide_play_highlights_tab:true, hide_play_direct_card:true, hide_play_bookmark:true, hide_play_role_wall:true, hide_play_cloud_merch:true, hide_play_match_game:true, hide_play_club:true, hide_play_star_card:true, hide_play_other_tabs:true, hide_play_behind_scenes:true, hide_play_extra_clips:true, hide_play_rank:true, hide_play_rec:true, hide_cmt_notice:true, hide_cmt_topic:true
+#!arguments-desc=show_inapp_panel: 显示 App 内「Youku」开关面板入口，true 开 / false 关。 hide_tab_short_drama: 隐藏底栏「短剧」Tab，true 开 / false 关。 hide_tab_vip: 隐藏底栏「会员」Tab，true 开 / false 关。 hide_tab_find_movie: 隐藏底栏「淘好片」Tab，true 开 / false 关。 hide_home_study_icon: 隐藏首页顶栏「学习时刻」图标，true 开 / false 关。 hide_home_float_ball: 隐藏首页活动悬浮球，true 开 / false 关。 hide_home_promo: 隐藏首页「老朋友限时特惠」横幅，true 开 / false 关。 hide_sidebar_coin: 隐藏侧边栏「酷金币兑好礼」，true 开 / false 关。 hide_sidebar_merch: 隐藏侧边栏「周边好物」，true 开 / false 关。 hide_sidebar_game: 隐藏侧边栏「即点即玩」，true 开 / false 关。 hide_search_preset: 隐藏搜索框预设热词，true 开 / false 关。 hide_search_ai_icon: 隐藏搜索主页左上角 AI 图标，true 开 / false 关。 hide_search_ai_bubble: 隐藏「欢迎使用 AI 搜索」气泡，true 开 / false 关。 hide_search_result_ai: 隐藏搜索结果「问 AI」入口，true 开 / false 关。 hide_search_discover: 隐藏搜索页「搜索发现」，true 开 / false 关。 hide_search_rank: 隐藏搜索页「榜单」，true 开 / false 关。 hide_search_filter: 隐藏搜索页「筛选找片」，true 开 / false 关。 hide_search_short_video_tab: 隐藏搜索结果「短视频」Tab，true 开 / false 关。 hide_search_rel_search: 隐藏搜索结果「相关搜索」，true 开 / false 关。 hide_search_rel_works: 隐藏搜索结果「相关作品」，true 开 / false 关。 hide_search_rel_short_video: 隐藏搜索结果「相关短视频」，true 开 / false 关。 hide_search_more_works: 隐藏搜索结果「更多影视作品」，true 开 / false 关。 hide_mine_hot: 隐藏我的页「畅享热播好内容」，true 开 / false 关。 hide_mine_promo: 隐藏我的页「会员特惠」横条，true 开 / false 关。 hide_mine_vip_benefit: 隐藏我的页「会员权益」，true 开 / false 关。 hide_mine_activity: 隐藏我的页「兴趣活动」，true 开 / false 关。 hide_mine_welfare: 隐藏我的页「福利中心」，true 开 / false 关。 hide_mine_exclusive_rec: 隐藏我的页「今日给您的专属推荐」，true 开 / false 关。 hide_mine_guess_like: 隐藏我的页「猜你喜欢」，true 开 / false 关。 hide_vip_coin: 隐藏会员页「酷金币兑好物」，true 开 / false 关。 hide_play_free_flow: 隐藏播放器「我要免流量」提示，true 开 / false 关。 hide_play_vip_banner: 隐藏播放页「88VIP 开通横幅与按钮」，true 开 / false 关。 hide_play_highlights_tab: 隐藏播放页「看点」Tab，true 开 / false 关。 hide_play_direct_card: 隐藏播放页「直通卡」Tab，true 开 / false 关。 hide_play_bookmark: 隐藏播放页「抽书签」Tab，true 开 / false 关。 hide_play_role_wall: 隐藏播放页「角色墙」Tab，true 开 / false 关。 hide_play_cloud_merch: 隐藏播放页「云周边」Tab，true 开 / false 关。 hide_play_match_game: 隐藏播放页「对对碰」Tab，true 开 / false 关。 hide_play_club: 隐藏播放页「剧乐部」Tab，true 开 / false 关。 hide_play_star_card: 隐藏播放页「星星卡」Tab，true 开 / false 关。 hide_play_other_tabs: 隐藏播放页其他运营活动 Tab，true 开 / false 关。 hide_play_behind_scenes: 隐藏播放页花絮与精彩片段，true 开 / false 关。 hide_play_extra_clips: 隐藏播放页周边与专题视频，true 开 / false 关。 hide_play_rank: 隐藏播放页榜单，true 开 / false 关。 hide_play_rec: 隐藏播放页「为你推荐」，true 开 / false 关。 hide_cmt_notice: 隐藏讨论区顶部滚动公告，true 开 / false 关。 hide_cmt_topic: 隐藏讨论区「主创团建 / 热聊」，true 开 / false 关。
+
+[General]
+force-http-engine-hosts = %APPEND% yk-ssp.ad.youku.com:80
 
 [Rule]
-DOMAIN,push.m.youku.com,DIRECT
-DOMAIN,un-acs.youku.com,DIRECT
-DOMAIN,dorangesource.alicdn.com,DIRECT
-DOMAIN,h-adashx.ut.taobao.com,{{{domain_policy}}},pre-matching
-DOMAIN,adx-core.youku.com,{{{domain_policy}}},pre-matching
-DOMAIN,adx-open-service.youku.com,{{{domain_policy}}},pre-matching
-DOMAIN,yk-ssp.ad.youku.com,{{{domain_policy}}},pre-matching
-DOMAIN,cad.youku.com,{{{domain_policy}}},pre-matching
-DOMAIN,ykad-data.youku.com,{{{domain_policy}}},pre-matching
-DOMAIN,amdc.m.youku.com,{{{domain_policy}}},pre-matching
-DOMAIN,nbsdk-baichuan.alicdn.com,{{{domain_policy}}},pre-matching
-DOMAIN,youku-crm-product.youku.com,{{{domain_policy}}},pre-matching
-DOMAIN,dr-danmu.youku.com,{{{domain_policy}}},pre-matching
-DOMAIN,group-ssl-danmu-ori.youku.com,{{{domain_policy}}},pre-matching
-DOMAIN,m.atm.youku.com,{{{domain_policy}}},pre-matching
-DOMAIN,mc.atm.youku.com,{{{domain_policy}}},pre-matching
-DOMAIN,vali-g1.cp31.ott.cibntv.net,{{{domain_policy}}},pre-matching
-DOMAIN,vali-ugc.cp31.ott.cibntv.net,{{{domain_policy}}},pre-matching
-DOMAIN-SUFFIX,iyes.youku.com,{{{domain_policy}}},pre-matching
-DOMAIN,adsmind.ugdtimg.com,{{{domain_policy}}},pre-matching
-DOMAIN,pre-acs.youku.com,{{{domain_policy}}},pre-matching
-DOMAIN,youku-acs.m.taobao.com,{{{domain_policy}}},pre-matching
+DOMAIN,amdc.m.youku.com,REJECT,pre-matching
+DOMAIN,msgacs.youku.com,REJECT,pre-matching
+IP-CIDR,203.119.169.134/32,REJECT,no-resolve,pre-matching
+IP-CIDR,203.119.169.225/32,REJECT,no-resolve,pre-matching
+IP-CIDR,39.98.22.144/32,REJECT,no-resolve,pre-matching
+IP-CIDR,203.119.191.219/32,REJECT,no-resolve,pre-matching
+IP-CIDR,203.119.169.70/32,REJECT,no-resolve,pre-matching
+IP-CIDR,11.165.222.230/32,REJECT,no-resolve,pre-matching
+IP-CIDR,59.82.113.219/32,REJECT,no-resolve,pre-matching
+IP-CIDR,59.82.113.10/32,REJECT,no-resolve,pre-matching
+IP-CIDR6,2408:4001:f00::19e/128,REJECT,no-resolve,pre-matching
+IP-CIDR6,2408:4001:f10::1f2/128,REJECT,no-resolve,pre-matching
+IP-CIDR6,2408:4001:f10::c6/128,REJECT,no-resolve,pre-matching
+IP-CIDR6,2408:4001:f00::bc/128,REJECT,no-resolve,pre-matching
+IP-CIDR6,2408:4001:f10::fe/128,REJECT,no-resolve,pre-matching
+AND,((DOMAIN,youku-acs.m.taobao.com),(OR,((PROTOCOL,UDP),(DEST-PORT,80)))),REJECT
+AND,((DOMAIN,acs.youku.com),(OR,((PROTOCOL,UDP),(DEST-PORT,80)))),REJECT
+AND,((DOMAIN,acs.youkuplay.com),(OR,((PROTOCOL,UDP),(DEST-PORT,80)))),REJECT
+AND,((DOMAIN,un-acs.youku.com),(OR,((PROTOCOL,UDP),(DEST-PORT,80)))),REJECT
+DOMAIN,adx-core.youku.com,REJECT,pre-matching
+DOMAIN,adx-open-service.youku.com,REJECT,pre-matching
+DOMAIN,cad.youku.com,REJECT,pre-matching
+DOMAIN,ykad-data.youku.com,REJECT,pre-matching
+DOMAIN,youku-dsp-cdn.youku.com,REJECT,pre-matching
+DOMAIN,youku-crm-product.youku.com,REJECT,pre-matching
+DOMAIN-SUFFIX,atm.youku.com,REJECT,pre-matching
+DOMAIN-SUFFIX,iyes.youku.com,REJECT,pre-matching
+DOMAIN-SUFFIX,innoads.cn,REJECT,pre-matching
+DOMAIN-SUFFIX,yunxish.com,REJECT,pre-matching
+DOMAIN,cpc-service-square.iggrowth.cn,REJECT,pre-matching
+DOMAIN,cap-rta-toc.wldmarket.com,REJECT,pre-matching
+DOMAIN,v2.reachmax.cn,REJECT,pre-matching
+DOMAIN,tk2.vlion.cn,REJECT,pre-matching
+DOMAIN,sdk.1rtb.net,REJECT,pre-matching
+DOMAIN,sdk-log.partner.sm.cn,REJECT,pre-matching
+DOMAIN,impdsp.meituan.com,REJECT,pre-matching
+DOMAIN,clickdsp.meituan.com,REJECT,pre-matching
+DOMAIN,t-dsp.pinduoduo.com,REJECT,pre-matching
+DOMAIN,origin-api.vryfh.top,REJECT,pre-matching
+DOMAIN,rcv.aiclk.com,REJECT,pre-matching
+DOMAIN,adsmind.ugdtimg.com,REJECT,pre-matching
+DOMAIN,apiv4-iyes.youku.com,REJECT,pre-matching
+DOMAIN,cpc-service-square.58iclick.com,REJECT,pre-matching
+DOMAIN-KEYWORD,pangolin-sdk-toutiao,REJECT,pre-matching
+
+[Header Rewrite]
+http-response ^https://(?:yk-ssp\.ad\.youku\.com|un-acs\.youku\.com|youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com|dorangesource\.alicdn\.com|activity\.youku\.com)/ header-del alt-svc
 
 [Body Rewrite]
-http-response-jq ^https://un-acs\.youku\.com/gw/mtop\.youku\.play\.ups\.appinfo\.get 'if ({{{clean_player_ads}}} and type == "object" and (.data | type) == "object" and (.data.data | type) == "object") then .data.data |= del(.ad, .watermark, .ykad) else . end'
-http-response-jq ^https://push\.m\.youku\.com/collect-api/get_push_interval_config_wx\? 'if ({{{clean_player_ads}}} and type == "object" and (.data? | type) == "object") then .data |= del(.tipContent, .tipContentNew) else . end'
+http-response-jq ^https://(?:un-acs\.youku\.com|youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)/gw/mtop\.youku\.play\.ups\.appinfo\.get/ 'if (type == "object" and (.data | type) == "object" and (.data.data | type) == "object") then .data.data |= del(.ad, .ykad, .watermark) else . end'
+
+[Map Local]
+^https?://yk-ssp\.ad\.youku\.com/uts/v1/.+ data-type=base64 data="eyJhdHRyIjowLCJzZWF0cyI6W10sInJlcWlkIjoiMCJ9" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04CkNhY2hlLUNvbnRyb2w6IG5vLXN0b3Jl"
+^https?://yk-ssp\.ad\.youku\.com/(?:unite|ui|rule|adcache|mhtmlv2)(?:\?|$) data-type=base64 data="eyJWQUwiOltdLCJWRVIiOiIzLjAiLCJSRVFJRCI6IjAifQ==" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04CkNhY2hlLUNvbnRyb2w6IG5vLXN0b3Jl"
+^https?://yk-ssp\.ad\.youku\.com/dot/video(?:\?|$) data-type=base64 data="eyJWSUQiOjAsIklURU0iOltdfQ==" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04CkNhY2hlLUNvbnRyb2w6IG5vLXN0b3Jl"
+^https?://yk-ssp\.ad\.youku\.com/yk/exp\.json(?:\?|$) data-type=base64 data="b2s=" status-code=200 header="Q29udGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PXV0Zi04CkNhY2hlLUNvbnRyb2w6IG5vLXN0b3Jl"
+^https://(?:youku-acs\.m\.taobao\.com|acs\.youku\.com|acs\.m\.taobao\.com)/gw/mtop\.youku\.(?:xspace\.poplayer\.position\.query|xspace\.system\.layer\.query|vip\.vserve\.dialog\.query)/ data-type=base64 data="eyJhcGkiOiIiLCJ2IjoiMS4wIiwicmV0IjpbIlNVQ0NFU1M6Ouiwg+eUqOaIkOWKnyJdLCJkYXRhIjp7fX0=" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04CkNhY2hlLUNvbnRyb2w6IG5vLXN0b3Jl"
+
+[Script]
+youku-pure = type=http-request,pattern=^https://activity\.youku\.com/yk-pure-panel(?:/.*|\?.*)?$,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/YoukuPure.js,script-update-interval=86400,argument='{"show_inapp_panel":{{{show_inapp_panel}}},"hide_tab_short_drama":{{{hide_tab_short_drama}}},"hide_tab_vip":{{{hide_tab_vip}}},"hide_tab_find_movie":{{{hide_tab_find_movie}}},"hide_home_study_icon":{{{hide_home_study_icon}}},"hide_home_float_ball":{{{hide_home_float_ball}}},"hide_home_promo":{{{hide_home_promo}}},"hide_sidebar_coin":{{{hide_sidebar_coin}}},"hide_sidebar_merch":{{{hide_sidebar_merch}}},"hide_sidebar_game":{{{hide_sidebar_game}}},"hide_search_preset":{{{hide_search_preset}}},"hide_search_ai_icon":{{{hide_search_ai_icon}}},"hide_search_ai_bubble":{{{hide_search_ai_bubble}}},"hide_search_result_ai":{{{hide_search_result_ai}}},"hide_search_discover":{{{hide_search_discover}}},"hide_search_rank":{{{hide_search_rank}}},"hide_search_filter":{{{hide_search_filter}}},"hide_search_short_video_tab":{{{hide_search_short_video_tab}}},"hide_search_rel_search":{{{hide_search_rel_search}}},"hide_search_rel_works":{{{hide_search_rel_works}}},"hide_search_rel_short_video":{{{hide_search_rel_short_video}}},"hide_search_more_works":{{{hide_search_more_works}}},"hide_mine_hot":{{{hide_mine_hot}}},"hide_mine_promo":{{{hide_mine_promo}}},"hide_mine_vip_benefit":{{{hide_mine_vip_benefit}}},"hide_mine_activity":{{{hide_mine_activity}}},"hide_mine_welfare":{{{hide_mine_welfare}}},"hide_mine_exclusive_rec":{{{hide_mine_exclusive_rec}}},"hide_mine_guess_like":{{{hide_mine_guess_like}}},"hide_vip_coin":{{{hide_vip_coin}}},"hide_play_free_flow":{{{hide_play_free_flow}}},"hide_play_vip_banner":{{{hide_play_vip_banner}}},"hide_play_highlights_tab":{{{hide_play_highlights_tab}}},"hide_play_direct_card":{{{hide_play_direct_card}}},"hide_play_bookmark":{{{hide_play_bookmark}}},"hide_play_role_wall":{{{hide_play_role_wall}}},"hide_play_cloud_merch":{{{hide_play_cloud_merch}}},"hide_play_match_game":{{{hide_play_match_game}}},"hide_play_club":{{{hide_play_club}}},"hide_play_star_card":{{{hide_play_star_card}}},"hide_play_other_tabs":{{{hide_play_other_tabs}}},"hide_play_behind_scenes":{{{hide_play_behind_scenes}}},"hide_play_extra_clips":{{{hide_play_extra_clips}}},"hide_play_rank":{{{hide_play_rank}}},"hide_play_rec":{{{hide_play_rec}}},"hide_cmt_notice":{{{hide_cmt_notice}}},"hide_cmt_topic":{{{hide_cmt_topic}}}}'
+youku-pure_2 = type=http-request,pattern=^https://dorangesource\.alicdn\.com/ykcfg[a-z]+\.json(?:\?|$),timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/YoukuPure.js,script-update-interval=86400
+youku-pure_3 = type=http-response,pattern=^https://dorangesource\.alicdn\.com/im[a-z0-9]+\.json(?:\?|$),requires-body=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/YoukuPure.js,script-update-interval=86400
+youku-pure_4 = type=http-response,pattern=^https://(?:un-acs\.youku\.com|youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)/gw/(?:mtop\.youku\.haidai\.lantern\.appconfig\.get|mtop\.youku\.columbus\.home\.(?:query|feed|module)|mtop\.youku\.columbus\.uc\.query|mtop\.youku\.soku\.yksearch|mtop\.youku\.soku\.common\.homeaientrance\.gethit|mtop\.youku\.xspace\.play\.position\.preload\.query|mtop\.youku\.columbus\.gateway\.new\.execute|mtop\.youku\.columbus\.ycp\.query|mtop\.relationrecommend\.wirelessrecommend\.recommend)/,requires-body=true,max-size=4194304,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/YoukuPure.js,script-update-interval=86400,argument='{"show_inapp_panel":{{{show_inapp_panel}}},"hide_tab_short_drama":{{{hide_tab_short_drama}}},"hide_tab_vip":{{{hide_tab_vip}}},"hide_tab_find_movie":{{{hide_tab_find_movie}}},"hide_home_study_icon":{{{hide_home_study_icon}}},"hide_home_float_ball":{{{hide_home_float_ball}}},"hide_home_promo":{{{hide_home_promo}}},"hide_sidebar_coin":{{{hide_sidebar_coin}}},"hide_sidebar_merch":{{{hide_sidebar_merch}}},"hide_sidebar_game":{{{hide_sidebar_game}}},"hide_search_preset":{{{hide_search_preset}}},"hide_search_ai_icon":{{{hide_search_ai_icon}}},"hide_search_ai_bubble":{{{hide_search_ai_bubble}}},"hide_search_result_ai":{{{hide_search_result_ai}}},"hide_search_discover":{{{hide_search_discover}}},"hide_search_rank":{{{hide_search_rank}}},"hide_search_filter":{{{hide_search_filter}}},"hide_search_short_video_tab":{{{hide_search_short_video_tab}}},"hide_search_rel_search":{{{hide_search_rel_search}}},"hide_search_rel_works":{{{hide_search_rel_works}}},"hide_search_rel_short_video":{{{hide_search_rel_short_video}}},"hide_search_more_works":{{{hide_search_more_works}}},"hide_mine_hot":{{{hide_mine_hot}}},"hide_mine_promo":{{{hide_mine_promo}}},"hide_mine_vip_benefit":{{{hide_mine_vip_benefit}}},"hide_mine_activity":{{{hide_mine_activity}}},"hide_mine_welfare":{{{hide_mine_welfare}}},"hide_mine_exclusive_rec":{{{hide_mine_exclusive_rec}}},"hide_mine_guess_like":{{{hide_mine_guess_like}}},"hide_vip_coin":{{{hide_vip_coin}}},"hide_play_free_flow":{{{hide_play_free_flow}}},"hide_play_vip_banner":{{{hide_play_vip_banner}}},"hide_play_highlights_tab":{{{hide_play_highlights_tab}}},"hide_play_direct_card":{{{hide_play_direct_card}}},"hide_play_bookmark":{{{hide_play_bookmark}}},"hide_play_role_wall":{{{hide_play_role_wall}}},"hide_play_cloud_merch":{{{hide_play_cloud_merch}}},"hide_play_match_game":{{{hide_play_match_game}}},"hide_play_club":{{{hide_play_club}}},"hide_play_star_card":{{{hide_play_star_card}}},"hide_play_other_tabs":{{{hide_play_other_tabs}}},"hide_play_behind_scenes":{{{hide_play_behind_scenes}}},"hide_play_extra_clips":{{{hide_play_extra_clips}}},"hide_play_rank":{{{hide_play_rank}}},"hide_play_rec":{{{hide_play_rec}}},"hide_cmt_notice":{{{hide_cmt_notice}}},"hide_cmt_topic":{{{hide_cmt_topic}}}}'
 
 [MITM]
-hostname = %APPEND% push.m.youku.com, un-acs.youku.com
+hostname = %APPEND% yk-ssp.ad.youku.com, un-acs.youku.com, youku-acs.m.taobao.com, acs.youkuplay.com, acs.youku.com, acs.m.taobao.com, dorangesource.alicdn.com, activity.youku.com

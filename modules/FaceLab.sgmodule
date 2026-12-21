@@ -1,0 +1,13 @@
+#!name=FaceLab解锁Vip
+#!desc=FaceLab解锁Vip.
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id1530776865
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/FaceLab.png
+#!date=2026-01-21
+
+[Script]
+FaceLab = type=http-response, pattern=^https?:\/\/subscription-api\.lyrebirdstudio\.net\/subscriptions\/apple\/(verify|status|decode-apple-receipt), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/FaceLab/JS/FaceLab.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% subscription-api.lyrebirdstudio.net

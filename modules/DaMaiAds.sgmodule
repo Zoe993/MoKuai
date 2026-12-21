@@ -1,5 +1,5 @@
 #!name=大麦净化[墨鱼版]
-#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
+#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=@ddgksf2013
 #!date=2026-07-26
@@ -27,6 +27,8 @@ http-response-jq ^https://acs\.m\.taobao\.com/gw/mtop\.damai\.mec\.aristotle\.ge
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.popup\.get data-type=text data="" status-code=200 header="Content-Type: application/json"
 ^https://acs\.m\.taobao\.com/gw/mtop\.damai\.wireless\.home\.welcome/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://acs\.m\.taobao\.com/gw/mtop\.damai\.mec\.popup\.get/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.home\.welcome\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.popup\.get\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
 amdc = type=http-response, pattern=^http:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,4}(:\d+)?\/amdc\/mobileDispatch, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js, requires-body=true

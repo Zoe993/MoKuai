@@ -1,0 +1,14 @@
+#!name=塔斯汀签到
+#!desc=- 需要手动在塔斯汀小程序上进行一次签到获取请求信息\n- 签到会根据活动周期失效，失效后需要重新在小程序上执行签到（由 Stash 覆写转换）
+#!category=sign
+#!icon=https://www.tasiting.com/templates/tastien/image/29440_16868769529842.ico
+
+[General]
+force-http-engine-hosts = %APPEND% sss-web.tastientech.com
+
+[Script]
+tastien.sign = type=http-request,pattern=https://sss-web.tastientech.com/api/sign/member/signV2,requires-body=true,script-path=https://raw.githubusercontent.com/qsoyq/shell/main/config/stash/script/tastien/sign.js,script-update-interval=86400
+tastien.sign_2 = type=cron,cronexp="35 */1 * * *",timeout=5,script-path=https://raw.githubusercontent.com/qsoyq/shell/main/config/stash/script/tastien/sign.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% sss-web.tastientech.com

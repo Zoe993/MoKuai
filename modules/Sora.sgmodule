@@ -1,0 +1,13 @@
+#!name=Sora去水印
+#!desc=Sora AI生成发布[非草稿]的视频，下载时去除水印
+#!category=🐹 BOBO Premium
+#!author=墨鱼ddgksf2013[https://github.com/ddgksf2013/ddgksf2013]
+#!homepage=https://apps.apple.com/app/id6744034028
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Sora.png
+#!date=2026-01-21
+
+[Script]
+Sora = type=http-request, pattern=^https?:\/\/videos\.openai\.com\/vg-assets\/assets.*mp4, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Sora/JS/Sora.js
+
+[MITM]
+hostname = %APPEND% videos.openai.com

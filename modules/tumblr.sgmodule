@@ -1,10 +1,10 @@
-#!name=Tumblr
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）。
-#!category=奶思的模块
-#!author=奶思
-#!homepage=https://github.com/fmz200/wool_scripts
-#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Tumblr.png
-#!date=2026-11-11 21:17:23
+#!name=Tumblr去广告
+#!desc=Tumblr移除信息流广告 融合来源：BOBO Module Hub（可莉🅥）、son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）。
+#!category=🐹 BOBO AD
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://apps.apple.com/app/id305343404
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Tumblr.png
+#!date=2026-05-09
 
 [Rule]
 DOMAIN-SUFFIX,92x.tumblr.com,REJECT
@@ -12,6 +12,28 @@ DOMAIN-SUFFIX,its-dori.tumblr.com,REJECT
 DOMAIN-SUFFIX,31.media.tumblr.com,REJECT
 
 [Body Rewrite]
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","ad_placement_configuration"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","fan_placement_id"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","display_io_max_ad_count"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","display_io_max_ad_loading_count"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","display_io_placement_id"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","display_io_test_placement_id"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","display_io_interscroller_display_test_placement_id"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","display_io_interscroller_video_test_placement_id"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","dfp_ad_unit_id"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","adx_total_queue_size"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","adx_loading_queue_size"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","fan_total_queue_size"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","fan_loading_queue_size"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","yahoo_total_queue_size"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","yahoo_loading_queue_size"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","min_minutes_between_sponsored_moments"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","rewarded_ad_timeout_seconds"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","vungle_ad_token_sync_seconds"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","static_interstitial_close_button_delay_seconds"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","video_interstitial_close_button_delay_seconds"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","static_interstitial_bid_floor_usd"]])'
+http-response-jq ^https:\/\/api-http2\.tumblr\.com\/v2\/config$ 'delpaths([["response","configuration","video_interstitial_bid_floor_usd"]])'
 http-response-jq ^https://api-http2\.tumblr\.com/v2/config$ 'del(.response.ad_placement_configuration, .response.configuration.fan_placement_id, .response.configuration.display_io_max_ad_count, .response.configuration.display_io_max_ad_loading_count, .response.configuration.display_io_placement_id, .response.configuration.display_io_test_placement_id, .response.configuration.display_io_interscroller_display_test_placement_id, .response.configuration.display_io_interscroller_video_test_placement_id, .response.configuration.dfp_ad_unit_id, .response.configuration.adx_total_queue_size, .response.configuration.adx_loading_queue_size, .response.configuration.fan_total_queue_size, .response.configuration.fan_loading_queue_size, .response.configuration.yahoo_total_queue_size, .response.configuration.yahoo_loading_queue_size, .response.configuration.min_minutes_between_sponsored_moments, .response.configuration.rewarded_ad_timeout_seconds, .response.configuration.vungle_ad_token_sync_seconds, .response.configuration.static_interstitial_close_button_delay_seconds, .response.configuration.video_interstitial_close_button_delay_seconds, .response.configuration.static_interstitial_bid_floor_usd, .response.configuration.video_interstitial_bid_floor_usd)'
 
 [MITM]

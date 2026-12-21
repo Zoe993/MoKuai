@@ -1,0 +1,14 @@
+#!name=Turrit
+#!desc=Telegram外部链接跳转至Turrit 融合来源：BOBO Module Hub（BOBOLAOSHIV587）、ddgksf2013.top（ddgksf2013）。
+#!category=🐹 BOBO Enhance
+#!author=BOBOLAOSHIV587[https://github.com/BOBOLAOSHIV587/Rules]
+#!homepage=https://apps.apple.com/app/id6471781238
+#!icon=https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/App-Icon/Turrit.png
+#!date=2026-01-21
+
+[URL Rewrite]
+(https:\/\/)?t\.me\/(.+) turrit://resolve?domain=$2 307
+^https?:\/\/t.me\/(.+) turrit://resolve?domain=$1 307
+
+[MITM]
+hostname = %APPEND% t.me

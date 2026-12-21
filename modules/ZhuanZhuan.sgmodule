@@ -1,5 +1,5 @@
 #!name=转转净化[墨鱼版]
-#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、hub.kelee.one（可莉🅥）、Rule-Hub、son.zhiaon.top（奶思）。
+#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、hub.kelee.one（可莉🅥）、Rule-Hub、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=@ddgksf2013
 #!date=2026-08-24
@@ -63,6 +63,16 @@ http-response-jq ^https://app\.zhuanzhuan\.com/zz/v\d/zzlogic/tabredpoint 'if ({
 ^https://app\.zhuanzhuan\.com/zz/v\d/zzlogic/report(?:dautracking|VariousData|PushChannelStatus|tabclick) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https://lego(?:-tech)?\.zhuanzhuan\.com/(?:v1/coke(?:-tech)?|page/mark(?:-p-tech)?) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https://(?:sentry\.zhuanzhuan\.com/api/\d+/envelope/|wkdcm1\.tingyun\.com/(?:initMobileApp|getTaskDefs|reportSpanData)|wkrt\.tingyun\.com/getMobileRedirectHost) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/getOpenScreen$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getwindvanecardv2$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/popwindow\/getallpopwin\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/zzbmlogic\/queryFrontPageWindowInfo\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ptuserlogic\/subscribehotrecommend$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ypmall\/listData$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzusercenter\/myprofilevariouscards$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ptsimpleshow\/recommendbymyloveinfo\? data-type=base64 data=e1wicmVzcENvZGVcIjowLFwiZXJyb3JNc2dcIjpcIm51bGxcIixcImVyck1zZ1wiOlwiXCJ9 status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/footprintsamerecommend\? data-type=base64 data=e1wicmVzcENvZGVcIjowLFwiZXJyb3JNc2dcIjpcIlwiLFwiZXJyTXNnXCI6XCJcIn0= status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoodsinfos\? data-type=base64 data=e1wicmVzcENvZGVcIjowLFwicmVzcERhdGFcIjp7fSxcImVycm9yTXNnXCI6XCJcIixcImVyck1zZ1wiOlwiXCJ9 status-code=200 header="Content-Type:application/json"
 ^https?:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/app\.zhuanzhuan\.com\/zzopen\/popwindow\/getallpopwin\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/getOpenScreen data-type=text data="{}" status-code=200 header="Content-Type:application/json"

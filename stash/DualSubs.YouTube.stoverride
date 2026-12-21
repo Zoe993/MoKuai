@@ -20,7 +20,7 @@ http:
     - "tv.youtube.com"
     - "music.youtube.com"
     - "youtubei.googleapis.com"
-  rewrite:
+  url-rewrite:
     - ^https?:\/\/([\w-]+)\.googlevideo\.com\/initplayback(\?.*oad=.+)$ - reject
   script:
     - match: ^https:\/\/dualsubs\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$

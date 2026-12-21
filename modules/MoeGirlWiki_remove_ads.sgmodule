@@ -1,15 +1,19 @@
 #!name=萌娘百科去广告
-#!desc=移除开屏广告、弹窗、首页横幅。
+#!desc=移除开屏广告、弹窗、首页横幅。（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MoeGirlWiki.png
-#!date=2026-10-02 13:57:49
+#!author=Servant9527
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/MoeGirlWiki.png
+#!date=2026-12-17 21:33
 
 [URL Rewrite]
-^https://grpc\.moegirl\.org\.cn/moegirl\.moepad\.MoepadAppMetaService/GetAppInitialInfo$ _ reject
-^https://grpc\.moegirl\.org\.cn/moegirl\.moepad\.MoepadService/GetLaunchAdPage$ _ reject
-^https://grpc\.moegirl\.org\.cn/moegirl\.moepad\.MoepadService/GetFeedAdProbability$ _ reject
+(?i)^https:\/\/grpc\.moegirl\.org\.cn\/moegirl\.moepad\.MoepadAppMetaService\/GetAppInitialInfo$ _ reject
+(?i)^https:\/\/grpc\.moegirl\.org\.cn\/moegirl\.moepad\.MoepadService\/GetLaunchAdPage$ _ reject
+(?i)^https:\/\/grpc\.moegirl\.org\.cn\/moegirl\.moepad\.MoepadService\/GetFeedAdProbability$ _ reject
+
+[Map Local]
+^https://grpc\.moegirl\.org\.cn/moegirl\.moepad\.MoepadAppMetaService/GetAppInitialInfo$ data-type=text data="" status-code=404
+^https://grpc\.moegirl\.org\.cn/moegirl\.moepad\.MoepadService/GetLaunchAdPage$ data-type=text data="" status-code=404
+^https://grpc\.moegirl\.org\.cn/moegirl\.moepad\.MoepadService/GetFeedAdProbability$ data-type=text data="" status-code=404
 
 [MITM]
 hostname = %APPEND% grpc.moegirl.org.cn

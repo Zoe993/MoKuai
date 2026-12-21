@@ -1,0 +1,13 @@
+#!name=X网页版会员标签页
+#!desc=X网页版会员标签页
+#!category=🐹 BOBO Premium
+#!author=奶思fmz200[https://github.com/fmz200/wool_scripts]
+#!homepage=https://x.com/
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/X-01.png
+#!date=2026-05-30
+
+[Script]
+XWebEnhance = type=http-response, pattern=^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/PinnedTimelines\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/X/JS/XWebEnhance.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% x.com

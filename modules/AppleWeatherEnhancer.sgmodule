@@ -1,12 +1,11 @@
 #!name=Apple天气增强
-#!desc=解锁Apple天气的全部功能、替换空气质量数据源、添加下一小时降水数据、添加天气数据。
+#!desc=解锁Apple天气的全部功能、替换空气质量数据源、添加下一小时降水数据、添加天气数据。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新）
 #!category=功能增强
-#!author=VirgilClyne[https://github.com/VirgilClyne], WordlessEcho[https://github.com/WordlessEcho], 001[https://github.com/001ProMax]
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/AppleWeather.png
-#!date=2026-10-02 13:57:49
-#!system=ios
-#!arguments=Weather_Provider:"ColorfulClouds", NextHour_Provider:"ColorfulClouds", AirQuality_Calculate_Algorithm:"EU_EAQI", API_ColorfulClouds_Token:"", API_QWeather_Host:"devapi.qweather.com", API_QWeather_Token:"", API_WAQI_Token:"", Storage:"Argument", LogLevel:"WARN"
+#!author=Servant9527
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/AppleWeather.png
+#!date=2026-12-17 21:33
+#!arguments=Weather_Provider:"\"ColorfulClouds\"", NextHour_Provider:"\"ColorfulClouds\"", AirQuality_Calculate_Algorithm:"\"EU_EAQI\"", API_ColorfulClouds_Token:"\"\"", API_QWeather_Host:"\"devapi.qweather.com\"", API_QWeather_Token:"\"\"", API_WAQI_Token:"\"\"", Storage:"\"Argument\"", LogLevel:"\"WARN\""
+#!arguments-desc=Weather.Provider: [天气]数据源\n使用选定的数据源替换天气数据。\n可选值: "ColorfulClouds", "WeatherKit", "QWeather"\n\nNextHour.Provider: [未来一小时降水强度]数据源\n使用选定的数据源填充未来一小时降水强度的数据。\n可选值: "ColorfulClouds", "WeatherKit", "QWeather"\n\nAirQuality.Calculate.Algorithm: AQI算法\n使用内置算法，通过污染物数据本地计算空气指数。InstantCast源自于WAQI，美标版本使用了WAQI的臭氧标准。\n可选值: "EU_EAQI", "None", "UBA", "WAQI_InstantCast_US", "WAQI_InstantCast_CN", "WAQI_InstantCast_CN_25_DRAFT"\n\nAPI.ColorfulClouds.Token: [API]彩云天气令牌\n彩云天气API令牌\n可选值: ""\n\nAPI.QWeather.Host: [API]和风天气主机\n和风天气API使用的主机名\n可选值: "devapi.qweather.com"\n\nAPI.QWeather.Token: [API]和风天气令牌\n和风天气API令牌\n可选值: ""\n\nAPI.WAQI.Token: [API]WAQI令牌\nWAQI API令牌，填写此字段将自动使用WAQI高级API\n可选值: ""\n\nStorage: [储存]配置类型\n选择要使用的配置类型。未设置此选项或不通过此选项的旧版本的配置顺序依旧是$persistentStore (BoxJs) > $argument > database。\n可选值: "Argument", "PersistentStore", "database"\n\nLogLevel: [调试]日志等级\n选择脚本日志的输出等级，低于所选等级的日志将全部输出。\n可选值: "WARN", "OFF", "ERROR", "INFO", "DEBUG", "ALL"
 
 [Rule]
 DOMAIN, weather-analytics-events.apple.com, REJECT-DROP
@@ -15,8 +14,8 @@ DOMAIN-SUFFIX, tthr.apple.com, REJECT-DROP
 AND, ((OR, ((IP-ASN, 714, no-resolve), (IP-ASN, 6185, no-resolve))), (PROTOCOL, QUIC)), REJECT-DROP
 
 [Script]
-response_bundle = type=http-response, pattern=^https?://weatherkit\.apple\.com/api/v1/availability/, script-path=https://github.com/NSRingo/WeatherKit/releases/download/v3.1.0/response.bundle.js, requires-body=true, argument=Weather_Provider={{{Weather_Provider}}}&NextHour_Provider={{{NextHour_Provider}}}&AirQuality_Calculate_Algorithm={{{AirQuality_Calculate_Algorithm}}}&API_ColorfulClouds_Token={{{API_ColorfulClouds_Token}}}&API_QWeather_Host={{{API_QWeather_Host}}}&API_QWeather_Token={{{API_QWeather_Token}}}&API_WAQI_Token={{{API_WAQI_Token}}}&Storage={{{Storage}}}&LogLevel={{{LogLevel}}}
-response_bundle_2 = type=http-response, pattern=^https?://weatherkit\.apple\.com/api/v2/weather/, script-path=https://github.com/NSRingo/WeatherKit/releases/download/v3.1.0/response.bundle.js, requires-body=true, binary-body-mode=true, argument=Weather_Provider={{{Weather_Provider}}}&NextHour_Provider={{{NextHour_Provider}}}&AirQuality_Calculate_Algorithm={{{AirQuality_Calculate_Algorithm}}}&API_ColorfulClouds_Token={{{API_ColorfulClouds_Token}}}&API_QWeather_Host={{{API_QWeather_Host}}}&API_QWeather_Token={{{API_QWeather_Token}}}&API_WAQI_Token={{{API_WAQI_Token}}}&Storage={{{Storage}}}&LogLevel={{{LogLevel}}}
+天气可用性响应 = type=http-response, pattern=^https?:\/\/weatherkit\.apple\.com\/api\/v1\/availability\/, script-path=https://github.com/NSRingo/WeatherKit/releases/download/v3.1.0/response.bundle.js, requires-body=true, argument=Weather.Provider="{{{Weather_Provider}}}"&NextHour.Provider="{{{NextHour_Provider}}}"&AirQuality.Calculate.Algorithm="{{{AirQuality_Calculate_Algorithm}}}"&API.ColorfulClouds.Token="{{{API_ColorfulClouds_Token}}}"&API.QWeather.Host="{{{API_QWeather_Host}}}"&API.QWeather.Token="{{{API_QWeather_Token}}}"&API.WAQI.Token="{{{API_WAQI_Token}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"]", max-size=-1
+天气响应 = type=http-response, pattern=^https?:\/\/weatherkit\.apple\.com\/api\/v2\/weather\/, script-path=https://github.com/NSRingo/WeatherKit/releases/download/v3.1.0/response.bundle.js, requires-body=true, binary-body-mode=true, argument=Weather.Provider="{{{Weather_Provider}}}"&NextHour.Provider="{{{NextHour_Provider}}}"&AirQuality.Calculate.Algorithm="{{{AirQuality_Calculate_Algorithm}}}"&API.ColorfulClouds.Token="{{{API_ColorfulClouds_Token}}}"&API.QWeather.Host="{{{API_QWeather_Host}}}"&API.QWeather.Token="{{{API_QWeather_Token}}}"&API.WAQI.Token="{{{API_WAQI_Token}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"]", max-size=-1
 
 [MITM]
 hostname = %APPEND% weatherkit.apple.com

@@ -1,12 +1,13 @@
-#!name=轻图
-#!desc=轻图解锁
-#!category=去广告
-#!author=yqc007
-#!homepage=https://yfamilys.com
-#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/.png
+#!name=轻图解锁Pro
+#!desc=轻图解锁Pro.
+#!category=🐹 BOBO Premium
+#!author=Mike-offers[https://github.com/Mike-offers/Rewrite]
+#!homepage=https://apps.apple.com/app/id1527559409
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/QingTu.png
+#!date=2026-01-21
 
 [Script]
-PhotoVisionProCrack = type=http-response, pattern=^https?:\/\/purchase-qingtu-api\.b612kaji\.com\/v1\/purchase\/subscription\/subscriber/status$, script-path=https://raw.githubusercontent.com/yqc007/QuantumultX/master/PhotoVisionProCrack.js, requires-body=true
+QingTu = type=http-request, pattern=^https?:\/\/(purchase-qingtu-api.b612kaji|api-qingtu.kajicam).com\/(v1\/purchase\/subscription\/subscriber\/status|xht\/api\/user\/info), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/QingTu/JS/JS-1/QingTu.js
 
 [MITM]
-hostname = %APPEND% purchase-qingtu-api.b612kaji.com
+hostname = %APPEND% purchase-qingtu-api.b612kaji.com, api-qingtu.kajicam.com

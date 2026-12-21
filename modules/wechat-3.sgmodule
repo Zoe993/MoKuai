@@ -1,0 +1,9 @@
+#!name=微信分流直连
+#!desc=（由 Stash 覆写转换）
+#!category=ruleset
+#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/wechat.png
+
+[Rule]
+DOMAIN,dns.weixin.qq.com.cn,DIRECT
+RULE-SET,ip.wechat,DIRECT,no-resolve
+RULE-SET,domain.wechat,DIRECT,no-resolve

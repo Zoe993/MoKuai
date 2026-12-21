@@ -1,0 +1,17 @@
+#!name=WhosTV 自动签到
+#!desc=自动抓取 whos.tv Cookie，每日签到，并通过客户端本地通知结果。
+#!category=🐹 BOBO Task
+#!author=imzwr214[https://github.com/imzwr214/whos]
+#!homepage=https://whos.tv/
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/WhosTV/JS/IMG/WhosTV.png
+#!date=2026-08-01
+#!arguments=arg_b83666f4:30 8 * * *, Cookie:true, WhosTV_Cookie:xxx
+
+[Script]
+WhosTV = type=http-request, pattern=https://whos.tv/api/, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/WhosTV/JS/JS-1/WhosTV.js
+WhosTV_2 = type=cron, cronexp="30 8 * * *", script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/WhosTV/JS/JS-1/WhosTV.js,
+WhosTV获取Cookie = type=http-request, pattern=^https:\/\/whos\.tv\/api\/(login|user\/profile|user\/statistics|user\/tasks\/today-points|user\/tasks\/signin), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/WhosTV/JS/JS-1/WhosTV.js, requires-body=false, argument={"ENABLE_CAPTURE":{{{Cookie}}}}
+WhosTV自动签到 = type=cron, cronexp="{{{arg_b83666f4}}}", script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/WhosTV/JS/JS-1/WhosTV.js, argument={"WHOSTV_COOKIE":"{{{WhosTV_Cookie}}}"}
+
+[MITM]
+hostname = %APPEND% whos.tv, www.whos.tv

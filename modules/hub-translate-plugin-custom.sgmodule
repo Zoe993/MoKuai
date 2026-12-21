@@ -1,0 +1,13 @@
+#!name=插件转换 - 自定义转换
+#!desc=- 对指定网站的插件安装地址重写为 Stash 可用的安装链接（由 Stash 覆写转换）
+#!category=enhance
+#!icon=https://stash.wiki/favicon.ico
+
+[General]
+force-http-engine-hosts = %APPEND% hub.kelee.one
+
+[Script]
+hub-rewrite-plugin-custom = type=http-response,pattern=https://hub.kelee.one/,requires-body=true,max-size=1048576,timeout=20,script-path=https://raw.githubusercontent.com/qsoyq/stash/main/script/enhance/hub-translate-plugin-custom.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% hub.kelee.one

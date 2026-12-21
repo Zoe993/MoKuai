@@ -1,0 +1,63 @@
+#!name=分流拒绝
+#!desc=（由 Stash 覆写转换）
+#!category=ruleset
+#!icon=https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Reject.png
+#!arguments=policy:Proxy
+#!arguments-desc=policy: 代理策略组（改成你配置里的代理策略组名），默认 Proxy。
+
+[General]
+force-http-engine-hosts = %APPEND% analytics.google.com, api.bilibili.com, b.clarity.ms, data.bilibili.com, h.trace.qq.com, image.spdbccc.com, redirector.googlevideo.com, stats.g.doubleclick.net, www.google-analytics.com, www.youtube.com
+
+[Rule]
+DOMAIN,imasdk.googleapis.com,{{{policy}}}
+IP-CIDR,169.254.169.254/32,REJECT,no-resolve,pre-matching
+DOMAIN,game.eve.mdt.qq.com,REJECT-DROP,pre-matching
+DOMAIN,rmonitor.aq.com,REJECT-DROP,pre-matching
+DOMAIN,game.str.mdt.aq.com,REJECT-DROP,pre-matching
+DOMAIN,unitelogreport.reader.qq.com,REJECT-DROP,pre-matching
+DOMAIN,stats-ipv6.jpush.cn,REJECT-DROP,pre-matching
+DOMAIN,h.trace.qq.com,REJECT-DROP,pre-matching
+DOMAIN,game.str.mdt.qq.com,REJECT-DROP,pre-matching
+DOMAIN,api.segment.io,REJECT-DROP,pre-matching
+DOMAIN,app-analytics-services.com,REJECT-DROP,pre-matching
+DOMAIN,rmonitor.qq.com,REJECT-DROP,pre-matching
+DOMAIN,unitelogreport.reader.qq.com,REJECT-DROP,pre-matching
+DOMAIN,otheve.beacon.qq.com,REJECT-DROP,pre-matching
+DOMAIN,othstr.beacon.qq.com,REJECT-DROP,pre-matching
+DOMAIN-SUFFIX,jpush.cn,REJECT-DROP,pre-matching
+DOMAIN,metrics.icloud.com,REJECT-DROP,pre-matching
+DOMAIN,firebaselogging-pa.googleapis.com,REJECT-DROP,pre-matching
+DOMAIN,data.bilibili.com,REJECT-DROP,pre-matching
+DOMAIN,ios.bugly.qq.com,REJECT-DROP,pre-matching
+DOMAIN,g1.tagtic.cn,REJECT-DROP,pre-matching
+DOMAIN,app-analytics-services.com,REJECT-DROP,pre-matching
+DOMAIN,firebaselogging-pa.googleapis.com,REJECT-DROP,pre-matching
+DOMAIN,mdap.alipay.com,REJECT-DROP,pre-matching
+DOMAIN,amdc.alipay.com,REJECT-DROP,pre-matching
+DOMAIN,dataflow.biliapi.com,REJECT-DROP,pre-matching
+DOMAIN,www.google-analytics.com,REJECT,pre-matching
+DOMAIN,push.ele.me,REJECT,pre-matching
+DOMAIN,config.jpush-ipv6.cn,REJECT,pre-matching
+DOMAIN,googleads.g.doubleclick.net,REJECT,pre-matching
+DOMAIN-SUFFIX,monitor.xiaoheihe.cn,REJECT,pre-matching
+AND,((DOMAIN,stun.chat.bilibili.com),(DEST-PORT,3478)),REJECT,pre-matching
+AND,((DOMAIN,stun6.chat.bilibili.com),(DEST-PORT,3479)),REJECT,pre-matching
+
+[URL Rewrite]
+https://api.bilibili.com/x/push/report _ reject
+https://api.bilibili.com/x/report/click/ios _ reject
+https://api.bilibili.com/x/report/heartbeat/mobile _ reject
+https://api.bilibili.com/x/v2/history/report _ reject
+https://api.bilibili.com/x/v2/history/report_list _ reject
+https://data.bilibili.com/v2/log/web _ reject
+https://data.bilibili.com/log/web _ reject
+https://redirector.googlevideo.com/report_mapping _ reject
+https://www.google-analytics.com/\w+/collect _ reject
+https://analytics.google.com/\w+/collect _ reject
+https://stats.g.doubleclick.net/\w+/collect _ reject
+^https?:\/\/image\.spdbccc\.com\.cn\/group\d\/M00\/[A-Z0-9]{2}\/[A-Z0-9]{2}\/.+(yg285|Qk562|Ac840|bM519|cE569|SQ969|0A304) _ reject
+https://b.clarity.ms/collect _ reject
+https://www.youtube.com/api/stats/qoe _ reject
+
+[MITM]
+hostname = %APPEND% api.bilibili.com, data.bilibili.com, redirector.googlevideo.com, b.clarity.ms, www.google-analytics.com, analytics.google.com, stats.g.doubleclick.net, h.trace.qq.com, image.spdbccc.com, www.youtube.com

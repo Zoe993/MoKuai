@@ -1,0 +1,13 @@
+#!name=微博
+#!desc=- 访问网页版微博时，发送通知, 点击通知跳转到微博国际版（由 Stash 覆写转换）
+#!category=enhance
+#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/weibointl.png
+
+[General]
+force-http-engine-hosts = %APPEND% m.weibo.cn, weibo.com
+
+[Script]
+weibo.intl.urlscheme = type=http-request,pattern=https://(weibo.com|m.weibo.cn),timeout=5,script-path=https://raw.githubusercontent.com/qsoyq/shell/main/config/stash/script/weibo/goto_weibointernational_detail.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% weibo.com, m.weibo.cn

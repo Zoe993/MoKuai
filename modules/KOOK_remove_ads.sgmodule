@@ -1,8 +1,8 @@
 #!name=KOOK去广告
-#!desc=移除开屏广告、房间横幅推广、促销活动、精简发现页面频道及我的页面，移除底栏商城入口。
+#!desc=移除开屏广告、房间横幅推广、促销活动、精简发现页面频道及我的页面，移除底栏商城入口。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id1501289327
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KOOK.png
 #!date=2026-10-02 13:57:49
 
@@ -14,6 +14,8 @@ http-response-jq ^https://www\.kookapp\.cn/api/v3/discover/tab-list\? '.data.ite
 [Map Local]
 ^https://www\.kookapp\.cn/api/v3/ad/config$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://www\.kookapp\.cn/api/v3/promotion/ongoing$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/www\.kookapp\.cn\/api\/v3\/ad\/config$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/www\.kookapp\.cn\/api\/v3\/promotion\/ongoing$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
 hostname = %APPEND% m.kookapp.cn, www.kookapp.cn

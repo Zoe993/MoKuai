@@ -1,5 +1,5 @@
 #!name=蜗牛睡眠
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、BOBO Module Hub（Mike-offers）、son.zhiaon.top（Servant9527）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -12,6 +12,9 @@ DOMAIN, ad.snailsleep.net, REJECT
 [URL Rewrite]
 ^https?:\/\/snailsleep\.net\/snail\/v\d\/adTask\/ _ reject
 ^https?:\/\/snailsleep\.net\/snail\/v\d\/screen\/qn\/get\? _ reject
+
+[Script]
+Snailsleep = type=http-response, pattern=^https?:\/\/snailsleep\.net\/snail\/v\d\/profile\/get., script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Snailsleep/JS/JS-1/Snailsleep.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% snailsleep.net

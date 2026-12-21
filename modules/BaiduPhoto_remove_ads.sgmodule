@@ -1,8 +1,8 @@
 #!name=一刻相册去广告
-#!desc=移除开屏广告、横幅广告和弹窗推广。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
+#!desc=移除开屏广告、横幅广告和弹窗推广。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id1467852587
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BaiduPhoto.png
 #!date=2026-10-02 13:57:49
 
@@ -12,6 +12,8 @@ http-response-jq ^https://mbd\.baidu\.com/ccs/v1/start/confsync\? 'del(.data.ser
 [Map Local]
 ^https://pan\.baidu\.com/act/api/conf\?.*conf_key=youa_core_config_ios data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://pan\.baidu\.com/youai/material/v1/getbynavid\?.*nav_id=1 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/pan\.baidu\.com\/act\/api\/conf\?.*conf_key=youa_core_config_ios data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/pan\.baidu\.com\/youai\/material\/v1\/getbynavid\?.*nav_id=1 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/ts_ad\/ data-type=base64 data=IA== status-code=200
 
 [MITM]

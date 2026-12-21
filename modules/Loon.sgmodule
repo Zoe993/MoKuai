@@ -1,0 +1,11 @@
+#!name=Pixiv Show
+#!desc=高定制化Pixiv推送服务,可在BoxJS中做更详细的设置
+#!category=🐹 BOBO Task
+#!author=I-am-R-E[https://github.com/I-am-R-E/Functional-Store-Hub]
+#!homepage=https://www.pixiv.net/
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/PixivShow/Script/icon.png
+#!date=2026-01-21
+
+[Script]
+PixivShow = type=cron, cronexp="0 0 8-22 * * *", script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/PixivShow/Script/PixivShow.js
+Pixiv Show = type=cron, cronexp="0 0 8-22 * * *", script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/PixivShow/Script/PixivShow.js, script-update-interval=0

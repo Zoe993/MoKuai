@@ -2,7 +2,7 @@
 #!desc=TikTok解锁与增强
 #!category=🍟 Fries
 #!author=VirgilClyne
-#!homepage=https://github.com/VirgilClyne/GetSomeFries/wiki/TikTok
+#!homepage=http://boxjs.com/#/app/GetSomeFries.TikTok
 #!icon=https://github.com/Koolson/Qure/raw/master/IconSet/Color/TikTok.png
 #!arguments=CountryCode:TW, Carrier:"中華電信"
 #!arguments-desc=CountryCode: 国家或地区代码\nCarrier: 网络运营商

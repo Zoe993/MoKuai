@@ -8,7 +8,7 @@
 
 [Script]
 release-radar-panel = type=generic, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/release-radar.js, timeout=80, argument={{{arg_ea9f0994}}}|{{{arg_6bb1fe4c}}}|{{{arg_7a66c0d0}}}|{{{arg_2f2478f5}}}|{{{GitHub}}}, engine=webview, script-update-interval=86400
-release-radar-cron = type=cron, cronexp=0 */2 * * *, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/release-radar.js, timeout=80, argument={{{arg_ea9f0994}}}|{{{arg_6bb1fe4c}}}|{{{arg_7a66c0d0}}}|{{{arg_2f2478f5}}}|{{{GitHub}}}, engine=webview, wake-system=true, script-update-interval=86400
+release-radar-cron = type=cron, cronexp="0 */2 * * *", script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/release-radar.js, timeout=80, argument={{{arg_ea9f0994}}}|{{{arg_6bb1fe4c}}}|{{{arg_7a66c0d0}}}|{{{arg_2f2478f5}}}|{{{GitHub}}}, engine=webview, wake-system=true, script-update-interval=86400
 
 [Panel]
 版本更新雷达 = title="版本更新雷达",content="尚未配置仓库\n\n打开模块 → 参数 → 仓库列表\n格式：owner/repo；owner/repo\n\n首次只记录版本，后续更新才通知",style=info,script-name=release-radar-panel,update-interval=7200

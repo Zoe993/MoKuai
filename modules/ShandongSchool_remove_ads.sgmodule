@@ -1,8 +1,8 @@
 #!name=闪动校园去广告
-#!desc=精简首页和底部导航 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
+#!desc=精简首页和底部导航 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id1540537249
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ShandongSchool.png
 #!date=2026-10-02 13:57:49
 
@@ -24,6 +24,18 @@ http-response-jq ^https://api\.huachenjie\.com/run-front/common/bottom-bar/redDo
 ^https://api\.huachenjie\.com/run-front/api/jackpot/award/lotteryPage$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.huachenjie\.com/run-front/api/jackpot/award/list$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.huachenjie\.com/run-front/api/mall/goods/recommend/pagePointsGoodsList$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/api\.huachenjie\.com\/run-front\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.huachenjie\.com\/run-front\/api\/union\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.huachenjie\.com\/run-front\/home\/getAdPopup$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.huachenjie\.com\/run-front\/street\/listRecommendBanner$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.huachenjie\.com\/run-front\/street\/listThemeBanner$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.huachenjie\.com\/run-front\/api\/home\/activityEntry$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.huachenjie\.com\/run-front\/home\/promoSlots\/config$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.huachenjie\.com\/run-front\/api\/channel\/subject\/hotspot\/rank$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.huachenjie\.com\/run-front\/api\/jackpot\/award\/home$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.huachenjie\.com\/run-front\/api\/jackpot\/award\/lotteryPage$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.huachenjie\.com\/run-front\/api\/jackpot\/award\/list$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.huachenjie\.com\/run-front\/api\/mall\/goods\/recommend\/pagePointsGoodsList$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/api\.huachenjie\.com\/run-front\/ai\/getAICategory data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/api\.huachenjie\.com\/run-front\/home\/sports\/getPopup data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/api\.huachenjie\.com\/run-front\/ad data-type=text data="{}" status-code=200 header="Content-Type:application/json"

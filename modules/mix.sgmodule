@@ -1,13 +1,17 @@
 #!name=MIX
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
-#!category=奶思的模块
-#!author=奶思
-#!homepage=https://github.com/fmz200/wool_scripts
-#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/MIX.png
-#!date=2026-11-11 21:17:23
+#!desc=MIX 解锁特权 (需恢复购买) 融合来源：BOBO Module Hub（野比大佬NobyDa）、BOBO Module Hub（XiaoMao）、son.zhiaon.top（奶思）。
+#!category=🐹 BOBO Premium
+#!author=野比大佬NobyDa[https://github.com/NobyDa/Script]
+#!homepage=https://apps.apple.com/app/id913947918
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/MIX.png
+#!date=2026-01-21
 
 [URL Rewrite]
 ^https?:\/\/dispatcher\.camera360\.com\/api\/v\d\/list$ _ reject
 
+[Script]
+MIX = type=http-response, pattern=https?:\/\/cdn-bm\.camera360\.com\/api\/mix\/recovery, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/MIX/JS/JS-1/MIX.js, requires-body=true
+MIX2 = type=http-response, pattern=https:\/\/bmall\.camera360\.com\/api\/iap\/check-receipt, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/MIX2/JS/MIX2.js, requires-body=true
+
 [MITM]
-hostname = %APPEND% dispatcher.camera360.com
+hostname = %APPEND% cdn-bm.camera360.com, bmall.camera360.com, dispatcher.camera360.com

@@ -1,0 +1,13 @@
+#!name=FlipaClip: 2维动漫工作室！
+#!desc=FlipaClip解锁Plus.2维动漫工作室！先绘画、再做成动漫。软件版本：2.8.0
+#!category=🐹 BOBO Premium
+#!author=baby[https://github.com/Yu9191]
+#!homepage=https://apps.apple.com/app/id1101848914
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/FlipaClip.png
+#!date=2026-01-21
+
+[Script]
+FlipaClip = type=http-response, pattern=^https://api.purchasely.io/paab/user_purchases, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/FlipaClip/JS/FlipaClip.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.purchasely.io

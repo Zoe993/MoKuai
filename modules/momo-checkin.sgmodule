@@ -4,7 +4,7 @@
 #!author=Black-Magic-Lab
 
 [Script]
-momo_checkin = type=cron, cronexp=16 0 * * *, script-path=https://kinta.ma/surge/scripts/momo_checkin.js, timeout=10, wake-system=true
+momo_checkin = type=cron, cronexp="16 0 * * *", script-path=https://kinta.ma/surge/scripts/momo_checkin.js, timeout=10, wake-system=true
 momo_checkin_info.js = type=http-request, pattern=^https:\/\/event\.momoshop\.com\.tw\/punch\.PROMO$, script-path=https://kinta.ma/surge/scripts/momo_checkin_info.js, requires-body=true, script-update-interval=-1
 
 [MITM]

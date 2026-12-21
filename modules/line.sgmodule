@@ -1,5 +1,5 @@
 #!name=Line
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（jkgtw）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（jkgtw）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -20,13 +20,13 @@ URL-REGEX,"^https:\/\/scdn\.line-apps\.com\/lan\/document\/pageEvent\/line\/ios\
 URL-REGEX,"^https:\/\/sch\.line\.me\/api\/v\d\/ads$",REJECT-DROP
 URL-REGEX,"^https:\/\/uts-front\.line-apps\.com\/event$",REJECT-DROP
 URL-REGEX,"^https:\/\/uts-front\.line-apps\.com\/settings$",REJECT-DROP
-URL-REGEX,"^https:\/\/a\.line\.me\/er\/lads\/v\d\/ei\?",REJECT
-URL-REGEX,"^https:\/\/a\.line\.me\/er\/l.*\/v\d\/event\/image",REJECT
+URL-REGEX,"^https:\/\/a\.line\.me\/er\/lads\/v\d\/ei\?", REJECT
+URL-REGEX,"^https:\/\/a\.line\.me\/er\/l.*\/v\d\/event\/image", REJECT
 URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/0h[a-zA-Z0-9_-]{50}[a-zA-Z0-9_-]*", REJECT-DROP
-URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/r\/linecrs\/.+\/m180x180$",REJECT
-URL-REGEX,"^https:\/\/ec-bot-obs\.line-scdn\.net\/0h[0-9a-zA-Z_-]{50}[0-9a-zA-Z_-]*",REJECT
-URL-REGEX,"^https:\/\/d\.line-scdn\.net\/lcp-prod-photo\/20.+\.(jpg|jpeg|png)",REJECT
-URL-REGEX,"^https:\/\/web-mmap-pay\.line-apps\.com\/tw\/liff\/campaign\/v\d\/aggregate\/ad\/banner\/",REJECT
+URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/r\/linecrs\/.+\/m180x180$", REJECT
+URL-REGEX,"^https:\/\/ec-bot-obs\.line-scdn\.net\/0h[0-9a-zA-Z_-]{50}[0-9a-zA-Z_-]*", REJECT
+URL-REGEX,"^https:\/\/d\.line-scdn\.net\/lcp-prod-photo\/20.+\.(jpg|jpeg|png)", REJECT
+URL-REGEX,"^https:\/\/web-mmap-pay\.line-apps\.com\/tw\/liff\/campaign\/v\d\/aggregate\/ad\/banner\/", REJECT
 
 [URL Rewrite]
 ^https:\/\/ad\.line-scdn\.net\/0h _ reject
@@ -43,20 +43,20 @@ URL-REGEX,"^https:\/\/web-mmap-pay\.line-apps\.com\/tw\/liff\/campaign\/v\d\/agg
 ^https:\/\/scdn\.line-apps\.com\/appresources\/moretab\/list\.json _ reject
 ^https:\/\/static\.line-scdn\.net\/ad-sdk\/ _ reject
 ^https:\/\/nelo2-col\.linecorp\.com\/_store$ _ reject
-^https://gw\.line\.naver\.jp/ext/lgfp/lad/v\d$ _ reject
-^https://gw\.line\.naver\.jp/lass/api/v\d/ads$ _ reject
-^https://gw\.line\.naver\.jp/tr/event$ _ reject
-^https://legy\.line-apps\.com:443/ext/lgfp/lad/v\d$ _ reject
-^https://legy\.line-apps\.com:443/ext/smartch/banner/sch/v\d$ _ reject
-^https://legy\.line-apps\.com/line\.gcs\.GcsModuleService/GetModulesByModuleIds$ _ reject
-^https://legy\.line-apps\.com:443/tr/event$ _ reject
-^https://lan\.line\.me/v\d/line/ios _ reject
-^https://buy\.line\.me/api/graphql\?variables _ reject
-^https://nelo2-col\.linecorp\.com/_store$ _ reject
-^https://cix\.line-apps\.com/R\d\? _ reject
-^https://ad\.line-scdn\.net/0h _ reject
-^https://static\.line-scdn\.net/ad-sdk/ _ reject
-^https://scdn\.line-apps\.com/appresources/moretab/list\.json _ reject
+(?i)^https:\/\/gw\.line\.naver\.jp\/ext\/lgfp\/lad\/v\d$ _ reject
+(?i)^https:\/\/gw\.line\.naver\.jp\/lass\/api\/v\d\/ads$ _ reject
+(?i)^https:\/\/gw\.line\.naver\.jp\/tr\/event$ _ reject
+(?i)^https:\/\/legy\.line-apps\.com:443\/ext\/lgfp\/lad\/v\d$ _ reject
+(?i)^https:\/\/legy\.line-apps\.com:443\/ext\/smartch\/banner\/sch\/v\d$ _ reject
+(?i)^https:\/\/legy\.line-apps\.com\/line\.gcs\.GcsModuleService\/GetModulesByModuleIds$ _ reject
+(?i)^https:\/\/legy\.line-apps\.com:443\/tr\/event$ _ reject
+(?i)^https:\/\/lan\.line\.me\/v\d\/line\/ios _ reject
+(?i)^https:\/\/buy\.line\.me\/api\/graphql\?variables _ reject
+(?i)^https:\/\/nelo2-col\.linecorp\.com\/_store$ _ reject
+(?i)^https:\/\/cix\.line-apps\.com\/R\d\? _ reject
+(?i)^https:\/\/ad\.line-scdn\.net\/0h _ reject
+(?i)^https:\/\/static\.line-scdn\.net\/ad-sdk\/ _ reject
+(?i)^https:\/\/scdn\.line-apps\.com\/appresources\/moretab\/list\.json _ reject
 
 [Map Local]
 ^https:\/\/a\.line\.me\/er\/lads\/v\d\/ei\? data-type=tiny-gif status-code=200
@@ -65,6 +65,20 @@ URL-REGEX,"^https:\/\/web-mmap-pay\.line-apps\.com\/tw\/liff\/campaign\/v\d\/agg
 ^https:\/\/web-mmap-pay\.line-apps\.com\/tw\/liff\/campaign\/v1\/aggregate\/ad\/banner\/ data-type=tiny-gif status-code=200
 ^https:\/\/obs\.line-scdn\.net\/r\/linecrs\/.+\/m180x180$ data-type=tiny-gif status-code=200
 ^https:\/\/d\.line-scdn\.net\/lcp-prod-photo\/20.+\.(jpg|jpeg|png) data-type=tiny-gif status-code=200
+^https://gw\.line\.naver\.jp/ext/lgfp/lad/v\d$ data-type=text data="" status-code=404
+^https://gw\.line\.naver\.jp/lass/api/v\d/ads$ data-type=text data="" status-code=404
+^https://gw\.line\.naver\.jp/tr/event$ data-type=text data="" status-code=404
+^https://legy\.line-apps\.com:443/ext/lgfp/lad/v\d$ data-type=text data="" status-code=404
+^https://legy\.line-apps\.com:443/ext/smartch/banner/sch/v\d$ data-type=text data="" status-code=404
+^https://legy\.line-apps\.com/line\.gcs\.GcsModuleService/GetModulesByModuleIds$ data-type=text data="" status-code=404
+^https://legy\.line-apps\.com:443/tr/event$ data-type=text data="" status-code=404
+^https://lan\.line\.me/v\d/line/ios data-type=text data="" status-code=404
+^https://buy\.line\.me/api/graphql\?variables data-type=text data="" status-code=404
+^https://nelo2-col\.linecorp\.com/_store$ data-type=text data="" status-code=404
+^https://cix\.line-apps\.com/R\d\? data-type=text data="" status-code=404
+^https://ad\.line-scdn\.net/0h data-type=text data="" status-code=404
+^https://static\.line-scdn\.net/ad-sdk/ data-type=text data="" status-code=404
+^https://scdn\.line-apps\.com/appresources/moretab/list\.json data-type=text data="" status-code=404
 
 [MITM]
 hostname = %APPEND% a.line.me, ad.line-scdn.net, w.line.me, gw.line.naver.jp, lan.line.me, buy.line.me, crs-event.line.me, obs.line-scdn.net, d.line-scdn.net, scdn.line-apps.com, sch.line.me, static.line-scdn.net, nelo2-col.linecorp.com, uts-front.line-apps.com, cix.line-apps.com, legy.line-apps.com, ec-bot-obs.line-scdn.net

@@ -2,7 +2,7 @@
 #!desc=0.1.1 测试版。基于官方 NSRingo/Siri v4.2.7 脚本（由本仓库 raw 地址直供，规避 GitHub Releases 504 超时），解锁聚焦搜索（Spotlight）、长按“查询（Look Up）”、视觉智能与维基百科知识卡片，同时默认保持中文 Siri 交互（CountryCode=US, SiriLocale=zh_CN）；移除上游残留的 debug=1 调试开关。需脚本与 MITM 支持。
 #!category= iRingo
 #!author=VirgilClyne[https://github.com/VirgilClyne]
-#!homepage=https://github.com/nuvora-f44c84/surge-modules/blob/main/docs/iringo-siri-spotlight.md
+#!homepage=http://boxjs.com/#/app/iRingo.Siri
 #!icon=https://developer.apple.com/assets/elements/icons/siri/siri-128x128_2x.png
 #!version=0.1.1
 #!arguments=CountryCode:US, SiriLocale:zh_CN, Region:OFF, SiriResponseLanguageVariant:zh_CN, Domains:"web,itunes,app_store,movies,restaurants,maps", Functions:"flightutilities,lookup,mail,messages,news,safari,spotlight,visualintelligence", SafariSmartHistory:true, LogLevel:WARN

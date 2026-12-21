@@ -1,0 +1,13 @@
+#!name=雷神加速器
+#!desc=- iOS App 手游加速页弹窗（由 Stash 覆写转换）
+#!category=ad
+#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/leigod.png
+
+[General]
+force-http-engine-hosts = %APPEND% opapi.xxghh.biz
+
+[Body Rewrite]
+http-response-jq https://opapi.xxghh.biz/nn-assist/banner/list '.retData|=map(select(.bannerType!=3))'
+
+[MITM]
+hostname = %APPEND% opapi.xxghh.biz

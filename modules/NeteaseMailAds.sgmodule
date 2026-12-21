@@ -1,5 +1,5 @@
 #!name=网易邮箱大师净化[墨鱼版]
-#!desc=应用净化 融合来源：ddgksf2013.top（ddgksf2013）、hub.kelee.one（可莉🅥）。
+#!desc=应用净化 融合来源：ddgksf2013.top（ddgksf2013）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。
 #!category=去广告
 #!author=@ddgksf2013
 #!date=2025-05-25
@@ -19,6 +19,9 @@ http-response-jq ^https://appconf\.mail\.163\.com/mailmaster/api/config/function
 ^https://appconf\.mail\.163\.com/mailmaster/api/http/urlConfig\.do$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://dashi\.163\.com/task-center-api/fapi/task/list$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://appconf\.mail\.163\.com/mailoperating/mailmaster/api/operator/get$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/http\/urlConfig\.do$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/dashi\.163\.com\/task-center-api\/fapi\/task\/list$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/appconf\.mail\.163\.com\/mailoperating\/mailmaster\/api\/operator\/get$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
 hostname = %APPEND% dashi.163.com, appconf.mail.163.com, mail.163.com

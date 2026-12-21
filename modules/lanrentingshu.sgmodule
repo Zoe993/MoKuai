@@ -1,5 +1,5 @@
 #!name=懒人听书
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、BOBO Module Hub（伟人WeiGiegie）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -14,5 +14,8 @@
 ^https?:\/\/dapis\.mting\.info\/yyting\/advertclient\/ClientAdvertList\.action data-type=tiny-gif status-code=200
 ^https?:\/\/display\.wting\.info\/.*.jpeg data-type=base64 data=IA== status-code=200
 
+[Script]
+LanRenTS = type=http-response, pattern=^https?:\/\/(shapi|gzapi).(mting.info|lanrentingshu.com)\/(yyting\/userclient\/ClientGetUserInfo|lrts\/cgi\/login\/accountLogin), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/LanRenTS/JS/LanRenTS.js, requires-body=true
+
 [MITM]
-hostname = %APPEND% 118.178.214.118, dapis.mting.info, display.wting.info
+hostname = %APPEND% 118.178.214.118, dapis.mting.info, display.wting.info, shapi.mting.info, shapi.lanrentingshu.com, gzapi.lanrentingshu.com, shapi.mting.info:443

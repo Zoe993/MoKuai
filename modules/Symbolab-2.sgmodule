@@ -1,0 +1,13 @@
+#!name=Symbolab计算器
+#!desc=Symbolab计算器-数学分步求解器(需要登录)解锁Premium
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id876942533
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Symbolab.png
+#!date=2026-01-21
+
+[Script]
+Symbolab = type=http-response, pattern=^https?:\/\/scibug\.com\/appleSubscriptionValidate$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Symbolab/JS/Symbolab.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% scibug.com

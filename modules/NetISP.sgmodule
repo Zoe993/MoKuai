@@ -1,0 +1,8 @@
+#!name=NetISP入口落地查询
+#!desc=查看目标节点ISP（网络服务提供商）的入口落地详细信息-可自定义隐藏IP段/超时
+#!category=🐹 BOBO面板模块
+#!author=Keywos[https://github.com/Keywos/rule],xream[https://github.com/xream/scripts]
+#!date=2026-01-21
+
+[Script]
+Loon = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Module/NetISP/JS/Loon.js, tag = 入口落地查询

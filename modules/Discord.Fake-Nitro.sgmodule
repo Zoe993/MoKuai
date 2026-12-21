@@ -1,0 +1,18 @@
+#!name=Discord 假会员表情解锁
+#!desc=Discord 假会员表情解锁
+#!category=🐹 BOBO Premium
+#!author=Duncan588[https://github.com/Duncan588/LoonFakeNitro]
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Discord.png
+#!date=2026-10-13
+#!arguments=enabled:true, user_id:"", avatar_asset:a_38208d183f070e4ea6344e97d5396de7, avatar_sku:1514692555374330068, emoji_size:48, manual_ids:"", block_server:""
+
+[Script]
+Fake_display = type=http-response, pattern=^https?:\/\/discord(app)?\.com\/api\/v\d+\/users\/[^\/]+\/profile(\?|$), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Discord/JS/Discord.Fake-VIP/Fake.display.js, requires-body=true, argument=enabled={{{enabled}}}&user_id={{{user_id}}}&avatar_asset={{{avatar_asset}}}&avatar_sku={{{avatar_sku}}}, timeout=15, enable={{{enabled}}}
+Fake_display_2 = type=http-response, pattern=^https?:\/\/discord(app)?\.com\/api\/v\d+\/users\/@me(\?|$), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Discord/JS/Discord.Fake-VIP/Fake.display.js, requires-body=true, argument=enabled={{{enabled}}}&user_id={{{user_id}}}&avatar_asset={{{avatar_asset}}}&avatar_sku={{{avatar_sku}}}, timeout=15, enable={{{enabled}}}
+Fake_display_3 = type=http-response, pattern=^https?:\/\/discord(app)?\.com\/api\/v\d+\/users\/@me\/entitlements(?!\/), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Discord/JS/Discord.Fake-VIP/Fake.display.js, requires-body=true, argument=enabled={{{enabled}}}&user_id={{{user_id}}}&avatar_asset={{{avatar_asset}}}&avatar_sku={{{avatar_sku}}}, timeout=15, enable={{{enabled}}}
+Fake_send = type=http-request, pattern=^https?:\/\/discord(app)?\.com\/api\/v\d+\/channels\/\d+\/messages(\/\d+)?(\?|$), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Discord/JS/Discord.Fake-VIP/Fake.send.js, requires-body=true, argument=enabled={{{enabled}}}&emoji_size={{{emoji_size}}}, timeout=15, enable={{{enabled}}}
+Fake_catalog = type=http-response, pattern=^https?:\/\/discord(app)?\.com\/api\/v\d+\/(guilds\/\d+\/(top-emojis|emojis)|emojis), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Discord/JS/Discord.Fake-VIP/Fake.catalog.js, requires-body=true, argument=enabled={{{enabled}}}&emoji_size={{{emoji_size}}}&manual_ids={{{manual_ids}}}&block_server={{{block_server}}}, timeout=20, enable={{{enabled}}}
+BlockList_record = type=http-request, pattern=^https?:\/\/discord(app)?\.com\/api\/v\d+\/users\/@me\/relationships\/\d+(\?|$), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Discord/JS/Discord.Fake-VIP/BlockList.record.js, requires-body=true, argument=enabled={{{enabled}}}&manual_ids={{{manual_ids}}}&block_server={{{block_server}}}, timeout=15, enable={{{enabled}}}
+
+[MITM]
+hostname = %APPEND% discord.com, *.discord.com

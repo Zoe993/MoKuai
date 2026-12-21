@@ -2,7 +2,7 @@
 #!desc=BETA: V2️⃣ & macOS 15⬆️\n全面自定义「Siri」中的「Siri 请求」和「聚焦」中的「Siri 建议」功能
 #!category= iRingo
 #!author=VirgilClyne[https://github.com/VirgilClyne]
-#!homepage=https://github.com/NSRingo
+#!homepage=http://boxjs.com/#/app/iRingo.Siri.Beta
 #!icon=https://developer.apple.com/assets/elements/icons/siri/siri-128x128.png
 #!system=mac
 #!arguments=CountryCode:US, Proxy:🌑Proxy

@@ -1,0 +1,10 @@
+#!name=番茄短剧
+#!desc=番茄短剧解锁会员
+#!category=🐹 BOBO Premium
+#!author=伟人WeiGiegie[https://github.com/WeiGiegie/666]
+#!homepage=https://apps.apple.com/app/id6737511570
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/FanQieDuanJu.png
+#!date=2026-01-21
+
+[Script]
+FanQieDuanJu = type=http-response, pattern=^http:\/\/8.149.129.124:3002\/api\/account\/v1, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/FanQieDuanJu/JS/FanQieDuanJu.js, requires-body=true

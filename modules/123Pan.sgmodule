@@ -1,5 +1,5 @@
 #!name=123云盘 去广告
-#!desc=123云盘应用配置拦截、分享页净化及下载请求处理，整合单脚本提供者，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
+#!desc=123云盘应用配置拦截、分享页净化及下载请求处理，整合单脚本提供者，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04） 融合来源：Rule-Hub、son.zhiaon.top（Servant9527）。
 #!category=去广告
 #!author=your98k
 #!homepage=https://github.com/your98k/Rule-Hub
@@ -7,6 +7,7 @@
 
 [Map Local]
 ^https://www\.123pan\.com/api/config/get data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+(?i)^https:\/\/www\.123pan\.com\/api\/config\/get data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
 pan123-clean = type=http-response,pattern=^https?://www\.123pan\.com/s/[0-9A-Za-z=_/-]+\.html,requires-body=true,max-size=10485760,timeout=10,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/123pan.js,script-update-interval=86400

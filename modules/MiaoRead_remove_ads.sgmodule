@@ -1,13 +1,15 @@
 #!name=小喵看书去广告
-#!desc=移除小喵看书章末广告
+#!desc=移除小喵看书章末广告（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MiaoRead.png
-#!date=2026-10-02 13:57:49
+#!author=Servant9527
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/MiaoRead.png
+#!date=2026-12-17 21:33
 
 [URL Rewrite]
-^https://api\.miaomiaoyd\.com/book/config/getAdsSettings$ _ reject
+(?i)^https:\/\/api\.miaomiaoyd\.com\/book\/config\/getAdsSettings$ _ reject
+
+[Map Local]
+^https://api\.miaomiaoyd\.com/book/config/getAdsSettings$ data-type=text data="" status-code=404
 
 [MITM]
 hostname = %APPEND% api.miaomiaoyd.com

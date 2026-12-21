@@ -1,10 +1,9 @@
-#!name=Pinterest去广告
-#!desc=移除瀑布流、更多探索内容中的广告 融合来源：hub.kelee.one（可莉🅥）、Rule-Hub。
-#!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Pinterest.png
-#!date=2026-10-02 13:57:49
+#!name=Pinterest 去广告
+#!desc=过滤推广 Pin ＋ 去掉「为你的图板推荐的更多点子」推荐栏（主页流/搜索页）。 融合来源：BOBO Module Hub（thebestthing, sontt9, SysAdminDoc）、hub.kelee.one（可莉🅥）、Rule-Hub。
+#!category=🐹 BOBO AD
+#!author=thebestthing[https://github.com/thebestthing/zhl2012],sontt9[https://github.com/sontt9/CoSN],SysAdminDoc[https://github.com/SysAdminDoc/HushPinterest]
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Pinterest.png
+#!date=2026-12-21
 #!arguments=filter_home_feed:true, filter_related_pins:true
 
 [Body Rewrite]
@@ -12,6 +11,18 @@ http-response-jq ^https://api\.pinterest\.com/v\d/feeds/home/\? '.data |= map(se
 http-response-jq ^https://api\.pinterest\.com/v\d/pins/\d+/related/modules/\? '.data |= map(select(.is_promoted == false or .is_promoted == "false"))'
 http-response-jq (?i)^https://api\.pinterest\.com/v\d/feeds/home/\? 'if ({{{filter_home_feed}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or (.is_promoted | tostring) != "true")) else . end'
 http-response-jq (?i)^https://api\.pinterest\.com/v\d/pins/\d+/related/modules/\? 'if ({{{filter_related_pins}}} and type == "object" and (.data | type) == "array") then .data |= map(select(type != "object" or (.is_promoted | tostring) != "true")) else . end'
+
+[Script]
+Pinterest_Ads = type=http-response, pattern=^https:\/\/api\.pinterest\.com\/v3\/feeds\/home\/(?:\?|$), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Pinterest/JS/Pinterest-Ads.js, requires-body=true
+Pinterest_Ads_2 = type=http-response, pattern=^https:\/\/api\.pinterest\.com\/v3\/search\/tab\/(?:\?|$), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Pinterest/JS/Pinterest-Ads.js, requires-body=true
+Pinterest_Ads_3 = type=http-response, pattern=^https:\/\/api\.pinterest\.com\/v3\/boards\/[^/]+\/ideas\/feed\/(?:\?|$), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Pinterest/JS/Pinterest-Ads.js, requires-body=true
+Pinterest_Ads_4 = type=http-response, pattern=^https:\/\/api\.pinterest\.com\/v3\/pins\/[^/]+\/related\/modules\/(?:\?|$), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Pinterest/JS/Pinterest-Ads.js, requires-body=true
+Pinterest_Ads_5 = type=http-response, pattern=^https:\/\/api\.pinterest\.com\/v3\/users\/me\/shuffles\/(?:\?|$), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Pinterest/JS/Pinterest-Ads.js, requires-body=true
+pinterest_ads = type=http-response, pattern=^https://api\.pinterest\.com/v3/feeds/home/(?:\?|$), script-path=https://raw.githubusercontent.com/thebestthing/zhl2012/main/pinterest-ads.js?v=2, requires-body=true, timeout=10
+pinterest_ads_2 = type=http-response, pattern=^https://api\.pinterest\.com/v3/search/tab/(?:\?|$), script-path=https://raw.githubusercontent.com/thebestthing/zhl2012/main/pinterest-ads.js?v=2, requires-body=true, timeout=10
+pinterest_ads_3 = type=http-response, pattern=^https://api\.pinterest\.com/v3/boards/[^/]+/ideas/feed/(?:\?|$), script-path=https://raw.githubusercontent.com/thebestthing/zhl2012/main/pinterest-ads.js?v=2, requires-body=true, timeout=10
+pinterest_ads_4 = type=http-response, pattern=^https://api\.pinterest\.com/v3/pins/[^/]+/related/modules/(?:\?|$), script-path=https://raw.githubusercontent.com/thebestthing/zhl2012/main/pinterest-ads.js?v=2, requires-body=true, timeout=10
+pinterest_ads_5 = type=http-response, pattern=^https://api\.pinterest\.com/v3/users/me/shuffles/(?:\?|$), script-path=https://raw.githubusercontent.com/thebestthing/zhl2012/main/pinterest-ads.js?v=2, requires-body=true, timeout=10
 
 [MITM]
 hostname = %APPEND% api.pinterest.com

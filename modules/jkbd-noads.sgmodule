@@ -1,42 +1,53 @@
 #!name=驾考宝典 去广告
-#!desc=按驾考宝典官方《第三方SDK目录》里登记的广告 SDK 做域名拦截：穿山甲（头条广告）、百度联盟、优量汇（腾讯广告）、移动安全联盟监测，以及开屏广告域名 scs.kakamobi.cn。仅拦截广告素材与广告请求，不动题库、视频课、登录等业务域名。 融合来源：son.zhiaon.top（ty7817）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
+#!desc=按驾考宝典官方《第三方SDK目录》里登记的广告 SDK 做域名拦截：穿山甲（头条广告）、百度联盟、优量汇（腾讯广告）、移动安全联盟监测，以及开屏广告域名 scs.kakamobi.cn。仅拦截广告素材与广告请求，不动题库、视频课、登录等业务域名。 融合来源：son.zhiaon.top（ty7817）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=ty7817
 #!system=ios
 
 [Rule]
-DOMAIN,scs.kakamobi.cn,REJECT
-DOMAIN-SUFFIX,ad.kakamobi.cn,REJECT
-DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
-DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
-DOMAIN-SUFFIX,gromore.cn,REJECT
-DOMAIN-SUFFIX,csjplatform.com,REJECT
-DOMAIN-SUFFIX,oceanengine.com,REJECT
-DOMAIN,ads3-normal.zijieapi.com,REJECT
-DOMAIN,ads3-normal-lf.zijieapi.com,REJECT
-DOMAIN,ads3-normal-lq.zijieapi.com,REJECT
-DOMAIN,ads5-normal.zijieapi.com,REJECT
-DOMAIN,ads5-normal-hl.zijieapi.com,REJECT
-DOMAIN,ads5-normal-lf.zijieapi.com,REJECT
-DOMAIN,ads5-normal-lq.zijieapi.com,REJECT
-DOMAIN,starkgame.zijieapi.com,REJECT
-DOMAIN-SUFFIX,union.baidu.com,REJECT
-DOMAIN-SUFFIX,mobads.baidu.com,REJECT
-DOMAIN-SUFFIX,cpro.baidu.com,REJECT
-DOMAIN-SUFFIX,pos.baidu.com,REJECT
-DOMAIN-SUFFIX,gdt.qq.com,REJECT
-DOMAIN-SUFFIX,e.qq.com,REJECT
-DOMAIN-SUFFIX,adsmind.3g.qq.com,REJECT
-DOMAIN-SUFFIX,admobile.top,REJECT
-DOMAIN-SUFFIX,bayescom.com,REJECT
-DOMAIN-SUFFIX,voiceads.cn,REJECT
-DOMAIN-SUFFIX,adkwai.com,REJECT
-DOMAIN-SUFFIX,adukwai.com,REJECT
+DOMAIN,scs.kakamobi.cn,REJECT-TINYGIF
+DOMAIN-SUFFIX,ad.kakamobi.cn,REJECT-TINYGIF
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT-TINYGIF
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT-TINYGIF
+DOMAIN-SUFFIX,gromore.cn,REJECT-TINYGIF
+DOMAIN-SUFFIX,csjplatform.com,REJECT-TINYGIF
+DOMAIN-SUFFIX,oceanengine.com,REJECT-TINYGIF
+DOMAIN,ads3-normal.zijieapi.com,REJECT-TINYGIF
+DOMAIN,ads3-normal-lf.zijieapi.com,REJECT-TINYGIF
+DOMAIN,ads3-normal-lq.zijieapi.com,REJECT-TINYGIF
+DOMAIN,ads5-normal.zijieapi.com,REJECT-TINYGIF
+DOMAIN,ads5-normal-hl.zijieapi.com,REJECT-TINYGIF
+DOMAIN,ads5-normal-lf.zijieapi.com,REJECT-TINYGIF
+DOMAIN,ads5-normal-lq.zijieapi.com,REJECT-TINYGIF
+DOMAIN,starkgame.zijieapi.com,REJECT-TINYGIF
+DOMAIN-SUFFIX,union.baidu.com,REJECT-TINYGIF
+DOMAIN-SUFFIX,mobads.baidu.com,REJECT-TINYGIF
+DOMAIN-SUFFIX,cpro.baidu.com,REJECT-TINYGIF
+DOMAIN-SUFFIX,pos.baidu.com,REJECT-TINYGIF
+DOMAIN-SUFFIX,gdt.qq.com,REJECT-TINYGIF
+DOMAIN-SUFFIX,e.qq.com,REJECT-TINYGIF
+DOMAIN-SUFFIX,adsmind.3g.qq.com,REJECT-TINYGIF
+DOMAIN-SUFFIX,admobile.top,REJECT-TINYGIF
+DOMAIN-SUFFIX,bayescom.com,REJECT-TINYGIF
+DOMAIN-SUFFIX,voiceads.cn,REJECT-TINYGIF
+DOMAIN-SUFFIX,adkwai.com,REJECT-TINYGIF
+DOMAIN-SUFFIX,adukwai.com,REJECT-TINYGIF
 
 [URL Rewrite]
 ^https?:\/\/\w+\.kakamobi\.cn\/api\/open\/v\d\/advert-sdk\/ _ reject
 
 [Map Local]
+(?i)^https:\/\/scs\.kakamobi\.cn\/api\/open\/v3\/advert-sdk\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/cheyouquan\.kakamobi\.com\/api\/open\/group\/recommend-subscribe-tag\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/swallow\.kakamobi\.cn\/api\/open\/config\/get-config\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/monkey\.kakamobi\.cn\/api\/open\/live\/get-recommend-live-protocol\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/jiaxiao-awd\.kakamobi\.cn\/api\/h5\/v4\/home-lead-advertise\/abtest\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/mcbd\.maiche\.com\/api\/open\/v3\/user\/get-popup-window\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/jiakao-misc\.kakamobi\.cn\/api\/open\/my-tab-config\/selection-list\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/jiakao-misc\.kakamobi\.cn\/api\/open\/my-tab-config\/banner-list\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/squirrel\.kakamobi\.cn\/api\/open\/recommend-goods\/get-my-page-banner\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/mcbd\.maiche\.com\/api\/open\/v2\/jiakao-business\/get-naben-advert\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/monkey\.kakamobi\.cn\/api\/open\/live-room\/get-resource\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://scs\.kakamobi\.cn/api/open/v3/advert-sdk/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://cheyouquan\.kakamobi\.com/api/open/group/recommend-subscribe-tag\.htm data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://swallow\.kakamobi\.cn/api/open/config/get-config\.htm data-type=text data="{}" status-code=200 header="Content-Type: application/json"

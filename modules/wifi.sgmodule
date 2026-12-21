@@ -1,0 +1,8 @@
+#!name=WiFi直连
+#!desc=連接Wi-Fi規則
+#!category=功能增强
+#!author=ConsHorGod
+
+[Rule]
+SUBNET,SSID:0135-4*,DIRECT
+SUBNET,SSID:ASUSWiFi*,DIRECT

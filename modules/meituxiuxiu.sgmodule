@@ -1,5 +1,5 @@
 #!name=美图秀秀
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）、yfamilys.com。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、BOBO Module Hub（baby）、hub.kelee.one（可莉🅥）、yfamilys.com。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -30,7 +30,9 @@ http-response-jq ^https://api\.posters\.meitu\.com/common/init\.json 'del(.data.
 ^https?:\/\/adui\.tg\.meitu\.com data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
+MTXX = type=http-response, pattern=^https?:\/\/((h5|api)\.xiuxiu|api-sub|api\.posters)\.meitu\.com\/.+\/(vip|user|h\d|center|home), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/MeiTuXiuXiu/JS/MTXX.js, requires-body=true
+MTXX_2 = type=http-response, pattern=https?:\/\/api\.posters\.meitu\.com\/matting\/znxc\.json, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/MeiTuXiuXiu/JS/MTXX.js, requires-body=true
 美图秀秀 = type=http-response, pattern=^https?:\/\/(h5|api)\.xiuxiu\.meitu\.com\/v\d\/(h\d\/vip|vip|user)\/, script-path=https://raw.githubusercontent.com/I-am-R-E/QuantumultX/main/JavaScript/MeiTuXiuXiu.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% mea.meitudata.com, adui.tg.meitu.com, api.posters.meitu.com, h5.xiuxiu.meitu.com, api.xiuxiu.meitu.com
+hostname = %APPEND% mea.meitudata.com, adui.tg.meitu.com, *.xiuxiu.meitu.com, api.posters.meitu.com, api-sub.meitu.com

@@ -1,10 +1,13 @@
 #!name=斗鱼直播
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/DouyuLive.png
 #!date=2026-11-11 21:17:23
+
+[General]
+force-http-engine-hosts = %APPEND% capi.douyucdn.cn, rtbapi.douyucdn.cn, apiv2.douyucdn.cn, apiv3.douyucdn.cn
 
 [Rule]
 DOMAIN-SUFFIX,wan.douyu.com,REJECT
@@ -17,6 +20,13 @@ DOMAIN-SUFFIX,dotcounter.douyutv.com,REJECT
 ^https?:\/\/staticlive\.douyucdn\.cn\/.+\/getStartSend _ reject
 ^https?:\/\/capi\.douyucdn\.cn\/lapi\/sign\/app(api)?\/getinfo\?client_sys=ios _ reject
 ^https?:\/\/douyucdn\.cn\/.+\/appapi\/getinfo _ reject
+https://capi.douyucdn.cn/api/v1/getStartSend _ reject
+
+[Body Rewrite]
+http-response-jq https://rtbapi.douyucdn.cn/japi/dyadx/gateway/app/getinfo '.data={}'
+http-response-jq https://apiv2.douyucdn.cn/japi/entrance/roomRes/nc/m/list '.data.pendant_a=[]'
+http-response-jq https://apiv3.douyucdn.cn/mgapi/yubanc/api/room/heated/list '.data.list|=map(select(.ad==null))'
+http-response-jq https://rtbapi.douyucdn.cn/japi/sign/app/getinfo '.data=[]'
 
 [Map Local]
 ^https?:\/\/rtbapi\.douyucdn\.cn\/japi\/sign\/app\/getinfo data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -26,4 +36,4 @@ DOMAIN-SUFFIX,dotcounter.douyutv.com,REJECT
 ^https?:\/\/douyucdn\.cn\/.+?\/appapi\/getinfo data-type=tiny-gif status-code=200
 
 [MITM]
-hostname = %APPEND% daoyu.sdo.com, rtbapi.douyucdn.cn, staticlive.douyucdn.cn, capi.douyucdn.cn, douyucdn.cn
+hostname = %APPEND% daoyu.sdo.com, rtbapi.douyucdn.cn, staticlive.douyucdn.cn, capi.douyucdn.cn, douyucdn.cn, apiv2.douyucdn.cn, apiv3.douyucdn.cn

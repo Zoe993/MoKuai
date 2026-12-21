@@ -1,0 +1,9 @@
+#!name=资源解析器
+#!desc=主要用于 Loon 标准订阅，对 URI、Base64 URI 及 Clash/Mihomo YAML 订阅提供支持可能效果会有差异。可设置前后缀、去除 Emoji、文本替换、关键词排序、关键词排除节点、自定义 UA 拉取、TLS ClientHello 指纹修改。支持逐行导入节点与订阅合并后统一处理。不适用于加密订阅，拉取失败或无法处理时回退原订阅，🎈请到订阅管理界面配置解析器。
+#!category=🐹 BOBO Enhance
+#!author=mc2u[https://github.com/mc2u/Loon]
+#!date=2026-10-08
+#!arguments=pre:"", suf:"", rename:"", sort:"", exc:"", emoji:false, userAgent:"Shadowrocket/3308 CFNetwork/3886.100.1 Darwin/27.0.0 iPhone18,1", noCache:false, ua:false, importNodes:"", tlsProfile:"不处理"
+
+[Script]
+loon_resource_parser = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Loon/loon-resource-parser/resource-parser/loon_resource_parser.js, argument=pre={{{pre}}}&suf={{{suf}}}&emoji={{{emoji}}}&rename={{{rename}}}&sort={{{sort}}}&exc={{{exc}}}&ua={{{ua}}}&userAgent={{{userAgent}}}&noCache={{{noCache}}}&importNodes={{{importNodes}}}&tlsProfile={{{tlsProfile}}}

@@ -1,0 +1,19 @@
+#!name=pcdn 拒绝
+#!desc=- https://www.v2ex.com/t/1127079\n- 屏蔽 CN STUN 出站（由 Stash 覆写转换）
+#!category=ruleset
+#!icon=https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Reject.png
+
+[Rule]
+AND,((PROTOCOL,STUN),(GEOIP,cn,no-resolve)),REJECT
+DOMAIN,tp2p.kg.qq.com,REJECT,pre-matching
+DOMAIN,twns.p2ptun.qq.com,REJECT,pre-matching
+DOMAIN,sd-gl.xinqiucc.com,REJECT,pre-matching
+DOMAIN,xyp-n.kuiniuca.com,REJECT,pre-matching
+DOMAIN,sdk1xyajs.data.kuiniuca.com,REJECT,pre-matching
+DOMAIN,ac.dun.163.com,REJECT,pre-matching
+DOMAIN,fp-upload.dun.163.com,REJECT,pre-matching
+DOMAIN-SUFFIX,v1d.szbdyd.com,REJECT,pre-matching
+DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT,pre-matching
+RULE-SET,anti-AD.pcdn,REJECT,no-resolve,pre-matching
+RULE-SET,PCDNFilter,REJECT,no-resolve,pre-matching
+RULE-SET,Block-pcdn-domains,REJECT,no-resolve,pre-matching

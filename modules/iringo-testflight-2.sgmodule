@@ -2,7 +2,7 @@
 #!desc=0.1.1 测试版。基于官方 NSRingo/TestFlight v3.4.0 脚本（由本仓库 raw 地址直供，规避 GitHub Releases 504 超时），解除 TestFlight 测试版 App 的国家或地区限制（默认 US），并开启 iOS / iPadOS / macOS 通用应用支持（Universal=true）；安装包域名 iosapps.itunes.apple.com 自动跳过代理直连下载。需脚本与 MITM 支持。
 #!category= iRingo
 #!author=VirgilClyne[https://github.com/VirgilClyne]
-#!homepage=https://github.com/nuvora-f44c84/surge-modules/blob/main/docs/iringo-testflight.md
+#!homepage=http://boxjs.com/#/app/iRingo.TestFlight
 #!icon=https://developer.apple.com/assets/elements/icons/testflight/testflight-128x128_2x.png
 #!version=0.1.1
 #!arguments=CountryCode:US, MultiAccount:false, Universal:true, AlwaysShowInstall:false, MergeNotifications:false, LogLevel:WARN

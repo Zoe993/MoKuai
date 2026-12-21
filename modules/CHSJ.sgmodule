@@ -1,0 +1,17 @@
+#!name=插画世界-P站画师创作约稿平台
+#!desc=插画世界-P站画师创作约稿平台解锁Vip&去开屏广告。
+#!category=🐹 BOBO Premium
+#!author=Mike-offers[https://github.com/Mike-offers/Rewrite]
+#!homepage=https://apps.apple.com/app/id1561620000
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/ChaHuaShiJie.png
+#!date=2026-01-21
+
+[Rule]
+DOMAIN,*.adukwai.com,REJECT
+DOMAIN-SUFFIX,adukwai.com,REJECT
+
+[Script]
+CHSJ = type=http-response, pattern=^https:\/\/api2\.vilipix\.com\/api\/v\d\/user\/current, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/ChaHuaShiJie/JS/CHSJ.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api2.vilipix.com

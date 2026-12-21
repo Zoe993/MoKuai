@@ -1,0 +1,13 @@
+#!name=Notebook 笔记本 - 笔记·备忘录·AI
+#!desc=无限笔记, AI 笔记, 标注和手写笔记, 记事本--解锁Pro.
+#!category=🐹 BOBO Premium
+#!author=Mikephie[https://github.com/Mikephie/Script]
+#!homepage=https://apps.apple.com/app/id973801089
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Notebook.png
+#!date=2026-01-21
+
+[Script]
+Notebook = type=http-response, pattern=^https:\/\/notebook\.zoho\.com\/api\/v1\/userprofile\/accounts\/payment\?action=(get_current_plan_detail|get_feature_template)(&include_expired_plans=true|&include_purchase_platform=false|&platform=ios)?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Notebook/JS/JS-1/Notebook.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% notebook.zoho.com

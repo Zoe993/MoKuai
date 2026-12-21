@@ -1,0 +1,27 @@
+#!name=塔斯汀微信小程序
+#!desc=- 启动页｜弹窗\n- 首页｜顶部Banner\n- 首页｜塔塔热推\n- 首页｜弹窗\n- 订单页｜弹窗\n- 支付页｜超值换购弹窗\n- 点单页｜商品列表横幅 banner\n- 点单页｜菜单上方活动提示    （由 Stash 覆写转换）
+#!category=ad
+#!icon=https://www.tasiting.com/templates/tastien/image/29440_16868769529842.ico
+
+[General]
+force-http-engine-hosts = %APPEND% sss-web.tastientech.com
+
+[URL Rewrite]
+https://sss-web.tastientech.com/api/accumulationPointWX/queryActivityTips _ reject
+
+[Body Rewrite]
+http-response-jq https://sss-web.tastientech.com/api/minic/shop/intelligence/banner/c/list 'if .result != null then .result|=map(select(.locationCode|index("INDEX_TOP_BANNER")|not)) end'
+http-response-jq https://sss-web.tastientech.com/api/minic/shop/intelligence/banner/c/list 'if .result != null then .result|=map(select(.locationCode|index("INDEX_HOT_AREA")|not)) end'
+http-response-jq https://sss-web.tastientech.com/api/minic/shop/intelligence/banner/c/list 'if .result != null then .result|=map(select(.locationCode|index("PRODUCT_LIST_LEFTMENU_BANNER")|not)) end'
+http-response-jq https://sss-web.tastientech.com/api/minic/shop/intelligence/banner/c/list 'if .result != null then .result|=map(select(.locationCode|index("ORDER_DETAIL_BANNER")|not)) end'
+http-response-jq https://sss-web.tastientech.com/api/minic/shop/intelligence/banner/c/list 'if .result != null then .result|=map(select(.locationCode|index("J_TSDD")|not)) end'
+http-response-jq https://sss-web.tastientech.com/api/minic/shop/intelligence/banner/c/list 'if .result != null then .result|=map(select(.locationCode|index("J_INDEX")|not)) end'
+http-response-jq https://sss-web.tastientech.com/api/minic/shop/intelligence/banner/c/list 'if .result != null then .result|=map(select(.locationCode|index("GROUP_COUPON_BANNER")|not)) end'
+http-response-jq https://sss-web.tastientech.com/api/minic/shop/intelligence/banner/c/list 'if .result != null then .result|=map(select(.locationCode|index("HOME_BOTTOM_ENTRY")|not)) end'
+http-response-jq https://sss-web.tastientech.com/api/minic/shop/intelligence/banner/c/list 'if .result != null then .result|=map(select(.locationCode|index("INDEX_WAIST_AREA")|not)) end'
+http-response-jq https://sss-web.tastientech.com/api/minic/shop/intelligence/banner/c/list 'if .result != null then .result|=map(select(.locationCode|index("HOME_PAGE_BOTTOM_FLOATING_ICON")|not)) end'
+http-response-jq https://sss-web.tastientech.com/api/minic/shop/intelligence/banner/c/firstBanner '.result={}'
+http-response-jq https://sss-web.tastientech.com/api/activity/productDiscountRecommend/recommend '.result.popupFlag=false'
+
+[MITM]
+hostname = %APPEND% sss-web.tastientech.com

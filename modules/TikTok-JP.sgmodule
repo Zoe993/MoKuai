@@ -1,0 +1,29 @@
+#!name=TikTok JP
+#!desc=解锁 TikTok 日本 地区 融合来源：BOBO Module Hub、son.zhiaon.top（Tartarus2014）。
+#!category=🐹 BOBO TikTok
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/TikTok.png
+#!arguments=policy:Proxy
+
+[Rule]
+DOMAIN-SUFFIX, byteoversea.com,{{{policy}}}
+DOMAIN-SUFFIX, ibytedtos.com,{{{policy}}}
+DOMAIN-SUFFIX, ipstatp.com,{{{policy}}}
+DOMAIN-SUFFIX, muscdn.com,{{{policy}}}
+DOMAIN-SUFFIX, musical.ly,{{{policy}}}
+DOMAIN-SUFFIX, tik-tokapi.com,{{{policy}}}
+DOMAIN-SUFFIX, tiktok.com,{{{policy}}}
+DOMAIN-SUFFIX, tiktokcdn.com,{{{policy}}}
+DOMAIN-SUFFIX, tiktokv.com,{{{policy}}}
+DOMAIN-KEYWORD, -tiktokcdn-com,{{{policy}}}
+USER-AGENT,tiktok*,{{{policy}}}
+
+[URL Rewrite]
+(^h.+v5\/)(.+) $1 302
+^(https?:\/\/(tnc|dm)[\w-]+\.\w+\.com\/.+)(\?)(.+) $1$3 302
+(^https?:\/\/*\.\w{4}okv.com\/.+&.+)(\d{2}\.3\.\d)(.+) $118.0$3 302
+
+[Script]
+TK去水印 = type=http-response, pattern=https?:\/\/.*\.tiktokv\.com\/aweme\/v\d\/(feed|mix\/aweme|aweme\/post|(multi\/)?aweme\/detail|follow\/feed|nearby\/feed|search\/item|general\/search\/single|hot\/search\/video\/list|aweme\/favorite), script-path=https://raw.githubusercontent.com/Tartarus2014/Script/master/Tiktok.js, requires-body=true, timeout=10
+
+[MITM]
+hostname = %APPEND% *.tiktokv.com, *.byteoversea.com, *.tik-tokapi.com

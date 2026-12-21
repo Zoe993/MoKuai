@@ -1,0 +1,10 @@
+#!name=Talkatone分流代理
+#!desc=分流策略组 -> Talkatone（由 Stash 覆写转换）
+#!category=ruleset
+#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/talkatone.png
+#!arguments=policy:Proxy
+#!arguments-desc=policy: 代理策略组（改成你配置里的代理策略组名），默认 Proxy。
+
+[Rule]
+RULE-SET,domain.talkatone,{{{policy}}},no-resolve
+RULE-SET,ip.talkatone,{{{policy}}},no-resolve

@@ -4,4 +4,4 @@
 #!homepage=https://yfamilys.com
 
 [Script]
-今日汇率 = type=cron, cronexp=8 8 8 * * *, script-path=https://raw.githubusercontent.com/deezertidal/private/main/rates.js, timeout=10, wake-system=true, enable=true, script-update-interval=0
+今日汇率 = type=cron, cronexp="8 8 8 * * *", script-path=https://raw.githubusercontent.com/deezertidal/private/main/rates.js, timeout=10, wake-system=true, enable=true, script-update-interval=0

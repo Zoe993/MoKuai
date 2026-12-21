@@ -1,0 +1,17 @@
+#!name=Peacock iOS 去广告、强制1080p和外挂字幕插件
+#!desc=Peacock iOS 去广告、强制1080p和外挂字幕插件
+#!category=🐹 BOBO Premium
+#!author=liunice[https://github.com/liunice]
+#!date=2025-12-18
+
+[URL Rewrite]
+^https:\/\/.*?\.mediatailor\..*?\.amazonaws\.com\/v\d+\/tracking\/\w+\/peacock\-cmaf\-hls\-vod _ reject
+
+[Script]
+Peacock = type=http-response, pattern=^https:\/\/.*?\.mediatailor\..*?\.amazonaws\.com\/v\d+\/manifest\/\w+\/peacock\-cmaf\-hls\-vod.*?\/\d+\.m3u8, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Peacock/JS/Peacock.js, requires-body=true
+Peacock_2 = type=http-response, pattern=^https:\/\/atom\.peacocktv\.com\/adapter\-calypso\/v\d+\/query\/node/.*?\?represent=\(next, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Peacock/JS/Peacock.js
+Peacock_3 = type=http-response, pattern=^https:\/\/.*?\.cdn\.peacocktv\.com\/.*?\.webvtt$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Peacock/JS/Peacock.js, requires-body=true
+Peacock_4 = type=http-response, pattern=^https:\/\/.*?\.cdn\.peacocktv\.com\/.*?\/master_cmaf\.m3u8, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Peacock/JS/Peacock.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% *.peacocktv.com, *.mediatailor.*.amazonaw.com

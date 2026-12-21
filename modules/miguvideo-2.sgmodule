@@ -1,5 +1,5 @@
 #!name=咪咕视频
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、BOBO Module Hub（伟人WeiGiegie）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -30,11 +30,15 @@ http-response-jq https://.*migu\.cn\/search\/hotword '.body={}'
 ^https?:\/\/ggic\d+.miguvideo\.com\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 https://.*miguvideo\.com\/request\/sdk data-type=text data="" status-code=200 header="Content-Type: application/json"
 https://.*miguvideo\.com\/deliver\/site\/batchMatch\/mergeSpot\/miguvideo data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https://.*miguvideo\.com/request/sdk data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https://common-sc\.miguvideo\.com/task/v7/task-list/cmvideo/visitor data-type=text data="" status-code=200 header="Content-Type: application/json"
 
 [Script]
 咪咕视频个人中心去广告 = type=http-response, pattern=^https?:\/\/display-sc\.miguvideo\.com\/display\/v3\/static\/PERSONAL_CENTER$, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/refs/heads/main/Scripts/miguvideo/miguvideo_ads.js, requires-body=true, timeout=60
 migu_ads = type=http-response, pattern=https://.*miguvideo\.com\/app-management\/v\d\/staticcache\/navigation-list\/miguvideo\/ios, script-path=https://ddgksf2013.top/scripts/migu.ads.js, requires-body=true
 migu_ads_2 = type=http-response, pattern=https://.*miguvideo\.com\/display\/v\d\/static\/PERSONAL_CENTER, script-path=https://ddgksf2013.top/scripts/migu.ads.js, requires-body=true
+MiGuShiPin = type=http-response, pattern=^https?:\/\/(play|dis).*miguvideo.com\/(play|dis)(url|play)\/.*$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/MiGuShiPin/JS/MiGuShiPin.js, requires-body=true
+MiGuShiPinck = type=http-request, pattern=^https?:\/\/play.miguvideo.com\/playurl\/v1\/play\/playurl\?2Kvivid=true?.*=true$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/MiGuShiPin/JS/MiGuShiPinck.js
 
 [MITM]
 hostname = %APPEND% ggc.miguvideo.com, public-deliver9.miguvideo.com, display*-sc.miguvideo.com, recommend-dy.miguvideo.com, app-sc.miguvideo.com, common-sc.miguvideo.com, ggx*.miguvideo.com, ggic*.miguvideo.com, *.miguvideo.com, *.migu.cn

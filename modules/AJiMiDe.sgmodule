@@ -1,0 +1,13 @@
+#!name=阿基米德-广播FM
+#!desc=阿基米德-广播电台音频FM解锁永久Vip
+#!category=🐹 BOBO Premium
+#!author=Rnik666[https://github.com/Rnik666/YJTJS]
+#!homepage=https://apps.apple.com/app/id920700920
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/AJiMiDe.png
+#!date=2026-01-21
+
+[Script]
+AJMD = type=http-response, pattern=^https?:\/\/a\.ajmide\.com\/(v21|v29)\/get_user_(detail|home)\.php$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/AJiMiDe/JS/AJMD.js, requires-body=true, timeout=60
+
+[MITM]
+hostname = %APPEND% a.ajmide.com

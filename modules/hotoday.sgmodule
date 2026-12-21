@@ -4,4 +4,4 @@
 #!homepage=https://yfamilys.com
 
 [Script]
-今日平台热榜 = type=cron, cronexp=16 16 16 * * *, script-path=https://raw.githubusercontent.com/deezertidal/private/main/hotoday.js, argument=platform=&count=, wake-system=true
+今日平台热榜 = type=cron, cronexp="16 16 16 * * *", script-path=https://raw.githubusercontent.com/deezertidal/private/main/hotoday.js, argument=platform=&count=, wake-system=true

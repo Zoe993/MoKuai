@@ -1,0 +1,13 @@
+#!name=1024.day
+#!desc=- 官网首页广告位\n- 用户页\n- 详情页广告位（由 Stash 覆写转换）
+#!category=ad
+#!icon=https://1024.day/favicon.ico
+
+[General]
+force-http-engine-hosts = %APPEND% 1024.day
+
+[Script]
+1024.day = type=http-response,pattern=https://1024.day(/$|/d/\d+|/u/\w+),requires-body=true,max-size=1048576,timeout=20,script-path=https://raw.githubusercontent.com/qsoyq/stash/main/script/debug/http-rewrite.js,script-update-interval=86400,argument='{"documentEvalCodes": ["Array.from(context.document.getElementsByClassName(\\\"half\\\")).forEach(e => { e.remove() })"]}'
+
+[MITM]
+hostname = %APPEND% 1024.day

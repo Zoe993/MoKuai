@@ -1,10 +1,9 @@
 #!name=全民K歌去广告
-#!desc=移除开屏广告、歌房页面弹窗广告、消息页广告和我的页面广告。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
+#!desc=移除开屏广告、歌房页面弹窗广告、消息页广告和我的页面广告。（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QQKSong.png
-#!date=2026-10-02 13:57:49
+#!author=Servant9527
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/QQKSong.png
+#!date=2026-12-17 21:33
 
 [Rule]
 DOMAIN, adsmind.gdtimg.com, REJECT
@@ -43,12 +42,17 @@ IP-CIDR,47.110.187.87/32, REJECT, no-resolve
 URL-REGEX,"^http:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_k_main_page_banner\/", REJECT
 
 [URL Rewrite]
-^https://tmeadkg\.y\.qq\.com/maproxy/getAd$ _ reject
+(?i)^https:\/\/tmeadkg\.y\.qq\.com\/maproxy\/getAd$ _ reject
 
 [Map Local]
+(?i)^https:\/\/wallpaper-\d+\.file\.myqcloud\.com\/dsl\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https?:\/\/wallpaper-\d+\.file\.myqcloud\.com\/hikari\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/amsweb-cdn-\S+-\d+\.file\.myqcloud\.com\/video\/ad_profile\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/wnsaviator\.kg\.qq\.com\/wnsaviator\/api\/v1\/transMerge\?_webcgikey=get_activity_entry$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://wallpaper-\d+\.file\.myqcloud\.com/dsl/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https?://wallpaper-\d+\.file\.myqcloud\.com/hikari/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://amsweb-cdn-\S+-\d+\.file\.myqcloud\.com/video/ad_profile/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://tmeadkg\.y\.qq\.com/maproxy/getAd$ data-type=text data="" status-code=404
 ^https://wnsaviator\.kg\.qq\.com/wnsaviator/api/v1/transMerge\?_webcgikey=get_activity_entry$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https?:\/\/y\.gtimg\.cn\/music\/common\/\/upload\/kg_ad\/.+?\d{3,4}x\d{4} data-type=base64 data=IA== status-code=200
 

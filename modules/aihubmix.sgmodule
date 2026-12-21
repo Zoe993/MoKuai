@@ -1,0 +1,13 @@
+#!name=AiHubMix
+#!desc=- 重定向 OpenAI 接口请求到AiHubMix（由 Stash 覆写转换）
+#!category=enhance
+#!icon=https://aihubmix.com/favicon.ico
+
+[General]
+force-http-engine-hosts = %APPEND% api.openai.com
+
+[URL Rewrite]
+https://api.openai.com/v1/chat/completions https://aihubmix.com header
+
+[MITM]
+hostname = %APPEND% api.openai.com

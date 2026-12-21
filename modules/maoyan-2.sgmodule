@@ -8,7 +8,7 @@
 
 [Script]
 maoyan-panel = type=generic, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/maoyan.js, timeout=20, argument=mode=box|city_id={{{city_id}}}|top={{{top}}}|ticket_name={{{ticket_name}}}|sale_time={{{sale_time}}}|ticket_url={{{ticket_url}}}|lead_minutes={{{lead_minutes}}}|reminder={{{reminder}}}|auto_ticket={{{auto_ticket}}}, script-update-interval=86400
-maoyan-reminder = type=cron, cronexp=*/10 * * * *, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/maoyan.js, timeout=20, argument=mode=remind|city_id={{{city_id}}}|top={{{top}}}|ticket_name={{{ticket_name}}}|sale_time={{{sale_time}}}|ticket_url={{{ticket_url}}}|lead_minutes={{{lead_minutes}}}|reminder={{{reminder}}}|auto_ticket={{{auto_ticket}}}, wake-system=true, script-update-interval=86400
+maoyan-reminder = type=cron, cronexp="*/10 * * * *", script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/maoyan.js, timeout=20, argument=mode=remind|city_id={{{city_id}}}|top={{{top}}}|ticket_name={{{ticket_name}}}|sale_time={{{sale_time}}}|ticket_url={{{ticket_url}}}|lead_minutes={{{lead_minutes}}}|reminder={{{reminder}}}|auto_ticket={{{auto_ticket}}}, wake-system=true, script-update-interval=86400
 
 [Panel]
 票房 = title="猫眼票房",content="点击刷新查看实时票房",style=info,script-name=maoyan-panel,update-interval=60

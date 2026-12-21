@@ -1,11 +1,14 @@
 #!name=京东
-#!desc=京东广告拦截、去埋点、商品页直播讲解断流、启动页开屏净化、购物车净化与慢慢买历史比价，保留全部比价参数并新增去广告开关，需 MitM。（由 Stash 覆写转换，源版本 2.2.0，2026-12-07） 融合来源：Rule-Hub、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（@RuCu6）、ree.vki.im、hub.kelee.one（RuCu6, Maasea）。
+#!desc=京东广告拦截、去埋点、商品页直播讲解断流、启动页开屏净化、购物车净化与慢慢买历史比价，保留全部比价参数并新增去广告开关，需 MitM。（由 Stash 覆写转换，源版本 2.2.0，2026-12-07） 融合来源：Rule-Hub、qsoyq/stash（qsoyq）、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、ree.vki.im、hub.kelee.one（RuCu6, Maasea）。
 #!category=去广告
 #!author=your98k
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/jingdong.png
-#!arguments=clean_jd_ads:true, jd_live_layer:true, jd_live_api:(?:), jd_splash_clean:true, jd_splash_image:(?:), manmanbuy_cookie:(?:), jdprice_title_embed:(?:), jdprice_detail_notify:(?!), jdprice_detail_table:(?:), jkds_enable:true
+#!arguments=clean_jd_ads:true, jd_live_layer:true, jd_live_api:(?:), jd_splash_clean:true, jd_splash_image:(?:), manmanbuy_cookie:(?:), jdprice_title_embed:(?:), jdprice_detail_notify:(?!), jdprice_detail_table:(?:)
 #!arguments-desc=clean_jd_ads: 启用京东接口响应净化，true 开 / false 关。 jd_live_layer: [直播摘净]隐藏直播讲解，true 开 / false 关。 jd_live_api: [直播摘净]直播详情空返回，可选 (?:)（开启） / (?!)（关闭），默认 (?:)。填错值会报错。 jd_splash_clean: [开屏净化]剥离启动页素材，true 开 / false 关。 jd_splash_image: [开屏净化]全屏图兜底，可选 (?:)（开启） / (?!)（关闭），默认 (?:)。填错值会报错。 manmanbuy_cookie: [京东比价]获取慢慢买Cookie，可选 (?:)（开启） / (?!)（关闭），默认 (?:)。填错值会报错。 jdprice_title_embed: [京东比价]标题嵌入版，可选 (?:)（开启） / (?!)（关闭），默认 (?:)。填错值会报错。 jdprice_detail_notify: [京东比价]详情通知版，可选 (?:)（开启） / (?!)（关闭），默认 (?!)。填错值会报错。 jdprice_detail_table: [京东比价]详情嵌入版（表格图），可选 (?:)（开启） / (?!)（关闭），默认 (?:)。填错值会报错。
+
+[General]
+force-http-engine-hosts = %APPEND% api.m.jd.com
 
 [Rule]
 DOMAIN,zt-pull-las.jdcloud.com,REJECT,pre-matching
@@ -13,6 +16,10 @@ DOMAIN,zt-pull-ai.jdcloud.com,REJECT,pre-matching
 DOMAIN,jdpull-las.jd.com,REJECT,pre-matching
 DOMAIN-SUFFIX,discover.300hu.com,REJECT,pre-matching
 URL-REGEX,^http://\w{32}\.jddebug\.com/diagnose\?,REJECT
+DOMAIN,dsp-x.jd.com,REJECT
+DOMAIN,im-x.jd.com,REJECT
+DOMAIN,xlog.jd.com,REJECT
+DOMAIN,janapi.jd.com,REJECT
 DOMAIN-SUFFIX,jzt.jd.com,REJECT
 DOMAIN-SUFFIX,img-x.jd.com,REJECT
 DOMAIN-SUFFIX,du.jd.com,REJECT
@@ -30,10 +37,16 @@ DOMAIN,dns.jd.com,REJECT
 IP-CIDR,101.124.19.122/32,REJECT,no-resolve
 IP-CIDR6,2402:db40:5100:1011::5/128,REJECT,no-resolve
 URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com\/diagnose\?", REJECT
-URL-REGEX,^http:\/\/\w{32}\.jddebug\.com\/diagnose\?,REJECT,extended-matching
 URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com(?::80)?\/diagnose\?",REJECT,extended-matching
 
 [URL Rewrite]
+^https:\/\/m15\.360buyimg\.com\/mobilecms\/jfs\/t1\/459540\/14\/ _ reject
+^https:\/\/m15\.360buyimg\.com\/mobilecms\/jfs\/t1\/407509\/6\/ _ reject
+^https:\/\/m15\.360buyimg\.com\/mobilecms\/jfs\/t1\/400113\/17\/ _ reject
+^https:\/\/m15\.360buyimg\.com\/mobilecms\/jfs\/t1\/514348\/38\/ _ reject
+^https:\/\/m15\.360buyimg\.com\/mobilecms\/jfs\/t1\/557162\/4\/ _ reject
+^https:\/\/m15\.360buyimg\.com\/mobilecms\/jfs\/t1\/407783\/15\/ _ reject
+^https:\/\/m\.360buyimg\.com\/mobilecms\/s1125x2436_jfs\/t1\/ _ reject
 ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=getWidgetV1052 _ reject
 ^https?:\/\/(bdsp-x|dsp-x)\.jd\.com\/adx\/ _ reject
 
@@ -43,6 +56,11 @@ http-response-jq ^https?://api\.m\.jd\.com/client\.action\?functionId=basicConfi
 http-response-jq ^https?://api\.m\.jd\.com/client\.action\?functionId=cart 'if ({{{clean_jd_ads}}} and type == "object") then (del(.emptyCartRecommendFloor) | if (.cartLocationMap? | type) == "object" then .cartLocationMap |= del(.loc_emptyCartFloor2) else . end) else . end'
 http-response-jq ^https?://api\.m\.jd\.com/client\.action\?(?:[^#]*&)?functionId=(?:asyncWare|wareBusiness)(?:&|$) 'if {{{jd_live_layer}}} then walk(if type=="object" then (if ((.liveInfo|tostring)|index("直播讲解")) then del(.liveInfo) else . end) else . end) else . end'
 http-response-jq ^https?://api\.m\.jd\.com/client\.action\?$ 'if {{{jd_splash_clean}}} then walk(if type=="object" then (del(.images?,.imagesV2?,.splashImages?,.startImages?,.adImages?,.adList?,.splashAd?) | (if has("showTimesDaily") then .showTimesDaily=0 else . end) | (if has("fixedDisplayTime") then .fixedDisplayTime=0 else . end)) else . end) else . end'
+http-response-jq https://api.m.jd.com/client.action\?functionId=start '.images=[]'
+http-response-jq https://api.m.jd.com/client.action\?functionId=welcomeHome '.floorList|=map(select(.floorId!=12826))'
+http-response-jq https://api.m.jd.com/client.action\?functionId=readCustomSurfaceList '.nodeMap.normal.navigationAll|=map(select(.cutLabelName!="逛"))'
+http-response-jq https://api.m.jd.com/client.action\?functionId=queryPagePopWindow '.activityId=""'
+http-response-jq https://api.m.jd.com/client.action\?functionId=hours_home '.result.config.startPopupFloor.data=[]'
 http-response ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=lite_advertising jdLiteAdvertisingVO sooyaaabo
 http-response-jq ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=cart 'del(.cartLocationMap.loc_emptyCartFloor2, .emptyCartRecommendFloor)'
 http-response-jq ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=start '. as $o | try ((if (.images|type)=="array" then .images=[] else . end) | (if (.showTimesDaily|type)=="number" then .showTimesDaily=0 else . end)) catch $o'
@@ -59,6 +77,7 @@ http-response-jq ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=deliver
 ^https?:\/\/api\.m\.jd\.com\/\?loginType=11 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(?:cartCouponRecommendGoods|intelligentRecommendSku|obtainGrowingInfo|recommendShop|searchBoxWord|stationPullService|uniformRecommend) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) data-type=text data="{}" status-code=200
+(?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action\?(?:[^#?&]+&)*functionId=(searchBoxWord|stationPullService|uniformRecommend[06])(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://api\.m\.jd\.com/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
@@ -68,9 +87,9 @@ jd-price-cookie = type=http-request,pattern=^{{{manmanbuy_cookie}}}https?://apap
 jd-price-title-embed = type=http-response,pattern=^{{{jdprice_title_embed}}}https?://api\.m\.jd\.com/client\.action\?functionId=(?:wareBusiness|serverConfig|basicConfig),requires-body=true,max-size=2097152,timeout=15,script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js,script-update-interval=86400
 jd-price-detail-notify = type=http-request,pattern=^{{{jdprice_detail_notify}}}https?://in\.m\.jd\.com/product/graphext/\d+\.html,timeout=15,script-path=https://raw.githubusercontent.com/mw418/Loon/main/script/jd_price.js,script-update-interval=86400
 jd-price-detail-embed-table = type=http-response,pattern=^{{{jdprice_detail_table}}}https?://in\.m\.jd\.com/product/graphext/\d+\.html,requires-body=true,max-size=2097152,timeout=15,script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js,script-update-interval=86400
-京东 = type=http-response, pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/jingdong/jingdong.js, requires-body=true, timeout=60,enable={{{jkds_enable}}}
+京东 = type=http-response, pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/jingdong/jingdong.js, requires-body=true, timeout=60
 移除京东广告 = type=http-response, pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://kelee.one/Resource/JavaScript/JD/JD_remove_ads.js, requires-body=true
 jd-adblock = type=http-response, pattern=(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action(?:\?|$), script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/jd.js?v=a8c2ac0c50f1, requires-body=true, timeout=5, max-size=2097152
 
 [MITM]
-hostname = %APPEND% api.m.jd.com, in.m.jd.com, apapia-sqk-weblogic.manmanbuy.com, m.360buyimg.com, dns.jd.com
+hostname = %APPEND% api.m.jd.com, in.m.jd.com, apapia-sqk-weblogic.manmanbuy.com, m.360buyimg.com, m15.360buyimg.com, dns.jd.com

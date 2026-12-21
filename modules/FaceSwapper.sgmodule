@@ -1,0 +1,13 @@
+#!name=FaceSwapper-AI换脸
+#!desc=FaceSwapper-AI换脸解锁Vip
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id6447933137
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/FaceSwapper.png
+#!date=2026-01-21
+
+[Script]
+FaceSwapper = type=http-response, pattern=^https?:\/\/api-.*\.facereplacerext\.com\/api\/rest\/commerce\/integrate\/vip\/perform, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/FaceSwapper/JS/FaceSwapper.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api-*.facereplacerext.com

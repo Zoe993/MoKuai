@@ -1,5 +1,5 @@
 #!name=朴朴超市
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（kelv1n1n, 可莉🅥）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（kelv1n1n, 可莉🅥）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -13,8 +13,8 @@
 ^http:\/\/54\.222\.159\.138:8053\/httpdns\/ _ reject
 ^http:\/\/101\.42\.130\.147\/httpdns\/resolve\/ _ reject
 ^https:\/\/j1\.pupuapi\.com\/client\/member_card\/index\/my _ reject
-^https://j1\.pupuapi\.com/client/account/discount/order _ reject
-^https://j1\.pupuapi\.com/client/marketing/banner/v7\?position_types=100 _ reject
+(?i)^https:\/\/j1\.pupuapi\.com\/client\/account\/discount\/order _ reject
+(?i)^https:\/\/j1\.pupuapi\.com\/client\/marketing\/banner\/v7\?position_types=100 _ reject
 
 [Map Local]
 ^https:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/search_input_ranking data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -22,6 +22,8 @@
 ^https:\/\/j1\.pupuapi\.com\/client\/marketing\/channel\/global_redeem\/top_tip\/v2 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/j1\.pupuapi\.com\/client\/recommendation\/hub\/interests\/products\/v2 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/j1\.pupuapi\.com\/client\/member_card\/premium\/user_center data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://j1\.pupuapi\.com/client/account/discount/order data-type=text data="" status-code=404
+^https://j1\.pupuapi\.com/client/marketing/banner/v7\?position_types=100 data-type=text data="" status-code=404
 
 [Script]
 朴朴超市 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/search\/hot_keywords\/v3, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js, requires-body=true, timeout=60,enable={{{pupuicui_enable}}}
@@ -30,6 +32,12 @@
 朴朴超市_4 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/search\/hub\/search_box\/products\/v6, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js, requires-body=true, timeout=60,enable={{{pupuicui_enable}}}
 朴朴超市_5 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/order_settlement\/detail, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js, requires-body=true, timeout=60,enable={{{pupuicui_enable}}}
 朴朴超市_6 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/order\/orders\/list\/v4, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js, requires-body=true, timeout=60,enable={{{pupuicui_enable}}}
+移除朴朴超市广告 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/marketing\/banner\/v7, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/PuPuMall_PuPuMall_remove_ads.js, requires-body=true, max-size=-1
+移除朴朴超市广告_2 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/marketing\/banner\/search_component_banner, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/PuPuMall_PuPuMall_remove_ads.js, requires-body=true, max-size=-1
+移除朴朴超市广告_3 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/search\/hot_keywords\/v3, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/PuPuMall_PuPuMall_remove_ads.js, requires-body=true, max-size=-1
+移除朴朴超市广告_4 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/app_resource\/resource_preload\/list_h5_resource, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/PuPuMall_PuPuMall_remove_ads.js, requires-body=true, max-size=-1
+移除朴朴超市广告_5 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/recommendation\/interests\/products, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/PuPuMall_PuPuMall_remove_ads.js, requires-body=true, max-size=-1
+移除朴朴超市广告_6 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/v1, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/PuPuMall_PuPuMall_remove_ads.js, requires-body=true, max-size=-1
 PuPuMall_remove_ads = type=http-response, pattern=^https://j1\.pupuapi\.com/client/marketing/banner/v7, script-path=https://kelee.one/Resource/JavaScript/PuPuMall/PuPuMall_remove_ads.js, requires-body=true
 PuPuMall_remove_ads_2 = type=http-response, pattern=^https://j1\.pupuapi\.com/client/marketing/banner/search_component_banner, script-path=https://kelee.one/Resource/JavaScript/PuPuMall/PuPuMall_remove_ads.js, requires-body=true
 PuPuMall_remove_ads_3 = type=http-response, pattern=^https://j1\.pupuapi\.com/client/search/hot_keywords/v3, script-path=https://kelee.one/Resource/JavaScript/PuPuMall/PuPuMall_remove_ads.js, requires-body=true

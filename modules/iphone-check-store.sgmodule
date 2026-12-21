@@ -4,4 +4,4 @@
 #!author=Black-Magic-Lab
 
 [Script]
-[直營店庫存檢查]自動檢查 = type=cron, cronexp=* * * * *, script-path=https://kinta.ma/surge/scripts/iphone_check_store.js, timeout=10, wake-system=true
+[直營店庫存檢查]自動檢查 = type=cron, cronexp="* * * * *", script-path=https://kinta.ma/surge/scripts/iphone_check_store.js, timeout=10, wake-system=true

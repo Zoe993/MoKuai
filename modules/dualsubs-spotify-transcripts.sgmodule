@@ -2,7 +2,7 @@
 #!desc=Spotify播客转译文本双语模块
 #!category=🍿️ DualSubs
 #!author=VirgilClyne
-#!homepage=https://github.com/DualSubs
+#!homepage=http://boxjs.com/#/app/DualSubs.Translate
 #!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png
 
 [Script]

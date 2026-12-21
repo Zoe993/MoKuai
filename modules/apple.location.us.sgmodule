@@ -1,0 +1,13 @@
+#!name=📍 Location US
+#!desc=（由 Stash 覆写转换）
+#!category=enhance
+#!icon=https://images.macrumors.com/article-new/2019/07/ios_location_services-250x250.jpg
+
+[General]
+force-http-engine-hosts = %APPEND% gspe1-ssl.ls.apple.com
+
+[URL Rewrite]
+^https?://gspe1-ssl.ls.apple.com/pep/gcc https://p.19940731.xyz/api/apple/location/US header
+
+[MITM]
+hostname = %APPEND% gspe1-ssl.ls.apple.com

@@ -1,0 +1,13 @@
+#!name=iRingo 资源在线预览
+#!desc=（由 Stash 覆写转换）
+#!category=debug
+#!icon=https://nsringo.github.io/NSRingoMasked64x.png
+
+[General]
+force-http-engine-hosts = %APPEND% nsringo.github.io
+
+[Header Rewrite]
+http-response https?://nsringo.github.io header-replace Content-Disposition inline
+
+[MITM]
+hostname = %APPEND% nsringo.github.io

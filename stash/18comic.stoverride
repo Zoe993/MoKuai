@@ -1,0 +1,41 @@
+name: 禁漫天堂
+desc: |-
+    - 首页｜轮播图
+    - 首页｜列表页｜详情页｜搜索页 浮动签到
+    - 首页｜列表页｜详情页｜搜索页 浮动人偶
+    - 首页｜单行本上方广告｜页面底部广告
+    - 列表页｜右侧广告
+    - 列表页｜中间广告
+    - 列表页｜底部广告
+    - 详情页｜顶部广告
+    - 详情页｜顶部广告
+    - 详情页｜底部广告
+    - 阅读页｜顶部广告
+    - 阅读页｜中间插入广告
+    - 阅读页｜底部广告
+    - 阅读页｜支持方向键翻页
+    - 阅读页｜滚动到底部追踪连载弹窗
+    - 搜索页｜底部广告
+    - 搜索页｜右侧列表广告
+category: ad
+icon: https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/18comic.png
+http:
+    mitm:
+        - 18comic.vip
+        - jmcomic-zzz.one
+    force-http-engine:
+        - 18comic.vip
+        - jmcomic-zzz.one
+    script:
+        -   name: 18comic
+            binary-mode: false
+            match: https?://(18comic.vip|jmcomic-zzz.one)(/$|/theme/$|/search/photos|/albums|/album/\d+/|/photo/\d+)
+            max-size: 1048576
+            require-body: true
+            timeout: 20
+            type: response
+            debug: false
+script-providers:
+    18comic:
+        url: https://raw.githubusercontent.com/qsoyq/stash/main/script/ad/18comic.js
+        interval: 86400

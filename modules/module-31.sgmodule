@@ -1,0 +1,7 @@
+#!name=路由器接管模式
+#!desc=修改Surge接入手機路由器模式
+#!category=功能增强
+#!author=ConsHorGod
+
+[General]
+compatibility-mode = 1

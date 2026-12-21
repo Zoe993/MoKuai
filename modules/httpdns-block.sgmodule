@@ -1,5 +1,5 @@
 #!name=🍟 Fries: 🚫 Block HTTPDNS
-#!desc=阻止常见的 HTTPDNS 服务器
+#!desc=阻止常见的 HTTPDNS 服务器 融合来源：son.zhiaon.top（VirgilClyne）、BOBO Module Hub（VirgilClyne）。
 #!category=🍟 Fries
 #!author=VirgilClyne
 #!homepage=https://github.com/VirgilClyne/GetSomeFries/wiki/🚫-HTTPDNS
@@ -90,6 +90,8 @@ IP-CIDR6,240e:928:1400:10::25/128,REJECT,no-resolve,pre-matching
 DOMAIN,yuyin-httpdns.gslb.yy.com,REJECT,extended-matching,pre-matching
 IP-CIDR,118.89.204.198/32,REJECT,no-resolve,pre-matching
 IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,REJECT,no-resolve,pre-matching
+IP-CIDR,186.76.76.200/32,REJECT,no-resolve,pre-matching
+IP-CIDR,118.89.204.198/23,REJECT,no-resolve,pre-matching
 
 [URL Rewrite]
 ^https?:\/\/110\.76\.8\.150\/squery _ reject
@@ -143,6 +145,8 @@ IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,REJECT,no-resolve,pre-matching
 ^http:\/\/182\.254\.116\.117\/d _ reject
 ^http:\/\/182\.254\.118\.119\/d _ reject
 ^http:\/\/103\.41\.167\.237\/v2\/resolv _ reject
+^https?:\/\/amdc\.alipay\.com\/s?query _ reject
+^https?:\/\/amdc-sibling\.alipay\.com\.cn\/s?query _ reject
 
 [Map Local]
 ^https?:\/\/amdc\.alipay\.com\/s?query data-type=text data='{}' status-code=200 header="Content-Type:text/json"

@@ -1,0 +1,13 @@
+#!name=阿里云 oss 图床预览
+#!desc=- 将浏览器访问下载更改为在线预览（由 Stash 覆写转换）
+#!category=enhance
+#!icon=https://img.alicdn.com/tfs/TB1_ZXuNcfpK1RjSZFOXXa6nFXa-32-32.ico
+
+[General]
+force-http-engine-hosts = %APPEND% *.aliyuncs.com
+
+[Header Rewrite]
+http-response ^https://(.*)\.?oss-cn-\w+.aliyuncs.com header-replace Content-Disposition inline
+
+[MITM]
+hostname = %APPEND% *.aliyuncs.com

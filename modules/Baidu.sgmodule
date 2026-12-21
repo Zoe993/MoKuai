@@ -1,0 +1,12 @@
+#!name=Baidu纯净搜索
+#!desc=百度纯净搜索
+#!category=🐹 BOBO面板模块
+#!author=Keywos[https://github.com/Keywos/rule]
+#!homepage=www.baidu.com
+#!date=2026-01-21
+
+[Script]
+Loon = type=http-response, pattern=^https?:\/\/(?:www|m)\.baidu\.com(?:\/|\/\?(tn=&)?from=\w+)?$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Module/BaiduPureSearch/JS/Loon.js, requires-body = true, tag = 百度首页, requires-body=true
+
+[MITM]
+hostname = %APPEND% m.baidu.com, www.baidu.com

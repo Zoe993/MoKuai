@@ -1,0 +1,20 @@
+#!name=instagram
+#!desc=- 首页｜\n    - 时间线广告\n    - 使用应用提醒\n    - Story（由 Stash 覆写转换）
+#!category=ad
+#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/instagram.png
+
+[General]
+force-http-engine-hosts = %APPEND% www.instagram.com
+
+[Header Rewrite]
+http-response https://www.instagram.com header-del content-security-policy
+
+[Body Rewrite]
+http-response-jq https://www.instagram.com/graphql/query 'if .data.xdt_api__v1__feed__timeline__connection.edges!=null then .data.xdt_api__v1__feed__timeline__connection.edges|=map(select(.node.ad==null)) end'
+http-response-jq https://www.instagram.com/graphql/query 'if .data.xdt_api__v1__feed__timeline__connection.edges!=null then .data.xdt_api__v1__feed__timeline__connection.edges|=map(select(.node?.ad?.label|tostring!="赞助内容")) end'
+
+[Script]
+instagram = type=http-response,pattern=https://www.instagram.com/(\?.*)?$,requires-body=true,max-size=2097152,timeout=20,script-path=https://raw.githubusercontent.com/qsoyq/stash/main/script/ad/instagram.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% www.instagram.com

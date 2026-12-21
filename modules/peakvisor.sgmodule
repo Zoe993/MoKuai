@@ -1,12 +1,13 @@
-#!name=PeakVisor
-#!desc=PeakVisor解锁
-#!category=去广告
-#!author=89996462
-#!homepage=https://yfamilys.com
-#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/Plugallery.png
+#!name=PeakVisor解锁Premium
+#!desc=PeakVisor解锁Premium.
+#!category=🐹 BOBO Premium
+#!author=Mike-offers[https://github.com/Mike-offers/Rewrite]
+#!homepage=https://apps.apple.com/app/id1187259191
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/PeakVisor.png
+#!date=2026-01-21
 
 [Script]
-routes = type=http-response, pattern=^https:\/\/routes\.tips\/api\/peakvisor\/v1\/purchase\/verifyReceipt, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/routes.js, requires-body=true
+PeakVisor = type=http-response, pattern=^https:\/\/peakvisor\.com\/peakvisor\/v1\/purchase\/verifyReceipt, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/PeakVisor/JS/PeakVisor.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% routes.tips
+hostname = %APPEND% peakvisor.com

@@ -1,0 +1,13 @@
+#!name=AutoCAD解锁Pro
+#!desc=AutoCAD解锁Pro.
+#!category=🐹 BOBO Premium
+#!author=Mike-offers[https://github.com/Mike-offers/Rewrite]
+#!homepage=https://apps.apple.com/app/id921765888
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/AutoCAD.png
+#!date=2026-01-21
+
+[Script]
+AutoCAD = type=http-response, pattern=^https:\/\/app\.autocad360\.com\/entitlements\/v2\/me\/status, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/AutoCAD/JS/AutoCAD.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% app.autocad360.com

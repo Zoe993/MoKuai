@@ -1,0 +1,15 @@
+#!name=HBO Max iOS 外挂字幕和强制1080p插件
+#!desc=HBO Max iOS 外挂字幕和强制1080p插件
+#!category=🐹 BOBO Premium
+#!author=liunice[https://github.com/liunice]
+#!date=2025-12-18
+
+[Script]
+HBOMax = type=http-response, pattern=^https:\/\/comet.*\.api\.hbo\.com\/express-content\/urn:hbo:page:[\w\-]+:type:series\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/HBOMax/JS/HBOMax.js, requires-body=true
+HBOMax_2 = type=http-request, pattern=^https:\/\/comet.*\.api\.hbo\.com\/content$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/HBOMax/JS/HBOMax.js, requires-body=true
+HBOMax_4 = type=http-response, pattern=^https:\/\/manifests\.api\.hbo\.com\/hlsMedia\.m3u8\?r\.host=.*?(t|a|v)\d+\.m3u8&r\.origin=cmaf, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/HBOMax/JS/HBOMax.js, requires-body=true
+HBOMax_5 = type=http-response, pattern=^https:\/\/manifests\.api\.hbo\.com\/subtitles\/dummy\.vtt$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/HBOMax/JS/HBOMax.js, requires-body=true
+HBOMax_6 = type=http-response, pattern=^https:\/\/manifests\.api\.hbo\.com\/hls\.m3u8\?f\.audioTrack=.*?&r.origin=cmaf, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/HBOMax/JS/HBOMax.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% manifests.api.hbo.com, comet*.api.hbo.com

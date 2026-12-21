@@ -1,16 +1,18 @@
 #!name=风鸟去广告
-#!desc=移除首页信息流和轮播图
+#!desc=移除首页信息流和轮播图（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/RiskBird.png
-#!date=2026-10-02 13:57:49
+#!author=Servant9527
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/RiskBird.png
+#!date=2026-12-17 21:33
 
 [Map Local]
+(?i)^https:\/\/m\.riskbird\.com\/prod-qbb-api\/user\/getBannerList data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/m\.riskbird\.com\/prod-qbb-api\/searchHotEnt data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://m\.riskbird\.com/prod-qbb-api/user/getBannerList data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://m\.riskbird\.com/prod-qbb-api/searchHotEnt data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
+移除推荐老板 = type=http-response, pattern=^https:\/\/m\.riskbird\.com\/prod-qbb-api\/query\/person\/personRecommend, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/RiskBird_RiskBird_remove_ads.js, requires-body=true, max-size=-1
 RiskBird_remove_ads = type=http-response, pattern=^https://m\.riskbird\.com/prod-qbb-api/query/person/personRecommend, script-path=https://kelee.one/Resource/JavaScript/RiskBird/RiskBird_remove_ads.js, requires-body=true
 
 [MITM]

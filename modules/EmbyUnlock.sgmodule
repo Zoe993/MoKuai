@@ -1,0 +1,13 @@
+#!name=Emby Premiere
+#!desc=Emby Premiere Unlock解锁
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id992180193
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Emby.png
+#!date=2026-01-21
+
+[Script]
+Emby = type=http-response, pattern=^http(s?):\/\/(www\.|)mb3admin\.com\/.*$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Emby/JS/Emby.js, requires-body=true, timeout=10
+
+[MITM]
+hostname = %APPEND% mb3admin.com, www.mb3admin.com

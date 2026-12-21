@@ -1,0 +1,14 @@
+#!name=Filmr-Pro Video Editor视频剪辑
+#!desc=Filmr-视频剪辑 解锁 PRO
+#!category=🐹 BOBO Premium
+#!author=Marol62926[https://github.com/Marol62926/MarScrpt]
+#!homepage=https://apps.apple.com/app/id1171358257
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Filmr.png
+#!date=2026-01-21
+
+[Script]
+Filmr = type=http-response, pattern=https://payments.invideo.io/verify_purchase, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Filmr/JS/Filmr.js, requires-body=true
+Filmr_2 = type=http-response, pattern=https://payments.invideo.io/subscription, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Filmr/JS/Filmr.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% payments.invideo.io

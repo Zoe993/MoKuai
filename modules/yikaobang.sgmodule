@@ -1,5 +1,5 @@
 #!name=医考帮
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -12,6 +12,8 @@
 ^https?:\/\/api\.yikaobang\.com\.cn\/index\.php\/version\/version\/check _ reject
 
 [Map Local]
+(?i)^https:\/\/api\.yikaobang\.com\.cn\/index\.php\/client\/main\/ads\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.yikaobang\.com\.cn\/index\.php\/client\/Main\/startPage\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://api\.yikaobang\.com\.cn/index\.php/client/main/ads\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.yikaobang\.com\.cn/index\.php/client/Main/startPage\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 

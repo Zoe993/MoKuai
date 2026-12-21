@@ -1,0 +1,13 @@
+#!name=随手写FeeNote
+#!desc=随手写FeeNote-解锁Premium
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id822218131
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/FeeNote.png
+#!date=2026-01-21
+
+[Script]
+FeeNote = type=http-response, pattern=http:\/\/www\.kkmop\.com\/vipMsg1, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/FeeNote/JS/FeeNote.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% www.kkmop.com

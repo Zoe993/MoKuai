@@ -8,7 +8,7 @@
 
 [Script]
 api-balance-panel = type=generic, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/api-balance-overview.js, timeout=65, argument={{{arg_f0f7ae46}}}|{{{arg_7a66c0d0}}}|{{{arg_2f2478f5}}}|{{{arg_3cbe9607}}}, engine=webview, script-update-interval=86400
-api-balance-cron = type=cron, cronexp=0 */2 * * *, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/api-balance-overview.js, timeout=65, argument={{{arg_f0f7ae46}}}|{{{arg_7a66c0d0}}}|{{{arg_2f2478f5}}}|{{{arg_3cbe9607}}}, engine=webview, wake-system=true, script-update-interval=86400
+api-balance-cron = type=cron, cronexp="0 */2 * * *", script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/api-balance-overview.js, timeout=65, argument={{{arg_f0f7ae46}}}|{{{arg_7a66c0d0}}}|{{{arg_2f2478f5}}}|{{{arg_3cbe9607}}}, engine=webview, wake-system=true, script-update-interval=86400
 
 [Panel]
 API余额总览 = title="API余额总览",content="尚未配置 API 账户\n\n打开模块 → 参数 → 账户列表\n格式：名称~BaseURL~密钥~接口~倍率~货币\n首次成功只建立余额基线",style=info,script-name=api-balance-panel,update-interval=7200

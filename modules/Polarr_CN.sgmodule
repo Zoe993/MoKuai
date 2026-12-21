@@ -1,0 +1,14 @@
+#!name=Polarr 泼辣修图
+#!desc=Polarr泼辣修图(中国伺服器)解锁会员 融合来源：BOBO Module Hub（Mike-offers）、BOBO Module Hub（Yarmukhamedov, 作者TG）。
+#!category=🐹 BOBO Premium
+#!author=Mike-offers[https://github.com/Mike-offers/Rewrite]
+#!homepage=https://apps.apple.com/app/id988173374
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Polarr.png
+#!date=2026-01-31
+
+[Script]
+Polarr = type=http-response, pattern=^https?:\/\/api\.polaxiong\.com\/v1\/payments\/(appleiap\/receipts\/confirmation|profiles\/@me\/subscription), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Polarr/JS/JS-1/Polarr.js, requires-body=true
+PolarrXT = type=http-response, pattern=https:\/\/api\.polarr\.co\/v1\/payments\/(appleiap\/receipts\/confirmation|profiles\/@me\/subscription), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Polarr/JS/JS-2/Polarr.js, requires-body=true, timeout=60, max-size=-1
+
+[MITM]
+hostname = %APPEND% api.polaxiong.com, api.polarr.co

@@ -1,0 +1,13 @@
+#!name=Termius解锁Premium
+#!desc=Termius解锁Premium。
+#!category=🐹 BOBO Premium
+#!author=Mike-offers[https://github.com/Mike-offers/Rewrite]
+#!homepage=https://apps.apple.com/app/id549039908
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Termius.png
+#!date=2026-01-21
+
+[Script]
+Termius = type=http-response, pattern=^https?:\/\/api\.termius\.com\/api\/v\d\/bulk\/account\/, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Termius/JS/Termius.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.termius.com

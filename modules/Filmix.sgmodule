@@ -1,11 +1,16 @@
-#!name=Filmix 会员解锁
-#!desc=解锁 Filmix 影视库会员标识，改写用户信息接口的 VIP 字段。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）
-#!category=会员解锁
-#!author=your98k
-#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/filmix.png
+#!name=Filmix解锁Pro
+#!desc=Filmix解锁Pro. 融合来源：BOBO Module Hub（Mike-offers）、Rule-Hub。
+#!category=🐹 BOBO Premium
+#!author=Mike-offers[https://github.com/Mike-offers/Rewrite]
+#!homepage=https://apps.apple.com/app/id6476475132
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Filmix.png
+#!date=2026-01-21
 
 [Body Rewrite]
 http-response-jq ^https://appv3\.filmix\.com\.cn/api/v2/user/user/info '.is_vip = true | .vip_level = 1 | .vip_start_time = "2025-01-01T00:00:00.000Z" | .vip_end_time = "2099-12-31T23:59:59.999Z" | .first_vip_start_time = "2025-01-01T00:00:00.000Z" | .user.vip_level = 1'
 
+[Script]
+Filmix = type=http-response, pattern=https:\/\/appv2\.filmix\.com\.cn\/api\/(v2|v4)\/users, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Filmix/JS/JS-1/Filmix.js, requires-body=true
+
 [MITM]
-hostname = %APPEND% appv3.filmix.com.cn
+hostname = %APPEND% appv2.filmix.com.cn, appv3.filmix.com.cn

@@ -1,0 +1,13 @@
+#!name=Filmic Pro相机
+#!desc=Filmic Pro相机解锁高级会员
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id436577167
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/FilmicPro.png
+#!date=2026-01-21
+
+[Script]
+FilmicPro = type=http-response, pattern=^https:\/\/filmicpro\.oracle\.bendingspoonsapps\.com\/v\d\/(users\/setup|purchases\/verify), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/FilmicPro/JS/JS-1/FilmicPro.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% filmicpro.oracle.bendingspoonsapps.com

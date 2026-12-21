@@ -1,12 +1,12 @@
 #!name=Fileball网盘挂载
-#!desc=支持挂载阿里云盘、夸克网盘和PikPak网盘，点击下方署名查看使用方法。
+#!desc=支持挂载阿里云盘、夸克网盘和PikPak网盘，点击下方署名查看使用方法。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（小白脸）。
 #!category=功能增强
-#!author=小白脸
-#!homepage=https://github.com/luestr/ProxyResource/blob/main/Resource/Markdown/Fileball/README.md
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Fileball.png
-#!date=2026-10-02 13:57:49
+#!author=Servant9527
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Fileball.png
+#!date=2026-12-17 21:33
 
 [Script]
+三合一网盘挂载 = type=http-request, pattern=^http:\/\/(aliyun|quark|pikpak)\.example\.com, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Fileball_Fileball_mount.js, requires-body=true, max-size=-1
 Fileball_mount = type=http-request, pattern=^http://(aliyun|quark|pikpak)\.example\.com, script-path=https://kelee.one/Resource/JavaScript/Fileball/Fileball_mount.js, requires-body=true
 
 [MITM]

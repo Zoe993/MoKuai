@@ -1,8 +1,8 @@
 #!name=小宇宙去广告
-#!desc=移除开屏广告、搜索框推荐词和AI总结。 融合来源：hub.kelee.one（wish）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、Rule-Hub。
+#!desc=移除开屏广告、搜索框推荐词和AI总结。 融合来源：hub.kelee.one（wish）、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、Rule-Hub。
 #!category=去广告
 #!author=wish
-#!homepage=https://hub.kelee.one
+#!homepage=https://apps.apple.com/app/id1488894313
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CosmosPodcast.png
 #!date=2026-10-02 13:57:49
 #!arguments=clean_related_feed:true
@@ -17,6 +17,10 @@ http-response-jq ^https://api\.xiaoyuzhoufm\.com/v1/(?:related-podcast|related-e
 ^https://api\.xiaoyuzhoufm\.com/v\d/ai data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.xiaoyuzhoufm\.com/v\d/search/get data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https?://api\.xiaoyuzhoufm\.com/v\d/category data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v\d\/flash data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v\d\/ai data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v\d\/search\/get data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/category data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/flash data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/ai data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/search\/get data-type=text data="{}" status-code=200 header="Content-Type:application/json"

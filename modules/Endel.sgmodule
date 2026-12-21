@@ -1,0 +1,13 @@
+#!name=Endel-舒缓睡眠音
+#!desc=Endel-解锁Premium
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id1346247457
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Endel.png
+#!date=2026-01-21
+
+[Script]
+Endel = type=http-response, pattern=^https?:\/\/api-production\.endel\.io\/v\d\/call, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Endel/JS/Endel.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api-production.endel.io

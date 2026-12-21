@@ -1,0 +1,14 @@
+#!name=美团外卖
+#!desc=- 开屏广告（由 Stash 覆写转换）
+#!category=ad
+#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/waimai.meituan.png
+
+[General]
+force-http-engine-hosts = %APPEND% img.meituan.net, s3plus.meituan.net
+
+[URL Rewrite]
+^https?://img.meituan.net/bizad/bizad_brandCpt_\d+\.jpg\.webp _ reject
+^https?://s3plus.meituan.net/v1/\w+/brandcpt-vedio/.*$ _ reject
+
+[MITM]
+hostname = %APPEND% img.meituan.net, s3plus.meituan.net

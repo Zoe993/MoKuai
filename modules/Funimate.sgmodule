@@ -1,0 +1,13 @@
+#!name=Funimate Video & Motion Editor
+#!desc=Funimate 解锁 Premium
+#!category=🐹 BOBO Premium
+#!author=Marol62926[https://github.com/Marol62926]
+#!homepage=https://apps.apple.com/app/id844570015
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Funimate.png
+#!date=2026-01-21
+
+[Script]
+replace_body = type=http-response, pattern=https://api.funimate.com/users/*, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/scripts/replace-body.js, requires-body=true, argument=%22is_pro_user%22%3A.*%3F%2C-%3E%22is_pro_user%22%3A%20true%2C, timeout=30
+
+[MITM]
+hostname = %APPEND% api.funimate.com

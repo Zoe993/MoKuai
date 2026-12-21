@@ -1,11 +1,14 @@
 #!name=七猫小说去广告
-#!desc=七猫小说去广告：拦截广告 SDK、广告素材与统计回传域名，保留正文与书籍数据。 融合来源：son.zhiaon.top（许舟）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、son.zhiaon.top（zqzess）、yfamilys.com。
+#!desc=七猫小说去广告：拦截广告 SDK、广告素材与统计回传域名，保留正文与书籍数据。 融合来源：son.zhiaon.top（许舟）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、son.zhiaon.top（zqzess）、qsoyq/stash（qsoyq）、yfamilys.com。
 #!category=去广告
 #!author=许舟
-#!homepage=https://github.com/zhiaon/qimao-novel-adblock
+#!homepage=https://apps.apple.com/app/id1387717110
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SevenCat.png
 #!date=2026-10-28
 #!version=v1.1.6
+
+[General]
+force-http-engine-hosts = %APPEND% *.meituan.net, api-access.pangolin-sdk-toutiao.com, lf-cdn-tos.bytescm.com, mobads.baidu.com, sf3-fe-tos.pglstatp-toutiao.com
 
 [Rule]
 DOMAIN,ad.wtzw.com,REJECT,extended-matching,pre-matching
@@ -96,16 +99,21 @@ DOMAIN,api-cfg.wtzw.com,REJECT,extended-matching
 ^https?:\/\/api-cfg\.wtzw\.com\/v\d\/operation _ reject
 ^https?:\/\/api-cfg\.wtzw\.com\/v\d\/splash\/ _ reject
 ^https?:\/\/api-cfg\.wtzw\.com\/v\d\/offline-adv\/index _ reject
-^https://sf3-fe-tos\.pglstatp-toutiao\.com/obj/ad-pattern/ _ reject
-^https://api-cfg\.wtzw\.com/v\d/reward/ _ reject
-^https://api-cfg\.wtzw\.com/v\d/adv/ _ reject
+(?i)^https:\/\/sf3-fe-tos\.pglstatp-toutiao\.com\/obj\/ad-pattern\/ _ reject
+(?i)^https:\/\/api-cfg\.wtzw\.com\/v\d\/reward\/ _ reject
+(?i)^https:\/\/api-cfg\.wtzw\.com\/v\d\/adv\/ _ reject
 ^https?:\/\/dsp\-x\.jd\.com\/adx\/sdk _ reject
 ^https?:\/\/api\-cfg\.wtzw\.com\/v1\/(adv|reward|operation) _ reject
 ^https?:\/\/p1\-lm\.adukwai\.com\/bs2\/adUnionVideo _ reject
 ^https?:\/\/lf\-cdn\-tos\.bytescm\.com\/obj\/static\/ad _ reject
+https://api-access.pangolin-sdk-toutiao.com/api/ad/* _ reject
+https://lf-cdn-tos.bytescm.com/obj/static/ad/ _ reject
+https://sf3-fe-tos.pglstatp-toutiao.com/obj/ad-pattern/ _ reject
+https://.*\.meituan.net/bizad/ _ reject
 
 [Body Rewrite]
 http-response-jq ^https://xiaoshuo\.wtzw\.com/api/v\d/user/my-center\? 'del(.data["func_area[1]"], .data["func_area[2]"])'
+http-response-jq https?://mobads.baidu.com/cpro/ui/mads.php '.ad=[]'
 
 [Map Local]
 ^https?:\/\/api-cfg\.wtzw\.com\/v\d\/operation\/index\?ad_personal_switch data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -116,13 +124,26 @@ http-response-jq ^https://xiaoshuo\.wtzw\.com/api/v\d/user/my-center\? 'del(.dat
 ^https?:\/\/api-gw\.wtzw\.com\/welf\/app\/v\d\/task\/red-packet data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/cdn\.wtzw\.com\/bookimg\/free\/api\/v\d\/reader\/reader-copy-paragraph-all\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/xiaoshuo\.wtzw\.com\/api\/v\d\/withdraw\/init data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api-cfg\.wtzw\.com\/v\d\/splash\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api-bc\.wtzw\.com\/api\/v4\/search\/dispose data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api-bc\.wtzw\.com\/api\/v\d\/book-store\/config data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api-bc\.wtzw\.com\/api\/v\d\/book-store\/push-book data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api-bc\.wtzw\.com\/api\/v\d\/operation data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api-gw\.wtzw\.com\/welf\/app\/v\d\/task\/red-packet data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/cdn\.wtzw\.com\/bookimg\/free\/api\/v\d\/reader\/reader-copy-paragraph-all\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api-cfg\.wtzw\.com\/v\d\/offline-adv\/index data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api-cfg\.wtzw\.com\/v\d\/operation\/index\?ad_personal_switch data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/xiaoshuo\.wtzw\.com\/api\/v\d\/withdraw\/init data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://api-cfg\.wtzw\.com/v\d/splash/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api-bc\.wtzw\.com/api/v4/search/dispose data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api-bc\.wtzw\.com/api/v\d/book-store/config data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api-bc\.wtzw\.com/api/v\d/book-store/push-book data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api-bc\.wtzw\.com/api/v\d/operation data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://sf3-fe-tos\.pglstatp-toutiao\.com/obj/ad-pattern/ data-type=text data="" status-code=404
 ^https://api-gw\.wtzw\.com/welf/app/v\d/task/red-packet data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://cdn\.wtzw\.com/bookimg/free/api/v\d/reader/reader-copy-paragraph-all\.json data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://api-cfg\.wtzw\.com/v\d/reward/ data-type=text data="" status-code=404
+^https://api-cfg\.wtzw\.com/v\d/adv/ data-type=text data="" status-code=404
 ^https://api-cfg\.wtzw\.com/v\d/offline-adv/index data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api-cfg\.wtzw\.com/v\d/operation/index\?ad_personal_switch data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://xiaoshuo\.wtzw\.com/api/v\d/withdraw/init data-type=text data="{}" status-code=200 header="Content-Type: application/json"
@@ -132,4 +153,4 @@ qimao-mycenter = type=http-response, pattern=^https?:\/\/xiaoshuo\.wtzw\.com\/ap
 七猫小说 = type=http-response, pattern=^https?:\/\/(api-\w+|xiaoshuo)\.wtzw\.com\/api\/v\d\/, script-path=https://raw.githubusercontent.com/I-am-R-E/QuantumultX/main/JavaScript/QiMaoXiaoShuo.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% api-cfg.wtzw.com, api-bc.wtzw.com, api-gw.wtzw.com, cdn.wtzw.com, xiaoshuo.wtzw.com, sf3-fe-tos.pglstatp-toutiao.com, api-access.pangolin-sdk-toutiao-b.com, api-access.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao1.com, open.e.kuaishou.cn, p1-lm.adukwai.com, lf-cdn-tos.bytescm.com, dsp-x.jd.com, *.wtzw.com
+hostname = %APPEND% api-cfg.wtzw.com, api-bc.wtzw.com, api-gw.wtzw.com, cdn.wtzw.com, xiaoshuo.wtzw.com, sf3-fe-tos.pglstatp-toutiao.com, api-access.pangolin-sdk-toutiao-b.com, api-access.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao1.com, open.e.kuaishou.cn, p1-lm.adukwai.com, lf-cdn-tos.bytescm.com, dsp-x.jd.com, mobads.baidu.com, *.meituan.net, *.wtzw.com

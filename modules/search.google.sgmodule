@@ -1,0 +1,16 @@
+#!name=谷歌搜索
+#!desc=- 搜索结果页\n    - 赞助商广告\n    - 图片\n    - 相关问题\n    - 视频\n    - 短视频\n    - 用户还搜索了\n    - 图书\n    - 参演电视剧（由 Stash 覆写转换）
+#!category=ad
+#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/google.png
+
+[General]
+force-http-engine-hosts = %APPEND% www.google.com
+
+[Header Rewrite]
+http-response https://www.google.com/ header-del content-security-policy
+
+[Script]
+google-search-rewrite = type=http-response,pattern=^https?://www.google.com/search\?q=.*$,requires-body=true,max-size=-1,timeout=5,script-path=https://raw.githubusercontent.com/qsoyq/stash/main/script/ad/google-search-rewrite.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% www.google.com

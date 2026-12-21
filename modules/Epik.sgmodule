@@ -1,0 +1,13 @@
+#!name=Epik解锁Pro
+#!desc=Epik解锁Pro.SNOW-系列解锁
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id1577705074
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Epik.png
+#!date=2026-01-21
+
+[Script]
+Epik = type=http-response, pattern=^https?:\/\/.*\.snow\.me\/v\d\/purchase\/subscription\/subscriber\/status, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Epik/JS/Epik.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% *.snow.me

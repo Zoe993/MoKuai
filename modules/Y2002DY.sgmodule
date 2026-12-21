@@ -1,0 +1,14 @@
+#!name=Y2002电音-DJ电音音乐播放器
+#!desc=Y2002电音-DJ电音音乐播放器解锁永久Vip
+#!category=🐹 BOBO Premium
+#!author=Mike-offers[https://github.com/Mike-offers/Rewrite]
+#!homepage=https://apps.apple.com/app/id1146785690
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Y2002DianYin.png
+#!date=2026-01-21
+
+[Script]
+Y1 = type=http-response, pattern=^https?:\/\/app-ios\.y2002\.com\/api\/v2\/User\/Info?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Y2002DianYin/JS/Y1.js, requires-body=true
+Y2 = type=http-response, pattern=^https?:\/\/app-ios\.y2002\.com\/API\/V2\/Processer\.ashx?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Y2002DianYin/JS/Y2.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% app-ios.y2002.com

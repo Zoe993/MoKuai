@@ -1,13 +1,13 @@
 #!name=Picsew
-#!desc=Picsew滚动截图+解锁订阅
+#!desc=Picsew滚动截图+解锁订阅 融合来源：son.zhiaon.top（@89996462）、BOBO Module Hub（浥轻尘yqc007）。
 #!category=会员解锁
 #!author=@89996462
-#!homepage=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/Picsew.js
 #!icon=https://raw.githubusercontent.com/BlackSpacee/icon/main/Apps/Picsew.png
 #!date=[2022/10/8]
 
 [Script]
 Picsew = type=http-response, pattern=^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt, script-path=https://raw.githubusercontent.com/ClydeTime/Quantumult/main/Script/Picsew.js, requires-body=true, timeout=60
+PicsewProCrack = type=http-response, pattern=^https?:\/\/buy\.itunes\.apple\.com\/verifyReceipt$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Picsew/JS/PicsewProCrack.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% buy.itunes.apple.com

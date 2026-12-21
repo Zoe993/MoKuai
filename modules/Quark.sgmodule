@@ -1,0 +1,13 @@
+#!name=夸克网盘
+#!desc=夸克网盘 解锁SVIP
+#!category=🐹 BOBO Premium
+#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
+#!homepage=https://apps.apple.com/app/id1160172628
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Quark.png
+#!date=2026-01-21
+
+[Script]
+Quark = type=http-response, pattern=^https?:\/\/drive.*\.quark\.cn\/.+\/clouddrive\/(member.+|distribute\/detail.+|capacity\/growth\/info), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Quark/JS/Quark.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% drive*.quark.cn
