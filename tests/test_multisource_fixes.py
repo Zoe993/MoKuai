@@ -493,3 +493,31 @@ class SyntaxAudit20261221Test(unittest.TestCase):
         self.assertNotIn("[rewrite_local]", out)
         self.assertNotIn("[mitm]", out)
         self.assertIn("hostname = a.test", out)
+
+
+class TikTokRuleFusionTests(unittest.TestCase):
+    def test_merge_dedupes_sorts_and_headers(self):
+        a = "# c\nDOMAIN-SUFFIX,tiktok.com\nDOMAIN,a.com\n\n"
+        b = "DOMAIN-SUFFIX,tiktok.com\nIP-CIDR,1.2.3.0/24\n"
+        out = m.merge_tiktok_rules([a, b], "2026-12-21")
+        self.assertIn("# TOTAL: 3", out)
+        self.assertIn("Reukix/ukix", out)
+        self.assertIn("Rabbit-Spec", out)
+        self.assertIn("IP-CIDR,1.2.3.0/24,no-resolve", out)
+        self.assertEqual(out.count("DOMAIN-SUFFIX,tiktok.com"), 1)
+
+    def test_empty_upstream_raises(self):
+        with self.assertRaises(ValueError):
+            m.merge_tiktok_rules(["# only comments\n", "DOMAIN,a.com\n"],
+                                 "2026-12-21")
+
+    def test_refresh_failure_keeps_current(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = os.path.join(td, "TikTok.list")
+            Path(path).write_text("DOMAIN,keep.com\n", encoding="utf-8")
+            def boom(url):
+                raise OSError("down")
+            with self.assertRaises(OSError):
+                m.refresh_tiktok_rules(fetch_fn=boom, path=path)
+            self.assertEqual(Path(path).read_text(encoding="utf-8"),
+                             "DOMAIN,keep.com\n")

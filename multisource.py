@@ -2981,6 +2981,12 @@ def main():
                    "total": total},
                   fh, ensure_ascii=False)
         fh.write("\n")
+    try:
+        refresh_tiktok_rules()
+        print("rules/TikTok.list refreshed from upstream fusion")
+    except Exception as exc:  # keep current file, never break the sync
+        print("TikTok rule refresh failed, keeping current: %s" % exc,
+              file=sys.stderr)
     print("stats: %d added, %d updated this sync, %d total"
           % (added, changed - added, total))
     by_site = {}
@@ -2990,6 +2996,75 @@ def main():
     print("kinds with no eligible candidate: %d"
           % sum(1 for v in dedupe.values() if not v.get("winner")))
     return 0
+
+
+# ------------------------------------------------------- TikTok rule fusion
+# Zoe's Surge profile points at rules/TikTok.list, a hand fusion of two
+# upstream lists (2026-12-21). Refresh it every sync so upstream updates
+# follow automatically; on any fetch/parse failure keep the current file.
+TIKTOK_RULE_SOURCES = [
+    ("Reukix/ukix Rule/TikTok.list",
+     "https://raw.githubusercontent.com/Reukix/ukix/main/Rule/TikTok.list"),
+    ("Rabbit-Spec/Surge Rules/TikTok.list",
+     "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/"
+     "Rules/TikTok.list"),
+]
+_RULE_LINE = re.compile(
+    r"^(DOMAIN|DOMAIN-SUFFIX|DOMAIN-KEYWORD|DOMAIN-WILDCARD|IP-CIDR|"
+    r"IP-CIDR6|IP-ASN|GEOIP|USER-AGENT|URL-REGEX|PROCESS-NAME|"
+    r"DEST-PORT|SRC-PORT|SRC-IP|PROTOCOL|SUBNET),\S")
+
+
+def parse_rule_lines(text):
+    """Rule lines only: drop comments/blanks/HTML, add no-resolve to IPs."""
+    lines = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or line.startswith("//"):
+            continue
+        if not _RULE_LINE.match(line):
+            continue
+        if line.split(",", 1)[0] in ("IP-CIDR", "IP-CIDR6") \
+                and "no-resolve" not in line:
+            line += ",no-resolve"
+        lines.append(line)
+    return lines
+
+
+def merge_tiktok_rules(texts, date):
+    """Fuse upstream TikTok lists: dedupe, sort, header with sources."""
+    counts, seen, merged = [], set(), []
+    for text in texts:
+        lines = parse_rule_lines(text)
+        counts.append(len(lines))
+        for line in lines:
+            if line not in seen:
+                seen.add(line)
+                merged.append(line)
+    if not merged or any(c == 0 for c in counts):
+        raise ValueError("empty TikTok upstream: %s" % counts)
+    merged.sort()
+    src = " + ".join("%s (%d条)" % (name, c)
+                     for (name, _), c in zip(TIKTOK_RULE_SOURCES, counts))
+    header = ["# NAME: TikTok 融合规则",
+              "# 融合来源: " + src,
+              "# UPDATED: " + date,
+              "# TOTAL: %d" % len(merged)]
+    return "\n".join(header + merged) + "\n"
+
+
+def refresh_tiktok_rules(fetch_fn=None, path="rules/TikTok.list"):
+    """Fetch both upstreams and rewrite path; keep current on failure."""
+    fetch_fn = fetch_fn or fetch
+    texts = [fetch_fn(url) for _, url in TIKTOK_RULE_SOURCES]
+    beijing = datetime.timezone(datetime.timedelta(hours=8))
+    date = datetime.datetime.now(beijing).date().isoformat()
+    content = merge_tiktok_rules(texts, date)
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(content)
+    return content
+
 
 
 def brief(c):
