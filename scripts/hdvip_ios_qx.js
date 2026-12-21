@@ -1,37 +1,18 @@
-// 黄豆短剧 QX 版（由 lxtx 原脚本改 QX 语法：$request 入口、script-request-body、$done 状态行格式）
-var SERVER = 'https://lxtx.us.ci/hdvip-ios';
+// 黄豆短剧 QX 版（script-request 只改 URL+请求头，加密 body 字节透传，不碰 body）
+// 站端 POST https://<线路域名>/api/xxx → 改写到作者服务器，服务器解密→会员代取→改写→重加密返回
 
+var SERVER = 'https://lxtx.us.ci/hdvip-ios';
 var req = $request;
-var rawHeaders = req.headers || {};
 var headers = {};
-Object.keys(rawHeaders).forEach(function (k) { headers[k.toLowerCase()] = rawHeaders[k]; });
-var body = req.body || '';
-var url = req.url;
+Object.keys(req.headers || {}).forEach(function (k) { headers[k.toLowerCase()] = req.headers[k]; });
+
 var siteHost = headers['x-site-host'] || headers.host || '';
 var rid = headers['requestid'] || headers['request-id'] || headers['x-request-id'] || '';
+headers['x-site-host'] = siteHost;
+headers['x-pass-token'] = '@Lxdr91';
+headers['requestid'] = rid;
 
-var fwd = {
-  'Content-Type': 'application/octet-stream',
-  'requestid': rid,
-  'x-site-host': siteHost,
-  'x-pass-token': '@Lxdr91'
-};
-['version', 'devicetype', 'devicekind', 'sessionid', 'time', 'sign', 'devicebrand', 'devicemodel', 'systemversion'].forEach(function (k) {
-  if (headers[k]) fwd[k] = headers[k];
-});
+var target = SERVER + req.url.replace(/^https?:\/\/[^/]+\/api/, '');
 
-var target = SERVER + url.replace(/^https?:\/\/[^/]+\/api/, '');
-
-$httpClient.post({
-  url: target,
-  headers: fwd,
-  body: body,
-  timeout: 15000
-}, function (err, resp, data) {
-  if (err) {
-    $done({ status: 'HTTP/1.1 500 Internal Server Error', headers: { 'Content-Type': 'application/octet-stream' }, body: '' });
-    return;
-  }
-  var code = (resp && resp.status) || 200;
-  $done({ status: 'HTTP/1.1 ' + code + ' OK', headers: (resp && resp.headers) || {}, body: data });
-});
+// 不指定 body → QX 保留原始加密 body 字节透传
+$done({ url: target, headers: headers });
