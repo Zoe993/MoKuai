@@ -89,6 +89,28 @@ def normalize_original(fmt, raw):
     return text
 
 
+def normalize_carried_original(fmt, rel):
+    """Normalize a carried-over original file in place.
+
+    Preserved winners keep their previous format files untouched, so
+    without this they never pass through normalize_original and any
+    BOM/CRLF/junk lines they carry survive every sync. Returns True
+    when the file was rewritten."""
+    try:
+        with open(rel, encoding="utf-8") as fh:
+            raw = fh.read()
+    except (OSError, UnicodeDecodeError):
+        return False
+    text = normalize_original(fmt, raw)
+    if not text.endswith("\n"):
+        text += "\n"
+    if text == raw:
+        return False
+    with open(rel, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    return True
+
+
 def _script_key(line):
     """(pattern, script-path) identity of a Script row, or None."""
     pat = re.search(r"pattern=([^,]+)", line)
@@ -2897,6 +2919,13 @@ def main():
                     rel = url[len(prefix):]
                     break
             if rel and os.path.exists(rel):
+                # Carried-over originals (preserved winners) never pass
+                # through the fresh-originals write below, so normalize
+                # them in place too; otherwise BOM/CRLF/junk lines in
+                # untouched files survive every sync (130/394
+                # Shadowrocket files still carried a BOM after the
+                # 2026-12-21 sync for exactly this reason).
+                normalize_carried_original(fmt, rel)
                 keep_originals.add(rel)
                 w["formats"][fmt] = conv.REPO_RAW + rel
         for fmt, (oc, raw) in w.get("originals", {}).items():

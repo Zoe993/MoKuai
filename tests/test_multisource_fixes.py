@@ -494,6 +494,33 @@ class SyntaxAudit20261221Test(unittest.TestCase):
         self.assertNotIn("[mitm]", out)
         self.assertIn("hostname = a.test", out)
 
+    def test_normalize_carried_original_rewrites_in_place(self):
+        # Preserved winners carry prev format files untouched; the
+        # carried file must be normalized on disk, not just in memory.
+        import os
+        import tempfile
+        raw = ("\ufeff#!name=t\r\n[Script]\r\n"
+               "x=type=http-response,pattern=^https://a.test/,"
+               "script-path=https://example.test/x.js\r\n"
+               "mobile.php\r\n")
+        with tempfile.TemporaryDirectory() as td:
+            rel = os.path.join(td, "t.module")
+            with open(rel, "w", encoding="utf-8", newline="") as fh:
+                fh.write(raw)
+            self.assertTrue(
+                m.normalize_carried_original("shadowrocket", rel))
+            with open(rel, "rb") as fh:
+                data = fh.read()
+            self.assertFalse(data.startswith(b"\xef\xbb\xbf"))
+            self.assertNotIn(b"\r", data)
+            self.assertNotIn(b"mobile.php", data)
+            # Second pass is a no-op.
+            self.assertFalse(
+                m.normalize_carried_original("shadowrocket", rel))
+            # Missing file is left alone, not an error.
+            self.assertFalse(m.normalize_carried_original(
+                "shadowrocket", os.path.join(td, "nope.module")))
+
 
 class TikTokRuleFusionTests(unittest.TestCase):
     def test_merge_dedupes_sorts_and_headers(self):
