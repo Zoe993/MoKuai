@@ -776,27 +776,8 @@
   }
  },
  {
-  "name": "AcFun舞蹈区地址解析",
-  "output": "modules/AcFun-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/AcFun/AcFun.conf",
-  "site": "BOBO Module Hub",
-  "kind": "acfun舞蹈区地址解析",
-  "updated_at": "2026-01-21",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "fused_sources": [
-   "BOBO Module Hub（伟人WeiGiegie）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AcFun-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/AcFun-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/AcFun-2.plugin"
-  }
- },
- {
   "name": "AcFun",
-  "output": "modules/acfun.sgmodule",
+  "output": "modules/AcFun-2.sgmodule",
   "url": "https://son.zhiaon.top/m/acfun.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "acfun",
@@ -808,7 +789,26 @@
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/acfun.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AcFun-2.sgmodule"
+  }
+ },
+ {
+  "name": "AcFun舞蹈区地址解析",
+  "output": "modules/AcFun.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/AcFun/AcFun.conf",
+  "site": "BOBO Module Hub",
+  "kind": "acfun舞蹈区地址解析",
+  "updated_at": "2026-01-21",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "fused_sources": [
+   "BOBO Module Hub（伟人WeiGiegie）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AcFun.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/AcFun.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/AcFun.plugin"
   }
  },
  {
@@ -2927,26 +2927,8 @@
   }
  },
  {
-  "name": "b612相机",
-  "output": "modules/b612-2.sgmodule",
-  "url": "https://yfamilys.com/module/b612.module",
-  "site": "yfamilys.com",
-  "kind": "b612相机",
-  "updated_at": null,
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/b612-2.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/b612-2.module"
-  }
- },
- {
   "name": "B612",
-  "output": "modules/b612.sgmodule",
+  "output": "modules/b612-2.sgmodule",
   "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/B612/B612.conf",
   "site": "BOBO Module Hub",
   "kind": "b",
@@ -2958,9 +2940,27 @@
    "BOBO Module Hub（彭于晏89996462）"
   ],
   "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/b612-2.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/b612-2.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/b612-2.plugin"
+  }
+ },
+ {
+  "name": "b612相机",
+  "output": "modules/b612.sgmodule",
+  "url": "https://yfamilys.com/module/b612.module",
+  "site": "yfamilys.com",
+  "kind": "b612相机",
+  "updated_at": null,
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "yfamilys.com"
+  ],
+  "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/b612.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/b612.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/b612.plugin"
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/b612.module"
   }
  },
  {
@@ -7122,27 +7122,8 @@
   }
  },
  {
-  "name": "Cubox - 文章阅读与标注笔记",
-  "output": "modules/Cubox-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Cubox/Cubox.conf",
-  "site": "BOBO Module Hub",
-  "kind": "cubox文章阅读",
-  "updated_at": "2026-01-21",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "fused_sources": [
-   "BOBO Module Hub（叮当猫chxm1023）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Cubox-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Cubox-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Cubox-2.plugin"
-  }
- },
- {
   "name": "Cubox",
-  "output": "modules/cubox.sgmodule",
+  "output": "modules/Cubox-2.sgmodule",
   "url": "https://son.zhiaon.top/m/cubox.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "cubox",
@@ -7154,7 +7135,26 @@
    "son.zhiaon.top（89996462）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/cubox.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Cubox-2.sgmodule"
+  }
+ },
+ {
+  "name": "Cubox - 文章阅读与标注笔记",
+  "output": "modules/Cubox.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Cubox/Cubox.conf",
+  "site": "BOBO Module Hub",
+  "kind": "cubox文章阅读",
+  "updated_at": "2026-01-21",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "fused_sources": [
+   "BOBO Module Hub（叮当猫chxm1023）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Cubox.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Cubox.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Cubox.plugin"
   }
  },
  {
@@ -8213,26 +8213,8 @@
   }
  },
  {
-  "name": "DisneyPlus-Dualsub.conf",
-  "output": "modules/DisneyPlus-Dualsub-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/QuantumultX/Dualsub/DisneyPlus-Dualsub.conf",
-  "site": "BOBO Module Hub",
-  "kind": "disneyplusdualsubconf",
-  "updated_at": "2025-08-01",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "BOBO Module Hub（狗哥Neurogram-R）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DisneyPlus-Dualsub-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/DisneyPlus-Dualsub-2.conf"
-  }
- },
- {
   "name": "DisneyPlus Dualsub",
-  "output": "modules/DisneyPlus-Dualsub.sgmodule",
+  "output": "modules/DisneyPlus-Dualsub-2.sgmodule",
   "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Dualsub/DisneyPlus-Dualsub.sgmodule",
   "site": "BOBO Module Hub",
   "kind": "disneyplusdualsub",
@@ -8244,7 +8226,25 @@
    "BOBO Module Hub（狗哥Neurogram-R）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DisneyPlus-Dualsub.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DisneyPlus-Dualsub-2.sgmodule"
+  }
+ },
+ {
+  "name": "DisneyPlus-Dualsub.conf",
+  "output": "modules/DisneyPlus-Dualsub.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/QuantumultX/Dualsub/DisneyPlus-Dualsub.conf",
+  "site": "BOBO Module Hub",
+  "kind": "disneyplusdualsubconf",
+  "updated_at": "2025-08-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "BOBO Module Hub（狗哥Neurogram-R）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DisneyPlus-Dualsub.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/DisneyPlus-Dualsub.conf"
   }
  },
  {
@@ -9090,26 +9090,8 @@
   }
  },
  {
-  "name": "Dualsub.conf",
-  "output": "modules/Dualsub-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/QuantumultX/Dualsub/Dualsub.conf",
-  "site": "BOBO Module Hub",
-  "kind": "dualsubconf",
-  "updated_at": "2025-08-01",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "BOBO Module Hub（狗哥Neurogram-R）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Dualsub-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Dualsub-2.conf"
-  }
- },
- {
   "name": "Dualsub",
-  "output": "modules/Dualsub.sgmodule",
+  "output": "modules/Dualsub-2.sgmodule",
   "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Dualsub/Dualsub.sgmodule",
   "site": "BOBO Module Hub",
   "kind": "dualsub",
@@ -9121,7 +9103,25 @@
    "BOBO Module Hub（狗哥Neurogram-R）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Dualsub.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Dualsub-2.sgmodule"
+  }
+ },
+ {
+  "name": "Dualsub.conf",
+  "output": "modules/Dualsub.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/QuantumultX/Dualsub/Dualsub.conf",
+  "site": "BOBO Module Hub",
+  "kind": "dualsubconf",
+  "updated_at": "2025-08-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "BOBO Module Hub（狗哥Neurogram-R）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Dualsub.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Dualsub.conf"
   }
  },
  {
@@ -11093,7 +11093,7 @@
  },
  {
   "name": "🍟 Fries: 🌐 General (Apple 分流)",
-  "output": "modules/fries-general.sgmodule",
+  "output": "modules/fries-general-2.sgmodule",
   "url": "https://son.zhiaon.top/m/fries-general.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "friesgeneralapple分流",
@@ -11105,7 +11105,26 @@
    "son.zhiaon.top（VirgilClyne (upstream), adapted）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general-2.sgmodule"
+  }
+ },
+ {
+  "name": "🍟 Fries: 🌐 General Enhanced",
+  "output": "modules/fries-general.sgmodule",
+  "url": "https://son.zhiaon.top/m/general-mac.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "friesgeneral",
+  "updated_at": "2026-11-14",
+  "popularity": 205,
+  "sites_count": 2,
+  "candidates_count": 5,
+  "fused_sources": [
+   "son.zhiaon.top（VirgilClyne）",
+   "BOBO Module Hub（VirgilClyne）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general.sgmodule",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/fries-general.plugin"
   }
  },
  {
@@ -11567,25 +11586,6 @@
   }
  },
  {
-  "name": "🍟 Fries: 🌐 General Enhanced",
-  "output": "modules/general-mac.sgmodule",
-  "url": "https://son.zhiaon.top/m/general-mac.sgmodule",
-  "site": "son.zhiaon.top",
-  "kind": "friesgeneral",
-  "updated_at": "2026-11-14",
-  "popularity": 205,
-  "sites_count": 2,
-  "candidates_count": 5,
-  "fused_sources": [
-   "son.zhiaon.top（VirgilClyne）",
-   "BOBO Module Hub（VirgilClyne）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/general-mac.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/general-mac.plugin"
-  }
- },
- {
   "name": "本地地质面板 v4",
   "output": "modules/Geo-Panel.v4.sgmodule",
   "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Module/Geo-Panel/Geo-Panel.v4.sgmodule",
@@ -11950,7 +11950,7 @@
  },
  {
   "name": "用户访问Github私有仓库",
-  "output": "modules/Github_Private.sgmodule",
+  "output": "modules/Github_Private-2.sgmodule",
   "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Github_Private/Github_Private.sgmodule",
   "site": "BOBO Module Hub",
   "kind": "用户访问github私有仓库",
@@ -11960,6 +11960,23 @@
   "candidates_count": 1,
   "fused_sources": [
    "BOBO Module Hub（Sliverkiss, cmliu）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github_Private-2.sgmodule"
+  }
+ },
+ {
+  "name": "Github Private",
+  "output": "modules/Github_Private.sgmodule",
+  "url": "https://son.zhiaon.top/m/githubprivate.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "githubprivate",
+  "updated_at": "2026-11-11",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（blankmagic）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github_Private.sgmodule"
@@ -11982,23 +11999,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GithubAutoRaw.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/GithubAutoRaw.plugin",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/GithubAutoRaw.conf"
-  }
- },
- {
-  "name": "Github Private",
-  "output": "modules/githubprivate.sgmodule",
-  "url": "https://son.zhiaon.top/m/githubprivate.sgmodule",
-  "site": "son.zhiaon.top",
-  "kind": "githubprivate",
-  "updated_at": "2026-11-11",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "son.zhiaon.top（blankmagic）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/githubprivate.sgmodule"
   }
  },
  {
@@ -13137,27 +13137,8 @@
   }
  },
  {
-  "name": "Grammarly移动输入法: AI Writing Keyboard",
-  "output": "modules/Grammarly-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Grammarly/Grammarly.conf",
-  "site": "BOBO Module Hub",
-  "kind": "grammarly移动输入法aiwritingkeyboard",
-  "updated_at": "2026-01-21",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "fused_sources": [
-   "BOBO Module Hub（浥轻尘yqc007）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Grammarly-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Grammarly-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Grammarly-2.plugin"
-  }
- },
- {
   "name": "grammarly",
-  "output": "modules/grammarly.sgmodule",
+  "output": "modules/Grammarly-2.sgmodule",
   "url": "https://yfamilys.com/module/grammarly.module",
   "site": "yfamilys.com",
   "kind": "grammarly",
@@ -13169,8 +13150,27 @@
    "yfamilys.com"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/grammarly.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/grammarly.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Grammarly-2.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Grammarly-2.module"
+  }
+ },
+ {
+  "name": "Grammarly移动输入法: AI Writing Keyboard",
+  "output": "modules/Grammarly.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Grammarly/Grammarly.conf",
+  "site": "BOBO Module Hub",
+  "kind": "grammarly移动输入法aiwritingkeyboard",
+  "updated_at": "2026-01-21",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "fused_sources": [
+   "BOBO Module Hub（浥轻尘yqc007）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Grammarly.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Grammarly.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Grammarly.plugin"
   }
  },
  {
@@ -13858,26 +13858,8 @@
   }
  },
  {
-  "name": "HBO-Max-Dualsub.conf",
-  "output": "modules/HBO-Max-Dualsub-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/QuantumultX/Dualsub/HBO-Max-Dualsub.conf",
-  "site": "BOBO Module Hub",
-  "kind": "hbomaxdualsubconf",
-  "updated_at": "2025-08-01",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "BOBO Module Hub（狗哥Neurogram-R）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HBO-Max-Dualsub-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/HBO-Max-Dualsub-2.conf"
-  }
- },
- {
   "name": "HBO Max Dualsub",
-  "output": "modules/HBO-Max-Dualsub.sgmodule",
+  "output": "modules/HBO-Max-Dualsub-2.sgmodule",
   "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Dualsub/HBO-Max-Dualsub.sgmodule",
   "site": "BOBO Module Hub",
   "kind": "hbomaxdualsub",
@@ -13889,7 +13871,25 @@
    "BOBO Module Hub（狗哥Neurogram-R）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HBO-Max-Dualsub.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HBO-Max-Dualsub-2.sgmodule"
+  }
+ },
+ {
+  "name": "HBO-Max-Dualsub.conf",
+  "output": "modules/HBO-Max-Dualsub.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/QuantumultX/Dualsub/HBO-Max-Dualsub.conf",
+  "site": "BOBO Module Hub",
+  "kind": "hbomaxdualsubconf",
+  "updated_at": "2025-08-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "BOBO Module Hub（狗哥Neurogram-R）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HBO-Max-Dualsub.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/HBO-Max-Dualsub.conf"
   }
  },
  {
@@ -14940,26 +14940,8 @@
   }
  },
  {
-  "name": "Hulu-Dualsub.conf",
-  "output": "modules/Hulu-Dualsub-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/QuantumultX/Dualsub/Hulu-Dualsub.conf",
-  "site": "BOBO Module Hub",
-  "kind": "huludualsubconf",
-  "updated_at": "2025-08-01",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "BOBO Module Hub（狗哥Neurogram-R）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu-Dualsub-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Hulu-Dualsub-2.conf"
-  }
- },
- {
   "name": "Hulu Dualsub",
-  "output": "modules/Hulu-Dualsub.sgmodule",
+  "output": "modules/Hulu-Dualsub-2.sgmodule",
   "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Dualsub/Hulu-Dualsub.sgmodule",
   "site": "BOBO Module Hub",
   "kind": "huludualsub",
@@ -14971,7 +14953,25 @@
    "BOBO Module Hub（狗哥Neurogram-R）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu-Dualsub.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu-Dualsub-2.sgmodule"
+  }
+ },
+ {
+  "name": "Hulu-Dualsub.conf",
+  "output": "modules/Hulu-Dualsub.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/QuantumultX/Dualsub/Hulu-Dualsub.conf",
+  "site": "BOBO Module Hub",
+  "kind": "huludualsubconf",
+  "updated_at": "2025-08-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "BOBO Module Hub（狗哥Neurogram-R）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu-Dualsub.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Hulu-Dualsub.conf"
   }
  },
  {
@@ -16052,7 +16052,7 @@
  },
  {
   "name": "ipv6開關模塊",
-  "output": "modules/ipv6-2.sgmodule",
+  "output": "modules/ipv6-2-2.sgmodule",
   "url": "https://son.zhiaon.top/m/ipv6-2.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "ipv6開關模塊",
@@ -16064,12 +16064,12 @@
    "son.zhiaon.top（ConsHorGod）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2-2.sgmodule"
   }
  },
  {
   "name": "IPv6",
-  "output": "modules/ipv6.sgmodule",
+  "output": "modules/ipv6-2.sgmodule",
   "url": "https://son.zhiaon.top/m/ipv6.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "ipv",
@@ -16081,7 +16081,7 @@
    "son.zhiaon.top（BlackSpacee）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2.sgmodule"
   }
  },
  {
@@ -21850,27 +21850,8 @@
   }
  },
  {
-  "name": "Mojo: Subtitles&Reels",
-  "output": "modules/Mojo-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Mojo/Mojo.conf",
-  "site": "BOBO Module Hub",
-  "kind": "mojosubtitlesreels",
-  "updated_at": "2026-01-21",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "fused_sources": [
-   "BOBO Module Hub（Marol62926）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Mojo-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Mojo-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Mojo-2.plugin"
-  }
- },
- {
   "name": "mojo",
-  "output": "modules/mojo.sgmodule",
+  "output": "modules/Mojo-2.sgmodule",
   "url": "https://yfamilys.com/module/mojo.module",
   "site": "yfamilys.com",
   "kind": "mojo",
@@ -21882,8 +21863,27 @@
    "yfamilys.com"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mojo.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/mojo.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Mojo-2.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Mojo-2.module"
+  }
+ },
+ {
+  "name": "Mojo: Subtitles&Reels",
+  "output": "modules/Mojo.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Mojo/Mojo.conf",
+  "site": "BOBO Module Hub",
+  "kind": "mojosubtitlesreels",
+  "updated_at": "2026-01-21",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "fused_sources": [
+   "BOBO Module Hub（Marol62926）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Mojo.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Mojo.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Mojo.plugin"
   }
  },
  {
@@ -22826,26 +22826,8 @@
   }
  },
  {
-  "name": "Netflix-Dualsub.conf",
-  "output": "modules/Netflix-Dualsub-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/QuantumultX/Dualsub/Netflix-Dualsub.conf",
-  "site": "BOBO Module Hub",
-  "kind": "netflixdualsubconf",
-  "updated_at": "2025-08-01",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "BOBO Module Hub（狗哥Neurogram-R）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Netflix-Dualsub-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Netflix-Dualsub-2.conf"
-  }
- },
- {
   "name": "Netflix Dualsub",
-  "output": "modules/Netflix-Dualsub.sgmodule",
+  "output": "modules/Netflix-Dualsub-2.sgmodule",
   "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Dualsub/Netflix-Dualsub.sgmodule",
   "site": "BOBO Module Hub",
   "kind": "netflixdualsub",
@@ -22857,7 +22839,25 @@
    "BOBO Module Hub（狗哥Neurogram-R）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Netflix-Dualsub.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Netflix-Dualsub-2.sgmodule"
+  }
+ },
+ {
+  "name": "Netflix-Dualsub.conf",
+  "output": "modules/Netflix-Dualsub.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/QuantumultX/Dualsub/Netflix-Dualsub.conf",
+  "site": "BOBO Module Hub",
+  "kind": "netflixdualsubconf",
+  "updated_at": "2025-08-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "BOBO Module Hub（狗哥Neurogram-R）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Netflix-Dualsub.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Netflix-Dualsub.conf"
   }
  },
  {
@@ -23725,27 +23725,8 @@
   }
  },
  {
-  "name": "One 一个",
-  "output": "modules/One-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/One/One.conf",
-  "site": "BOBO Module Hub",
-  "kind": "one一个",
-  "updated_at": "2026-07-13",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "fused_sources": [
-   "BOBO Module Hub（未知作者, 未知作者, [yg.one], 未知作者）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/One-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/One-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/One-2.plugin"
-  }
- },
- {
   "name": "ONE",
-  "output": "modules/one.sgmodule",
+  "output": "modules/One-2.sgmodule",
   "url": "https://son.zhiaon.top/m/one.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "one",
@@ -23757,7 +23738,26 @@
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/one.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/One-2.sgmodule"
+  }
+ },
+ {
+  "name": "One 一个",
+  "output": "modules/One.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/One/One.conf",
+  "site": "BOBO Module Hub",
+  "kind": "one一个",
+  "updated_at": "2026-07-13",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "fused_sources": [
+   "BOBO Module Hub（未知作者, 未知作者, [yg.one], 未知作者）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/One.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/One.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/One.plugin"
   }
  },
  {
@@ -24863,27 +24863,8 @@
   }
  },
  {
-  "name": "Picsart美易-图片、视频&设计",
-  "output": "modules/Picsart-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Picsart/Picsart.conf",
-  "site": "BOBO Module Hub",
-  "kind": "picsart美易图片视频设计",
-  "updated_at": "2026-01-21",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "fused_sources": [
-   "BOBO Module Hub（Marol62926）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Picsart-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Picsart-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Picsart-2.plugin"
-  }
- },
- {
   "name": "picsart",
-  "output": "modules/picsart.sgmodule",
+  "output": "modules/Picsart-2.sgmodule",
   "url": "https://yfamilys.com/module/picsart.module",
   "site": "yfamilys.com",
   "kind": "picsart",
@@ -24895,8 +24876,27 @@
    "yfamilys.com"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/picsart.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/picsart.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Picsart-2.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Picsart-2.module"
+  }
+ },
+ {
+  "name": "Picsart美易-图片、视频&设计",
+  "output": "modules/Picsart.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Picsart/Picsart.conf",
+  "site": "BOBO Module Hub",
+  "kind": "picsart美易图片视频设计",
+  "updated_at": "2026-01-21",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "fused_sources": [
+   "BOBO Module Hub（Marol62926）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Picsart.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Picsart.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Picsart.plugin"
   }
  },
  {
@@ -25702,26 +25702,8 @@
   }
  },
  {
-  "name": "Prime-Video-Dualsub.conf",
-  "output": "modules/Prime-Video-Dualsub-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/QuantumultX/Dualsub/Prime-Video-Dualsub.conf",
-  "site": "BOBO Module Hub",
-  "kind": "primevideodualsubconf",
-  "updated_at": "2025-08-01",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "BOBO Module Hub（狗哥Neurogram-R）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prime-Video-Dualsub-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Prime-Video-Dualsub-2.conf"
-  }
- },
- {
   "name": "Prime Video Dualsub",
-  "output": "modules/Prime-Video-Dualsub.sgmodule",
+  "output": "modules/Prime-Video-Dualsub-2.sgmodule",
   "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Dualsub/Prime-Video-Dualsub.sgmodule",
   "site": "BOBO Module Hub",
   "kind": "primevideodualsub",
@@ -25733,7 +25715,25 @@
    "BOBO Module Hub（狗哥Neurogram-R）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prime-Video-Dualsub.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prime-Video-Dualsub-2.sgmodule"
+  }
+ },
+ {
+  "name": "Prime-Video-Dualsub.conf",
+  "output": "modules/Prime-Video-Dualsub.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/QuantumultX/Dualsub/Prime-Video-Dualsub.conf",
+  "site": "BOBO Module Hub",
+  "kind": "primevideodualsubconf",
+  "updated_at": "2025-08-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "BOBO Module Hub（狗哥Neurogram-R）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prime-Video-Dualsub.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Prime-Video-Dualsub.conf"
   }
  },
  {
@@ -30903,27 +30903,8 @@
   }
  },
  {
-  "name": "Symbolab计算器",
-  "output": "modules/Symbolab-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Symbolab/Symbolab.conf",
-  "site": "BOBO Module Hub",
-  "kind": "symbolab计算器",
-  "updated_at": "2026-01-21",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "fused_sources": [
-   "BOBO Module Hub（叮当猫chxm1023）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Symbolab-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Symbolab-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Symbolab-2.plugin"
-  }
- },
- {
   "name": "symbolab",
-  "output": "modules/symbolab.sgmodule",
+  "output": "modules/Symbolab-2.sgmodule",
   "url": "https://yfamilys.com/module/symbolab.module",
   "site": "yfamilys.com",
   "kind": "symbolab",
@@ -30935,8 +30916,27 @@
    "yfamilys.com"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/symbolab.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/symbolab.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Symbolab-2.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Symbolab-2.module"
+  }
+ },
+ {
+  "name": "Symbolab计算器",
+  "output": "modules/Symbolab.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Symbolab/Symbolab.conf",
+  "site": "BOBO Module Hub",
+  "kind": "symbolab计算器",
+  "updated_at": "2026-01-21",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "fused_sources": [
+   "BOBO Module Hub（叮当猫chxm1023）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Symbolab.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Symbolab.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Symbolab.plugin"
   }
  },
  {
@@ -30973,7 +30973,7 @@
  },
  {
   "name": "Talkatone分流及去广告",
-  "output": "modules/talkatone-2.sgmodule",
+  "output": "modules/talkatone-2-2.sgmodule",
   "url": "https://son.zhiaon.top/m/talkatone-2.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "talkatone分流",
@@ -30985,7 +30985,27 @@
    "son.zhiaon.top（Servant9527）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2-2.sgmodule"
+  }
+ },
+ {
+  "name": "Talkatone",
+  "output": "modules/talkatone-2.sgmodule",
+  "url": "https://son.zhiaon.top/m/talkatone.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "talkatone",
+  "updated_at": "2026-12-09",
+  "popularity": 204,
+  "sites_count": 2,
+  "candidates_count": 4,
+  "fused_sources": [
+   "son.zhiaon.top（奶思）",
+   "BOBO Module Hub（奶思）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/talkatone-2.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/talkatone-2.plugin"
   }
  },
  {
@@ -31004,26 +31024,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-3.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/talkatone-3.stoverride"
-  }
- },
- {
-  "name": "Talkatone",
-  "output": "modules/talkatone.sgmodule",
-  "url": "https://son.zhiaon.top/m/talkatone.sgmodule",
-  "site": "son.zhiaon.top",
-  "kind": "talkatone",
-  "updated_at": "2026-12-09",
-  "popularity": 204,
-  "sites_count": 2,
-  "candidates_count": 4,
-  "fused_sources": [
-   "son.zhiaon.top（奶思）",
-   "BOBO Module Hub（奶思）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/talkatone.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/talkatone.plugin"
   }
  },
  {
@@ -31698,7 +31698,7 @@
  },
  {
   "name": "腾讯视频去广告",
-  "output": "modules/tencent-video-remove-ads.sgmodule",
+  "output": "modules/tencent-video-remove-ads-2.sgmodule",
   "url": "https://son.zhiaon.top/m/tencent-video-remove-ads.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "腾讯视频",
@@ -31714,9 +31714,27 @@
    "ddgksf2013.top（ZenmoFeiShi）"
   ],
   "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads-2.sgmodule",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/tencent-video-remove-ads-2.lpx",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/tencent-video-remove-ads-2.conf"
+  }
+ },
+ {
+  "name": "tencentvideo",
+  "output": "modules/tencent-video-remove-ads.sgmodule",
+  "url": "https://raw.githubusercontent.com/Thelongdarkorg/loon-plugins/main/tencentvideo_splash_ad_block.plugin",
+  "site": "Thelongdarkorg/loon-plugins",
+  "kind": "tencentvideo",
+  "updated_at": "2026-09-24",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "Thelongdarkorg/loon-plugins（FFDNS）"
+  ],
+  "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/tencent-video-remove-ads.lpx",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/tencent-video-remove-ads.conf"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/tencent-video-remove-ads.plugin"
   }
  },
  {
@@ -31884,24 +31902,6 @@
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TencentSports.sgmodule"
-  }
- },
- {
-  "name": "tencentvideo",
-  "output": "modules/tencentvideo_splash_ad_block.sgmodule",
-  "url": "https://raw.githubusercontent.com/Thelongdarkorg/loon-plugins/main/tencentvideo_splash_ad_block.plugin",
-  "site": "Thelongdarkorg/loon-plugins",
-  "kind": "tencentvideo",
-  "updated_at": "2026-09-24",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "Thelongdarkorg/loon-plugins（FFDNS）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencentvideo_splash_ad_block.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/tencentvideo_splash_ad_block.plugin"
   }
  },
  {
@@ -33883,7 +33883,9 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": null,
+  "fused_sources": [
+   "yfamilys.com"
+  ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tutu.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/tutu.module"
@@ -34901,22 +34903,20 @@
   }
  },
  {
-  "name": "vista看天下",
+  "name": "Vista看天下",
   "output": "modules/vistakantianxia.sgmodule",
-  "url": "https://yfamilys.com/module/vista.module",
-  "site": "yfamilys.com",
+  "url": "https://son.zhiaon.top/m/vistakantianxia.sgmodule",
+  "site": "son.zhiaon.top",
   "kind": "vista看天下",
-  "updated_at": null,
+  "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "yfamilys.com",
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vistakantianxia.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule"
   }
  },
  {
@@ -35244,27 +35244,8 @@
   }
  },
  {
-  "name": "WallCraft解锁专业版",
-  "output": "modules/WallCraft-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/WallCraft/WallCraft.conf",
-  "site": "BOBO Module Hub",
-  "kind": "wallcraft解锁专业版",
-  "updated_at": "2026-01-21",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "fused_sources": [
-   "BOBO Module Hub（浥轻尘yqc007）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WallCraft-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WallCraft-2.plugin"
-  }
- },
- {
   "name": "wallcraft",
-  "output": "modules/wallcraft.sgmodule",
+  "output": "modules/WallCraft-2.sgmodule",
   "url": "https://yfamilys.com/module/wallcraft.module",
   "site": "yfamilys.com",
   "kind": "wallcraft",
@@ -35276,8 +35257,27 @@
    "yfamilys.com"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wallcraft.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wallcraft.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft-2.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/WallCraft-2.module"
+  }
+ },
+ {
+  "name": "WallCraft解锁专业版",
+  "output": "modules/WallCraft.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/WallCraft/WallCraft.conf",
+  "site": "BOBO Module Hub",
+  "kind": "wallcraft解锁专业版",
+  "updated_at": "2026-01-21",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "fused_sources": [
+   "BOBO Module Hub（浥轻尘yqc007）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WallCraft.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WallCraft.plugin"
   }
  },
  {
@@ -35766,11 +35766,13 @@
   "fused_sources": [
    "son.zhiaon.top（@RuCu6）",
    "hub.kelee.one（RuCu6）",
+   "yfamilys.com",
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatadblock.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wechatadblock.module"
   }
  },
  {
@@ -35913,13 +35915,15 @@
    "ddgksf2013.top（ddgksf2013）",
    "Rule-Hub",
    "Thelongdarkorg/loon-plugins（FFDNS）",
-   "son.zhiaon.top（Tartarus2014）"
+   "son.zhiaon.top（Tartarus2014）",
+   "yfamilys.com"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WeiBo.plugin",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WeiBo.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/WeiBo.module"
   }
  },
  {
@@ -36165,9 +36169,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wfw.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wfw.module"
@@ -36269,9 +36271,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/widgetsmith.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/widgetsmith.module"
@@ -36462,9 +36462,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wnbsq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wnbsq.module"
@@ -37627,20 +37625,18 @@
  {
   "name": "西窗烛",
   "output": "modules/xichuangzhu.sgmodule",
-  "url": "https://yfamilys.com/module/xcz.module",
-  "site": "yfamilys.com",
+  "url": "https://son.zhiaon.top/m/xichuangzhu.sgmodule",
+  "site": "son.zhiaon.top",
   "kind": "西窗烛",
-  "updated_at": null,
+  "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "yfamilys.com",
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xichuangzhu.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule"
   }
  },
  {

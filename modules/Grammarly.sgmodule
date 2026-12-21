@@ -1,0 +1,13 @@
+#!name=Grammarly移动输入法: AI Writing Keyboard
+#!desc=解锁Grammarly高级订阅
+#!category=🐹 BOBO Premium
+#!author=浥轻尘yqc007[https://github.com/yqc007/QuantumultX]
+#!homepage=https://apps.apple.com/app/id1158877342
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Grammarly.png
+#!date=2026-01-21
+
+[Script]
+Grammarly = type=http-response, pattern=^https?:\/\/subscription\.grammarly\.com\/api\/v1\/subscription$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Grammarly/JS/JS-1/Grammarly.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% subscription.grammarly.com

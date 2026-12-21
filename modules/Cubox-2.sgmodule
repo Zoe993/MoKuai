@@ -1,13 +1,12 @@
-#!name=Cubox - 文章阅读与标注笔记
-#!desc=Cubox - 文章阅读与标注笔记 解锁高级会员
-#!category=🐹 BOBO Premium
-#!author=叮当猫chxm1023[https://github.com/chxm1023/Rewrite]
-#!homepage=https://apps.apple.com/app/id1113361350
-#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Cubox.png
-#!date=2026-01-21
+#!name=Cubox
+#!desc=Cubox解锁
+#!category=会员解锁
+#!author=89996462
+#!homepage=https://yfamily.ml
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/cubox.png
 
 [Script]
-Cubox = type=http-response, pattern=^https:\/\/cubox\.pro\/c\/api\/userInfo, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Cubox/JS/Cubox.js, requires-body=true
+Cubox = type=http-response, pattern=^https:\/\/cubox\.pro\/c\/api\/userInfo, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/cubox.js, requires-body=true, max-size=0
 
 [MITM]
 hostname = %APPEND% cubox.pro

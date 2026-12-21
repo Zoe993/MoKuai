@@ -1,13 +1,14 @@
-#!name=AcFun舞蹈区地址解析
-#!desc=1、弹窗通知当前视频最高清晰度地址，如2160p>。仅解析免费舞蹈视频地址； 2、QX点弹窗就能看到完整地址，Loon、Surge不支持大文本文件通知，所以不必理会。3、地址需要专业第三方播放器才能播放或者下载⏬。
-#!category=🐹 BOBO Premium
-#!author=伟人WeiGiegie[https://github.com/WeiGiegie/666]
-#!homepage=https://apps.apple.com/app/id894974941
-#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/AcFun.png
-#!date=2026-01-21
+#!name=AcFun
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/AcFun.png
+#!date=2026-11-11 21:17:23
 
-[Script]
-AcFun = type=http-response, pattern=^https?:\/\/.+\/rest\/app\/douga/info, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/AcFun/JS/AcFun.js, requires-body=true
+[URL Rewrite]
+^https?:\/\/aes\.acfun\.cn\/s\?adzones _ reject
+^https?:\/\/api-new\.app\.acfun\.cn\/rest\/app\/flash\/screen\/ _ reject
 
 [MITM]
-hostname = %APPEND% api-ipv6.acfunchina.com, api-ipv6.app.acfun.cn
+hostname = %APPEND% aes.acfun.cn, api-new.app.acfun.cn

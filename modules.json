@@ -696,23 +696,6 @@
  },
  {
   "file": "AcFun-2.sgmodule",
-  "name": "AcFun舞蹈区地址解析",
-  "desc": "1、弹窗通知当前视频最高清晰度地址，如2160p>。仅解析免费舞蹈视频地址； 2、QX点弹窗就能看到完整地址，Loon、Surge不支持大文本文件通知，所以不必理会。3、地址需要专业第三方播放器才能播放或者下载⏬。",
-  "category": "功能增强",
-  "source": "BOBO Module Hub",
-  "updated_at": "2026-01-21",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AcFun-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/AcFun-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/AcFun-2.plugin"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AcFun-2.sgmodule"
- },
- {
-  "file": "acfun.sgmodule",
   "name": "AcFun",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
@@ -722,9 +705,26 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/acfun.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AcFun-2.sgmodule"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/acfun.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AcFun-2.sgmodule"
+ },
+ {
+  "file": "AcFun.sgmodule",
+  "name": "AcFun舞蹈区地址解析",
+  "desc": "1、弹窗通知当前视频最高清晰度地址，如2160p>。仅解析免费舞蹈视频地址； 2、QX点弹窗就能看到完整地址，Loon、Surge不支持大文本文件通知，所以不必理会。3、地址需要专业第三方播放器才能播放或者下载⏬。",
+  "category": "功能增强",
+  "source": "BOBO Module Hub",
+  "updated_at": "2026-01-21",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AcFun.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/AcFun.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/AcFun.plugin"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AcFun.sgmodule"
  },
  {
   "file": "ad.sgmodule",
@@ -2615,22 +2615,6 @@
  },
  {
   "file": "b612-2.sgmodule",
-  "name": "b612相机",
-  "desc": "B612咔叽会员解锁",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "updated_at": null,
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/b612-2.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/b612-2.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/b612-2.sgmodule"
- },
- {
-  "file": "b612.sgmodule",
   "name": "B612",
   "desc": "B612解锁VIP",
   "category": "会员解锁",
@@ -2640,9 +2624,25 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/b612-2.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/b612-2.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/b612-2.plugin"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/b612-2.sgmodule"
+ },
+ {
+  "file": "b612.sgmodule",
+  "name": "b612相机",
+  "desc": "B612咔叽会员解锁",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "updated_at": null,
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/b612.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/b612.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/b612.plugin"
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/b612.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/b612.sgmodule"
  },
@@ -6308,23 +6308,6 @@
  },
  {
   "file": "Cubox-2.sgmodule",
-  "name": "Cubox - 文章阅读与标注笔记",
-  "desc": "Cubox - 文章阅读与标注笔记 解锁高级会员",
-  "category": "会员解锁",
-  "source": "BOBO Module Hub",
-  "updated_at": "2026-01-21",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Cubox-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Cubox-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Cubox-2.plugin"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Cubox-2.sgmodule"
- },
- {
-  "file": "cubox.sgmodule",
   "name": "Cubox",
   "desc": "Cubox解锁",
   "category": "会员解锁",
@@ -6334,9 +6317,26 @@
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/cubox.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Cubox-2.sgmodule"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/cubox.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Cubox-2.sgmodule"
+ },
+ {
+  "file": "Cubox.sgmodule",
+  "name": "Cubox - 文章阅读与标注笔记",
+  "desc": "Cubox - 文章阅读与标注笔记 解锁高级会员",
+  "category": "会员解锁",
+  "source": "BOBO Module Hub",
+  "updated_at": "2026-01-21",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Cubox.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Cubox.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Cubox.plugin"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Cubox.sgmodule"
  },
  {
   "file": "currency.sgmodule",
@@ -7279,22 +7279,6 @@
  },
  {
   "file": "DisneyPlus-Dualsub-2.sgmodule",
-  "name": "DisneyPlus-Dualsub.conf",
-  "desc": "BOBO Rules · QuantumultX/Dualsub/DisneyPlus-Dualsub.conf",
-  "category": "功能增强",
-  "source": "BOBO Module Hub",
-  "updated_at": "2025-08-01",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DisneyPlus-Dualsub-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/DisneyPlus-Dualsub-2.conf"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DisneyPlus-Dualsub-2.sgmodule"
- },
- {
-  "file": "DisneyPlus-Dualsub.sgmodule",
   "name": "DisneyPlus Dualsub",
   "desc": "Disney+, Star+ subtitles add-ons",
   "category": "功能增强",
@@ -7304,7 +7288,23 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DisneyPlus-Dualsub.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DisneyPlus-Dualsub-2.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DisneyPlus-Dualsub-2.sgmodule"
+ },
+ {
+  "file": "DisneyPlus-Dualsub.sgmodule",
+  "name": "DisneyPlus-Dualsub.conf",
+  "desc": "BOBO Rules · QuantumultX/Dualsub/DisneyPlus-Dualsub.conf",
+  "category": "功能增强",
+  "source": "BOBO Module Hub",
+  "updated_at": "2025-08-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DisneyPlus-Dualsub.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/DisneyPlus-Dualsub.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DisneyPlus-Dualsub.sgmodule"
  },
@@ -8054,22 +8054,6 @@
  },
  {
   "file": "Dualsub-2.sgmodule",
-  "name": "Dualsub.conf",
-  "desc": "BOBO Rules · QuantumultX/Dualsub/Dualsub.conf",
-  "category": "功能增强",
-  "source": "BOBO Module Hub",
-  "updated_at": "2025-08-01",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Dualsub-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Dualsub-2.conf"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Dualsub-2.sgmodule"
- },
- {
-  "file": "Dualsub.sgmodule",
   "name": "Dualsub",
   "desc": "Disney+, Star+, HBO Max, Hulu, Netflix, Paramount+, Prime Video, YouTube, etc. subtitles add-ons",
   "category": "功能增强",
@@ -8079,7 +8063,23 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Dualsub.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Dualsub-2.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Dualsub-2.sgmodule"
+ },
+ {
+  "file": "Dualsub.sgmodule",
+  "name": "Dualsub.conf",
+  "desc": "BOBO Rules · QuantumultX/Dualsub/Dualsub.conf",
+  "category": "功能增强",
+  "source": "BOBO Module Hub",
+  "updated_at": "2025-08-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Dualsub.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Dualsub.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Dualsub.sgmodule"
  },
@@ -9838,7 +9838,7 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Freshippo.sgmodule"
  },
  {
-  "file": "fries-general.sgmodule",
+  "file": "fries-general-2.sgmodule",
   "name": "🍟 Fries: 🌐 General (Apple 分流)",
   "desc": "沿用 GetSomeFries 的系统代理例外和 HTTPS 解密排除。兼容局域网与 Surge Ponte 分流。",
   "category": "网络隐私",
@@ -9848,7 +9848,23 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general-2.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general-2.sgmodule"
+ },
+ {
+  "file": "fries-general.sgmodule",
+  "name": "🍟 Fries: 🌐 General Enhanced",
+  "desc": "(🖥️ macOS版) 1.覆盖跳过代理部分段内容 2.添加返回真实IP段内容 3.添加不可MitM的域名，防止打断连接 融合来源：son.zhiaon.top（VirgilClyne）、BOBO Module Hub（VirgilClyne）。",
+  "category": "网络隐私",
+  "source": "son.zhiaon.top（VirgilClyne）、BOBO Module Hub（VirgilClyne）",
+  "updated_at": "2026-11-14",
+  "popularity": 205,
+  "sites_count": 2,
+  "candidates_count": 5,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general.sgmodule",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/fries-general.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general.sgmodule"
  },
@@ -10265,22 +10281,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/general-mac-beta.sgmodule"
  },
  {
-  "file": "general-mac.sgmodule",
-  "name": "🍟 Fries: 🌐 General Enhanced",
-  "desc": "(🖥️ macOS版) 1.覆盖跳过代理部分段内容 2.添加返回真实IP段内容 3.添加不可MitM的域名，防止打断连接 融合来源：son.zhiaon.top（VirgilClyne）、BOBO Module Hub（VirgilClyne）。",
-  "category": "网络隐私",
-  "source": "son.zhiaon.top（VirgilClyne）、BOBO Module Hub（VirgilClyne）",
-  "updated_at": "2026-11-14",
-  "popularity": 205,
-  "sites_count": 2,
-  "candidates_count": 5,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/general-mac.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/general-mac.plugin"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/general-mac.sgmodule"
- },
- {
   "file": "Geo-Panel.v4.sgmodule",
   "name": "本地地质面板 v4",
   "desc": "专业详细版（无地震）：基岩地层/年代、SRTM地形起伏与坡度坡向、表层土壤理化、周边古生物化石记录。",
@@ -10602,12 +10602,27 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github429.sgmodule"
  },
  {
-  "file": "Github_Private.sgmodule",
+  "file": "Github_Private-2.sgmodule",
   "name": "用户访问Github私有仓库",
   "desc": "允许用户访问Github私有仓库/Gist中的订阅分流，重写，脚本等配置文件。使用此项目更便捷：https://github.com/cmliu/CF-Workers-Raw",
   "category": "网络隐私",
   "source": "BOBO Module Hub",
   "updated_at": "2026-01-21",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github_Private-2.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github_Private-2.sgmodule"
+ },
+ {
+  "file": "Github_Private.sgmodule",
+  "name": "Github Private",
+  "desc": "Access GitHub private repositories",
+  "category": "去广告",
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-11-11",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -10632,21 +10647,6 @@
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/GithubAutoRaw.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GithubAutoRaw.sgmodule"
- },
- {
-  "file": "githubprivate.sgmodule",
-  "name": "Github Private",
-  "desc": "Access GitHub private repositories",
-  "category": "去广告",
-  "source": "son.zhiaon.top",
-  "updated_at": "2026-11-11",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/githubprivate.sgmodule"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/githubprivate.sgmodule"
  },
  {
   "file": "gitproxy.sgmodule",
@@ -11650,23 +11650,6 @@
  },
  {
   "file": "Grammarly-2.sgmodule",
-  "name": "Grammarly移动输入法: AI Writing Keyboard",
-  "desc": "解锁Grammarly高级订阅",
-  "category": "会员解锁",
-  "source": "BOBO Module Hub",
-  "updated_at": "2026-01-21",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Grammarly-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Grammarly-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Grammarly-2.plugin"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Grammarly-2.sgmodule"
- },
- {
-  "file": "grammarly.sgmodule",
   "name": "grammarly",
   "desc": "Grammarly解锁订阅 subscription.grammarly.com",
   "category": "去广告",
@@ -11676,10 +11659,27 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/grammarly.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/grammarly.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Grammarly-2.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Grammarly-2.module"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/grammarly.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Grammarly-2.sgmodule"
+ },
+ {
+  "file": "Grammarly.sgmodule",
+  "name": "Grammarly移动输入法: AI Writing Keyboard",
+  "desc": "解锁Grammarly高级订阅",
+  "category": "会员解锁",
+  "source": "BOBO Module Hub",
+  "updated_at": "2026-01-21",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Grammarly.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Grammarly.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Grammarly.plugin"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Grammarly.sgmodule"
  },
  {
   "file": "GreasyFork.sgmodule",
@@ -12301,22 +12301,6 @@
  },
  {
   "file": "HBO-Max-Dualsub-2.sgmodule",
-  "name": "HBO-Max-Dualsub.conf",
-  "desc": "BOBO Rules · QuantumultX/Dualsub/HBO-Max-Dualsub.conf",
-  "category": "功能增强",
-  "source": "BOBO Module Hub",
-  "updated_at": "2025-08-01",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HBO-Max-Dualsub-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/HBO-Max-Dualsub-2.conf"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HBO-Max-Dualsub-2.sgmodule"
- },
- {
-  "file": "HBO-Max-Dualsub.sgmodule",
   "name": "HBO Max Dualsub",
   "desc": "HBO Max subtitles add-ons",
   "category": "功能增强",
@@ -12326,7 +12310,23 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HBO-Max-Dualsub.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HBO-Max-Dualsub-2.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HBO-Max-Dualsub-2.sgmodule"
+ },
+ {
+  "file": "HBO-Max-Dualsub.sgmodule",
+  "name": "HBO-Max-Dualsub.conf",
+  "desc": "BOBO Rules · QuantumultX/Dualsub/HBO-Max-Dualsub.conf",
+  "category": "功能增强",
+  "source": "BOBO Module Hub",
+  "updated_at": "2025-08-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HBO-Max-Dualsub.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/HBO-Max-Dualsub.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HBO-Max-Dualsub.sgmodule"
  },
@@ -13273,22 +13273,6 @@
  },
  {
   "file": "Hulu-Dualsub-2.sgmodule",
-  "name": "Hulu-Dualsub.conf",
-  "desc": "BOBO Rules · QuantumultX/Dualsub/Hulu-Dualsub.conf",
-  "category": "功能增强",
-  "source": "BOBO Module Hub",
-  "updated_at": "2025-08-01",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu-Dualsub-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Hulu-Dualsub-2.conf"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu-Dualsub-2.sgmodule"
- },
- {
-  "file": "Hulu-Dualsub.sgmodule",
   "name": "Hulu Dualsub",
   "desc": "Hulu subtitles add-ons",
   "category": "功能增强",
@@ -13298,7 +13282,23 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu-Dualsub.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu-Dualsub-2.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu-Dualsub-2.sgmodule"
+ },
+ {
+  "file": "Hulu-Dualsub.sgmodule",
+  "name": "Hulu-Dualsub.conf",
+  "desc": "BOBO Rules · QuantumultX/Dualsub/Hulu-Dualsub.conf",
+  "category": "功能增强",
+  "source": "BOBO Module Hub",
+  "updated_at": "2025-08-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu-Dualsub.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Hulu-Dualsub.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu-Dualsub.sgmodule"
  },
@@ -14262,7 +14262,7 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/IPQuality.sgmodule"
  },
  {
-  "file": "ipv6-2.sgmodule",
+  "file": "ipv6-2-2.sgmodule",
   "name": "ipv6開關模塊",
   "desc": "接管ipv6流量",
   "category": "去广告",
@@ -14272,12 +14272,12 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2-2.sgmodule"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2-2.sgmodule"
  },
  {
-  "file": "ipv6.sgmodule",
+  "file": "ipv6-2.sgmodule",
   "name": "IPv6",
   "desc": "IPv6 加 VIF",
   "category": "网络隐私",
@@ -14287,9 +14287,9 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2.sgmodule"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2.sgmodule"
  },
  {
   "file": "iqiyi-3-2.sgmodule",
@@ -19430,23 +19430,6 @@
  },
  {
   "file": "Mojo-2.sgmodule",
-  "name": "Mojo: Subtitles&Reels",
-  "desc": "Mojo: Subtitles & Reels 解锁 Pro",
-  "category": "会员解锁",
-  "source": "BOBO Module Hub",
-  "updated_at": "2026-01-21",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Mojo-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Mojo-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Mojo-2.plugin"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Mojo-2.sgmodule"
- },
- {
-  "file": "mojo.sgmodule",
   "name": "mojo",
   "desc": "MOJO会员解锁",
   "category": "去广告",
@@ -19456,10 +19439,27 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mojo.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/mojo.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Mojo-2.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Mojo-2.module"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mojo.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Mojo-2.sgmodule"
+ },
+ {
+  "file": "Mojo.sgmodule",
+  "name": "Mojo: Subtitles&Reels",
+  "desc": "Mojo: Subtitles & Reels 解锁 Pro",
+  "category": "会员解锁",
+  "source": "BOBO Module Hub",
+  "updated_at": "2026-01-21",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Mojo.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Mojo.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Mojo.plugin"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Mojo.sgmodule"
  },
  {
   "file": "molycam.sgmodule",
@@ -20307,22 +20307,6 @@
  },
  {
   "file": "Netflix-Dualsub-2.sgmodule",
-  "name": "Netflix-Dualsub.conf",
-  "desc": "BOBO Rules · QuantumultX/Dualsub/Netflix-Dualsub.conf",
-  "category": "功能增强",
-  "source": "BOBO Module Hub",
-  "updated_at": "2025-08-01",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Netflix-Dualsub-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Netflix-Dualsub-2.conf"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Netflix-Dualsub-2.sgmodule"
- },
- {
-  "file": "Netflix-Dualsub.sgmodule",
   "name": "Netflix Dualsub",
   "desc": "Netflix subtitles add-ons",
   "category": "功能增强",
@@ -20332,7 +20316,23 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Netflix-Dualsub.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Netflix-Dualsub-2.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Netflix-Dualsub-2.sgmodule"
+ },
+ {
+  "file": "Netflix-Dualsub.sgmodule",
+  "name": "Netflix-Dualsub.conf",
+  "desc": "BOBO Rules · QuantumultX/Dualsub/Netflix-Dualsub.conf",
+  "category": "功能增强",
+  "source": "BOBO Module Hub",
+  "updated_at": "2025-08-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Netflix-Dualsub.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Netflix-Dualsub.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Netflix-Dualsub.sgmodule"
  },
@@ -21119,23 +21119,6 @@
  },
  {
   "file": "One-2.sgmodule",
-  "name": "One 一个",
-  "desc": "One 一个 解锁点播去除广告。",
-  "category": "会员解锁",
-  "source": "BOBO Module Hub",
-  "updated_at": "2026-07-13",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/One-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/One-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/One-2.plugin"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/One-2.sgmodule"
- },
- {
-  "file": "one.sgmodule",
   "name": "ONE",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
@@ -21145,9 +21128,26 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/one.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/One-2.sgmodule"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/one.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/One-2.sgmodule"
+ },
+ {
+  "file": "One.sgmodule",
+  "name": "One 一个",
+  "desc": "One 一个 解锁点播去除广告。",
+  "category": "会员解锁",
+  "source": "BOBO Module Hub",
+  "updated_at": "2026-07-13",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/One.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/One.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/One.plugin"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/One.sgmodule"
  },
  {
   "file": "onetodo.sgmodule",
@@ -22135,23 +22135,6 @@
  },
  {
   "file": "Picsart-2.sgmodule",
-  "name": "Picsart美易-图片、视频&设计",
-  "desc": "Picsart美易全能编辑器-图片、视频&设计工具 解锁Gold",
-  "category": "会员解锁",
-  "source": "BOBO Module Hub",
-  "updated_at": "2026-01-21",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Picsart-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Picsart-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Picsart-2.plugin"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Picsart-2.sgmodule"
- },
- {
-  "file": "picsart.sgmodule",
   "name": "picsart",
   "desc": "picsart解锁会员",
   "category": "去广告",
@@ -22161,10 +22144,27 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/picsart.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/picsart.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Picsart-2.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Picsart-2.module"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/picsart.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Picsart-2.sgmodule"
+ },
+ {
+  "file": "Picsart.sgmodule",
+  "name": "Picsart美易-图片、视频&设计",
+  "desc": "Picsart美易全能编辑器-图片、视频&设计工具 解锁Gold",
+  "category": "会员解锁",
+  "source": "BOBO Module Hub",
+  "updated_at": "2026-01-21",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Picsart.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Picsart.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Picsart.plugin"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Picsart.sgmodule"
  },
  {
   "file": "PicView.sgmodule",
@@ -22887,22 +22887,6 @@
  },
  {
   "file": "Prime-Video-Dualsub-2.sgmodule",
-  "name": "Prime-Video-Dualsub.conf",
-  "desc": "BOBO Rules · QuantumultX/Dualsub/Prime-Video-Dualsub.conf",
-  "category": "功能增强",
-  "source": "BOBO Module Hub",
-  "updated_at": "2025-08-01",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prime-Video-Dualsub-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Prime-Video-Dualsub-2.conf"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prime-Video-Dualsub-2.sgmodule"
- },
- {
-  "file": "Prime-Video-Dualsub.sgmodule",
   "name": "Prime Video Dualsub",
   "desc": "Prime Video subtitles add-ons",
   "category": "功能增强",
@@ -22912,7 +22896,23 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prime-Video-Dualsub.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prime-Video-Dualsub-2.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prime-Video-Dualsub-2.sgmodule"
+ },
+ {
+  "file": "Prime-Video-Dualsub.sgmodule",
+  "name": "Prime-Video-Dualsub.conf",
+  "desc": "BOBO Rules · QuantumultX/Dualsub/Prime-Video-Dualsub.conf",
+  "category": "功能增强",
+  "source": "BOBO Module Hub",
+  "updated_at": "2025-08-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prime-Video-Dualsub.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Prime-Video-Dualsub.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prime-Video-Dualsub.sgmodule"
  },
@@ -27535,23 +27535,6 @@
  },
  {
   "file": "Symbolab-2.sgmodule",
-  "name": "Symbolab计算器",
-  "desc": "Symbolab计算器-数学分步求解器(需要登录)解锁Premium",
-  "category": "会员解锁",
-  "source": "BOBO Module Hub",
-  "updated_at": "2026-01-21",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Symbolab-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Symbolab-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Symbolab-2.plugin"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Symbolab-2.sgmodule"
- },
- {
-  "file": "symbolab.sgmodule",
   "name": "symbolab",
   "desc": "Symbolab Pro",
   "category": "去广告",
@@ -27561,10 +27544,27 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/symbolab.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/symbolab.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Symbolab-2.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Symbolab-2.module"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/symbolab.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Symbolab-2.sgmodule"
+ },
+ {
+  "file": "Symbolab.sgmodule",
+  "name": "Symbolab计算器",
+  "desc": "Symbolab计算器-数学分步求解器(需要登录)解锁Premium",
+  "category": "会员解锁",
+  "source": "BOBO Module Hub",
+  "updated_at": "2026-01-21",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Symbolab.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Symbolab.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Symbolab.plugin"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Symbolab.sgmodule"
  },
  {
   "file": "t-mobile.sgmodule",
@@ -27597,7 +27597,7 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tailingintelligent.sgmodule"
  },
  {
-  "file": "talkatone-2.sgmodule",
+  "file": "talkatone-2-2.sgmodule",
   "name": "Talkatone分流及去广告",
   "desc": "Talkatone 日常使用模块，需进入参数编辑详细设置（2026-12-17 21:56 更新）",
   "category": "功能增强",
@@ -27607,7 +27607,24 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2-2.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2-2.sgmodule"
+ },
+ {
+  "file": "talkatone-2.sgmodule",
+  "name": "Talkatone",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、BOBO Module Hub（奶思）。",
+  "category": "去广告",
+  "source": "son.zhiaon.top（奶思）、BOBO Module Hub（奶思）",
+  "updated_at": "2026-12-09",
+  "popularity": 204,
+  "sites_count": 2,
+  "candidates_count": 4,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/talkatone-2.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/talkatone-2.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2.sgmodule"
  },
@@ -27626,23 +27643,6 @@
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/talkatone-3.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-3.sgmodule"
- },
- {
-  "file": "talkatone.sgmodule",
-  "name": "Talkatone",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、BOBO Module Hub（奶思）。",
-  "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、BOBO Module Hub（奶思）",
-  "updated_at": "2026-12-09",
-  "popularity": 204,
-  "sites_count": 2,
-  "candidates_count": 4,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/talkatone.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/talkatone.plugin"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone.sgmodule"
  },
  {
   "file": "tangerine.sgmodule",
@@ -28230,7 +28230,7 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-tpl.sgmodule"
  },
  {
-  "file": "tencent-video-remove-ads.sgmodule",
+  "file": "tencent-video-remove-ads-2.sgmodule",
   "name": "腾讯视频去广告",
   "desc": "过滤腾讯视频客户端广告，如遇失效，则需要重新安装腾讯视频客户端。由于此插件不再维护，客户端版本高于8.9.40可能会导致此插件失效，请勿升级客户端。（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、son.zhiaon.top（MeChenCC）、hub.kelee.one（RuCu6）、son.zhiaon.top（TG@ZenMoFiShi）、ddgksf2013.top（ZenmoFeiShi）。",
   "category": "去广告",
@@ -28240,9 +28240,25 @@
   "sites_count": 3,
   "candidates_count": 6,
   "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads-2.sgmodule",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/tencent-video-remove-ads-2.lpx",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/tencent-video-remove-ads-2.conf"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads-2.sgmodule"
+ },
+ {
+  "file": "tencent-video-remove-ads.sgmodule",
+  "name": "腾讯视频",
+  "desc": "过滤腾讯视频 App 的贴片广告、广告物料下发接口、开屏/信息流推广位与广告素材，并阻断其数据上报、埋点统计、消息推送与 P2P 广告分片（含腾讯视频自有广告域、腾讯广告平台 GDT、腾讯云 COS 广告素材桶）；纯本地规则（请求体改写 + 域名/路径拦截），零远程脚本、不上报、不联网。需开启 Loon MITM 并信任证书。；规则更新 2026-09-18 18:17",
+  "category": "去广告",
+  "source": "Thelongdarkorg/loon-plugins",
+  "updated_at": "2026-09-24",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/tencent-video-remove-ads.lpx",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/tencent-video-remove-ads.conf"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/tencent-video-remove-ads.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads.sgmodule"
  },
@@ -28396,22 +28412,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TencentSports.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TencentSports.sgmodule"
- },
- {
-  "file": "tencentvideo_splash_ad_block.sgmodule",
-  "name": "腾讯视频",
-  "desc": "过滤腾讯视频 App 的贴片广告、广告物料下发接口、开屏/信息流推广位与广告素材，并阻断其数据上报、埋点统计、消息推送与 P2P 广告分片（含腾讯视频自有广告域、腾讯广告平台 GDT、腾讯云 COS 广告素材桶）；纯本地规则（请求体改写 + 域名/路径拦截），零远程脚本、不上报、不联网。需开启 Loon MITM 并信任证书。；规则更新 2026-09-18 18:17",
-  "category": "去广告",
-  "source": "Thelongdarkorg/loon-plugins",
-  "updated_at": "2026-09-24",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencentvideo_splash_ad_block.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/tencentvideo_splash_ad_block.plugin"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencentvideo_splash_ad_block.sgmodule"
  },
  {
   "file": "tencentvideoadblock.sgmodule",
@@ -31053,17 +31053,16 @@
  },
  {
   "file": "vistakantianxia.sgmodule",
-  "name": "vista看天下",
-  "desc": "Vista看天下会员解锁 融合来源：yfamilys.com、son.zhiaon.top（奶思）。",
+  "name": "Vista看天下",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "yfamilys.com、son.zhiaon.top（奶思）",
-  "updated_at": null,
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vistakantianxia.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule"
  },
@@ -31358,23 +31357,6 @@
  },
  {
   "file": "WallCraft-2.sgmodule",
-  "name": "WallCraft解锁专业版",
-  "desc": "WallCraft解锁专业版  软件版本：2.8.3",
-  "category": "会员解锁",
-  "source": "BOBO Module Hub",
-  "updated_at": "2026-01-21",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WallCraft-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WallCraft-2.plugin"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft-2.sgmodule"
- },
- {
-  "file": "wallcraft.sgmodule",
   "name": "wallcraft",
   "desc": "WallCraft解锁永久专业版",
   "category": "去广告",
@@ -31384,10 +31366,27 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wallcraft.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wallcraft.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft-2.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/WallCraft-2.module"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wallcraft.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft-2.sgmodule"
+ },
+ {
+  "file": "WallCraft.sgmodule",
+  "name": "WallCraft解锁专业版",
+  "desc": "WallCraft解锁专业版  软件版本：2.8.3",
+  "category": "会员解锁",
+  "source": "BOBO Module Hub",
+  "updated_at": "2026-01-21",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WallCraft.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WallCraft.plugin"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft.sgmodule"
  },
  {
   "file": "Walmart_remove_ads.sgmodule",
@@ -31813,16 +31812,17 @@
  {
   "file": "wechatadblock.sgmodule",
   "name": "微信公众号去广告",
-  "desc": "不包含公众号信息流AD、朋友圈AD , 推荐开启青少年模式可去除朋友圈AD或换区 融合来源：son.zhiaon.top（@RuCu6）、hub.kelee.one（RuCu6）、son.zhiaon.top（奶思）。",
+  "desc": "不包含公众号信息流AD、朋友圈AD , 推荐开启青少年模式可去除朋友圈AD或换区 融合来源：son.zhiaon.top（@RuCu6）、hub.kelee.one（RuCu6）、yfamilys.com、son.zhiaon.top（奶思）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（@RuCu6）、hub.kelee.one（RuCu6）、son.zhiaon.top（奶思）",
+  "source": "son.zhiaon.top（@RuCu6）、hub.kelee.one（RuCu6）、yfamilys.com、son.zhiaon.top（奶思）",
   "updated_at": "2026-11-10",
   "popularity": 304,
   "sites_count": 3,
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatadblock.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wechatadblock.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatadblock.sgmodule"
  },
@@ -31938,9 +31938,9 @@
  {
   "file": "WeiBo.sgmodule",
   "name": "微博去广告&净化",
-  "desc": "去除常见的广告和部分多余的模块 融合来源：son.zhiaon.top（奶思[https://github.com/fmz200]）、son.zhiaon.top（Servant9527）、BOBO Module Hub（奶思）、hub.kelee.one（RuCu6, zmqcherish）、ddgksf2013.top（ddgksf2013）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）。",
+  "desc": "去除常见的广告和部分多余的模块 融合来源：son.zhiaon.top（奶思[https://github.com/fmz200]）、son.zhiaon.top（Servant9527）、BOBO Module Hub（奶思）、hub.kelee.one（RuCu6, zmqcherish）、ddgksf2013.top（ddgksf2013）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）、yfamilys.com。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思[https://github.com/fmz200]）、son.zhiaon.top（Servant9527）、BOBO Module Hub（奶思）、hub.kelee.one（RuCu6, zmqcherish）、ddgksf2013.top（ddgksf2013）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）",
+  "source": "son.zhiaon.top（奶思[https://github.com/fmz200]）、son.zhiaon.top（Servant9527）、BOBO Module Hub（奶思）、hub.kelee.one（RuCu6, zmqcherish）、ddgksf2013.top（ddgksf2013）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）、yfamilys.com",
   "updated_at": "2026-12-12",
   "popularity": 712,
   "sites_count": 7,
@@ -31949,7 +31949,8 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WeiBo.plugin",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WeiBo.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/WeiBo.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule"
  },
@@ -33494,16 +33495,15 @@
  {
   "file": "xichuangzhu.sgmodule",
   "name": "西窗烛",
-  "desc": "西窗烛会员解锁 融合来源：yfamilys.com、son.zhiaon.top（奶思）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "yfamilys.com、son.zhiaon.top（奶思）",
-  "updated_at": null,
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/xichuangzhu.module"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xichuangzhu.sgmodule"
  },

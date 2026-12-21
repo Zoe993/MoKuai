@@ -1,17 +1,17 @@
-#!name=One 一个
-#!desc=One 一个 解锁点播去除广告。
-#!category=🐹 BOBO Premium
-#!author=[https://one-api.zzxu.de/one/one.conf],[https://byym91.com/],[yg.one],[https://23dyg57c.one/]
-#!homepage=https://byym91.com/
-#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/One.png
-#!date=2026-07-13
+#!name=ONE
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ONE.png
+#!date=2026-11-11 21:17:23
 
 [URL Rewrite]
-^https?:\/\/((?:\w*api|jmtp)[\w\.-]+\.com)\/v2\.5\/(.+) https://one-api.zzxu.de/one/$1/v2.5/$2 header
+^https?:\/\/app\.api\.d3yuiw4\.com\/api\/app\/ad _ reject
+^https?:\/\/api\.21ec74\.com\/v2\.5\/ad _ reject
 
-[Script]
-QX = type=http-request, pattern=^https?:\/\/((?:\w*api|jmtp)[\w\.-]+\.com)\/v2\.5\/(.+), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/One/JS/JS-2/QX.js, requires-body=true
-Loon = type=http-request, pattern=^https?:\/\/((?:\w*api|jmtp)[\w\.-]+\.com)\/v2\.5\/(.+), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/One/JS/JS-2/Loon.js, requires-body=true, timeout=20
+[Map Local]
+^https?:\/\/v3\.wufazhuce\.com:8000\/api\/adpreloadlist data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
-hostname = %APPEND% *.apubis.com, *.pjq6he.com, *.zbdk8ws.com, *.f38khx.com, *.deyhhc3.com, *.68f4deb.com, *.3459381.com, *.61c76a0.com, *.87735d5.com, *.afe9a49.com, *.c6dd5cc.com, *.2b37894.com, *.35a46dd.com, *.43b8477.com, *.5ce3771.com, *.632d809.com, *.b675211.com, *.a9a2bc4.com, *.8eb269a.com, *.4c86d03.com, *.979bb9e.com, *.988068b.com, *.9cbd862.com, *.c2e777b.com, *.b676039.com, *.ab1e7ee.com, *.5ed249d.com, *.2b1daea.com, *.4934430.com, *.645fb8d.com, *.53cuk7g.com, *.5ebd5d.com, *.em1oifd0.com, *.k55n2r.com, *.26bb4xt.com, *.vf5x3hv.com, *.fexsqz.com, *.ec53y2t.com, *.j7y675.com, *.nj5byj6j.com, *.einhn4.com, *.ecmxb7e.com
+hostname = %APPEND% v3.wufazhuce.com, app.api.d3yuiw4.com, api.21ec74.com

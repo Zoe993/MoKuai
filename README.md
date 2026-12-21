@@ -97,10 +97,10 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/absqgs.sgmodule`
 - **accuweather解锁** (`accuweather解锁`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/accu.sgmodule`
-- **AcFun舞蹈区地址解析** (`AcFun舞蹈区地址解析`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AcFun-2.sgmodule`
 - **AcFun** (`AcFun`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/acfun.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AcFun-2.sgmodule`
+- **AcFun舞蹈区地址解析** (`AcFun舞蹈区地址解析`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AcFun.sgmodule`
 - **Ad** (`Ad`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ad.sgmodule`
 - **快手联盟,优量汇,穿山甲「广告联盟」** (`快手联盟,优量汇,穿山甲「广告联盟」`)
@@ -343,9 +343,9 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AxWorkSchedule_remove_ads.sgmodule`
 - **爱证件** (`爱证件`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/azj.sgmodule`
-- **b612相机** (`b612相机`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/b612-2.sgmodule`
 - **B612** (`B612`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/b612-2.sgmodule`
+- **b612相机** (`b612相机`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/b612.sgmodule`
 - **宝宝树** (`宝宝树`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/babytree.sgmodule`
@@ -811,10 +811,10 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ctrip.sgmodule`
 - **🐻 携程旅行 [签到]** (`🐻 携程旅行 [签到]`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ctripdailybonus.sgmodule`
-- **Cubox - 文章阅读与标注笔记** (`Cubox - 文章阅读与标注笔记`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Cubox-2.sgmodule`
 - **Cubox** (`Cubox`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/cubox.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Cubox-2.sgmodule`
+- **Cubox - 文章阅读与标注笔记** (`Cubox - 文章阅读与标注笔记`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Cubox.sgmodule`
 - **Currency** (`Currency`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/currency.sgmodule`
 - **长相思** (`长相思`)
@@ -935,9 +935,9 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/disney-beta.sgmodule`
 - **🍟 Fries: Disney+** (`🍟 Fries: Disney+`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/disney.sgmodule`
-- **DisneyPlus-Dualsub.conf** (`DisneyPlus-Dualsub.conf`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DisneyPlus-Dualsub-2.sgmodule`
 - **DisneyPlus Dualsub** (`DisneyPlus Dualsub`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DisneyPlus-Dualsub-2.sgmodule`
+- **DisneyPlus-Dualsub.conf** (`DisneyPlus-Dualsub.conf`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DisneyPlus-Dualsub.sgmodule`
 - **Disney+评分** (`Disney+评分`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/disneyrating.sgmodule`
@@ -1033,9 +1033,9 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dsy.sgmodule`
 - **双出口 IP 面板** (`双出口 IP 面板`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dual-ip.sgmodule`
-- **Dualsub.conf** (`Dualsub.conf`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Dualsub-2.sgmodule`
 - **Dualsub** (`Dualsub`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Dualsub-2.sgmodule`
+- **Dualsub.conf** (`Dualsub.conf`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Dualsub.sgmodule`
 - **🍿️ DualSubs: ▶️ YouTube** (`DualSubs`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dualsubs-2.sgmodule`
@@ -1258,6 +1258,8 @@
 - **盒马去广告** (`盒马去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Freshippo.sgmodule`
 - **🍟 Fries: 🌐 General (Apple 分流)** (`🍟 Fries: 🌐 General (Apple 分流)`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general-2.sgmodule`
+- **🍟 Fries: 🌐 General Enhanced** (`🍟 Fries: 🌐 General Enhanced`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general.sgmodule`
 - **🍟 Fries: 🔓 MitM** (`🍟 Fries: 🔓 MitM`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-mitm.sgmodule`
@@ -1313,8 +1315,6 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gdrj.sgmodule`
 - **🍟 Fries: 🌐 General Enhanced β** (`🍟 Fries: 🌐 General Enhanced β`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/general-mac-beta.sgmodule`
-- **🍟 Fries: 🌐 General Enhanced** (`🍟 Fries: 🌐 General Enhanced`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/general-mac.sgmodule`
 - **本地地质面板 v4** (`本地地质面板 v4`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Geo-Panel.v4.sgmodule`
 - ** Response Geo Services to 🇦🇺AU** (` Response Geo Services to 🇦🇺AU`)
@@ -1358,11 +1358,11 @@
 - **GitHub Error 429** (`GitHub Error 429`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github429.sgmodule`
 - **用户访问Github私有仓库** (`用户访问Github私有仓库`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github_Private-2.sgmodule`
+- **Github Private** (`Github Private`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github_Private.sgmodule`
 - **GitHub源文件重定向为Raw** (`GitHub源文件重定向为Raw`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GithubAutoRaw.sgmodule`
-- **Github Private** (`Github Private`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/githubprivate.sgmodule`
 - **全局Github加速访问** (`全局Github加速访问`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gitproxy.sgmodule`
 - **GitHub源文件自动CDN** (`GitHub源文件自动CDN`)
@@ -1493,10 +1493,10 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GPS.sgmodule`
 - **过期啦** (`过期啦`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gql.sgmodule`
-- **Grammarly移动输入法: AI Writing Keyboard** (`Grammarly移动输入法: AI Writing Keyboard`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Grammarly-2.sgmodule`
 - **grammarly** (`grammarly`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/grammarly.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Grammarly-2.sgmodule`
+- **Grammarly移动输入法: AI Writing Keyboard** (`Grammarly移动输入法: AI Writing Keyboard`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Grammarly.sgmodule`
 - **Greasyfork油猴脚本转换器** (`Greasyfork油猴脚本转换器`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GreasyFork.sgmodule`
 - **国双 (Gridsum)** (`国双 (Gridsum)`)
@@ -1577,9 +1577,9 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hbetgs.sgmodule`
 - **海报工厂** (`海报工厂`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hbgc.sgmodule`
-- **HBO-Max-Dualsub.conf** (`HBO-Max-Dualsub.conf`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HBO-Max-Dualsub-2.sgmodule`
 - **HBO Max Dualsub** (`HBO Max Dualsub`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HBO-Max-Dualsub-2.sgmodule`
+- **HBO-Max-Dualsub.conf** (`HBO-Max-Dualsub.conf`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HBO-Max-Dualsub.sgmodule`
 - **HBO Max iOS 外挂字幕和强制1080p插件** (`HBO Max iOS 外挂字幕和强制1080p插件`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HBOMax.sgmodule`
@@ -1699,9 +1699,9 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huijudongmanads.sgmodule`
 - **沪江网校** (`沪江网校`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hujiangonlineschool.sgmodule`
-- **Hulu-Dualsub.conf** (`Hulu-Dualsub.conf`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu-Dualsub-2.sgmodule`
 - **Hulu Dualsub** (`Hulu Dualsub`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu-Dualsub-2.sgmodule`
+- **Hulu-Dualsub.conf** (`Hulu-Dualsub.conf`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu-Dualsub.sgmodule`
 - **Hulu iOS 去广告、去台标水印、强制1080p** (`Hulu iOS 去广告、去台标水印、强制1080p`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu.sgmodule`
@@ -1826,9 +1826,9 @@
 - **节点 IP 质量检测** (`节点 IP 质量检测`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/IPQuality.sgmodule`
 - **ipv6開關模塊** (`ipv6開關模塊`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2-2.sgmodule`
 - **IPv6** (`IPv6`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2.sgmodule`
 - **爱奇艺签到** (`爱奇艺签到`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iqiyi-3-2.sgmodule`
 - **爱奇艺** (`爱奇艺`)
@@ -2477,10 +2477,10 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/moji.sgmodule`
 - **墨迹天气** (`墨迹天气`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mojiweather.sgmodule`
-- **Mojo: Subtitles&Reels** (`Mojo: Subtitles&Reels`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Mojo-2.sgmodule`
 - **mojo** (`mojo`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mojo.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Mojo-2.sgmodule`
+- **Mojo: Subtitles&Reels** (`Mojo: Subtitles&Reels`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Mojo.sgmodule`
 - **molycam** (`molycam`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/molycam.sgmodule`
 - **Momo 每日簽到** (`Momo 每日簽到`)
@@ -2585,9 +2585,9 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteaseyoudaodictionary.sgmodule`
 - **🍟 Fries: Netflix** (`🍟 Fries: Netflix`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/netflix-beta.sgmodule`
-- **Netflix-Dualsub.conf** (`Netflix-Dualsub.conf`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Netflix-Dualsub-2.sgmodule`
 - **Netflix Dualsub** (`Netflix Dualsub`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Netflix-Dualsub-2.sgmodule`
+- **Netflix-Dualsub.conf** (`Netflix-Dualsub.conf`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Netflix-Dualsub.sgmodule`
 - **Display Netflix Ratings** (`Display Netflix Ratings`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/netflix-rating-2.sgmodule`
@@ -2687,10 +2687,10 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/oly-surge.sgmodule`
 - **omofun** (`omofun`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/omofun.sgmodule`
-- **One 一个** (`One 一个`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/One-2.sgmodule`
 - **ONE** (`ONE`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/one.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/One-2.sgmodule`
+- **One 一个** (`One 一个`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/One.sgmodule`
 - **OneTodo** (`OneTodo`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/onetodo.sgmodule`
 - **安吉星** (`安吉星`)
@@ -2817,10 +2817,10 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/picesw.sgmodule`
 - **PICOOC去广告** (`PICOOC去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/PICOOC_remove_ads.sgmodule`
-- **Picsart美易-图片、视频&设计** (`Picsart美易-图片、视频&设计`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Picsart-2.sgmodule`
 - **picsart** (`picsart`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/picsart.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Picsart-2.sgmodule`
+- **Picsart美易-图片、视频&设计** (`Picsart美易-图片、视频&设计`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Picsart.sgmodule`
 - **每日随机图片（风景｜二次元｜福利姬）** (`每日随机图片（风景｜二次元｜福利姬）`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/PicView.sgmodule`
 - **PikPak解锁** (`PikPak解锁`)
@@ -2909,9 +2909,9 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prevent_DNS_Leaks.sgmodule`
 - **京东&淘宝历史价格** (`京东&淘宝历史价格`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/price.sgmodule`
-- **Prime-Video-Dualsub.conf** (`Prime-Video-Dualsub.conf`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prime-Video-Dualsub-2.sgmodule`
 - **Prime Video Dualsub** (`Prime Video Dualsub`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prime-Video-Dualsub-2.sgmodule`
+- **Prime-Video-Dualsub.conf** (`Prime-Video-Dualsub.conf`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prime-Video-Dualsub.sgmodule`
 - **Prisma-照片编辑器** (`Prisma-照片编辑器`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prisma.sgmodule`
@@ -3495,20 +3495,20 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/switchgamepricemonitor.sgmodule`
 - **QX版网络打断请求** (`QX版网络打断请求`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/switchMode.sgmodule`
-- **Symbolab计算器** (`Symbolab计算器`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Symbolab-2.sgmodule`
 - **symbolab** (`symbolab`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/symbolab.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Symbolab-2.sgmodule`
+- **Symbolab计算器** (`Symbolab计算器`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Symbolab.sgmodule`
 - **🌐Fix T-mobile Wifi-Calling via DNS** (`🌐Fix T-mobile Wifi-Calling via DNS`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/t-mobile.sgmodule`
 - **台铃智能** (`台铃智能`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tailingintelligent.sgmodule`
 - **Talkatone分流及去广告** (`Talkatone分流及去广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2-2.sgmodule`
+- **Talkatone** (`Talkatone`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2.sgmodule`
 - **Talkatone分流代理** (`talkatone分流代理`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-3.sgmodule`
-- **Talkatone** (`Talkatone`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone.sgmodule`
 - **tangerine** (`tangerine`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tangerine.sgmodule`
 - **Tangtoutiao** (`Tangtoutiao`)
@@ -3586,6 +3586,8 @@
 - **腾讯大王卡动态免流@${env}** (`腾讯大王卡动态免流@${env}`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-tpl.sgmodule`
 - **腾讯视频去广告** (`腾讯视频去广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads-2.sgmodule`
+- **腾讯视频** (`tencentvideo`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads.sgmodule`
 - **腾讯系** (`腾讯系`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent.sgmodule`
@@ -3607,8 +3609,6 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencentridecode.sgmodule`
 - **TencentSports.sgmodule** (`TencentSports.sgmodule`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TencentSports.sgmodule`
-- **腾讯视频** (`tencentvideo`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencentvideo_splash_ad_block.sgmodule`
 - **Hey腾讯视频！** (`Hey腾讯视频！`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencentvideoadblock.sgmodule`
 - **Hey腾讯视频HD！** (`Hey腾讯视频HD！`)
@@ -3945,7 +3945,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vif.sgmodule`
 - **唯品会** (`唯品会`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vipshop.sgmodule`
-- **vista看天下** (`vista看天下`)
+- **Vista看天下** (`Vista看天下`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule`
 - **看理想 去广告** (`Vistopia`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Vistopia.sgmodule`
@@ -3983,10 +3983,10 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WakeupSchedule_remove_ads.sgmodule`
 - **Wake瑜伽** (`Wake瑜伽`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wakeyj.sgmodule`
-- **WallCraft解锁专业版** (`WallCraft解锁专业版`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft-2.sgmodule`
 - **wallcraft** (`wallcraft`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wallcraft.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft-2.sgmodule`
+- **WallCraft解锁专业版** (`WallCraft解锁专业版`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft.sgmodule`
 - **沃尔玛去广告** (`沃尔玛去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Walmart_remove_ads.sgmodule`
 - **万词王** (`万词王`)

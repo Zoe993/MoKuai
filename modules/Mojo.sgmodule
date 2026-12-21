@@ -1,0 +1,13 @@
+#!name=Mojo: Subtitles&Reels
+#!desc=Mojo: Subtitles & Reels 解锁 Pro
+#!category=🐹 BOBO Premium
+#!author=Marol62926[https://github.com/Marol62926/MarScrpt]
+#!homepage=https://apps.apple.com/app/id1434861974
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Mojo.png
+#!date=2026-01-21
+
+[Script]
+Mojo = type=http-response, pattern=https://api.revenuecat.com/v1/(receipts|subscribers)/*, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Mojo/JS/Mojo.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.revenuecat.com

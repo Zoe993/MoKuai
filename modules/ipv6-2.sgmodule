@@ -1,7 +1,7 @@
-#!name=ipv6開關模塊
-#!desc=接管ipv6流量
-#!category=去广告
-#!author=ConsHorGod
+#!name=IPv6
+#!desc=IPv6 加 VIF
+#!category=IPv6
+#!author=BlackSpacee
 
 [General]
 ipv6 = true

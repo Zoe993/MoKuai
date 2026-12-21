@@ -1,13 +1,12 @@
-#!name=WallCraft解锁专业版
-#!desc=WallCraft解锁专业版  软件版本：2.8.3
-#!category=🐹 BOBO Premium
-#!author=浥轻尘yqc007[https://github.com/yqc007/QuantumultX]
-#!homepage=https://apps.apple.com/app/id1348676585
-#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Wallcraft.png
-#!date=2026-01-21
+#!name=wallcraft
+#!desc=WallCraft解锁永久专业版
+#!category=去广告
+#!author=yqc007
+#!homepage=https://yfamilys.com
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/wallcraft.png
 
 [Script]
-WallCraftFProCrack = type=http-response, pattern=^https?:\/\/billing-ios\.wallpaperscraft\.com\/verify_receipt\/remove_ads$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/WallCraft/JS/WallCraftFProCrack.js, requires-body=true
+WallCraft = type=http-response, pattern=^https?:\/\/billing-ios\.wallpaperscraft\.com\/verify_receipt\/remove_ads$, script-path=https://raw.githubusercontent.com/yqc007/QuantumultX/master/WallCraftFProCrack.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% *.wallpaperscraft.com

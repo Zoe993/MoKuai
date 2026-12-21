@@ -1,13 +1,13 @@
-#!name=Netflix-Dualsub.conf
-#!desc=BOBO Rules · QuantumultX/Dualsub/Netflix-Dualsub.conf
-#!category=😍BOBO Enhance
+#!name=Netflix Dualsub
+#!desc=Netflix subtitles add-ons
+#!category=🐹 BOBO Enhance
 #!author=狗哥Neurogram-R[https://github.com/Neurogram-R]
 #!homepage=https://www.icloud.com/shortcuts/8ec4a2a3af514282bf27a11050f39fc2
-#!date=2025-08-01
+#!date=2026-01-21
 
 [Script]
-Dualsub = type=http-response, pattern=https:\/\/.+nflxvideo.net\/\?o=\d+&v=\d+&e=.+, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/QuantumultX/Dualsub/JS/Dualsub.js, requires-body=true
-Dualsub_2 = type=http-request, pattern=https:\/\/setting.nflxvideo.net\/\?action=(g|s)et, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/QuantumultX/Dualsub/JS/Dualsub.js, requires-body=true
+Netflix-Dualsub = type=http-response, pattern=https:\/\/.+nflxvideo.net\/\?o=\d+&v=\d+&e=.+, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Dualsub/JS/Dualsub.js, requires-body=true, timeout=30, max-size=0
+Netflix-Dualsub-Setting = type=http-request, pattern=https:\/\/setting.nflxvideo.net\/\?action=(g|s)et, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Dualsub/JS/Dualsub.js, requires-body=true, max-size=0
 
 [MITM]
 hostname = %APPEND% *.nflxvideo.net

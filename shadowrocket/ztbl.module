@@ -8,6 +8,5 @@ ztbl=type=http-response,pattern=http:\/\/newtest\.zoooy111\.com\/mobile\.php\/Us
 
 
 
-mobile.php
 [MITM]
 hostname = %APPEND% newtest.zoooy111.com,newtest.zoooy111.com
