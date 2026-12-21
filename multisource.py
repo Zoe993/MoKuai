@@ -2963,6 +2963,7 @@ def main():
         conv.update_readme("README.md", sources)
     conv.write_modules_index()
     changed = 0
+    added = 0
     total = 0
     for fn in os.listdir("modules"):
         if not fn.endswith(".sgmodule"):
@@ -2971,14 +2972,17 @@ def main():
         with open(os.path.join("modules", fn), "rb") as fh:
             if prev_hashes.get(fn) != hashlib.sha256(fh.read()).hexdigest():
                 changed += 1
+                if fn not in prev_hashes:
+                    added += 1
     beijing = datetime.timezone(datetime.timedelta(hours=8))
     with open("stats.json", "w", encoding="utf-8") as fh:
         json.dump({"date": datetime.datetime.now(beijing).date().isoformat(),
-                   "updated": changed, "total": total},
+                   "added": added, "updated": changed - added,
+                   "total": total},
                   fh, ensure_ascii=False)
         fh.write("\n")
-    print("stats: %d modules added/changed this sync, %d total"
-          % (changed, total))
+    print("stats: %d added, %d updated this sync, %d total"
+          % (added, changed - added, total))
     by_site = {}
     for w in winners:
         by_site[w["site"]] = by_site.get(w["site"], 0) + 1
