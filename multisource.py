@@ -380,9 +380,43 @@ def catalog_nutrepo():
     return out
 
 
+def catalog_bobo():
+    # BOBO Module Hub (Zoe 2026-12-21): data.json indexes the
+    # BOBOLAOSHIV587/Rules repo; each item carries a raw direct link
+    # and its native platform. Bare .js entries are scripts, not
+    # modules. Aggregator, so factor below the original sources.
+    data = json.loads(fetch(
+        "https://module-hub.bobolaoshi.workers.dev/data.json"))
+    items = data.get("items") or []
+    if not items:
+        raise ValueError("bobo data.json has no items")
+    out = []
+    for item in items:
+        fmt = item.get("platform")
+        url = item.get("snippetRaw") or ""
+        if fmt not in ("surge", "loon", "qx") or not url:
+            continue
+        if item.get("isJs") or url.lower().endswith(".js"):
+            continue  # bare scripts are not modules
+        authors = ", ".join(a.get("name", "")
+                            for a in item.get("authors", []))
+        hint = os.path.splitext(item.get("file") or
+                                os.path.basename(
+                                    urllib.parse.urlparse(url).path))[0]
+        out.append(cand("BOBO Module Hub", item.get("name", hint), url,
+                        fmt, author=authors,
+                        category=item.get("category", ""),
+                        desc=item.get("desc", ""), hint=hint,
+                        factor=0.95))
+    if not out:
+        raise ValueError("bobo data.json yielded no modules")
+    return out
+
+
 CATALOGS = [catalog_rulehub, catalog_ddgksf, catalog_ree,
             catalog_zhiaon, catalog_kelee, catalog_longdark,
-            catalog_gholts, catalog_yfamilys, catalog_nutrepo]
+            catalog_gholts, catalog_yfamilys, catalog_nutrepo,
+            catalog_bobo]
 
 
 # ------------------------------------------------------------ converters

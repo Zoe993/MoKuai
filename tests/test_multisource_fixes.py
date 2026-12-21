@@ -165,6 +165,37 @@ class MultisourceFixesTest(unittest.TestCase):
                          {"scripts/nested/test file.js", "scripts/old.js",
                           "scripts/relative.js"})
 
+    def test_catalog_bobo_parses_platforms_and_skips_scripts(self):
+        payload = json.dumps({"items": [
+            {"name": "甲", "platform": "surge", "isJs": False,
+             "file": "Jia.sgmodule", "category": "去广告", "desc": "d",
+             "authors": [{"name": "a1"}],
+             "snippetRaw": "https://example.test/Jia.sgmodule"},
+            {"name": "乙", "platform": "qx", "isJs": True,
+             "file": "Yi.js", "authors": [],
+             "snippetRaw": "https://example.test/Yi.js"},
+            {"name": "丙", "platform": "loon", "isJs": False,
+             "file": "Bing.plugin", "authors": [{"name": "a2"}],
+             "snippetRaw": "https://example.test/Bing.plugin"},
+        ]})
+        with patch.object(m, "fetch", return_value=payload):
+            got = m.catalog_bobo()
+        self.assertEqual([(c["name"], c["format"]) for c in got],
+                         [("甲", "surge"), ("丙", "loon")])
+        self.assertTrue(all(c["site"] == "BOBO Module Hub" for c in got))
+
+    def test_catalog_bobo_empty_index_fails_closed(self):
+        with patch.object(m, "fetch", return_value='{"items": []}'):
+            with self.assertRaises(ValueError):
+                m.catalog_bobo()
+
+    def test_huangdou_is_excluded_from_any_source(self):
+        excluded = {"黄豆短剧VIP解锁", "黄豆短剧"}
+        kinds = {m.kind_key(e) for e in excluded}
+        self.assertTrue(m.filtered_module(
+            "黄豆短剧VIP解锁", m.kind_key("黄豆短剧VIP解锁"), "",
+            excluded, kinds))
+
     def test_fetch_delegates_security_and_preserves_user_agent_timeout(self):
         with patch.object(m.conv, "fetch", return_value="ok") as fetch:
             self.assertEqual(m.fetch("https://example.test/", ua="Loon", timeout=7), "ok")
