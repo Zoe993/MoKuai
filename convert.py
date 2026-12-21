@@ -62,6 +62,8 @@ class YamlError(Exception):
 
 
 def _scalar(text):
+    if text.strip() in ("#!replace", "#!append"):
+        return ""
     text = text.strip()
     if text == "" or text in ("~", "null", "Null", "NULL"):
         return None
@@ -189,6 +191,8 @@ def parse_yaml(text):
             key, value = kv
             key = _scalar(key) if key[:1] in "'\"" else key
             pos += 1
+            if value.strip() in ("#!replace", "#!append"):
+                value = ""  # Stash merge directive, block follows
             if value in ("|", "|-", "|+", ">", ">-", ">+"):
                 out[key] = parse_block_scalar(indent, value)
             elif value == "":
@@ -297,6 +301,7 @@ def subst(text, arguments=None):
     quoted ("{{{x}}}"), switch/number values stay bare. Stripping the
     modifier unquoted produced invalid JSON like {'tgapp':Telegram}
     (audit 2026-12-09, 455 places)."""
+    text = str(text).replace("$${args.", "\x00args.")
     def _sub(m):
         name, modifier = m.group(1), m.group(2)
         if modifier == "|json" and arguments is not None:
@@ -308,7 +313,7 @@ def subst(text, arguments=None):
                     return "{{{%s}}}" % arg_name(name)
             return '"{{{%s}}}"' % arg_name(name)
         return "{{{%s}}}" % arg_name(name)
-    return ARG_RE.sub(_sub, str(text))
+    return ARG_RE.sub(_sub, text).replace("\x00args.", "${args.")
 
 
 def fmt_default(value):
@@ -338,7 +343,9 @@ def fmt_argument_value(value):
 # name) is unknown to Surge and makes it warn "使用了未知策略的规则" for
 # every such rule, so it is mapped to a {{{policy}}} module argument
 # defaulting to Proxy (the usual Surge proxy group name).
-SURGE_BUILTIN_POLICIES = {"DIRECT", "REJECT", "REJECT-DROP", "REJECT-TINYGIF"}
+SURGE_BUILTIN_POLICIES = {"DIRECT", "REJECT", "REJECT-DROP",
+                          "REJECT-NO-DROP", "REJECT-TINYGIF", "CELLULAR",
+                          "CELLULAR-ONLY", "HYBRID", "NO-HYBRID"}
 STASH_PROXY_POLICIES = {"PROXY", "GLOBAL"}
 
 
@@ -486,11 +493,21 @@ def convert(data, source_name=""):
             rule_lines.append("# %s" % item["__comment__"])
             continue
         line = subst(item, arguments)
+        if re.match(r"MATCH\s*,", line):
+            # Stash MATCH is the catch-all; a module FINAL would shadow
+            # the profile rule list, so it is dropped like FINAL.
+            notes.append("MATCH 兜底规则已移除（模块内 FINAL 会遮蔽配置规则）。")
+            continue
         # Stash rule types with no Surge counterpart (manual.nssurge.com/
         # rules/overview.html type index): DST-PORT is DEST-PORT, and
         # NETWORK,TCP/UDP is PROTOCOL,TCP/UDP in Surge.
+        line = re.sub(r"DOMAIN-REGEX,\.(?=[,)])", "DOMAIN-WILDCARD,*",
+                      line)
+        line = re.sub(r"DOMAIN-REGEX,([^,()]+)",
+                      r"URL-REGEX,^https?://(?:\1)(?::\\d+)?/", line)
         line = re.sub(r"\bDST-PORT(?=,)", "DEST-PORT", line)
-        line = re.sub(r"\bNETWORK(?=,(?:TCP|UDP)\b)", "PROTOCOL", line)
+        line = re.sub(r"\bNETWORK,([A-Za-z]+)",
+                      lambda m: "PROTOCOL," + m.group(1).upper(), line)
         # IP-CIDR carrying an IPv6 range is IP-CIDR6 in Surge
         line = re.sub(r"\bIP-CIDR(?=,[0-9A-Fa-f]*:)", "IP-CIDR6", line)
         if re.match(r"IP-CIDR6?,", line) and "no-resolve" not in line:
@@ -629,10 +646,51 @@ def convert(data, source_name=""):
             continue
         line = subst(item, arguments).strip()
         m = re.match(r"^(\S+)\s+(response-jq|request-jq|"
-                     r"response-replace-regex|request-replace-regex)\s+(.*)$",
+                     r"response-replace-regex|request-replace-regex|"
+                     r"response-json-add|request-json-add|"
+                     r"response-json-del|request-json-del|"
+                     r"response-json-replace|request-json-replace)\s+(.*)$",
                      line, re.S)
         if not m:
             notes.append("body-rewrite 行无法识别，已跳过：%s" % line[:60])
+            continue
+        if "-json-" in m.group(2):
+            # Stash json-add/del/replace -> Surge jq (path omits leading .)
+            _pat, _kw, _tail = m.group(1), m.group(2), m.group(3).strip()
+            _kind = "http-response-jq" if _kw.startswith("response") \
+                else "http-request-jq"
+            def _jqpath(_p):
+                _p = _p[1:] if _p.startswith(".") else _p
+                _out = ""
+                for _seg in re.split(r"\.|(?=\[)", _p):
+                    if not _seg:
+                        continue
+                    if _seg.startswith("["):
+                        _out += _seg
+                    elif re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", _seg):
+                        _out += "." + _seg
+                    else:
+                        _out += '["%s"]' % _seg.replace('"', '\\"')
+                return _out
+            if _kw.endswith("-del"):
+                _paths = [t for t in re.split(r"[,\s]+", _tail) if t]
+                _expr = "del(%s)" % ", ".join(_jqpath(t) for t in _paths)
+            else:
+                _mm = re.match(r"^(\S+)\s+(.+)$", _tail, re.S)
+                if not _mm:
+                    notes.append("body-rewrite json 行无法识别，已跳过：%s"
+                                 % line[:60])
+                    continue
+                _path = _jqpath(_mm.group(1))
+                if _kw.endswith("-add"):
+                    _expr = "if %s == null then %s = %s end" % (
+                        _path, _path, _mm.group(2).strip())
+                else:
+                    _expr = ("if %s != false and %s != null "
+                             "then %s = %s end" % (_path, _path, _path,
+                                                   _mm.group(2).strip()))
+            body_lines.append("%s %s '%s'" % (
+                _kind, _pat, _expr.replace("'", "\\u0027")))
             continue
         pattern, stash_kw, tail = m.group(1), m.group(2), m.group(3).strip()
         surge_kw = body_map[stash_kw]
@@ -675,7 +733,8 @@ def convert(data, source_name=""):
     providers = data.get("script-providers") or {}
     script_lines = []
     cron_scripts = ((data.get("cron") or {}).get("script") or []) if isinstance(data.get("cron"), dict) else []
-    for item in list(http.get("script") or []) + list(cron_scripts):
+    event_scripts = ((data.get("event") or {}).get("script") or []) if isinstance(data.get("event"), dict) else []
+    for item in list(http.get("script") or []) + list(cron_scripts) + list(event_scripts):
         if not isinstance(item, dict):
             continue
         sname = str(item.get("name", "script"))
@@ -691,7 +750,15 @@ def convert(data, source_name=""):
             notes.append("脚本 %s 无远程 script-provider URL，已跳过。" % sname)
             continue
         parts = []
-        if item.get("cron"):
+        if item.get("event"):
+            _ev = str(item["event"]).lower()
+            if _ev not in ("network-changed", "engine-started"):
+                notes.append("event.script 事件 %s 无 Surge 等价，已跳过。"
+                             % _ev)
+                continue
+            parts.append("type=event")
+            parts.append("event-name=%s" % _ev)
+        elif item.get("cron"):
             parts.append("type=cron")
             parts.append('cronexp="%s"' % subst(item["cron"], arguments))
         else:
@@ -705,6 +772,11 @@ def convert(data, source_name=""):
                 parts.append("binary-body-mode=true")
             if item.get("max-size"):
                 parts.append("max-size=%s" % item["max-size"])
+        if item.get("engine") and str(item["engine"]).lower() in (
+                "jsc", "webview", "webkit"):
+            _eng = str(item["engine"]).lower()
+            parts.append("engine=%s" % ("webview" if _eng == "webkit"
+                                        else _eng))
         if item.get("timeout"):
             parts.append("timeout=%s" % item["timeout"])
         parts.append("script-path=%s" % url)
@@ -798,7 +870,7 @@ def convert(data, source_name=""):
             notes.append("http.%s 无 Surge 等价转换，已跳过。" % key)
     known_top = {"name", "desc", "description", "author", "homepage", "icon", "category",
                  "date", "version", "openUrl", "arguments", "arguments-version",
-                 "rules", "http", "script-providers", "cron"}
+                 "rules", "http", "script-providers", "cron", "event"}
     for key in data:
         if key not in known_top:
             notes.append("顶层字段 %s 无 Surge 等价转换，已跳过。" % key)

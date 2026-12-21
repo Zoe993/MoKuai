@@ -328,3 +328,138 @@ class UpstreamFollowTest(unittest.TestCase):
                 self.path, "https://example.test/hongguo.sgmodule",
                 fetch_fn=lambda url, bad=bad: bad)
             self.assertEqual((status, text), ("kept", None))
+
+
+class SyntaxAudit20261221Test(unittest.TestCase):
+    """Official-syntax audit fixes (Surge/Loon/QX/Stash/SR/Egern)."""
+
+    def cand(self, fmt):
+        return dict(name="t", kind="t", site="test",
+                    url="https://example.test/t", format=fmt)
+
+    def convert(self, fmt, text):
+        out, _extras, _cov, _ratio = m.convert_candidate(
+            self.cand(fmt), text)
+        return out
+
+    def test_qx_script_request_is_request_side(self):
+        out = self.convert("qx",
+            "^https://a.test/ url script-request-header "
+            "https://example.test/s.js\n"
+            "^https://b.test/ url script-request-body "
+            "https://example.test/s.js\n"
+            "hostname = a.test, b.test\n")
+        self.assertIn("type=http-request", out)
+        self.assertNotIn("type=http-response", out)
+
+    def test_qx_echo_response_file_and_no_body_wait(self):
+        out = self.convert("qx",
+            "^https://a.test/ url echo-response application/json "
+            "echo-response https://example.test/data.json\n"
+            "^https://b.test/ url script-echo-response "
+            "https://example.test/s.js\n"
+            "hostname = a.test, b.test\n")
+        self.assertIn("data-type=file data=https://example.test/data.json",
+                      out)
+        self.assertNotIn("requires-body", out)
+
+    def test_qx_task_local_and_remote_sections(self):
+        out = self.convert("qx",
+            "[task_local]\n0 8 * * * https://example.test/cron.js\n"
+            "[filter_remote]\nhttps://example.test/list.txt\n"
+            "[rewrite_local]\n^https://a.test/ url reject-200\n"
+            "hostname = a.test\n")
+        self.assertIn('type=cron, cronexp="0 8 * * *"', out)
+        self.assertNotIn("list.txt", out)
+
+    def test_rule_fixes(self):
+        b, args = m.ModuleBuilder(), {}
+        self.assertEqual(m.fix_rule("DOMAIN,example.com", b, args),
+                         "DOMAIN,example.com,DIRECT")
+        self.assertEqual(
+            m.fix_rule("host-wildcard,*.example.com,reject", b, args),
+            "DOMAIN-WILDCARD,*.example.com,REJECT")
+        self.assertEqual(
+            m.fix_rule("host,x.test,proxy,force-cellular", b, args),
+            "DOMAIN,x.test,{{{policy}}}")
+        self.assertEqual(
+            m.fix_rule("DOMAIN,x.test,REJECT-TINYGIF", b, args),
+            "DOMAIN,x.test,REJECT-TINYGIF")
+        self.assertEqual(
+            m.fix_rule("DOMAIN,x.test,CELLULAR-ONLY", b, args),
+            "DOMAIN,x.test,CELLULAR-ONLY")
+        self.assertIn('URL-REGEX,"^https://x.test/a{1,3}",REJECT',
+                      m.fix_rule("URL-REGEX,^https://x.test/a{1,3},REJECT",
+                                 b, args))
+
+    def test_loon_dsl_redirect_mock_header_multi(self):
+        out = self.convert("loon",
+            "#!name=t\n[Rewrite]\n"
+            "response if ${url} ~= /^https:\\/\\/a\\.test\\// then "
+            'redirect(307, "https://b.test/")\n'
+            "response if ${url} ~= /^https:\\/\\/c\\.test\\// then "
+            'response.body.mock("application/json", `{"a":1}`, 201)\n'
+            "request if ${url} ~= /^https:\\/\\/d\\.test\\// then "
+            'request.header.set("X-A", "1") | reject_dict\n'
+            "[MitM]\nhostname = a.test, c.test, d.test\n")
+        self.assertIn("https://b.test/ 307", out)
+        self.assertIn("status-code=201", out)
+        self.assertIn("header-replace X-A 1", out)
+        self.assertIn('data="{}"', out)
+
+    def test_loon_classic_header_and_argument_placeholders(self):
+        out = self.convert("loon",
+            "#!name=t\n[Rewrite]\n"
+            "^https://a.test/ header-add X-A 1\n"
+            "[Script]\n"
+            "http-response ^https://a.test/ script-path="
+            "https://example.test/s.js, argument=[{CountryCode}], "
+            "binary-body-mode=1\n"
+            "[Argument]\nCountryCode = select,CN,tag=地区\n"
+            "[MitM]\nhostname = a.test\n")
+        self.assertIn("http-request ^https://a.test/ header-add X-A 1", out)
+        self.assertIn("argument=CountryCode={{{CountryCode}}}", out)
+        self.assertIn("binary-body-mode=true", out)
+
+    def test_loon_script_cron_literal_and_network_changed(self):
+        out = self.convert("loon",
+            "#!name=t\n[Script]\n"
+            'cron "0 8 * * *" then script("https://example.test/c.js")\n'
+            'network-changed then script("https://example.test/n.js")\n')
+        self.assertIn('type=cron, cronexp="0 8 * * *"', out)
+        self.assertIn("type=event, event-name=network-changed", out)
+
+    def test_surge_script_cronexp_quoted_and_template_dropped(self):
+        out = self.convert("surge",
+            "#!name=t\n[Script]\n"
+            "a = type=cron, cronexp=*/5 * * * *, "
+            "script-path=https://example.test/a.js\n"
+            "b = type=http-response, pattern=^https://a.test/, "
+            "script-path=${baseUrl}/b.js\n")
+        self.assertIn('cronexp="*/5 * * * *"', out)
+        self.assertNotIn("${baseUrl}", out)
+
+    def test_map_local_loon_mock_options(self):
+        line = m.fix_map_local_line(
+            "^https://a.test/ data-type=json "
+            "data-path=https://example.test/d.json status-code=200")
+        self.assertIn("data-type=file", line)
+        self.assertIn("data=https://example.test/d.json", line)
+        self.assertNotIn("data-path", line)
+
+    def test_egern_native_yaml(self):
+        out = self.convert("egern",
+            "name: t\ndescription: d\n"
+            "rules:\n  - domain:\n      match: ads.test\n"
+            "      policy: REJECT\n"
+            "url_rewrites:\n  - match: ^https://a.test/\n"
+            "    location: http://reject-dict/\n"
+            "scriptings:\n  - name: s\n"
+            "    http_response:\n      match: ^https://a.test/\n"
+            "      body_required: true\n"
+            "    script_url: https://example.test/s.js\n"
+            "mitm:\n  hostnames:\n    - a.test\n")
+        self.assertIn("DOMAIN,ads.test,REJECT", out)
+        self.assertIn('data="{}"', out)
+        self.assertIn("type=http-response", out)
+        self.assertIn("hostname = %APPEND% a.test", out)

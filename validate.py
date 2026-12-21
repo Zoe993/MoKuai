@@ -75,7 +75,7 @@ RULE_TYPES = {
 # Built-in policies: policies/built-in.html + policies/reject.html.
 BUILTIN_POLICIES = {
     "DIRECT", "REJECT", "REJECT-DROP", "REJECT-NO-DROP", "REJECT-TINYGIF",
-    "CELLULAR",
+    "CELLULAR", "CELLULAR-ONLY", "HYBRID", "NO-HYBRID",
 }
 REJECT_FAMILY = {"REJECT", "REJECT-DROP", "REJECT-NO-DROP", "REJECT-TINYGIF"}
 # Rule parameter applicability table: rules/overview.html.
@@ -101,7 +101,8 @@ KV_APPLIES = {
     "always-capture": None,           # any rule
     "update-interval": {"RULE-SET", "DOMAIN-SET"},
 }
-PROTOCOL_VALUES = {"TCP", "UDP", "HTTP", "HTTPS", "QUIC"}
+PROTOCOL_VALUES = {"TCP", "UDP", "HTTP", "HTTPS", "QUIC", "STUN",
+                   "MTProto", "DOH", "DOH3", "DOQ", "DOT", "DNS"}
 
 # --- http/url-rewrite.html ----------------------------------------------
 # Official actions only: header | 302 | 307 | reject (type may be omitted,
@@ -384,13 +385,16 @@ def check_rule_value(path, lineno, rtype, value):
         except ValueError:
             err(path, lineno, "%s value %r is not a CIDR range" % (rtype, v))
     elif rtype == "GEOIP":
-        if not re.fullmatch(r"[A-Z]{2}", v):
+        # rules/ip.html: two-letter code (case-insensitive) or UNKNOWN
+        if not re.fullmatch(r"[A-Za-z]{2}|UNKNOWN", v):
             err(path, lineno, "GEOIP value %r is not a country code" % v)
     elif rtype == "IP-ASN":
-        if not v.isdigit():
+        # rules/ip.html: bare number, AS-prefixed, or UNKNOWN
+        if not re.fullmatch(r"(AS)?\d+|UNKNOWN", v, re.I):
             err(path, lineno, "IP-ASN value %r is not a number" % v)
     elif rtype in ("DEST-PORT", "SRC-PORT", "IN-PORT"):
-        m = re.fullmatch(r"(\d+)(?:-(\d+))?", v)
+        # rules/source-and-port.html: number, range, or >=n / <=n
+        m = re.fullmatch(r"(?:>=|<=)?(\d+)(?:-(\d+))?", v)
         if not m or int(m.group(1)) > 65535 or \
                 (m.group(2) and int(m.group(2)) > 65535):
             err(path, lineno, "%s value %r is not a port/range" % (rtype, v))
@@ -400,14 +404,17 @@ def check_rule_value(path, lineno, rtype, value):
         except ValueError:
             err(path, lineno, "SRC-IP value %r is not an IP/CIDR" % v)
     elif rtype == "PROTOCOL":
-        if v.upper() not in PROTOCOL_VALUES:
+        if v.upper() not in {x.upper() for x in PROTOCOL_VALUES}:
             err(path, lineno, "PROTOCOL value %r not in %s"
                 % (v, sorted(PROTOCOL_VALUES)))
     elif rtype == "MAC-ADDRESS":
         if not re.fullmatch(r"([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}", v):
             err(path, lineno, "MAC-ADDRESS value %r is malformed" % v)
     elif rtype == "SUBNET":
-        if not re.match(r"^(TYPE|SSID|BSSID|ROUTER):", v):
+        # rules/protocol-and-network.html: TYPE:/SSID:/BSSID:/ROUTER:/
+        # MCCMNC: forms, plus bare legacy values
+        if ":" in v and not re.match(
+                r"^(TYPE|SSID|BSSID|ROUTER|MCCMNC):", v):
             err(path, lineno,
                 "SUBNET value %r wants TYPE:/SSID:/BSSID:/ROUTER: form" % v)
     elif rtype == "URL-REGEX":
@@ -860,6 +867,10 @@ def parse_kv_params(path, lineno, rest, known_keys, what):
 
 def check_cronexp(path, lineno, value, arguments):
     # scripting/cron.html: 5 fields, or 6 with leading seconds; quoted.
+    if " " in value.strip() and not value.strip().startswith(('"', "'")):
+        warn(path, lineno,
+             "cronexp value is unquoted (official form is "
+             'cronexp="0 8 * * *"; scripting/overview.html)')
     v = unquote(value)
     m = PLACEHOLDER_RE.fullmatch(v)
     if m:
@@ -1204,6 +1215,14 @@ def validate_file(path, jq_available):
             continue
         if "${args" in s:
             err(path, lineno, "residual Stash ${args} placeholder")
+        elif re.search(r"\$\{(?!\d+\})", s):
+            warn(path, lineno,
+                 "residual ${...} template placeholder (official form "
+                 "is {{{name}}}; profile/module.html)")
+        if "{{{{" in s:
+            warn(path, lineno,
+                 "quadruple-brace placeholder {{{{...}}}} "
+                 "(official form is {{{name}}})")
         if "http.mock" in s:
             err(path, lineno, "residual Stash http.mock")
         if s.startswith("[") and s.endswith("]"):

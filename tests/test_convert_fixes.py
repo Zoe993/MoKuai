@@ -37,4 +37,19 @@ class ConvertFixes(unittest.TestCase):
   s=self.render({'base64':'','status-code':204,'headers':{'X-Test':'yes'}});self.assertIn('data-type=base64 data=""',s);self.assertIn('status-code=204',s);self.assertIn('header=',s)
  def test_content_type(self):
   s=self.render({'text':'{}','headers':{'content-type':'custom/type'}}); h=base64.b64decode(re.search(r'header="([^"]*)"',s)[1]).decode();self.assertEqual(h,'content-type: custom/type')
+
+ def test_stash_syntax_audit(self):
+  text,_=c.convert({'name':'t','rules':['DOMAIN,ads.test,REJECT-NO-DROP','NETWORK,udp,REJECT','MATCH,DIRECT'],'http':{'body-rewrite':['^https://a.test/ response-json-del data.ads','^https://a.test/ response-json-add data.x 1'],'script':[{'name':'s','type':'response','match':'^https://a.test/','engine':'webkit'}]},'script-providers':{'s':{'url':'https://example.test/s.js'}},'event':{'script':[{'name':'s','event':'network-changed'}]}})
+  self.assertIn('DOMAIN,ads.test,REJECT-NO-DROP',text)
+  self.assertIn('PROTOCOL,UDP,REJECT',text)
+  self.assertNotIn('MATCH,',text); self.assertNotIn('FINAL,',text)
+  self.assertIn("del(.data.ads)",text)
+  self.assertIn('if .data.x == null',text)
+  self.assertIn('engine=webview',text)
+  self.assertIn('type=event,event-name=network-changed',text)
+ def test_args_escape_literal(self):
+  self.assertEqual(c.subst('$${args.region} ${args.x}',{}),'${args.region} {{{x}}}')
+ def test_mini_yaml_replace_directive(self):
+  data=c.parse_yaml('name: t\nrules: #!replace\n  - DOMAIN,a.test,REJECT\n')
+  self.assertEqual(data.get('rules'),['DOMAIN,a.test,REJECT'])
 if __name__=='__main__':unittest.main()
