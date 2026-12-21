@@ -1,15 +1,8 @@
 #!name=黄豆短剧VIP解锁
-#!desc=VIP解锁 + 去广告 + 完整播放（浏览器直接观看）
-#!category=18+
-#!author=Yu9191 Rewrite
-#!homepage=https://github.com/Yu9191/Rewrite
-#!date=2026-09-01
-#!arguments=arg_307ac59f:info
-#!arguments-desc=日志级别: off / error / warn / info(默认) / debug / all
+#!desc=VIP解锁 + 去广告（原Yu9191脚本已404，改用Lxtx9 URL重写+body透传版，含全部线路域名）
 
 [Script]
-黄豆短剧请求 = type=http-request, pattern=^https?:\/\/(cocoaview\.cc|hdmgdj\.com|sxqirtho\.top|qicuknlj\.top|ferncider\.cc|hvthtcpa\.top|onyxripple\.cc|vivifable\.top|kucvcxrv\.cc|larkgarden\.top|niniharbor\.top|larksummit\.icu|lzlukvca\.cc)\/api\/(drama\/play|up\/episodePreview|up\/unlock|up\/access|up\/subscribe), script-path=https://raw.githubusercontent.com/Yu9191/Rewrite/main/huangdouduanju/dist/huangdou.js, requires-body=true, binary-body-mode=true, timeout=30, argument=logLevel={{{arg_307ac59f}}}, max-size=-1
-黄豆短剧 = type=http-response, pattern=^https?:\/\/(cocoaview\.cc|hdmgdj\.com|sxqirtho\.top|qicuknlj\.top|ferncider\.cc|hvthtcpa\.top|onyxripple\.cc|vivifable\.top|kucvcxrv\.cc|larkgarden\.top|niniharbor\.top|larksummit\.icu|lzlukvca\.cc)\/api\/.+, script-path=https://raw.githubusercontent.com/Yu9191/Rewrite/main/huangdouduanju/dist/huangdou.js, requires-body=true, binary-body-mode=true, timeout=30, argument=logLevel={{{arg_307ac59f}}}, max-size=-1
+黄豆短剧 = type=http-request,pattern=^https?://((cocoaview|c4d5heq9z4|oizllcyh|wutgpzuv|kkdrep8cb2|pmihlvee|hooqkujp|iwgsqufx|eyeonneb|t44sct5xk4|mc26jct3j|mykm6z4g6|29enau7g|ev2u5w44cd|ug5v43w8nu|epdapwvf4|ferncider|onyxripple|kucvcxrv|lzlukvca)\.cc|(hddj(01|02|03|08|09|22)|hdmgdj)\.com|([a-d]\.hddj001|hddj0[1-4])\.cc|(sxqirtho|qicuknlj|hvthtcpa|vivifable|larkgarden|niniharbor)\.top|larksummit\.icu)/api/.*,requires-body=false,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/hdvip_ios_surge.js,timeout=20
 
 [MITM]
-hostname = %APPEND% cocoaview.cc, *.cocoaview.cc, hdmgdj.com, *.hdmgdj.com, sxqirtho.top, *.sxqirtho.top, qicuknlj.top, *.qicuknlj.top, ferncider.cc, *.ferncider.cc, hvthtcpa.top, *.hvthtcpa.top, onyxripple.cc, *.onyxripple.cc, vivifable.top, *.vivifable.top, kucvcxrv.cc, *.kucvcxrv.cc, larkgarden.top, *.larkgarden.top, niniharbor.top, *.niniharbor.top, larksummit.icu, *.larksummit.icu, lzlukvca.cc, *.lzlukvca.cc
+hostname = %APPEND% cocoaview.cc, c4d5heq9z4.cc, oizllcyh.cc, wutgpzuv.cc, kkdrep8cb2.cc, pmihlvee.cc, hooqkujp.cc, iwgsqufx.cc, eyeonneb.cc, t44sct5xk4.cc, mc26jct3j.cc, mykm6z4g6.cc, 29enau7g.cc, ev2u5w44cd.cc, ug5v43w8nu.cc, epdapwvf4.cc, ferncider.cc, onyxripple.cc, kucvcxrv.cc, lzlukvca.cc, hddj01.com, hddj02.com, hddj03.com, hddj08.com, hddj09.com, hddj22.com, hdmgdj.com, a.hddj001.cc, b.hddj001.cc, c.hddj001.cc, d.hddj001.cc, hddj01.cc, hddj02.cc, hddj03.cc, hddj04.cc, sxqirtho.top, qicuknlj.top, hvthtcpa.top, vivifable.top, larkgarden.top, niniharbor.top, larksummit.icu
