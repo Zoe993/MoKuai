@@ -189,10 +189,11 @@ class MultisourceFixesTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 m.catalog_bobo()
 
-    def test_huangdou_is_excluded_from_any_source(self):
-        excluded = {"黄豆短剧VIP解锁", "黄豆短剧"}
+    def test_huangdou_is_not_excluded(self):
+        # Zoe 2026-12-21 改口：BOBO 来源的黄豆短剧模块不排除
+        excluded = m.conv.load_excluded()
         kinds = {m.kind_key(e) for e in excluded}
-        self.assertTrue(m.filtered_module(
+        self.assertFalse(m.filtered_module(
             "黄豆短剧VIP解锁", m.kind_key("黄豆短剧VIP解锁"), "",
             excluded, kinds))
 

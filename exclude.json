@@ -1,1 +1,1 @@
-{"excluded":["DNSLeakGuard","DNSLeakGuard_Custom","黄豆短剧VIP解锁","黄豆短剧"],"reason":"DNSLeakGuard：Stash 专有 DNS 策略，Surge 模块无等价功能，转换后为空模块；Zoe 2026-12-08 要求移除。黄豆短剧：Zoe 2026-12-21 决定不弄了并删除全部相关文件，任何来源（含 BOBO）都不得带回。自动发现时跳过，不再纳入。"}
+{"excluded":["DNSLeakGuard","DNSLeakGuard_Custom"],"reason":"DNSLeakGuard：Stash 专有 DNS 策略，Surge 模块无等价功能，转换后为空模块；Zoe 2026-12-08 要求移除。自动发现时跳过，不再纳入。"}
