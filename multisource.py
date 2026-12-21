@@ -56,6 +56,39 @@ def normalize_kelee(text):
     return text.replace(KELEE_OLD, KELEE_NEW)
 
 
+def normalize_original(fmt, raw):
+    """Clean a native-format original before publishing it for the
+    other clients' import buttons (checked against official syntax
+    2026-12-21): strip BOM/CRLF (246/404 Shadowrocket originals
+    carried a BOM before #!name), rename Stash's non-official
+    http.rewrite key to http.url-rewrite (stash.wiki HTTP rewrite
+    page; the unknown key is silently ignored, losing the rule),
+    drop QX main-config section headers from remote-rewrite files
+    (QX rejects them with Invalid Line), and drop bare junk lines
+    inside Shadowrocket/Egern [Script] sections, whose rows are
+    always `name = type=...`."""
+    text = raw.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
+    if fmt == "stash" and not re.search(r"(?m)^\s+url-rewrite\s*:", text):
+        text = re.sub(r"(?m)^(\s+)rewrite(\s*:)", r"\1url-rewrite\2", text)
+    if fmt == "qx":
+        text = re.sub(r"(?mi)^\[(rewrite_local|mitm|filter_local|"
+                      r"task_local)\]\s*\n", "", text)
+    if fmt in ("shadowrocket", "egern"):
+        out, section = [], None
+        for line in text.split("\n"):
+            head = re.match(r"^\[([^\]]+)\]\s*$", line.strip())
+            if head:
+                section = head.group(1)
+            elif section == "Script":
+                stripped = line.strip()
+                if stripped and not stripped.startswith("#") \
+                        and "=" not in stripped:
+                    continue
+            out.append(line)
+        text = "\n".join(out)
+    return text
+
+
 def _script_key(line):
     """(pattern, script-path) identity of a Script row, or None."""
     pat = re.search(r"pattern=([^,]+)", line)
@@ -2877,6 +2910,7 @@ def main():
                 ext = format_ext.get(fmt, ".txt")
             rel = "%s/%s%s" % (directory, stem, ext)
             os.makedirs(directory, exist_ok=True)
+            raw = normalize_original(fmt, raw)
             with open(rel, "w", encoding="utf-8") as fh:
                 fh.write(raw if raw.endswith("\n") else raw + "\n")
             keep_originals.add(rel)

@@ -463,3 +463,33 @@ class SyntaxAudit20261221Test(unittest.TestCase):
         self.assertIn('data="{}"', out)
         self.assertIn("type=http-response", out)
         self.assertIn("hostname = %APPEND% a.test", out)
+
+    def test_normalize_original_shadowrocket_bom_crlf_junk(self):
+        raw = ("\ufeff#!name=t\r\n[Script]\r\n"
+               "x=type=http-response,pattern=^https://a.test/,"
+               "script-path=https://example.test/x.js\r\n"
+               "mobile.php\r\n[MITM]\r\n"
+               "hostname = %APPEND% a.test\r\n")
+        out = m.normalize_original("shadowrocket", raw)
+        self.assertTrue(out.startswith("#!name=t\n"))
+        self.assertNotIn("\r", out)
+        self.assertNotIn("mobile.php\n", out.replace("x.js", ""))
+        self.assertIn("hostname = %APPEND% a.test", out)
+
+    def test_normalize_original_stash_http_rewrite_key(self):
+        raw = ("name: t\nhttp:\n  rewrite:\n"
+               "    - ^https://a.test/ - reject\n")
+        out = m.normalize_original("stash", raw)
+        self.assertIn("  url-rewrite:", out)
+        self.assertNotIn("\n  rewrite:", out)
+        # An existing url-rewrite key is left alone (no duplicate).
+        raw2 = raw.replace("rewrite:", "url-rewrite:")
+        self.assertEqual(m.normalize_original("stash", raw2), raw2)
+
+    def test_normalize_original_qx_section_headers_dropped(self):
+        raw = ("[rewrite_local]\n^https://a.test/ url reject\n"
+                "[mitm]\nhostname = a.test\n")
+        out = m.normalize_original("qx", raw)
+        self.assertNotIn("[rewrite_local]", out)
+        self.assertNotIn("[mitm]", out)
+        self.assertIn("hostname = a.test", out)
