@@ -2,7 +2,7 @@
 #!desc=解锁会员/金币视频 去广告 拦截篡改（Surge 版，原作者@Lxtx9，脚本转发作者服务器处理）
 
 [Script]
-黄豆短剧 = type=http-request,pattern=^https?://(cocoaview|wutgpzuv)\.cc/api/.*,requires-body=true,max-size=1048576,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/hdvip_ios_surge.js,timeout=20
+黄豆短剧 = type=http-request,pattern=^https?://(cocoaview|wutgpzuv|oizllcyh|t44sct5xk4)\.cc/api/.*,requires-body=true,max-size=1048576,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/hdvip_ios_surge.js,timeout=20
 
 [MITM]
-hostname = %APPEND% cocoaview.cc, wutgpzuv.cc
+hostname = %APPEND% cocoaview.cc, wutgpzuv.cc, oizllcyh.cc, t44sct5xk4.cc
