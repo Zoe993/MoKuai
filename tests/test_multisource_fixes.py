@@ -189,6 +189,27 @@ class MultisourceFixesTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 m.catalog_bobo()
 
+    def test_catalog_qsoyq_parses_tables_and_skips_api_rows(self):
+        page = ("<h2>去广告</h2><table><tr><td>哔哩哔哩</td>"
+                "<td><a href=https://raw.githubusercontent.com/qsoyq/"
+                "stash/main/override/ad/bilibili.stoverride>仓库地址</a></td>"
+                "<td><a href=https://link.stash.ws/install-override/x>"
+                "安装地址</a></td><td></td></tr>"
+                "<tr><td>在线API条目</td>"
+                "<td><a href=https://p.19940731.xyz/api/stash/stoverride/x>"
+                "在线API</a></td><td></td><td></td></tr></table>")
+        with patch.object(m, "fetch", return_value=page):
+            got = m.catalog_qsoyq()
+        self.assertEqual([(c["name"], c["format"], c["category"])
+                          for c in got],
+                         [("哔哩哔哩", "stash", "去广告")])
+        self.assertTrue(all(c["site"] == "qsoyq/stash" for c in got))
+
+    def test_catalog_qsoyq_empty_page_fails_closed(self):
+        with patch.object(m, "fetch", return_value="<html>no rows</html>"):
+            with self.assertRaises(ValueError):
+                m.catalog_qsoyq()
+
     def test_huangdou_is_not_excluded(self):
         # Zoe 2026-12-21 改口：BOBO 来源的黄豆短剧模块不排除
         excluded = m.conv.load_excluded()

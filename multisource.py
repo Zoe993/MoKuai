@@ -413,10 +413,39 @@ def catalog_bobo():
     return out
 
 
+def catalog_qsoyq():
+    # qsoyq Stash override collection (Zoe 2026-12-21):
+    # docs.19940731.xyz tables link raw .stoverride files in the
+    # qsoyq/stash repo. The two p.19940731.xyz online-API rows are
+    # skipped: unreachable when checked and their install links do
+    # not match the row names. Aggregator factor like BOBO.
+    html = fetch("https://docs.19940731.xyz/Stash/stoverride/")
+    out, seen, category = [], set(), ""
+    for m in re.finditer(
+            r"<h2[^>]*>([^<]+)</h2>|<tr>\s*<td>([^<]+)</td>\s*"
+            r"<td><a href=([^\s>]+)>", html):
+        if m.group(1):
+            category = m.group(1).strip()
+            continue
+        name, url = m.group(2).strip(), m.group(3).strip("\"'")
+        if not url.startswith("https://raw.githubusercontent.com/") \
+                or not url.endswith(".stoverride") or url in seen:
+            continue
+        seen.add(url)
+        hint = os.path.basename(
+            urllib.parse.urlparse(url).path)[:-len(".stoverride")]
+        out.append(cand("qsoyq/stash", name, url, "stash",
+                        author="qsoyq", category=category,
+                        hint=hint, factor=0.95))
+    if not out:
+        raise ValueError("qsoyq page yielded no overrides")
+    return out
+
+
 CATALOGS = [catalog_rulehub, catalog_ddgksf, catalog_ree,
             catalog_zhiaon, catalog_kelee, catalog_longdark,
             catalog_gholts, catalog_yfamilys, catalog_nutrepo,
-            catalog_bobo]
+            catalog_bobo, catalog_qsoyq]
 
 
 # ------------------------------------------------------------ converters
