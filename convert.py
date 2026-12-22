@@ -1180,7 +1180,9 @@ def write_modules_index(path="modules.json"):
                     }
     except (OSError, ValueError):
         pass
+    manual_files = set()
     for manual_path in load_manual():
+        manual_files.add(os.path.basename(manual_path))
         source_by_file[os.path.basename(manual_path)] = "手工"
         try:
             with open(manual_path, encoding="utf-8") as fh:
@@ -1236,7 +1238,14 @@ def write_modules_index(path="modules.json"):
                 "popularity": meta.get("popularity"),
                 "sites_count": meta.get("sites_count"),
                 "candidates_count": meta.get("candidates_count"),
-                "formats": formats_by_file.get(fn) or _manual_formats(fn),
+                # manual modules: native-format originals in repo
+                # (FORMAT_FOLLOW) must show even if sources.json
+                # still carries a stale surge-only entry
+                "formats": ({**(formats_by_file.get(fn) or {}),
+                             **_manual_formats(fn)}
+                            if fn in manual_files
+                            else formats_by_file.get(fn)
+                            or _manual_formats(fn)),
                 "url": REPO_RAW + "modules/" + urllib.parse.quote(fn),
             })
     with open(path, "w", encoding="utf-8") as fh:

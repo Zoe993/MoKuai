@@ -13,5 +13,6 @@
  "modules/ck-tk.sgmodule",
  "modules/huangdou.sgmodule",
  "modules/haijiao.sgmodule",
- "modules/HaiJiao-2.sgmodule"
+ "modules/HaiJiao-2.sgmodule",
+ "modules/siri-llm.sgmodule"
 ]

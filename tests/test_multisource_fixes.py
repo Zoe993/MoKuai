@@ -241,6 +241,59 @@ class MultisourceFixesTest(unittest.TestCase):
         self.assertEqual(
             m.FORMAT_FOLLOW["loon/haijiao.lpx"][0], "loon")
 
+    def test_siri_llm_follow_fuse(self):
+        # Zoe 2026-12-22: Siri 大模型加进融合，骨架跟随作者上游，
+        # 同类 donor 只融验证增量，各格式原版跟随
+        self.assertIn("modules/siri-llm.sgmodule", m.FOLLOW_FUSE)
+        self.assertNotIn("modules/siri-llm.sgmodule", m.NO_FUSION)
+        self.assertEqual(
+            m.UPSTREAM_FOLLOW["modules/siri-llm.sgmodule"],
+            "https://raw.githubusercontent.com/SirilLM/siri-llm/"
+            "main/Siri.LLM.sgmodule")
+        repo = Path(__file__).resolve().parents[1]
+        self.assertIn("modules/siri-llm.sgmodule",
+                      m.conv.load_manual(
+                          str(repo / "manual-modules.json")))
+        for rel, fmt in (("qx/siri-llm.conf", "qx"),
+                         ("loon/siri-llm.lpx", "loon"),
+                         ("stash/siri-llm.stoverride", "stash"),
+                         ("shadowrocket/siri-llm.module",
+                          "shadowrocket")):
+            self.assertEqual(m.FORMAT_FOLLOW[rel][0], fmt)
+
+    def test_follow_upstream_accepts_spaced_name_header(self):
+        text = "#!name = Siri 大模型\n#!desc=x\n\n[MITM]\n" \
+               "hostname = %APPEND% a.cc\n"
+        status, followed = m.follow_upstream(
+            "modules/__nonexistent_siri__.sgmodule", "https://x",
+            fetch_fn=lambda url: text)
+        self.assertEqual(status, "updated")
+
+    def test_format_follow_qx_bare_and_stash_yaml(self):
+        import os, tempfile
+        qx = ("^https://a\\.cc/ url script-echo-response "
+              "https://a.cc/x.js\n\nhostname = a.cc\n")
+        stash = "name: 'Siri 大模型'\ndesc: 'x'\n"
+        orig = dict(m.FORMAT_FOLLOW)
+        try:
+            m.FORMAT_FOLLOW.clear()
+            m.FORMAT_FOLLOW["qx/__t_siri__.conf"] = ("qx", "https://x/q")
+            m.FORMAT_FOLLOW["stash/__t_siri__.stoverride"] = \
+                ("stash", "https://x/s")
+            keep = set()
+            m.follow_format_originals(
+                keep, fetch_fn=lambda url: qx if url.endswith("/q")
+                else stash)
+            self.assertIn("qx/__t_siri__.conf", keep)
+            self.assertIn("stash/__t_siri__.stoverride", keep)
+        finally:
+            m.FORMAT_FOLLOW.clear()
+            m.FORMAT_FOLLOW.update(orig)
+            for rel in ("qx/__t_siri__.conf",
+                        "stash/__t_siri__.stoverride"):
+                if os.path.exists(rel):
+                    os.remove(rel)
+
     def test_huangdou_follow_accepts_chinese_argument_names(self):
         # 上游原样中文参数名不能冻住半同步
         text = ("#!name=黄豆短剧VIP解锁\n#!desc=x\n"

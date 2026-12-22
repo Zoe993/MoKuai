@@ -25731,15 +25731,19 @@
  {
   "file": "siri-llm.sgmodule",
   "name": "Siri 大模型",
-  "desc": "把 Siri 的通用问答和画图改成用你自己的大模型，写作工具和视觉智能也一并接管，每一项都能单独开关。\\n支持 Grok / Claude / GPT / Gemini / DeepSeek 和 OpenAI 兼容中转，设置面板里还能添加自己的服务商。\\n密钥和模型名可以在模块参数里填，也可以在设置面板里改：iOS 设置 > 千问 > 反馈与申诉。\\n状态看 Surge 的面板。",
+  "desc": "把 Siri 的通用问答和画图改成用你自己的大模型，写作工具和视觉智能也一并接管，每一项都能单独开关。\\n支持 Grok / Claude / ChatGPT / Gemini / DeepSeek 和 OpenAI 兼容中转，设置面板里还能添加自己的服务商。\\n密钥和模型名可以在模块参数里填，也可以在设置面板里改：iOS 设置 > 千问 > 反馈与申诉。\\n状态看 Surge 的面板。 融合来源：SirilLM/siri-llm（baby）。",
   "category": "功能增强",
-  "source": "son.zhiaon.top",
-  "updated_at": "2026-12-15",
+  "source": "SirilLM/siri-llm（baby）",
+  "updated_at": "2026-12-19",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/siri-llm.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/siri-llm.sgmodule",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/siri-llm.lpx",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/siri-llm.conf",
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/siri-llm.stoverride",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/siri-llm.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/siri-llm.sgmodule"
  },

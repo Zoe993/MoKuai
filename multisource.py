@@ -2344,6 +2344,21 @@ UPSTREAM_FOLLOW = {
     # Zoe 2026-12-22: 海角只用 haijiaovip.pages.dev 新源，删旧海角。
     "modules/haijiao.sgmodule":
         "https://haijiaovip.pages.dev/modules/haijiao.sgmodule",
+    # Zoe 2026-12-22: Siri 大模型加进融合，骨架跟随作者上游
+    # SirilLM/siri-llm（v1.7.0），同类 donor 只融验证增量。
+    "modules/siri-llm.sgmodule":
+        "https://raw.githubusercontent.com/SirilLM/siri-llm/main/"
+        "Siri.LLM.sgmodule",
+}
+
+# UPSTREAM_FOLLOW modules that still FUSE same-kind donors into the
+# followed skeleton (unlike NO_FUSION verbatim semi-sync): daily sync
+# pulls the author upstream as skeleton, then merges only verified,
+# non-conflicting incremental lines from other candidates and credits
+# actual contributors in #!desc.
+FOLLOW_FUSE = {"modules/siri-llm.sgmodule"}
+FOLLOW_FUSE_LABEL = {
+    "modules/siri-llm.sgmodule": "SirilLM/siri-llm（baby）",
 }
 
 # Native-format originals of NO_FUSION manual modules, followed
@@ -2361,6 +2376,20 @@ FORMAT_FOLLOW = {
         ("qx", "https://haijiaovip.pages.dev/haijiao.snippet"),
     "loon/haijiao.lpx":
         ("loon", "https://haijiaovip.pages.dev/modules/haijiao.lpx"),
+    # Siri 大模型各格式作者原版（Zoe 2026-12-22 融合接入）
+    "qx/siri-llm.conf":
+        ("qx", "https://raw.githubusercontent.com/SirilLM/siri-llm/"
+               "main/Siri.LLM.quanx.conf"),
+    "loon/siri-llm.lpx":
+        ("loon", "https://raw.githubusercontent.com/SirilLM/siri-llm/"
+                 "main/Siri.LLM.lpx"),
+    "stash/siri-llm.stoverride":
+        ("stash", "https://raw.githubusercontent.com/SirilLM/siri-llm/"
+                  "main/Siri.LLM.stoverride"),
+    "shadowrocket/siri-llm.module":
+        ("shadowrocket",
+         "https://raw.githubusercontent.com/SirilLM/siri-llm/main/"
+         "Siri.LLM.shadowrocket.sgmodule"),
 }
 
 
@@ -2371,7 +2400,17 @@ def follow_format_originals(keep_originals, fetch_fn=None):
     for rel, (fmt, url) in FORMAT_FOLLOW.items():
         try:
             raw = fetch_fn(url)
-            if "<html" in raw[:500].lower() or "#!name=" not in raw:
+            if "<html" in raw[:500].lower():
+                raise ValueError("not a module file")
+            if fmt == "qx":
+                # QX remote rewrite: bare rule lines + hostname line,
+                # no #!name header (official format)
+                ok = bool(re.search(r"(?m)^hostname\s*=", raw))
+            elif fmt == "stash":
+                ok = bool(re.search(r"(?m)^name\s*:", raw))
+            else:
+                ok = bool(re.search(r"(?m)^#!name\s*=", raw))
+            if not ok:
                 raise ValueError("not a module file")
             text = normalize_original(fmt, raw)
             if not text.endswith("\n"):
@@ -2401,7 +2440,7 @@ def follow_upstream(path, url, fetch_fn=None):
         print("WARNING upstream follow %s: fetch failed (%s); "
               "keeping existing file" % (path, exc), file=sys.stderr)
         return "kept", None
-    if not re.search(r"^#!name=.+", text, re.M) \
+    if not re.search(r"^#!name\s*=.+", text, re.M) \
             or "<html" in text[:500].lower():
         print("WARNING upstream follow %s: upstream is not a "
               "sgmodule; keeping existing file" % path,
@@ -2432,7 +2471,7 @@ def follow_upstream(path, url, fetch_fn=None):
 
 
 def fuse_modules(skeleton_text, skeleton_label, donors,
-                 banned_sections=()):
+                 banned_sections=(), credit_skeleton=False):
     """donors: [(candidate_dict, converted_text)] best-first.
     Returns (text, stats) where stats counts merged/invalid/duplicate/
     conflict lines and lists sources that actually contributed.
@@ -2513,7 +2552,7 @@ def fuse_modules(skeleton_text, skeleton_label, donors,
         # earlier contributors' credit must not disappear
         stats["sources"] = [s for s in old_credit.group(1).split("、")
                             if s]
-    if len(stats["sources"]) > 1:
+    if len(stats["sources"]) > 1 or credit_skeleton:
         credit = "融合来源：" + "、".join(stats["sources"]) + "。"
         desc = (desc + " " + credit).strip() if desc else credit
     if desc:
@@ -2870,7 +2909,7 @@ def main():
             manual_by_kind.setdefault(kind_key(m.group(1).strip()),
                                       (path, text))
     for kind, (path, text) in manual_by_kind.items():
-        if path in UPSTREAM_FOLLOW:
+        if path in UPSTREAM_FOLLOW and path not in FOLLOW_FUSE:
             # Semi-sync: follow the single upstream original verbatim.
             url = UPSTREAM_FOLLOW[path]
             status, followed = follow_upstream(path, url)
@@ -2886,6 +2925,42 @@ def main():
                            "no fusion/conversion" % status),
                 "losers": [brief(c)
                            for c, _ in results.get(kind, [])]}
+            continue
+        if path in FOLLOW_FUSE:
+            # Follow author upstream as skeleton, then fuse donors.
+            url = UPSTREAM_FOLLOW[path]
+            status, followed = follow_upstream(path, url)
+            skeleton = followed if status == "updated" else text
+            label = FOLLOW_FUSE_LABEL.get(path, "上游跟随")
+            entries = results.get(kind, [])
+            donors = sorted([(c, p[0], p[1]) for c, p in entries
+                             if p is not None],
+                            key=lambda e: e[0]["score"], reverse=True)
+            fused, fstats = fuse_modules(skeleton, label, donors,
+                                         credit_skeleton=True)
+            if validate_text(fused):
+                print("WARNING follow-fuse %s invalid; keeping "
+                      "existing file" % path, file=sys.stderr)
+                continue
+            manual_fused[path] = fused
+            manual_extras.update(fstats.get("extras", {}))
+            dedupe[kind] = {
+                "output": path,
+                "winner": {"site": label, "name": kind, "url": url,
+                           "manual": True},
+                "reason": ("upstream-follow skeleton (%s) fused +%d "
+                           "verified line(s) from %s; dropped "
+                           "invalid=%d duplicate=%d conflict=%d "
+                           "stale=%d" % (status, fstats["merged"],
+                                         "、".join(fstats["sources"]),
+                                         fstats["invalid"],
+                                         fstats["duplicate"],
+                                         fstats["conflict"],
+                                         fstats["stale_skipped"])),
+                "losers": [brief(c) for c, _ in entries]}
+            print("manual follow-fuse %s: %s +%d lines from %s"
+                  % (path, status, fstats["merged"],
+                     "、".join(fstats["sources"])))
             continue
         if path in NO_FUSION:
             print("manual verbatim (no fusion) %s" % path)
