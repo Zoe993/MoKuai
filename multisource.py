@@ -2324,7 +2324,8 @@ NO_MITM_FUSION = set()
 # 2026-12-16: HongGuo = native Surge module by 许舟 via son.zhiaon.top,
 # most complete version, no fusion/conversion/editing). Daily sync
 # must never fuse donor lines into these files.
-NO_FUSION = {"modules/HongGuoDuanJu.sgmodule"}
+NO_FUSION = {"modules/HongGuoDuanJu.sgmodule",
+             "modules/huangdou.sgmodule"}
 
 # Semi-sync (Zoe 2026-12-16: 同步的时候跟随他这个半半同步): NO_FUSION
 # modules listed here follow ONE upstream original verbatim -- daily
@@ -2334,7 +2335,48 @@ NO_FUSION = {"modules/HongGuoDuanJu.sgmodule"}
 UPSTREAM_FOLLOW = {
     "modules/HongGuoDuanJu.sgmodule":
         "https://son.zhiaon.top/m/hongguo.sgmodule",
+    # Zoe 2026-12-22: 黄豆只用 huangdouduanju.pages.dev 新源，
+    # 删 BOBO 版，其他来源黄豆不融回（manual kind 只作 donor，
+    # NO_FUSION 不融合）。
+    "modules/huangdou.sgmodule":
+        "https://huangdouduanju.pages.dev/modules/huangdou.sgmodule",
 }
+
+# Native-format originals of NO_FUSION manual modules, followed
+# verbatim from the same single upstream (Zoe 2026-12-22 黄豆）.
+# rel path -> (format, upstream url). Published through
+# normalize_original (QX section headers stripped) and exempted
+# from the format-directory cleanup; fetch failure keeps the
+# existing file.
+FORMAT_FOLLOW = {
+    "qx/huangdou.conf":
+        ("qx", "https://huangdouduanju.pages.dev/huangdou.snippet"),
+    "loon/huangdou.lpx":
+        ("loon", "https://huangdouduanju.pages.dev/modules/huangdou.lpx"),
+}
+
+
+def follow_format_originals(keep_originals, fetch_fn=None):
+    """Refresh FORMAT_FOLLOW files; register them in keep_originals
+    so the format-directory cleanup never deletes them."""
+    fetch_fn = fetch_fn or fetch
+    for rel, (fmt, url) in FORMAT_FOLLOW.items():
+        try:
+            raw = fetch_fn(url)
+            if "<html" in raw[:500].lower() or "#!name=" not in raw:
+                raise ValueError("not a module file")
+            text = normalize_original(fmt, raw)
+            if not text.endswith("\n"):
+                text += "\n"
+            os.makedirs(os.path.dirname(rel), exist_ok=True)
+            with open(rel, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            print("format follow %s <- %s: updated" % (rel, url))
+        except Exception as exc:
+            print("WARNING format follow %s failed (%s); keeping "
+                  "existing file" % (rel, exc), file=sys.stderr)
+        if os.path.exists(rel):
+            keep_originals.add(rel)
 
 
 def follow_upstream(path, url, fetch_fn=None):
@@ -2357,7 +2399,15 @@ def follow_upstream(path, url, fetch_fn=None):
               "sgmodule; keeping existing file" % path,
               file=sys.stderr)
         return "kept", None
-    errors = validate_text(text)
+    # Verbatim upstream may use non-ASCII argument names (黄豆
+    # 2026-12-22: 日志级别/解析站Token/解析站地址); the author
+    # publishes it that way and Zoe chose this source as-is, so
+    # those two validator complaints alone must not freeze the
+    # semi-sync. Every other validation error still keeps the file.
+    errors = [e for e in validate_text(text)
+              if "only letters, numbers, underscores" not in e
+              and "parameter names are letters, numbers, "
+                  "underscores only" not in e]
     if errors:
         print("WARNING upstream follow %s: upstream failed "
               "validation (%s); keeping existing file"
@@ -2944,6 +2994,7 @@ def main():
                 fh.write(raw if raw.endswith("\n") else raw + "\n")
             keep_originals.add(rel)
             w["formats"][fmt] = conv.REPO_RAW + rel
+    follow_format_originals(keep_originals)
     for directory in format_dirs.values():
         if os.path.isdir(directory):
             for fn in os.listdir(directory):

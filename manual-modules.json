@@ -10,5 +10,6 @@
  "modules/Sukka-Exclude-Reserved-IP.sgmodule",
  "modules/SplashAdGuard.sgmodule",
  "modules/HongGuoDuanJu.sgmodule",
- "modules/ck-tk.sgmodule"
+ "modules/ck-tk.sgmodule",
+ "modules/huangdou.sgmodule"
 ]

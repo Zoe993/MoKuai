@@ -1124,6 +1124,26 @@ def normalize_category(category, name="", desc=""):
     return "功能增强"
 
 
+def _manual_formats(fn):
+    """Format buttons for hand-maintained modules: surge plus any
+    native-format original with the same stem already in the repo
+    (e.g. huangdou qx/loon followed verbatim, Zoe 2026-12-22)."""
+    stem = fn[:-len(".sgmodule")]
+    formats = {"surge": REPO_RAW + "modules/" + urllib.parse.quote(fn)}
+    for fmt, directory, exts in (
+            ("loon", "loon", (".lpx", ".plugin")),
+            ("qx", "qx", (".conf",)),
+            ("stash", "stash", (".stoverride",)),
+            ("shadowrocket", "shadowrocket", (".module",)),
+            ("egern", "egern", (".sgmodule",))):
+        for ext in exts:
+            rel = "%s/%s%s" % (directory, stem, ext)
+            if os.path.exists(rel):
+                formats[fmt] = REPO_RAW + rel
+                break
+    return formats
+
+
 def write_modules_index(path="modules.json"):
     """Static index for the surge模块 web page: one JSON file instead of
     GitHub API + per-module fetches (unauthenticated API rate limits and
@@ -1216,9 +1236,7 @@ def write_modules_index(path="modules.json"):
                 "popularity": meta.get("popularity"),
                 "sites_count": meta.get("sites_count"),
                 "candidates_count": meta.get("candidates_count"),
-                "formats": formats_by_file.get(
-                    fn, {"surge": REPO_RAW + "modules/"
-                         + urllib.parse.quote(fn)}),
+                "formats": formats_by_file.get(fn) or _manual_formats(fn),
                 "url": REPO_RAW + "modules/" + urllib.parse.quote(fn),
             })
     with open(path, "w", encoding="utf-8") as fh:

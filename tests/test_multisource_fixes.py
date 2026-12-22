@@ -210,13 +210,59 @@ class MultisourceFixesTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 m.catalog_qsoyq()
 
-    def test_huangdou_is_not_excluded(self):
-        # Zoe 2026-12-21 改口：BOBO 来源的黄豆短剧模块不排除
-        excluded = m.conv.load_excluded()
-        kinds = {m.kind_key(e) for e in excluded}
-        self.assertFalse(m.filtered_module(
-            "黄豆短剧VIP解锁", m.kind_key("黄豆短剧VIP解锁"), "",
-            excluded, kinds))
+    def test_huangdou_single_source_semi_sync(self):
+        # Zoe 2026-12-22 定版：删 BOBO 黄豆，只用
+        # huangdouduanju.pages.dev 新源半同步，其他来源不融回
+        self.assertIn("modules/huangdou.sgmodule", m.NO_FUSION)
+        self.assertEqual(
+            m.UPSTREAM_FOLLOW["modules/huangdou.sgmodule"],
+            "https://huangdouduanju.pages.dev/modules/"
+            "huangdou.sgmodule")
+        repo = Path(__file__).resolve().parents[1]
+        self.assertIn("modules/huangdou.sgmodule",
+                      m.conv.load_manual(
+                          str(repo / "manual-modules.json")))
+        self.assertEqual(
+            m.FORMAT_FOLLOW["qx/huangdou.conf"][0], "qx")
+        self.assertEqual(
+            m.FORMAT_FOLLOW["loon/huangdou.lpx"][0], "loon")
+
+    def test_huangdou_follow_accepts_chinese_argument_names(self):
+        # 上游原样中文参数名不能冻住半同步
+        text = ("#!name=黄豆短剧VIP解锁\n#!desc=x\n"
+                "#!arguments=日志级别:info\n\n[Script]\n"
+                "x = type=http-request, pattern=^https://a\\.cc/, "
+                "script-path=https://a.cc/x.js, "
+                "argument=logLevel={{{日志级别}}}\n")
+        status, followed = m.follow_upstream(
+            "modules/__nonexistent_huangdou__.sgmodule", "https://x",
+            fetch_fn=lambda url: text)
+        self.assertEqual(status, "updated")
+        self.assertEqual(followed, text)
+
+    def test_format_follow_strips_qx_headers_and_keeps_on_failure(self):
+        import os, tempfile
+        keep = set()
+        raw = ("#!name=黄豆短剧VIP解锁\n\n[rewrite_local]\n"
+               "^https://a\\.cc/ url script-response-body "
+               "https://a.cc/x.js\n\n[mitm]\nhostname = a.cc\n")
+        cwd = os.getcwd()
+        with tempfile.TemporaryDirectory() as td:
+            os.chdir(td)
+            try:
+                m.follow_format_originals(keep, fetch_fn=lambda u: raw)
+                qx = open("qx/huangdou.conf").read()
+                self.assertNotIn("[rewrite_local]", qx)
+                self.assertNotIn("[mitm]", qx)
+                self.assertIn("qx/huangdou.conf", keep)
+                # 源挂了保留现版且仍豁免清理
+                def boom(u):
+                    raise OSError("down")
+                m.follow_format_originals(keep, fetch_fn=boom)
+                self.assertEqual(open("qx/huangdou.conf").read(), qx)
+                self.assertIn("qx/huangdou.conf", keep)
+            finally:
+                os.chdir(cwd)
 
     def test_fetch_delegates_security_and_preserves_user_agent_timeout(self):
         with patch.object(m.conv, "fetch", return_value="ok") as fetch:

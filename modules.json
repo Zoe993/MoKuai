@@ -13012,15 +13012,15 @@
   "name": "黄豆短剧VIP解锁",
   "desc": "VIP解锁 + 去广告 + 完整播放（浏览器直接观看）",
   "category": "会员解锁",
-  "source": "BOBO Module Hub",
-  "updated_at": "2026-09-04",
+  "source": "手工",
+  "updated_at": "2026-12-21",
   "popularity": 103,
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huangdou.sgmodule",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/huangdou.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/huangdou.plugin"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/huangdou.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huangdou.sgmodule"
  },
