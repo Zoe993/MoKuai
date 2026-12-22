@@ -23,6 +23,9 @@ DOMAIN-SUFFIX,domob.org,DIRECT,extended-matching
 DOMAIN-SUFFIX,yuhangrao.com,DIRECT,extended-matching
 DOMAIN,cpa.siriusrry.com,{{{policy}}},extended-matching
 DOMAIN-SUFFIX,topcashback.cn,DIRECT,extended-matching
+PROCESS-NAME,Skydive,{{{policy}}}
+DOMAIN-SUFFIX,bybitx.global,{{{policy}}}
+DOMAIN-SUFFIX,bybit.biz,{{{policy}}}
 DOMAIN,challenges.cloudflare.com,{{{policy}}},extended-matching
 DOMAIN-SUFFIX,withpersona.com,{{{policy}}},extended-matching
 DOMAIN-SUFFIX,segment.io,{{{policy}}},extended-matching

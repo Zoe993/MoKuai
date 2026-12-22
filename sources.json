@@ -3323,9 +3323,9 @@
   "site": "hub.kelee.one",
   "kind": "百度贴吧",
   "updated_at": "2026-10-02",
-  "popularity": 408,
+  "popularity": 407,
   "sites_count": 4,
-  "candidates_count": 8,
+  "candidates_count": 7,
   "fused_sources": [
    "hub.kelee.one（可莉🅥, app2smile）",
    "son.zhiaon.top（Kefat）",
@@ -4025,7 +4025,7 @@
   "url": "https://son.zhiaon.top/m/bilibili-10.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "哔哩哔哩合集",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -5034,13 +5034,13 @@
  {
   "name": "BoxJs",
   "output": "modules/boxjs-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/boxjs-rewrite-surge.sgmodule",
+  "url": "https://son.zhiaon.top/m/boxjs-4.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "boxjs",
   "updated_at": "2026-12-19",
-  "popularity": 615,
+  "popularity": 614,
   "sites_count": 6,
-  "candidates_count": 15,
+  "candidates_count": 14,
   "fused_sources": [
    "son.zhiaon.top（Servant9527）",
    "son.zhiaon.top（chavyleung）",
@@ -5340,7 +5340,7 @@
   "url": "https://son.zhiaon.top/m/caixinmedia-remove-ads.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "财新",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "popularity": 303,
   "sites_count": 3,
   "candidates_count": 3,
@@ -6528,7 +6528,7 @@
   "url": "https://son.zhiaon.top/m/claude-cookiecleaner.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "claudeloginreset",
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-21",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -11092,25 +11092,8 @@
   }
  },
  {
-  "name": "🍟 Fries: 🌐 General (Apple 分流)",
-  "output": "modules/fries-general-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/fries-general.sgmodule",
-  "site": "son.zhiaon.top",
-  "kind": "friesgeneralapple分流",
-  "updated_at": "2026-12-20",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "son.zhiaon.top（VirgilClyne (upstream), adapted）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general-2.sgmodule"
-  }
- },
- {
   "name": "🍟 Fries: 🌐 General Enhanced",
-  "output": "modules/fries-general.sgmodule",
+  "output": "modules/fries-general-2.sgmodule",
   "url": "https://son.zhiaon.top/m/general-mac.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "friesgeneral",
@@ -11123,8 +11106,25 @@
    "BOBO Module Hub（VirgilClyne）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/fries-general.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general-2.sgmodule",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/fries-general-2.plugin"
+  }
+ },
+ {
+  "name": "🍟 Fries: 🌐 General (Apple 分流)",
+  "output": "modules/fries-general.sgmodule",
+  "url": "https://son.zhiaon.top/m/fries-general.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "friesgeneralapple分流",
+  "updated_at": "2026-12-21",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（VirgilClyne (upstream), adapted）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general.sgmodule"
   }
  },
  {
@@ -11949,25 +11949,8 @@
   }
  },
  {
-  "name": "用户访问Github私有仓库",
-  "output": "modules/Github_Private-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Github_Private/Github_Private.sgmodule",
-  "site": "BOBO Module Hub",
-  "kind": "用户访问github私有仓库",
-  "updated_at": "2026-01-21",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "BOBO Module Hub（Sliverkiss, cmliu）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github_Private-2.sgmodule"
-  }
- },
- {
   "name": "Github Private",
-  "output": "modules/Github_Private.sgmodule",
+  "output": "modules/Github_Private-2.sgmodule",
   "url": "https://son.zhiaon.top/m/githubprivate.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "githubprivate",
@@ -11977,6 +11960,23 @@
   "candidates_count": 1,
   "fused_sources": [
    "son.zhiaon.top（blankmagic）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github_Private-2.sgmodule"
+  }
+ },
+ {
+  "name": "用户访问Github私有仓库",
+  "output": "modules/Github_Private.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Github_Private/Github_Private.sgmodule",
+  "site": "BOBO Module Hub",
+  "kind": "用户访问github私有仓库",
+  "updated_at": "2026-01-21",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "BOBO Module Hub（Sliverkiss, cmliu）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github_Private.sgmodule"
@@ -13552,26 +13552,8 @@
   }
  },
  {
-  "name": "海角社区 自动签到领金币",
-  "output": "modules/HaiJiao-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/HaiJiao/HaiJiao.conf",
-  "site": "BOBO Module Hub",
-  "kind": "海角社区自动签到领金币",
-  "updated_at": "2026-08-19",
-  "popularity": 102,
-  "sites_count": 1,
-  "candidates_count": 2,
-  "fused_sources": [
-   "BOBO Module Hub（BOBOLAOSHIV587, Gemini）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HaiJiao-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/HaiJiao-2.conf"
-  }
- },
- {
   "name": "海角社区解锁会员视频",
-  "output": "modules/HaiJiao.sgmodule",
+  "output": "modules/HaiJiao-3.sgmodule",
   "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/HaiJiao/HaiJiao.conf",
   "site": "BOBO Module Hub",
   "kind": "海角社区",
@@ -13585,24 +13567,9 @@
    "BOBO Module Hub（baby, CodeApe-Xiaoyin）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HaiJiao.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/HaiJiao.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/HaiJiao.plugin"
-  }
- },
- {
-  "name": "海角视频解锁VIP",
-  "output": "modules/haijiao.sgmodule",
-  "url": "https://son.zhiaon.top/m/haijiao.sgmodule",
-  "site": "son.zhiaon.top",
-  "kind": "海角视频",
-  "updated_at": "2026-11-14",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": null,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/haijiao.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HaiJiao-3.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/HaiJiao-3.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/HaiJiao-3.plugin"
   }
  },
  {
@@ -14644,25 +14611,6 @@
   }
  },
  {
-  "name": "黄豆短剧VIP解锁",
-  "output": "modules/huangdou.sgmodule",
-  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/HuangDouDuanJu/HuangDouDuanJu.conf",
-  "site": "BOBO Module Hub",
-  "kind": "黄豆短剧vip",
-  "updated_at": "2026-09-04",
-  "popularity": 103,
-  "sites_count": 1,
-  "candidates_count": 3,
-  "fused_sources": [
-   "BOBO Module Hub（baby）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huangdou.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/huangdou.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/huangdou.plugin"
-  }
- },
- {
   "name": "黄果短剧去广告",
   "output": "modules/huangguo.sgmodule",
   "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/HuangGuoDuanJu/HuangGuoDuanJu.conf",
@@ -15033,7 +14981,7 @@
   "url": "https://son.zhiaon.top/m/hupu-remove-ads.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "虎扑",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "popularity": 306,
   "sites_count": 3,
   "candidates_count": 6,
@@ -16051,25 +15999,8 @@
   }
  },
  {
-  "name": "ipv6開關模塊",
-  "output": "modules/ipv6-2-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/ipv6-2.sgmodule",
-  "site": "son.zhiaon.top",
-  "kind": "ipv6開關模塊",
-  "updated_at": "2026-12-19",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "son.zhiaon.top（ConsHorGod）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2-2.sgmodule"
-  }
- },
- {
   "name": "IPv6",
-  "output": "modules/ipv6-2.sgmodule",
+  "output": "modules/ipv6-2-2.sgmodule",
   "url": "https://son.zhiaon.top/m/ipv6.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "ipv",
@@ -16079,6 +16010,23 @@
   "candidates_count": 1,
   "fused_sources": [
    "son.zhiaon.top（BlackSpacee）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2-2.sgmodule"
+  }
+ },
+ {
+  "name": "ipv6開關模塊",
+  "output": "modules/ipv6-2.sgmodule",
+  "url": "https://son.zhiaon.top/m/ipv6-2.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "ipv6開關模塊",
+  "updated_at": "2026-12-19",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（ConsHorGod）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2.sgmodule"
@@ -16244,7 +16192,7 @@
   "url": "https://son.zhiaon.top/m/iringo-locationservice.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "iringolocationservice",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "popularity": 309,
   "sites_count": 3,
   "candidates_count": 9,
@@ -17282,18 +17230,18 @@
   }
  },
  {
-  "name": "JingDong",
+  "name": "京东",
   "output": "modules/JingDong.sgmodule",
-  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/JingDong.stoverride",
-  "site": "Rule-Hub",
+  "url": "https://raw.githubusercontent.com/qsoyq/stash/main/override/ad/jd.stoverride",
+  "site": "qsoyq/stash",
   "kind": "京东",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-01-04",
   "popularity": 609,
   "sites_count": 6,
   "candidates_count": 9,
   "fused_sources": [
-   "Rule-Hub",
    "qsoyq/stash（qsoyq）",
+   "Rule-Hub",
    "son.zhiaon.top（Kefat）",
    "son.zhiaon.top（奶思）",
    "Thelongdarkorg/loon-plugins（FFDNS）",
@@ -17798,7 +17746,7 @@
   "url": "https://son.zhiaon.top/m/kebidadushu-remove-ads.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "帆书",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
@@ -18242,7 +18190,7 @@
   "url": "https://son.zhiaon.top/m/kuaikancomic-remove-ads.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "快看漫画",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "popularity": 303,
   "sites_count": 3,
   "candidates_count": 3,
@@ -21366,7 +21314,7 @@
   "url": "https://son.zhiaon.top/m/mkz-remove-ads.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "漫客栈",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
@@ -22735,7 +22683,7 @@
   "url": "https://son.zhiaon.top/m/neteasenews-remove-ads.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "网易新闻",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "popularity": 203,
   "sites_count": 2,
   "candidates_count": 3,
@@ -25672,7 +25620,7 @@
   "url": "https://son.zhiaon.top/m/prevent-dns-leaks.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "dns防泄露",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
@@ -27772,7 +27720,7 @@
   "url": "https://son.zhiaon.top/m/routing-rules.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "trafficroutingrules",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-21",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -28111,13 +28059,13 @@
  {
   "name": "Script-Hub",
   "output": "modules/Script-Hub.sgmodule",
-  "url": "https://son.zhiaon.top/m/script-hub-surge-2.sgmodule",
+  "url": "https://son.zhiaon.top/m/script-hub.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "scripthub",
   "updated_at": "2026-12-19",
-  "popularity": 307,
+  "popularity": 306,
   "sites_count": 3,
-  "candidates_count": 7,
+  "candidates_count": 6,
   "fused_sources": [
    "son.zhiaon.top（Servant9527）",
    "nutrepo.com（Script-Hub-Org）"
@@ -28970,23 +28918,6 @@
   }
  },
  {
-  "name": "Siri 大模型",
-  "output": "modules/siri-llm.sgmodule",
-  "url": "https://son.zhiaon.top/m/siri-llm.sgmodule",
-  "site": "son.zhiaon.top",
-  "kind": "siri大模型",
-  "updated_at": "2026-12-15",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "son.zhiaon.top（baby）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/siri-llm.sgmodule"
-  }
- },
- {
   "name": " iRingo: ⭕ Siri & Spotlight β",
   "output": "modules/siri-macos-beta.sgmodule",
   "url": "https://son.zhiaon.top/m/siri-macos-beta.sgmodule",
@@ -29174,7 +29105,7 @@
   "url": "https://son.zhiaon.top/m/skip-proxy-lists-2.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "跳过代理列表",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -30011,7 +29942,7 @@
   "url": "https://son.zhiaon.top/m/spotify-ios15.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "spotify",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "popularity": 734,
   "sites_count": 7,
   "candidates_count": 34,
@@ -30972,25 +30903,8 @@
   }
  },
  {
-  "name": "Talkatone分流及去广告",
-  "output": "modules/talkatone-2-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/talkatone-2.sgmodule",
-  "site": "son.zhiaon.top",
-  "kind": "talkatone分流",
-  "updated_at": "2026-12-19",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "son.zhiaon.top（Servant9527）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2-2.sgmodule"
-  }
- },
- {
   "name": "Talkatone",
-  "output": "modules/talkatone-2.sgmodule",
+  "output": "modules/talkatone-2-2.sgmodule",
   "url": "https://son.zhiaon.top/m/talkatone.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "talkatone",
@@ -31003,9 +30917,26 @@
    "BOBO Module Hub（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/talkatone-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/talkatone-2.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2-2.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/talkatone-2-2.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/talkatone-2-2.plugin"
+  }
+ },
+ {
+  "name": "Talkatone分流及去广告",
+  "output": "modules/talkatone-2.sgmodule",
+  "url": "https://son.zhiaon.top/m/talkatone-2.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "talkatone分流",
+  "updated_at": "2026-12-21",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（Servant9527）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2.sgmodule"
   }
  },
  {
@@ -31326,7 +31257,7 @@
   "url": "https://son.zhiaon.top/m/task-3.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "自己收藏脚本",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -31697,8 +31628,26 @@
   }
  },
  {
-  "name": "腾讯视频去广告",
+  "name": "tencentvideo",
   "output": "modules/tencent-video-remove-ads-2.sgmodule",
+  "url": "https://raw.githubusercontent.com/Thelongdarkorg/loon-plugins/main/tencentvideo_splash_ad_block.plugin",
+  "site": "Thelongdarkorg/loon-plugins",
+  "kind": "tencentvideo",
+  "updated_at": "2026-09-24",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "Thelongdarkorg/loon-plugins（FFDNS）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads-2.sgmodule",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/tencent-video-remove-ads-2.plugin"
+  }
+ },
+ {
+  "name": "腾讯视频去广告",
+  "output": "modules/tencent-video-remove-ads.sgmodule",
   "url": "https://son.zhiaon.top/m/tencent-video-remove-ads.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "腾讯视频",
@@ -31714,27 +31663,9 @@
    "ddgksf2013.top（ZenmoFeiShi）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads-2.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/tencent-video-remove-ads-2.lpx",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/tencent-video-remove-ads-2.conf"
-  }
- },
- {
-  "name": "tencentvideo",
-  "output": "modules/tencent-video-remove-ads.sgmodule",
-  "url": "https://raw.githubusercontent.com/Thelongdarkorg/loon-plugins/main/tencentvideo_splash_ad_block.plugin",
-  "site": "Thelongdarkorg/loon-plugins",
-  "kind": "tencentvideo",
-  "updated_at": "2026-09-24",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "Thelongdarkorg/loon-plugins（FFDNS）"
-  ],
-  "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/tencent-video-remove-ads.plugin"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/tencent-video-remove-ads.lpx",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/tencent-video-remove-ads.conf"
   }
  },
  {
@@ -32086,7 +32017,7 @@
   "url": "https://son.zhiaon.top/m/testflightdownload-2.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "testflight直连",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -34101,7 +34032,7 @@
   "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/TxvideoAD.stoverride",
   "site": "Rule-Hub",
   "kind": "txvideoad",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-21",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -34903,20 +34834,22 @@
   }
  },
  {
-  "name": "Vista看天下",
+  "name": "vista看天下",
   "output": "modules/vistakantianxia.sgmodule",
-  "url": "https://son.zhiaon.top/m/vistakantianxia.sgmodule",
-  "site": "son.zhiaon.top",
+  "url": "https://yfamilys.com/module/vista.module",
+  "site": "yfamilys.com",
   "kind": "vista看天下",
-  "updated_at": "2026-12-09",
+  "updated_at": null,
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
+   "yfamilys.com",
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vistakantianxia.module"
   }
  },
  {
@@ -35141,13 +35074,14 @@
   "url": "https://son.zhiaon.top/m/vvebo-repair-2.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "vvebo时间线修复",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "popularity": 203,
   "sites_count": 2,
   "candidates_count": 3,
   "fused_sources": [
    "son.zhiaon.top（Servant9527）",
-   "hub.kelee.one（suiyuran, androidcn）"
+   "hub.kelee.one（suiyuran, androidcn）",
+   "son.zhiaon.top（suiyuran）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VVebo_repair.sgmodule",
@@ -35766,13 +35700,11 @@
   "fused_sources": [
    "son.zhiaon.top（@RuCu6）",
    "hub.kelee.one（RuCu6）",
-   "yfamilys.com",
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatadblock.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wechatadblock.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx"
   }
  },
  {
@@ -36000,7 +35932,7 @@
   "url": "https://son.zhiaon.top/m/weidian-remove-ads.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "微店",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "popularity": 203,
   "sites_count": 2,
   "candidates_count": 3,
@@ -36169,7 +36101,9 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": null,
+  "fused_sources": [
+   "yfamilys.com"
+  ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wfw.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wfw.module"
@@ -36271,7 +36205,9 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": null,
+  "fused_sources": [
+   "yfamilys.com"
+  ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/widgetsmith.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/widgetsmith.module"
@@ -36462,7 +36398,9 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": null,
+  "fused_sources": [
+   "yfamilys.com"
+  ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wnbsq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wnbsq.module"
@@ -39147,8 +39085,8 @@
   "candidates_count": 8,
   "fused_sources": [
    "son.zhiaon.top（elnfnoosm）",
-   "son.zhiaon.top（mickeu）",
    "son.zhiaon.top（Servant9527）",
+   "son.zhiaon.top（mickeu）",
    "ree.vki.im"
   ],
   "formats": {
@@ -40307,9 +40245,9 @@
   "site": "son.zhiaon.top",
   "kind": "知乎",
   "updated_at": "2026-12-09",
-  "popularity": 717,
+  "popularity": 716,
   "sites_count": 7,
-  "candidates_count": 17,
+  "candidates_count": 16,
   "fused_sources": [
    "son.zhiaon.top（奶思）",
    "son.zhiaon.top（MeChenCC）",
@@ -40851,7 +40789,7 @@
   "url": "https://son.zhiaon.top/m/zongheng-remove-ads.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "纵横小说",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,

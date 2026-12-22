@@ -1257,9 +1257,9 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Forward.sgmodule`
 - **盒马去广告** (`盒马去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Freshippo.sgmodule`
-- **🍟 Fries: 🌐 General (Apple 分流)** (`🍟 Fries: 🌐 General (Apple 分流)`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general-2.sgmodule`
 - **🍟 Fries: 🌐 General Enhanced** (`🍟 Fries: 🌐 General Enhanced`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general-2.sgmodule`
+- **🍟 Fries: 🌐 General (Apple 分流)** (`🍟 Fries: 🌐 General (Apple 分流)`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general.sgmodule`
 - **🍟 Fries: 🔓 MitM** (`🍟 Fries: 🔓 MitM`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-mitm.sgmodule`
@@ -1357,9 +1357,9 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GitHub.sgmodule`
 - **GitHub Error 429** (`GitHub Error 429`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github429.sgmodule`
-- **用户访问Github私有仓库** (`用户访问Github私有仓库`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github_Private-2.sgmodule`
 - **Github Private** (`Github Private`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github_Private-2.sgmodule`
+- **用户访问Github私有仓库** (`用户访问Github私有仓库`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github_Private.sgmodule`
 - **GitHub源文件重定向为Raw** (`GitHub源文件重定向为Raw`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GithubAutoRaw.sgmodule`
@@ -1541,12 +1541,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/hafusecurities.sgmodule`
 - **海尔服务小程序** (`海尔服务小程序`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/haierservice.sgmodule`
-- **海角社区 自动签到领金币** (`海角社区 自动签到领金币`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HaiJiao-2.sgmodule`
 - **海角社区解锁会员视频** (`海角社区解锁会员视频`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HaiJiao.sgmodule`
-- **海角视频解锁VIP** (`海角视频解锁VIP`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/haijiao.sgmodule`
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HaiJiao-3.sgmodule`
 - **海马爸比** (`海马爸比`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/haimababi.sgmodule`
 - **海豚优惠** (`海豚优惠`)
@@ -1665,8 +1661,6 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huabaozhitou.sgmodule`
 - **华彩生活** (`华彩生活`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huacaishenghuo.sgmodule`
-- **黄豆短剧VIP解锁** (`黄豆短剧VIP解锁`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huangdou.sgmodule`
 - **黄果短剧去广告** (`黄果短剧去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huangguo.sgmodule`
 - **黄油相机** (`黄油相机`)
@@ -1825,9 +1819,9 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ippurity.sgmodule`
 - **节点 IP 质量检测** (`节点 IP 质量检测`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/IPQuality.sgmodule`
-- **ipv6開關模塊** (`ipv6開關模塊`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2-2.sgmodule`
 - **IPv6** (`IPv6`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2-2.sgmodule`
+- **ipv6開關模塊** (`ipv6開關模塊`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipv6-2.sgmodule`
 - **爱奇艺签到** (`爱奇艺签到`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iqiyi-3-2.sgmodule`
@@ -1961,7 +1955,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jin10_splash_ad_block.sgmodule`
 - **金十数据去广告** (`金十数据去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Jin10Data_remove_ads.sgmodule`
-- **京东** (`JingDong`)
+- **京东** (`京东`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/JingDong.sgmodule`
 - **京东外卖 去广告** (`JingdongWaimai`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/JingdongWaimai.sgmodule`
@@ -3277,8 +3271,6 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SinaStock_remove_ads.sgmodule`
 - ** iRingo: ⭕ Siri & Search β** (` iRingo: ⭕ Siri & Search β`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/siri-beta.sgmodule`
-- **Siri 大模型** (`Siri 大模型`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/siri-llm.sgmodule`
 - ** iRingo: ⭕ Siri & Spotlight β** (` iRingo: ⭕ Siri & Spotlight β`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/siri-macos-beta.sgmodule`
 - ** Enable Siri Suggestions** (` Enable Siri Suggestions`)
@@ -3503,9 +3495,9 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/t-mobile.sgmodule`
 - **台铃智能** (`台铃智能`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tailingintelligent.sgmodule`
-- **Talkatone分流及去广告** (`Talkatone分流及去广告`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2-2.sgmodule`
 - **Talkatone** (`Talkatone`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2-2.sgmodule`
+- **Talkatone分流及去广告** (`Talkatone分流及去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2.sgmodule`
 - **Talkatone分流代理** (`talkatone分流代理`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-3.sgmodule`
@@ -3585,9 +3577,9 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-2.sgmodule`
 - **腾讯大王卡动态免流@${env}** (`腾讯大王卡动态免流@${env}`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-tpl.sgmodule`
-- **腾讯视频去广告** (`腾讯视频去广告`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads-2.sgmodule`
 - **腾讯视频** (`tencentvideo`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads-2.sgmodule`
+- **腾讯视频去广告** (`腾讯视频去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads.sgmodule`
 - **腾讯系** (`腾讯系`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent.sgmodule`
@@ -3945,7 +3937,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vif.sgmodule`
 - **唯品会** (`唯品会`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vipshop.sgmodule`
-- **Vista看天下** (`Vista看天下`)
+- **vista看天下** (`vista看天下`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule`
 - **看理想 去广告** (`Vistopia`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Vistopia.sgmodule`

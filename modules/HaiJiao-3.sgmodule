@@ -1,0 +1,18 @@
+#!name=海角社区解锁会员视频
+#!desc=海角社区解锁会员视频 融合来源：BOBO Module Hub（baby）、BOBO Module Hub（baby, chmg2025）、BOBO Module Hub（baby, CodeApe-Xiaoyin）。
+#!category=🐹 BOBO Premium
+#!author=baby[https://github.com/Yu9191/Rewrite]
+#!homepage=https://haijiao.com
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/HaiJiaoSheQu.png
+#!date=2026-08-23
+
+[Script]
+HaiJiao = type=http-response, pattern=^https?:\/\/(www\.)?haijiao\.com\/api\/(banner\/banner_list|attachment|topic\/\d+), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/HaiJiao/JS/JS-1/HaiJiao.js, requires-body=true
+HaiJiao_2 = type=http-response, pattern=^https?:\/\/ts\d+\.hj\d+\.top\/.*\.m3u8$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/HaiJiao/JS/JS-1/HaiJiao.js, requires-body=true
+海角社区 = type=http-response, pattern=https:\/\/(www\.haijiao|haijiao)\.com\/api\/(user\/current|topic\/\d+|banner\/banner_list), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/HaiJiao/JS/JS-2/HaiJiao.js, requires-body=true, max-size=0
+海角社区_2 = type=http-response, pattern=https:\/\/(www\.haijiao|haijiao)\.com\/api\/attachment, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/HaiJiao/JS/JS-2/HaiJiao.js, requires-body=true, max-size=0
+海角API = type=http-response, pattern=^https?:\/\/(www\.)?haijiao\.com\/api\/(banner\/banner_list|attachment|topic\/\d+), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/HaiJiao/JS/JS-4/HaiJiao.js, requires-body=true, timeout=20, max-size=-1
+海角m3u8 = type=http-response, pattern=^https?:\/\/ts\d+\.hj\d+\.top\/.*\.m3u8$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/HaiJiao/JS/JS-4/HaiJiao.js, requires-body=true, timeout=20, max-size=-1
+
+[MITM]
+hostname = %APPEND% haijiao.com, www.haijiao.com, *.hj260302818.top

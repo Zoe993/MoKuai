@@ -1,9 +1,9 @@
 #!name=纵横小说去广告
-#!desc=移除纵横小说开屏广告和弹窗（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）。
+#!desc=移除纵横小说开屏广告和弹窗（2026-12-10 更新）（2026-12-21 13:12 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）。
 #!category=去广告
 #!author=Servant9527
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/ZongHeng.png
-#!date=2026-12-17 21:33
+#!date=2026-12-21 13:12
 
 [URL Rewrite]
 (?i)^https:\/\/api1\.zongheng\.com\/iosapi\/system\/startup$ _ reject
@@ -14,4 +14,4 @@
 ^https://api2\.zongheng\.com/api/giftBag/bindingBag$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [MITM]
-hostname = %APPEND% api?.zongheng.com
+hostname = %APPEND% api*.zongheng.com, api?.zongheng.com

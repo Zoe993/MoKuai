@@ -1,9 +1,9 @@
 #!name=DNS防泄露
-#!desc=专为小白设计的DNS防泄露（2026-12-10 更新）（2026-12-17 21:33 更新）
+#!desc=专为小白设计的DNS防泄露（2026-12-10 更新）（2026-12-21 13:12 更新）
 #!category=功能增强
 #!author=Servant9527
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/Other_icon/120px/Prevent_DNS_Leaks.png
-#!date=2026-12-17 21:33
+#!date=2026-12-21 13:12
 #!arguments=policy:Proxy
 
 [Rule]

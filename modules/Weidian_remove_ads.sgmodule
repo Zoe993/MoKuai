@@ -1,9 +1,9 @@
 #!name=微店去广告
-#!desc=移除开屏广告、弹窗广告、猜你喜欢、猜你想搜、关注推荐，精简搜索页和我的页面。（2026-12-16 09:47:38 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
+#!desc=移除开屏广告、弹窗广告、猜你喜欢、猜你想搜、关注推荐，精简搜索页和我的页面。（2026-12-16 09:47:38 更新）（2026-12-21 13:12 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）。
 #!category=去广告
 #!author=Servant9527
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Weidian.png
-#!date=2026-12-17 21:33
+#!date=2026-12-21 13:12
 
 [Map Local]
 (?i)^https:\/\/thor\.weidian\.com\/ares\/home\.splash\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"

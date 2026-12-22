@@ -1,5 +1,5 @@
 #!name=腾讯视频净化
-#!desc=腾讯视频广告净化：开屏、前贴中插暂停、首页焦点与信息流、详情页横幅、个人中心；并清掉顶部频道栏被强推的专题标签。（由 Stash 覆写转换，源版本 2.1.0，2026-12-07）
+#!desc=腾讯视频全场景净化：开屏与预载排期、互动/贴片/暂停/信息流广告、激励挂件与活动浮层、个人中心及顶部强推专题标签，需 MitM。（由 Stash 覆写转换，源版本 2.2.0，2026-12-21）
 #!category=去广告
 #!author=your98k
 #!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/tengxunshipin.png
@@ -7,35 +7,41 @@
 #!arguments-desc=drop_more: 隐藏个人中心「更多功能」，true 开 / false 关。
 
 [General]
-force-http-engine-hosts = %APPEND% i.video.qq.com:80, iacc.qq.com:80, 119.29.29.98:80
+force-http-engine-hosts = %APPEND% i.video.qq.com:80, pbaccess.video.qq.com:80, tpbaccess.video.qq.com:80, iacc.qq.com:80
 
 [Rule]
-AND,((DOMAIN,iacc.stgw.qq.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,tacc.video.qq.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,i.video.qq.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,iacc.qq.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,config.ab.qq.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,rdelivery.qq.com),(PROTOCOL,QUIC)),REJECT
-DOMAIN,iacc.stgw.qq.com,REJECT
-DOMAIN,tacc.video.qq.com,REJECT
-AND,((DOMAIN,disp-qryapi.3g.qq.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,iacc.rec.qq.com),(PROTOCOL,QUIC)),REJECT
-AND,((IP-CIDR,113.108.28.233/32,no-resolve),(PROTOCOL,UDP)),REJECT
+AND,((PROTOCOL,QUIC),(OR,((DOMAIN,i.video.qq.com),(DOMAIN,pbaccess.video.qq.com),(DOMAIN,tpbaccess.video.qq.com),(DOMAIN,iacc.qq.com),(DOMAIN,config.ab.qq.com),(DOMAIN,rdelivery.qq.com)))),REJECT-NO-DROP
+AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,l.qq.com),(NOT,((DOMAIN,fairplay.l.qq.com)))),REJECT-NO-DROP
+AND,((NOT,((DOMAIN-WILDCARD,*))),(OR,((IP-CIDR,119.29.29.98/32,no-resolve),(IP-CIDR,113.108.28.233/32,no-resolve),(IP-CIDR,61.181.203.226/32,no-resolve)))),REJECT-NO-DROP
+DOMAIN,iacc.stgw.qq.com,REJECT-NO-DROP
+DOMAIN,tacc.video.qq.com,REJECT-NO-DROP
+URL-REGEX,^https?://(?:^)(?::\d+)?/(?:v6-)?accvideo\.wns\.qq\.com$,REJECT-NO-DROP
+DOMAIN,disp-qryapi.3g.qq.com,REJECT-NO-DROP
+DOMAIN,iacc.rec.qq.com,REJECT-NO-DROP
+DOMAIN,dp3.qq.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,gdt.qq.com,REJECT-NO-DROP
+URL-REGEX,^https?://(?:^)(?::\d+)?/(?:pgdt|adsmind|qzs|review)\.u?gdtimg\.com$,REJECT-NO-DROP
+DOMAIN,pgdt.gtimg.cn,REJECT-NO-DROP
+URL-REGEX,^https?://(?:^)(?::\d+)?/(?:wa|ugd)\.gtimg\.com$,REJECT-NO-DROP
+DOMAIN,amsweb-cdn-gz-1258344696.file.myqcloud.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,tanx.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,reachmax.cn,REJECT-NO-DROP
+DOMAIN-SUFFIX,miaozhen.com,REJECT-NO-DROP
 
 [URL Rewrite]
-^http://119\.29\.29\.98/d\?(?:.*&)?id=8296(?:&|$) _ reject
+^https?://ossgw\.alicdn\.com/creatives-assets/ _ reject
+^https?://video-(?:mobile-tech|public)-1258344701\.shiply-cdn\.qq\.com/reshub/qqvideo/(?:app_cold_launch_home_splash_|ams_immediate_wns/) _ reject
 
 [Header Rewrite]
-http-response ^https?://(?:i\.video|iacc|config\.ab|rdelivery)\.qq\.com/ header-del Alt-Svc
+http-response ^https?://(?:(?:i|t?pbaccess)\.video|iacc|config\.ab|rdelivery)\.qq\.com/ header-del Alt-Svc
 
-[Body Rewrite]
-http-response-jq ^https?://disp-qryapi\.3g\.qq\.com/v1/dispatch 'if (.unitResults | type) == "object" then .unitResults |= with_entries(if (.value | type) == "object" then .value |= (.endpoints = [] | .v6Endpoints = [] | .guarantees = [] | .v6Guarantees = []) else . end) else . end'
+[Map Local]
+^https://[\w-]+(?:\.[\w-]+)*\.l\.qq\.com/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
-txvideo-clean = type=http-request,pattern=^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$,requires-body=true,binary-body-mode=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/txvideo-ad.stash.js,script-update-interval=86400,argument=drop_more={{{drop_more}}}
-txvideo-clean_3 = type=http-response,pattern=^https?:\/\/iacc\.qq\.com\/(?:\?.*)?$,requires-body=true,binary-body-mode=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/txvideo-ad.stash.js,script-update-interval=86400,argument=drop_more={{{drop_more}}}
-txvideo-clean_4 = type=http-response,pattern=^https?:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$,requires-body=true,binary-body-mode=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/txvideo-ad.stash.js,script-update-interval=86400,argument=drop_more={{{drop_more}}}
-txvideo-clean_5 = type=http-response,pattern=^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$,requires-body=true,max-size=262144,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/txvideo-ad.stash.js,script-update-interval=86400,argument=drop_more={{{drop_more}}}
+txvideo-clean = type=http-request,pattern=^https?:\/\/(?:i|t?pbaccess)\.video\.qq\.com\/(?:trpc\.[^?]*)?(?:\?.*)?$,requires-body=true,binary-body-mode=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/txvideo-ad.stash.js,script-update-interval=86400,argument=drop_more={{{drop_more}}}
+txvideo-clean_2 = type=http-response,pattern=^https?:\/\/(?:(?:i|t?pbaccess)\.video\.qq\.com\/(?:trpc\.[^?]*)?|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTab(?:RemoteConfig|Toggle))(?:\?.*)?$,requires-body=true,binary-body-mode=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/txvideo-ad.stash.js,script-update-interval=86400,argument=drop_more={{{drop_more}}}
+txvideo-clean_3 = type=http-response,pattern=^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$,requires-body=true,max-size=262144,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/txvideo-ad.stash.js,script-update-interval=86400,argument=drop_more={{{drop_more}}}
 
 [MITM]
-hostname = %APPEND% i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, disp-qryapi.3g.qq.com
+hostname = %APPEND% i.video.qq.com, pbaccess.video.qq.com, tpbaccess.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, *.l.qq.com, -fairplay.l.qq.com, ossgw.alicdn.com, video-mobile-tech-1258344701.shiply-cdn.qq.com, video-public-1258344701.shiply-cdn.qq.com
