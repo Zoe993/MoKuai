@@ -12,5 +12,6 @@
  "modules/HongGuoDuanJu.sgmodule",
  "modules/ck-tk.sgmodule",
  "modules/huangdou.sgmodule",
- "modules/haijiao.sgmodule"
+ "modules/haijiao.sgmodule",
+ "modules/HaiJiao-2.sgmodule"
 ]
