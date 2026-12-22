@@ -227,6 +227,20 @@ class MultisourceFixesTest(unittest.TestCase):
         self.assertEqual(
             m.FORMAT_FOLLOW["loon/huangdou.lpx"][0], "loon")
 
+    def test_haijiao_single_source_semi_sync(self):
+        # Zoe 2026-12-22: 删旧海角，只用 haijiaovip.pages.dev 半同步
+        self.assertIn("modules/haijiao.sgmodule", m.NO_FUSION)
+        self.assertEqual(
+            m.UPSTREAM_FOLLOW["modules/haijiao.sgmodule"],
+            "https://haijiaovip.pages.dev/modules/haijiao.sgmodule")
+        repo = Path(__file__).resolve().parents[1]
+        self.assertIn("modules/haijiao.sgmodule",
+                      m.conv.load_manual(
+                          str(repo / "manual-modules.json")))
+        self.assertEqual(m.FORMAT_FOLLOW["qx/haijiao.conf"][0], "qx")
+        self.assertEqual(
+            m.FORMAT_FOLLOW["loon/haijiao.lpx"][0], "loon")
+
     def test_huangdou_follow_accepts_chinese_argument_names(self):
         # 上游原样中文参数名不能冻住半同步
         text = ("#!name=黄豆短剧VIP解锁\n#!desc=x\n"

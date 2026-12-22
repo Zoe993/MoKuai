@@ -12024,54 +12024,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/haierservice.sgmodule"
  },
  {
-  "file": "HaiJiao-2.sgmodule",
-  "name": "海角社区 自动签到领金币",
-  "desc": "自动抓取 haijiao.com 的 User-ID、Token、Cookie 及 User-Agent 并每日自动签到",
-  "category": "功能增强",
-  "source": "BOBO Module Hub",
-  "updated_at": "2026-08-19",
-  "popularity": 102,
-  "sites_count": 1,
-  "candidates_count": 2,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HaiJiao-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/HaiJiao-2.conf"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HaiJiao-2.sgmodule"
- },
- {
-  "file": "haijiao.sgmodule",
-  "name": "海角视频解锁VIP",
-  "desc": "海角视频20260822",
-  "category": "会员解锁",
-  "source": "son.zhiaon.top",
-  "updated_at": "2026-11-14",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/haijiao.sgmodule"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/haijiao.sgmodule"
- },
- {
-  "file": "HaiJiao.sgmodule",
-  "name": "海角社区解锁会员视频",
-  "desc": "海角社区解锁会员视频 融合来源：BOBO Module Hub（baby）、BOBO Module Hub（baby, chmg2025）、BOBO Module Hub（baby, CodeApe-Xiaoyin）。",
-  "category": "会员解锁",
-  "source": "BOBO Module Hub（baby）、BOBO Module Hub（baby, chmg2025）、BOBO Module Hub（baby, CodeApe-Xiaoyin）",
-  "updated_at": "2026-08-23",
-  "popularity": 109,
-  "sites_count": 1,
-  "candidates_count": 9,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HaiJiao.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/HaiJiao.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/HaiJiao.plugin"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HaiJiao.sgmodule"
- },
- {
   "file": "haimababi.sgmodule",
   "name": "海马爸比",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -36572,5 +36524,22 @@
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/zztx.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/zztx.sgmodule"
+ },
+ {
+  "file": "haijiao.sgmodule",
+  "name": "海角视频解锁VIP",
+  "desc": "海角视频20261222",
+  "category": "会员解锁",
+  "source": "手工",
+  "updated_at": "2026-12-22",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/haijiao.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/haijiao.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/haijiao.lpx"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/haijiao.sgmodule"
  }
 ]

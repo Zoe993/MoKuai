@@ -11,5 +11,6 @@
  "modules/SplashAdGuard.sgmodule",
  "modules/HongGuoDuanJu.sgmodule",
  "modules/ck-tk.sgmodule",
- "modules/huangdou.sgmodule"
+ "modules/huangdou.sgmodule",
+ "modules/haijiao.sgmodule"
 ]

@@ -2325,7 +2325,8 @@ NO_MITM_FUSION = set()
 # most complete version, no fusion/conversion/editing). Daily sync
 # must never fuse donor lines into these files.
 NO_FUSION = {"modules/HongGuoDuanJu.sgmodule",
-             "modules/huangdou.sgmodule"}
+             "modules/huangdou.sgmodule",
+             "modules/haijiao.sgmodule"}
 
 # Semi-sync (Zoe 2026-12-16: 同步的时候跟随他这个半半同步): NO_FUSION
 # modules listed here follow ONE upstream original verbatim -- daily
@@ -2340,6 +2341,9 @@ UPSTREAM_FOLLOW = {
     # NO_FUSION 不融合）。
     "modules/huangdou.sgmodule":
         "https://huangdouduanju.pages.dev/modules/huangdou.sgmodule",
+    # Zoe 2026-12-22: 海角只用 haijiaovip.pages.dev 新源，删旧海角。
+    "modules/haijiao.sgmodule":
+        "https://haijiaovip.pages.dev/modules/haijiao.sgmodule",
 }
 
 # Native-format originals of NO_FUSION manual modules, followed
@@ -2353,6 +2357,10 @@ FORMAT_FOLLOW = {
         ("qx", "https://huangdouduanju.pages.dev/huangdou.snippet"),
     "loon/huangdou.lpx":
         ("loon", "https://huangdouduanju.pages.dev/modules/huangdou.lpx"),
+    "qx/haijiao.conf":
+        ("qx", "https://haijiaovip.pages.dev/haijiao.snippet"),
+    "loon/haijiao.lpx":
+        ("loon", "https://haijiaovip.pages.dev/modules/haijiao.lpx"),
 }
 
 
