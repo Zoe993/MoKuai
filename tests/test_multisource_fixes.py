@@ -295,17 +295,28 @@ class MultisourceFixesTest(unittest.TestCase):
                     os.remove(rel)
 
     def test_huangdou_follow_accepts_chinese_argument_names(self):
-        # 上游原样中文参数名不能冻住半同步
+        # 上游中文参数名须改名为 Surge 合法名（validate 步骤无豁免，
+        # 2026-12-22 run #43 整轮发布被拦），不能原样放行
         text = ("#!name=黄豆短剧VIP解锁\n#!desc=x\n"
-                "#!arguments=日志级别:info\n\n[Script]\n"
+                "#!arguments=日志级别:info, 解析站Token:off, "
+                "解析站地址:https://a.cc\n"
+                "#!arguments-desc=日志级别: 说明\n\n[Script]\n"
                 "x = type=http-request, pattern=^https://a\\.cc/, "
                 "script-path=https://a.cc/x.js, "
-                "argument=logLevel={{{日志级别}}}\n")
+                "argument=logLevel={{{日志级别}}}"
+                "&parseToken={{{解析站Token}}}"
+                "&parseBase={{{解析站地址}}}\n")
         status, followed = m.follow_upstream(
             "modules/__nonexistent_huangdou__.sgmodule", "https://x",
             fetch_fn=lambda url: text)
         self.assertEqual(status, "updated")
-        self.assertEqual(followed, text)
+        self.assertIn("#!arguments=logLevel:info, parseToken:off, "
+                      "parseBase:https://a.cc", followed)
+        self.assertIn("argument=logLevel={{{logLevel}}}"
+                      "&parseToken={{{parseToken}}}"
+                      "&parseBase={{{parseBase}}}", followed)
+        self.assertNotIn("{{{日志级别}}}", followed)
+        self.assertEqual(m.validate_text(followed), [])
 
     def test_format_follow_strips_qx_headers_and_keeps_on_failure(self):
         import os, tempfile

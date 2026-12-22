@@ -2426,6 +2426,67 @@ def follow_format_originals(keep_originals, fetch_fn=None):
             keep_originals.add(rel)
 
 
+# Surge parameter names are letters/numbers/underscores only
+# (profile/module.html); a verbatim upstream using Chinese names
+# (黄豆 2026-12-22: 日志级别/解析站Token/解析站地址) is never
+# substituted by Surge and fails the workflow validate step, which
+# has no exemption. Rename such arguments consistently -- the
+# #!arguments declaration, the #!arguments-desc key (keeping the
+# original label in the description) and every {{{name}}}
+# placeholder -- preferring the key the script itself reads.
+ARGUMENT_NAME_ALIASES = {"日志级别": "logLevel",
+                         "解析站Token": "parseToken",
+                         "解析站地址": "parseBase"}
+
+
+def normalize_argument_names(text):
+    """Rename non-ASCII #!arguments names to Surge-legal ones."""
+    m = re.search(r"(?m)^#!arguments\s*=(.*)$", text)
+    if not m:
+        return text
+    names = []
+    for part in val.split_top(m.group(1)):
+        if ":" in part:
+            names.append(part.split(":", 1)[0].strip())
+    taken = {n for n in names
+             if re.fullmatch(r"[A-Za-z0-9_]+", n)}
+    mapping = {}
+    for i, name in enumerate(names, 1):
+        if re.fullmatch(r"[A-Za-z0-9_]+", name):
+            continue
+        cand = ARGUMENT_NAME_ALIASES.get(name) or \
+            re.sub(r"[^A-Za-z0-9_]", "", name)
+        if not cand or cand[0].isdigit():
+            cand = "arg_%d" % i
+        base, n = cand, 2
+        while cand in taken:
+            cand = "%s_%d" % (base, n)
+            n += 1
+        taken.add(cand)
+        mapping[name] = cand
+    if not mapping:
+        return text
+    for old, new in mapping.items():
+        text = text.replace("{{{%s}}}" % old, "{{{%s}}}" % new)
+    lines = []
+    for line in text.split("\n"):
+        hm = re.match(r"^(#!arguments(-desc)?\s*=)(.*)$", line)
+        if hm:
+            body = hm.group(3)
+            for old, new in mapping.items():
+                if hm.group(2):
+                    body = re.sub(
+                        r"(^|[,;；]\s*)" + re.escape(old) + r"\s*:\s*",
+                        r"\g<1>" + new + ": " + old + "：", body)
+                else:
+                    body = re.sub(
+                        r"(^|[,;；]\s*)" + re.escape(old) + r"(\s*:)",
+                        r"\g<1>" + new + r"\g<2>", body)
+            line = hm.group(1) + body
+        lines.append(line)
+    return "\n".join(lines)
+
+
 def follow_upstream(path, url, fetch_fn=None):
     """Pull one upstream original for verbatim semi-sync.
 
@@ -2447,14 +2508,12 @@ def follow_upstream(path, url, fetch_fn=None):
               file=sys.stderr)
         return "kept", None
     # Verbatim upstream may use non-ASCII argument names (黄豆
-    # 2026-12-22: 日志级别/解析站Token/解析站地址); the author
-    # publishes it that way and Zoe chose this source as-is, so
-    # those two validator complaints alone must not freeze the
-    # semi-sync. Every other validation error still keeps the file.
-    errors = [e for e in validate_text(text)
-              if "only letters, numbers, underscores" not in e
-              and "parameter names are letters, numbers, "
-                  "underscores only" not in e]
+    # 2026-12-22); rename them to Surge-legal names instead of
+    # exempting the validator complaints here, because the
+    # workflow validate step has no exemption and one such file
+    # blocks the whole daily publish (run #43, 2026-12-22).
+    text = normalize_argument_names(text)
+    errors = validate_text(text)
     if errors:
         print("WARNING upstream follow %s: upstream failed "
               "validation (%s); keeping existing file"
