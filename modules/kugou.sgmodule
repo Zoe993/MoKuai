@@ -1,5 +1,5 @@
 #!name=酷狗音乐
-#!desc=解锁酷狗音乐会员功能，包括VIP歌曲、无损音质、去广告、皮肤等 融合来源：BOBO Module Hub（baby）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、BOBO Module Hub（chmg2025）、BOBO Module Hub（General℡）。
+#!desc=解锁酷狗音乐会员功能，包括VIP歌曲、无损音质、去广告、皮肤等 融合来源：BOBO Module Hub（baby）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、BOBO Module Hub（chmg2025）、BOBO Module Hub（General℡）。
 #!category=🐹 BOBO Premium
 #!author=baby[https://github.com/Yu9191/Rewrite]
 #!homepage=https://apps.apple.com/app/id472208016
@@ -31,13 +31,43 @@ URL-REGEX,^https:\/\/vipssr\.kugou\.com\/static\/js\/vip\/newUi\/vipPageUnionIos
 URL-REGEX,^https:\/\/fx\.service\.kugou\.com\/fx\/activity\/register\/center\/sidebar\/configV2$, REJECT
 URL-REGEX,^https:\/\/service1\.fanxing\.kugou\.com\/video\/mo\/live\/pull\/mutiline\/cfg, REJECT
 URL-REGEX,^http:\/\/log\.web\.kugou\.com\/postEvent\.php$, REJECT
-DOMAIN,adsfile.bssdlbig.kugou.com,REJECT
-DOMAIN,g.koowo.com,REJECT
-DOMAIN,kgmobilestat.kugou.com,REJECT
-DOMAIN,kgmobilestatbak.kugou.com,REJECT
-DOMAIN,mobilelog.kugou.com,REJECT
+DOMAIN, adservice.kugou.com, REJECT
+DOMAIN, serveraddr.service.kugou.com, REJECT
+DOMAIN, ad.kugou.com, REJECT
+DOMAIN, mvads.kugou.com, REJECT
+DOMAIN, d.kugou.com, REJECT
+DOMAIN, g.koowo.com, REJECT
+DOMAIN, adstats.tencentmusic.com, REJECT
+DOMAIN, adsmind.gdtimg.com, REJECT
+DOMAIN, splashimgbssdl.yun.kugou.com, REJECT
+DOMAIN, splashimgretrybssdl.cloud.kugou.com, REJECT
+DOMAIN, adsfile.bssdlbig.kugou.com, REJECT
+DOMAIN, adsfilebssdlbig.ali.kugou.com, REJECT
+DOMAIN, c1img.ali.kugou.com, REJECT
+DOMAIN, kgstaticdlbssdlbig.tx.kugou.com, REJECT
+DOMAIN, log.stat.kugou.com, REJECT
+DOMAIN, log.web.kugou.com, REJECT
+DOMAIN, logwebs.kugou.com, REJECT
+DOMAIN, mobilelog.kugou.com, REJECT
+DOMAIN, kgmobilestat.kugou.com, REJECT
+DOMAIN, kgmobilestatbak.kugou.com, REJECT
+DOMAIN, kgipadstat.kugou.com, REJECT
+DOMAIN, kgipadstatbak.kugou.com, REJECT
+DOMAIN, tracker.kugou.com, REJECT
+DOMAIN, trackercdnbj.kugou.com, REJECT
+DOMAIN, nbcollect.kugou.com, REJECT
+DOMAIN, nbcollectretry.kugou.com, REJECT
+DOMAIN, searchrecommend.kugou.com, REJECT
+DOMAIN, rtmretry.kugou.com, REJECT
+DOMAIN, rt-m.kugou.com, REJECT
+AND,((DOMAIN,gateway.kugou.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,gatewayretry.kugou.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,fx.service.kugou.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,hwstore.kugou.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,ep.kugou.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,gzacshow.kugou.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,m1fxgroup.kugou.com),(PROTOCOL,QUIC)),REJECT
 DOMAIN,pgdt.gtimg.com,REJECT
-DOMAIN,adsmind.gdtimg.com,REJECT
 DOMAIN-KEYWORD,searchrecommend.kugou.com,REJECT
 DOMAIN-KEYWORD,nbcollectretry.kugou.com,REJECT
 DOMAIN-KEYWORD,rtmretry.kugou.com,REJECT
@@ -84,16 +114,6 @@ DOMAIN-SUFFIX,kgmobilestat.kugou.com,REJECT
 DOMAIN-SUFFIX,kgmobilestatbak.kugou.com,REJECT
 DOMAIN-SUFFIX,mobilelog.kugou.com,REJECT
 DOMAIN-SUFFIX,ad.kugou.com,REJECT
-DOMAIN, serveraddr.service.kugou.com, REJECT
-DOMAIN, adstats.tencentmusic.com, REJECT
-DOMAIN, splashimgretrybssdl.cloud.kugou.com, REJECT
-AND,((DOMAIN,gateway.kugou.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,gatewayretry.kugou.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,fx.service.kugou.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,hwstore.kugou.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,ep.kugou.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,gzacshow.kugou.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,m1fxgroup.kugou.com),(PROTOCOL,QUIC)),REJECT
 DOMAIN, adserviceretry.kglink.cn, REJECT
 URL-REGEX,"^http:\/\/log\.stat\.kugou\.com\/mobile\/ad\.html", REJECT
 URL-REGEX,"^https:\/\/.*\.kugou\.com\/vipssr\/prepay_ios\.html",REJECT

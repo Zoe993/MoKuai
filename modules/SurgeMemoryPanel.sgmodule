@@ -1,0 +1,11 @@
+#!name=Surge 内存面板
+#!desc=在策略选择视图用一个面板显示 Surge 引擎内存：一条横线进度条，粗实线是当前占用、粗虚线延伸到峰值；iOS 需有效订阅
+#!category=🐹 BOBO面板模块
+#!author=Yi-r8[https://github.com/Yi-r8/Surge]
+#!date=2026-12-23
+
+[Script]
+SurgeMemoryPanel = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Module/Surge-Memory/JS/SurgeMemoryPanel.js
+
+[Panel]
+Surge 内存 = title="Surge 内存",content="加载中…",script-name=SurgeMemoryPanel,update-interval=60

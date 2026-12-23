@@ -1,16 +1,28 @@
-#!name=懂球帝
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
-#!category=奶思的模块
-#!author=奶思
-#!homepage=https://github.com/fmz200/wool_scripts
-#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/AllFootball.png
-#!date=2026-11-11 21:17:23
+#!name=懂球帝去广告
+#!desc=移除懂球帝开屏广告（plat/v4）、信息流广告（plat/v3）及 anythink 聚合的美团等第三方信息流广告；比赛详情页仅保留「赛况/阵容」tab；拦截第三方广告与统计 SDK。基于抓包分析编写。 融合来源：son.zhiaon.top（#!category=去广告）、son.zhiaon.top（奶思）。
+#!category=去广告
+#!author=#!category=去广告
+#!date=2026-12-23
 
 [Rule]
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN,log-api.pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,snssdk.com,REJECT
+DOMAIN-SUFFIX,volceapplog.com,REJECT
+DOMAIN-SUFFIX,ctobsnssdk.com,REJECT
+DOMAIN-SUFFIX,umengcloud.com,REJECT
+DOMAIN-SUFFIX,umeng.com,REJECT
+DOMAIN,mi.gdt.qq.com,REJECT
+DOMAIN,win.gdt.qq.com,REJECT
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN,sdkquic.e.qq.com,REJECT
+DOMAIN-SUFFIX,statisticslinks.com,REJECT
+DOMAIN,dab.dongdianqiu.com,REJECT
 DOMAIN-KEYWORD,apimg.qunliao.info,REJECT
 
 [URL Rewrite]
 ^https?:\/\/ap\.dongdianqiu\.com\/plat\/v4 _ reject
 
 [MITM]
-hostname = %APPEND% ap.dongdianqiu.com
+hostname = %APPEND% ap.dongdianqiu.com, adx-bj-req.anythinktech.com, api.dongdianqiu.com

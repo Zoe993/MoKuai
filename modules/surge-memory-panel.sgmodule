@@ -1,5 +1,5 @@
 #!name=Surge 运行状态面板
-#!desc=在 Surge 首页显示引擎内存占用、活跃请求数和运行时长，数据来自本机 HTTP API 的 /v1/metrics，只连 127.0.0.1 不出网。需先在 [General] 开启 http-api。
+#!desc=在 Surge 首页显示引擎内存占用、活跃请求数和运行时长，数据来自本机 HTTP API 的 /v1/metrics，只连 127.0.0.1 不出网。需先在 [General] 开启 http-api。 融合来源：son.zhiaon.top（vfelix7）、BOBO Module Hub（vfelix7）。
 #!category=工具
 #!author=vfelix7
 #!arguments=key:"", port:"6171"
@@ -7,6 +7,8 @@
 
 [Script]
 surge-memory-panel = type=generic, script-path=https://raw.githubusercontent.com/vfelix7/rule_module_script/refs/heads/master/surge/scripts/Surge_Memory_Panel.js, timeout=10, argument=key={{{key}}}&port={{{port}}}, script-update-interval=86400
+Surge Memory = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Module/Surge-Memory/JS/Surge-Memory.js, timeout=10, argument=key={{{key}}}&port={{{port}}}, script-update-interval=86400
 
 [Panel]
 surge-memory = script-name=surge-memory-panel,title=Surge 运行状态,content=点击刷新,update-interval=60
+Surge Memory = script-name=Surge Memory,title=Surge 运行状态,content=点击刷新,update-interval=60

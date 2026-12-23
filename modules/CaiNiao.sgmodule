@@ -1,5 +1,5 @@
 #!name=菜鸟
-#!desc=菜鸟开屏、首页瀑布流、搜索热词、寄件券、我的页与发现页去广告，含 QUIC/直连 IP/AMDC 与广告 SDK 拦截，需 MitM。（由 Stash 覆写转换，源版本 2.2.1，2026-12-15） 融合来源：Rule-Hub、son.zhiaon.top（@ddgksf2013）、hub.kelee.one（小白脸）、son.zhiaon.top（Servant9527）。
+#!desc=菜鸟开屏、首页瀑布流、搜索热词、寄件券、我的页与发现页去广告，含 QUIC/直连 IP/AMDC 与广告 SDK 拦截，需 MitM。（由 Stash 覆写转换，源版本 2.2.2，2026-12-23） 融合来源：Rule-Hub、son.zhiaon.top（@ddgksf2013）、hub.kelee.one（小白脸）、son.zhiaon.top（Servant9527）。
 #!category=去广告
 #!author=your98k
 #!homepage=https://github.com/your98k/Rule-Hub
@@ -13,12 +13,11 @@ force-http-engine-hosts = %APPEND% amdc.m.taobao.com:80, 119.29.29.98:80
 [Rule]
 AND,((DOMAIN-SUFFIX,cainiao.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,cainiao.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-AND,((PROTOCOL,QUIC),(DEST-PORT,443),(NOT,((DOMAIN-WILDCARD,*)))),REJECT
-AND,((PROTOCOL,UDP),(DEST-PORT,443),(NOT,((DOMAIN-WILDCARD,*)))),REJECT
+AND,((OR,((PROTOCOL,QUIC),(PROTOCOL,UDP))),(DEST-PORT,443),(NOT,((DOMAIN-WILDCARD,*))),(OR,((IP-CIDR,203.119.128.0/17,no-resolve),(IP-CIDR,59.82.0.0/16,no-resolve),(IP-CIDR,47.246.0.0/16,no-resolve),(IP-CIDR6,2401:b180::/32,no-resolve),(IP-CIDR6,2408:4001:f00::/40,no-resolve),(IP-CIDR6,2408:4003:1f40::/48,no-resolve)))),REJECT
 AND,((NOT,((DOMAIN-WILDCARD,*))),(OR,((DEST-PORT,443),(DEST-PORT,80))),(OR,((IP-CIDR6,2408:4001:f00::1019/128,no-resolve),(IP-CIDR6,2408:4001:f10::2ec/128,no-resolve),(IP-CIDR6,2408:4001:f00::10c0/128,no-resolve),(IP-CIDR6,2408:4001:f00::1172/128,no-resolve),(IP-CIDR6,2408:4001:f10::352/128,no-resolve),(IP-CIDR6,2408:4001:f10::36d/128,no-resolve)))),REJECT
-AND,((NOT,((DOMAIN-WILDCARD,*))),(OR,((DEST-PORT,443),(DEST-PORT,80))),(OR,((IP-CIDR,203.119.204.170/32,no-resolve),(IP-CIDR,203.119.238.19/32,no-resolve),(IP-CIDR,203.119.252.75/32,no-resolve),(IP-CIDR,203.119.252.113/32,no-resolve),(IP-CIDR,203.119.204.63/32,no-resolve),(IP-CIDR,203.119.212.57/32,no-resolve),(IP-CIDR,203.119.213.150/32,no-resolve),(IP-CIDR,59.82.132.251/32,no-resolve),(IP-CIDR,47.246.72.18/32,no-resolve),(IP-CIDR,47.246.136.200/32,no-resolve),(IP-CIDR,47.246.137.120/32,no-resolve),(IP-CIDR,47.246.174.48/32,no-resolve),(IP-CIDR,47.246.181.17/32,no-resolve),(IP-CIDR,47.246.181.20/32,no-resolve)))),REJECT
+AND,((NOT,((DOMAIN-WILDCARD,*))),(OR,((DEST-PORT,443),(DEST-PORT,80))),(OR,((IP-CIDR,203.119.204.170/32,no-resolve),(IP-CIDR,203.119.238.19/32,no-resolve),(IP-CIDR,203.119.252.75/32,no-resolve),(IP-CIDR,203.119.252.113/32,no-resolve),(IP-CIDR,203.119.204.63/32,no-resolve),(IP-CIDR,203.119.212.57/32,no-resolve),(IP-CIDR,203.119.213.150/32,no-resolve),(IP-CIDR,59.82.132.251/32,no-resolve),(IP-CIDR,47.246.72.18/32,no-resolve),(IP-CIDR,47.246.136.200/32,no-resolve),(IP-CIDR,47.246.137.120/32,no-resolve),(IP-CIDR,47.246.174.48/32,no-resolve)))),REJECT
 AND,((NOT,((DOMAIN-WILDCARD,*))),(OR,((DEST-PORT,443),(DEST-PORT,80))),(OR,((IP-CIDR6,2401:b180:7003::49/128,no-resolve),(IP-CIDR6,2401:b180:7003::13e/128,no-resolve),(IP-CIDR6,2401:b180:7003::14f/128,no-resolve),(IP-CIDR6,2401:b180:91f0::124/128,no-resolve),(IP-CIDR6,2401:b180:91f0::1e2/128,no-resolve),(IP-CIDR6,2401:b180:91f0::29b/128,no-resolve),(IP-CIDR6,2408:4001:f00::1f7/128,no-resolve),(IP-CIDR6,2408:4001:f10::77/128,no-resolve),(IP-CIDR6,2408:4003:1f40::11b/128,no-resolve),(IP-CIDR6,2408:4003:1f40::126/128,no-resolve),(IP-CIDR6,2408:4003:1f40::1b2/128,no-resolve)))),REJECT
-AND,((URL-REGEX,^https?://.+/amdc/mobileDispatch),(USER-AGENT,Cainiao4iPhone*)),REJECT
+AND,((URL-REGEX,^http://.+/amdc/mobileDispatch),(USER-AGENT,Cainiao4iPhone*)),REJECT
 DOMAIN-SUFFIX,gdt.qq.com,{{{ad_sdk_policy}}}
 DOMAIN-SUFFIX,e.qq.com,{{{ad_sdk_policy}}}
 DOMAIN-SUFFIX,gdtimg.com,{{{ad_sdk_policy}}}
@@ -84,4 +83,4 @@ amdc = type=http-response, pattern=^http:\/\/amdc\.m\.taobao\.com, script-path=h
 寄件推广 = type=http-response, pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.mshow, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cainiao_json.js, requires-body=true, timeout=60
 
 [MITM]
-hostname = %APPEND% netflow-mtop.cainiao.com, nbcps-mtop.cainiao.com, cn-acs.m.cainiao.com, e2e-mtop.cainiao.com, longquan-mtop.cainiao.com, amdc.m.taobao.com, guide-acs.m.taobao.com, acs4miniapp-inner.m.taobao.com
+hostname = %APPEND% netflow-mtop.cainiao.com, nbcps-mtop.cainiao.com, cn-acs.m.cainiao.com, e2e-mtop.cainiao.com, longquan-mtop.cainiao.com, guide-acs.m.taobao.com, acs4miniapp-inner.m.taobao.com

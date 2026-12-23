@@ -1859,16 +1859,17 @@
   }
  },
  {
-  "name": "懂球帝",
+  "name": "懂球帝去广告",
   "output": "modules/allfootball.sgmodule",
-  "url": "https://son.zhiaon.top/m/allfootball.sgmodule",
+  "url": "https://son.zhiaon.top/m/module-21.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "懂球帝",
-  "updated_at": "2026-12-09",
-  "popularity": 101,
+  "updated_at": "2026-12-23",
+  "popularity": 102,
   "sites_count": 1,
-  "candidates_count": 1,
+  "candidates_count": 2,
   "fused_sources": [
+   "son.zhiaon.top（#!category=去广告）",
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
@@ -3093,9 +3094,9 @@
   "site": "son.zhiaon.top",
   "kind": "百度贴吧签到",
   "updated_at": "2026-12-02",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
+  "popularity": 202,
+  "sites_count": 2,
+  "candidates_count": 2,
   "fused_sources": [
    "son.zhiaon.top（Minis）"
   ],
@@ -3957,9 +3958,9 @@
   "site": "son.zhiaon.top",
   "kind": "b站签到",
   "updated_at": "2026-12-10",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
+  "popularity": 202,
+  "sites_count": 2,
+  "candidates_count": 2,
   "fused_sources": [
    "son.zhiaon.top（zhiaon）"
   ],
@@ -4025,7 +4026,7 @@
   "url": "https://son.zhiaon.top/m/bilibili-10.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "哔哩哔哩合集",
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-23",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -4085,6 +4086,23 @@
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili-adblock-workers.sgmodule"
+  }
+ },
+ {
+  "name": "B站签到(此版为原作，测试通知弹窗无二维码，请改用本人二次创作版本)",
+  "output": "modules/Bilibili-Checkin.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/Bilibili/JS/JS-2/Bilibili-Checkin.sgmodule",
+  "site": "BOBO Module Hub",
+  "kind": "b站签到此版为原作测试通知弹窗无二维码请改用本人二次创作版本",
+  "updated_at": "2026-12-23",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "BOBO Module Hub（zhiaon）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Bilibili-Checkin.sgmodule"
   }
  },
  {
@@ -5246,7 +5264,7 @@
   "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/CaiNiao.stoverride",
   "site": "Rule-Hub",
   "kind": "菜鸟",
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-23",
   "popularity": 304,
   "sites_count": 3,
   "candidates_count": 4,
@@ -5379,13 +5397,14 @@
   "site": "ddgksf2013.top",
   "kind": "彩云天气",
   "updated_at": "2024-09-27",
-  "popularity": 507,
+  "popularity": 508,
   "sites_count": 5,
-  "candidates_count": 7,
+  "candidates_count": 8,
   "fused_sources": [
    "ddgksf2013.top（ddgksf2013）",
    "son.zhiaon.top（wf021325（原作））",
    "BOBO Module Hub",
+   "BOBO Module Hub（zhiaon）",
    "son.zhiaon.top（Servant9527）",
    "hub.kelee.one（RuCu6）",
    "yfamilys.com",
@@ -5749,15 +5768,32 @@
   }
  },
  {
+  "name": "Cloudflare IP 一键优选（预览版）",
+  "output": "modules/CF-AutoRank.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Module/Cloudflare-AutoRank/CF-AutoRank.sgmodule",
+  "site": "BOBO Module Hub",
+  "kind": "cloudflareip一键优选预览版",
+  "updated_at": "2026-12-22",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "BOBO Module Hub（nuvora-f44c84）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CF-AutoRank.sgmodule"
+  }
+ },
+ {
   "name": "CF IP 优选工具",
   "output": "modules/cf-ip-optimizer.sgmodule",
   "url": "https://son.zhiaon.top/m/cf-ip-optimizer.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "cfip优选工具",
   "updated_at": "2026-11-27",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
+  "popularity": 202,
+  "sites_count": 2,
+  "candidates_count": 2,
   "fused_sources": [
    "son.zhiaon.top（zhiaon）"
   ],
@@ -8695,9 +8731,9 @@
   "site": "son.zhiaon.top",
   "kind": "surge域名规则采集器",
   "updated_at": "2026-11-27",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
+  "popularity": 202,
+  "sites_count": 2,
+  "candidates_count": 2,
   "fused_sources": [
    "son.zhiaon.top（zhiaon）"
   ],
@@ -8943,26 +8979,27 @@
   }
  },
  {
-  "name": "番茄小说",
+  "name": "DragonRead",
   "output": "modules/DragonRead.sgmodule",
-  "url": "https://son.zhiaon.top/m/fanqienovel.sgmodule",
-  "site": "son.zhiaon.top",
+  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/DragonRead.stoverride",
+  "site": "Rule-Hub",
   "kind": "番茄小说",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-23",
   "popularity": 407,
   "sites_count": 4,
   "candidates_count": 7,
   "fused_sources": [
-   "son.zhiaon.top（奶思）",
+   "Rule-Hub",
    "son.zhiaon.top（许舟）",
    "son.zhiaon.top（zqzess）",
+   "son.zhiaon.top（奶思）",
    "yfamilys.com",
-   "Rule-Hub"
+   "son.zhiaon.top（Servant9527）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DragonRead.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/DragonRead.module",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/DragonRead.stoverride",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/DragonRead.module",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/DragonRead.lpx"
   }
  },
@@ -9512,9 +9549,9 @@
   "site": "son.zhiaon.top",
   "kind": "地震速报中国地震台网",
   "updated_at": "2026-11-27",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
+  "popularity": 202,
+  "sites_count": 2,
+  "candidates_count": 2,
   "fused_sources": [
    "son.zhiaon.top（Minis）"
   ],
@@ -10461,7 +10498,7 @@
   "url": "https://son.zhiaon.top/m/fengniao-mall-rush.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "蜂鸟商城话费红包自动抢购",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-23",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -13558,13 +13595,12 @@
   "site": "BOBO Module Hub",
   "kind": "海角社区",
   "updated_at": "2026-08-23",
-  "popularity": 109,
+  "popularity": 112,
   "sites_count": 1,
-  "candidates_count": 9,
+  "candidates_count": 12,
   "fused_sources": [
    "BOBO Module Hub（baby）",
-   "BOBO Module Hub（baby, chmg2025）",
-   "BOBO Module Hub（baby, CodeApe-Xiaoyin）"
+   "BOBO Module Hub（baby, chmg2025）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HaiJiao-3.sgmodule",
@@ -16192,7 +16228,7 @@
   "url": "https://son.zhiaon.top/m/iringo-locationservice.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "iringolocationservice",
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-23",
   "popularity": 309,
   "sites_count": 3,
   "candidates_count": 9,
@@ -18303,8 +18339,8 @@
   "candidates_count": 13,
   "fused_sources": [
    "BOBO Module Hub（baby）",
-   "son.zhiaon.top（奶思）",
    "Thelongdarkorg/loon-plugins（FFDNS）",
+   "son.zhiaon.top（奶思）",
    "son.zhiaon.top（Servant9527）",
    "hub.kelee.one（可莉🅥）",
    "BOBO Module Hub（chmg2025）",
@@ -21599,6 +21635,23 @@
   }
  },
  {
+  "name": "自用去开屏广告",
+  "output": "modules/module-39.sgmodule",
+  "url": "https://son.zhiaon.top/m/module-39.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "自用去",
+  "updated_at": "2026-12-23",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（#!category=去广告）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-39.sgmodule"
+  }
+ },
+ {
   "name": "大众点评去广告",
   "output": "modules/module-4.sgmodule",
   "url": "https://son.zhiaon.top/m/module-4.sgmodule",
@@ -22964,6 +23017,23 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Network-Info.beta.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Network-Info.beta.plugin"
+  }
+ },
+ {
+  "name": "网络诊断雷达",
+  "output": "modules/network-radar.sgmodule",
+  "url": "https://son.zhiaon.top/m/network-radar.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "网络诊断雷达",
+  "updated_at": "2026-12-23",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（三仔）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/network-radar.sgmodule"
   }
  },
  {
@@ -25617,15 +25687,15 @@
  {
   "name": "DNS防泄露",
   "output": "modules/Prevent_DNS_Leaks.sgmodule",
-  "url": "https://son.zhiaon.top/m/prevent-dns-leaks.sgmodule",
-  "site": "son.zhiaon.top",
+  "url": "https://kelee.one/Tool/Loon/Lpx/Prevent_DNS_Leaks.lpx",
+  "site": "hub.kelee.one",
   "kind": "dns防泄露",
-  "updated_at": "2026-12-21",
-  "popularity": 202,
-  "sites_count": 2,
-  "candidates_count": 2,
+  "updated_at": "2026-10-02",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（Servant9527）"
+   "hub.kelee.one（非正常人类研究中心）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prevent_DNS_Leaks.sgmodule",
@@ -25822,6 +25892,23 @@
   }
  },
  {
+  "name": "PTT 跳過年齡驗證",
+  "output": "modules/ptt-2.sgmodule",
+  "url": "https://son.zhiaon.top/m/ptt.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "ptt跳過年齡驗證",
+  "updated_at": "2026-11-10",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（Black-Magic-Lab）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ptt-2.sgmodule"
+  }
+ },
+ {
   "name": "PTT Imgur 修正",
   "output": "modules/ptt-imgur-fix.sgmodule",
   "url": "https://son.zhiaon.top/m/ptt-imgur-fix.sgmodule",
@@ -25839,20 +25926,21 @@
   }
  },
  {
-  "name": "PTT 跳過年齡驗證",
-  "output": "modules/ptt.sgmodule",
-  "url": "https://son.zhiaon.top/m/ptt.sgmodule",
-  "site": "son.zhiaon.top",
-  "kind": "ptt跳過年齡驗證",
-  "updated_at": "2026-11-10",
-  "popularity": 101,
+  "name": "PTT Imgur 修正和跳過年齡驗證",
+  "output": "modules/PTT.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/PTT/PTT.plugin",
+  "site": "BOBO Module Hub",
+  "kind": "pttimgur修正和跳過年齡驗證",
+  "updated_at": "2026-12-23",
+  "popularity": 102,
   "sites_count": 1,
-  "candidates_count": 1,
+  "candidates_count": 2,
   "fused_sources": [
-   "son.zhiaon.top（Black-Magic-Lab）"
+   "BOBO Module Hub（Black-Magic-Lab）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ptt.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/PTT.sgmodule",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/PTT.plugin"
   }
  },
  {
@@ -27233,19 +27321,19 @@
   "fused_sources": [
    "son.zhiaon.top（奶思）",
    "ree.vki.im",
+   "Rule-Hub",
    "BOBO Module Hub（可莉🅥, RuCu6, fmz200）",
    "son.zhiaon.top（未注明 (Minis 转换)）",
    "son.zhiaon.top（Servant9527）",
    "ddgksf2013.top（ddgksf2013）",
    "hub.kelee.one（RuCu6, fmz200）",
-   "Thelongdarkorg/loon-plugins（FFDNS）",
-   "Rule-Hub"
+   "Thelongdarkorg/loon-plugins（FFDNS）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/RedNote.sgmodule",
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/RedNote.stoverride",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/RedNote.plugin",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/RedNote.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/RedNote.stoverride"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/RedNote.conf"
   }
  },
  {
@@ -27712,6 +27800,23 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/RoboTaxi_remove_ads.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/RoboTaxi_remove_ads.lpx"
+  }
+ },
+ {
+  "name": "Rokid每日任务",
+  "output": "modules/rokid.sgmodule",
+  "url": "https://son.zhiaon.top/m/rokid.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "rokid每日任务",
+  "updated_at": "2026-12-23",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（sanqi37777）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/rokid.sgmodule"
   }
  },
  {
@@ -29978,16 +30083,34 @@
   "site": "son.zhiaon.top",
   "kind": "spotify歌词",
   "updated_at": "2026-12-19",
-  "popularity": 202,
-  "sites_count": 2,
-  "candidates_count": 2,
+  "popularity": 303,
+  "sites_count": 3,
+  "candidates_count": 3,
   "fused_sources": [
    "son.zhiaon.top（Servant9527）",
-   "hub.kelee.one（VirgilClyne）"
+   "hub.kelee.one（VirgilClyne）",
+   "BOBO Module Hub（ByteValley）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Spotify_lyrics_translation.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Spotify_lyrics_translation.lpx"
+  }
+ },
+ {
+  "name": "Spotify 多源歌词",
+  "output": "modules/SpotifyLyricsIndependent.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Spotify/JS/JS-8/SpotifyLyricsIndependent.sgmodule",
+  "site": "BOBO Module Hub",
+  "kind": "spotify多源歌词",
+  "updated_at": "2026-12-23",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "BOBO Module Hub（ByteValley）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SpotifyLyricsIndependent.sgmodule"
   }
  },
  {
@@ -30581,11 +30704,12 @@
   "site": "son.zhiaon.top",
   "kind": "surge运行状态面板",
   "updated_at": "2026-12-20",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
+  "popularity": 202,
+  "sites_count": 2,
+  "candidates_count": 2,
   "fused_sources": [
-   "son.zhiaon.top（vfelix7）"
+   "son.zhiaon.top（vfelix7）",
+   "BOBO Module Hub（vfelix7）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-memory-panel.sgmodule"
@@ -30598,9 +30722,9 @@
   "site": "son.zhiaon.top",
   "kind": "surge运行监控",
   "updated_at": "2026-11-27",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
+  "popularity": 202,
+  "sites_count": 2,
+  "candidates_count": 2,
   "fused_sources": [
    "son.zhiaon.top（许舟）"
   ],
@@ -30700,14 +30824,48 @@
   "site": "son.zhiaon.top",
   "kind": "𝒲𝒾𝓇𝑒𝒢𝓊𝒶𝓇𝒹𝐿𝑜𝑜𝓅𝒷𝒶𝒸𝓀",
   "updated_at": "2026-12-20",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
+  "popularity": 202,
+  "sites_count": 2,
+  "candidates_count": 2,
   "fused_sources": [
    "son.zhiaon.top（Hellow2026）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-wgloopback.sgmodule"
+  }
+ },
+ {
+  "name": "Surge 内存面板",
+  "output": "modules/SurgeMemoryPanel.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Module/Surge-Memory/SurgeMemoryPanel.sgmodule",
+  "site": "BOBO Module Hub",
+  "kind": "surge内存面板",
+  "updated_at": "2026-12-23",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "BOBO Module Hub（Yi-r8）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SurgeMemoryPanel.sgmodule"
+  }
+ },
+ {
+  "name": "Surge 内存详情",
+  "output": "modules/SurgeMemoryPanelDetail.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Module/Surge-Memory/SurgeMemoryPanelDetail.sgmodule",
+  "site": "BOBO Module Hub",
+  "kind": "surge内存详情",
+  "updated_at": "2026-12-23",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "BOBO Module Hub（Yi-r8）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SurgeMemoryPanelDetail.sgmodule"
   }
  },
  {
@@ -30717,9 +30875,9 @@
   "site": "son.zhiaon.top",
   "kind": "𝒮𝓊𝓇𝑔𝑒ℳ𝑜𝓃𝒾𝓉𝑜𝓇𝒯𝒶𝒾𝓁𝓈𝒸𝒶𝓁𝑒𝒲𝒢",
   "updated_at": "2026-12-21",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
+  "popularity": 202,
+  "sites_count": 2,
+  "candidates_count": 2,
   "fused_sources": [
    "son.zhiaon.top（Hellow2026）"
   ],
@@ -30928,7 +31086,7 @@
   "url": "https://son.zhiaon.top/m/talkatone-2.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "talkatone分流",
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-23",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -32240,9 +32398,9 @@
   "site": "son.zhiaon.top",
   "kind": "threads圖片修復",
   "updated_at": "2026-11-10",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
+  "popularity": 202,
+  "sites_count": 2,
+  "candidates_count": 2,
   "fused_sources": [
    "son.zhiaon.top（Black-Magic-Lab）"
   ],
@@ -33445,6 +33603,25 @@
   }
  },
  {
+  "name": "Trakt 简体中文与播放器跳转",
+  "output": "modules/Trakt-Redirect.sgmodule",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Trakt-Redirect/Trakt-Redirect.conf",
+  "site": "BOBO Module Hub",
+  "kind": "trakt简体中文",
+  "updated_at": "2026-12-23",
+  "popularity": 103,
+  "sites_count": 1,
+  "candidates_count": 3,
+  "fused_sources": [
+   "BOBO Module Hub（6otho）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Trakt-Redirect.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Trakt-Redirect.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Trakt-Redirect.plugin"
+  }
+ },
+ {
   "name": "Trakt 中文与播放器跳转",
   "output": "modules/trakt-zh-redirect.sgmodule",
   "url": "https://son.zhiaon.top/m/trakt-zh-redirect.sgmodule",
@@ -34302,7 +34479,7 @@
   "url": "https://son.zhiaon.top/m/unicom-checkin.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "中国联通首页签到",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-23",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -35448,9 +35625,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wdqd.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wdqd.module"
@@ -35700,11 +35875,13 @@
   "fused_sources": [
    "son.zhiaon.top（@RuCu6）",
    "hub.kelee.one（RuCu6）",
+   "yfamilys.com",
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatadblock.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wechatadblock.module"
   }
  },
  {
@@ -35847,15 +36024,13 @@
    "ddgksf2013.top（ddgksf2013）",
    "Rule-Hub",
    "Thelongdarkorg/loon-plugins（FFDNS）",
-   "son.zhiaon.top（Tartarus2014）",
-   "yfamilys.com"
+   "son.zhiaon.top（Tartarus2014）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WeiBo.plugin",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WeiBo.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/WeiBo.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride"
   }
  },
  {
@@ -35992,7 +36167,7 @@
   "url": "https://son.zhiaon.top/m/weixin.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "微信合集",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-23",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -36205,9 +36380,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/widgetsmith.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/widgetsmith.module"
@@ -36398,9 +36571,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wnbsq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wnbsq.module"
@@ -36772,7 +36943,7 @@
   "url": "https://raw.githubusercontent.com/qsoyq/stash/main/override/ad/x.stoverride",
   "site": "qsoyq/stash",
   "kind": "推特web",
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-23",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -39290,9 +39461,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "BOBO Module Hub（Hey-sayiwanna）"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YouTube.HomeFeedAdBlock.sgmodule"
   }

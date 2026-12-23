@@ -1,0 +1,11 @@
+#!name=Surge 内存详情
+#!desc=在策略选择视图显示 Surge 运行监控：运行时长、启动时间、当前内存 + 16 格进度条（粗实线当前占用、粗虚线延伸到峰值）、观测峰值/最低、活动连接、DNS 缓存；独立模块，和“Surge 内存面板”分开；iOS 需有效订阅
+#!category=🐹 BOBO面板模块
+#!author=Yi-r8[https://github.com/Yi-r8/Surge]
+#!date=2026-12-23
+
+[Script]
+SurgeMemoryPanelDetail = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Module/Surge-Memory/JS/SurgeMemoryPanelDetail.js
+
+[Panel]
+Surge 内存详情 = title="Surge 运行监控",content="加载中…",script-name=SurgeMemoryPanelDetail,update-interval=60

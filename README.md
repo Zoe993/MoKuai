@@ -221,7 +221,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/all-in-one.sgmodule`
 - **All about AI** (`All about AI`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/allai.sgmodule`
-- **懂球帝** (`懂球帝`)
+- **懂球帝去广告** (`懂球帝去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/allfootball.sgmodule`
 - **aloha** (`aloha`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aloha.sgmodule`
@@ -473,6 +473,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili-7.sgmodule`
 - **📺 BiliBili: 🛡️ ADBlock (Rewrite)** (`📺 BiliBili: 🛡️ ADBlock (Rewrite)`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili-adblock-workers.sgmodule`
+- **B站签到(此版为原作，测试通知弹窗无二维码，请改用二次创作版本)** (`B站签到(此版为原作，测试通知弹窗无二维码，请改用本人二次创作版本)`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Bilibili-Checkin.sgmodule`
 - **Bilibili Feed Cleanup** (`Bilibili Feed Cleanup`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili-feed-cleanup.sgmodule`
 - **Bilibili Helper** (`Bilibili Helper`)
@@ -657,6 +659,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Cece_remove_ads.sgmodule`
 - **CEO周课** (`CEO周课`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ceo.sgmodule`
+- **Cloudflare IP 一键优选（预览版）** (`Cloudflare IP 一键优选（预览版）`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CF-AutoRank.sgmodule`
 - **CF IP 优选工具** (`CF IP 优选工具`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/cf-ip-optimizer.sgmodule`
 - **🏍️ 春风摩托【每日任务】** (`🏍️ 春风摩托【每日任务】`)
@@ -1017,7 +1021,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/douyulive.sgmodule`
 - **Drafts** (`Drafts`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/drafts.sgmodule`
-- **番茄小说** (`番茄小说`)
+- **番茄小说去广告** (`DragonRead`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DragonRead.sgmodule`
 - **DREAME去广告** (`DREAME去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DREAME_remove_ads.sgmodule`
@@ -2449,6 +2453,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-37.sgmodule`
 - **拼多多打卡（自动获取 CK）** (`拼多多打卡（自动获取 CK）`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-38.sgmodule`
+- **自用去开屏广告** (`自用去开屏广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-39.sgmodule`
 - **大众点评去广告** (`大众点评去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-4.sgmodule`
 - **广告过滤整理** (`广告过滤整理`)
@@ -2601,6 +2607,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Network-Info-2.sgmodule`
 - **网络信息(β)** (`网络信息(β)`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Network-Info.beta.sgmodule`
+- **网络诊断雷达** (`网络诊断雷达`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/network-radar.sgmodule`
 - **网络防火墙** (`网络防火墙`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/networkfirewall.sgmodule`
 - **New Bing for other browsers** (`New Bing for other browsers`)
@@ -2923,10 +2931,12 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pthcs.sgmodule`
 - **拼图酱** (`拼图酱`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ptj.sgmodule`
+- **PTT 跳過年齡驗證** (`PTT 跳過年齡驗證`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ptt-2.sgmodule`
 - **PTT Imgur 修正** (`PTT Imgur 修正`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ptt-imgur-fix.sgmodule`
-- **PTT 跳過年齡驗證** (`PTT 跳過年齡驗證`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ptt.sgmodule`
+- **PTT Imgur 修正和跳過年齡驗證** (`PTT Imgur 修正和跳過年齡驗證`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/PTT.sgmodule`
 - **浦大喜奔** (`浦大喜奔`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pudaxiben.sgmodule`
 - **朴朴超市** (`朴朴超市`)
@@ -3133,6 +3143,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Roborock_remove_ads.sgmodule`
 - **萝卜快跑去广告** (`萝卜快跑去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/RoboTaxi_remove_ads.sgmodule`
+- **Rokid每日任务** (`Rokid每日任务`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/rokid.sgmodule`
 - **Traffic Routing Rules** (`Traffic Routing Rules`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/routing-rules.sgmodule`
 - **如期** (`如期`)
@@ -3391,6 +3403,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Spotify.sgmodule`
 - **Spotify歌词增强** (`Spotify歌词增强`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Spotify_lyrics_translation.sgmodule`
+- **Spotify 多源歌词** (`Spotify 多源歌词`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SpotifyLyricsIndependent.sgmodule`
 - **Spotify Premium Unlock** (`Spotify Premium Unlock`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/spotifyunlock.sgmodule`
 - **山丘阅读解锁Vip** (`山丘阅读解锁Vip`)
@@ -3473,6 +3487,10 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-takeover-mode-proxy-vif.sgmodule`
 - **𝒲𝒾𝓇𝑒𝒢𝓊𝒶𝓇𝒹 𝐿𝑜𝑜𝓅𝒷𝒶𝒸𝓀** (`𝒲𝒾𝓇𝑒𝒢𝓊𝒶𝓇𝒹 𝐿𝑜𝑜𝓅𝒷𝒶𝒸𝓀`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-wgloopback.sgmodule`
+- **Surge 内存面板** (`Surge 内存面板`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SurgeMemoryPanel.sgmodule`
+- **Surge 内存详情** (`Surge 内存详情`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SurgeMemoryPanelDetail.sgmodule`
 - **𝒮𝓊𝓇𝑔𝑒 ℳ𝑜𝓃𝒾𝓉𝑜𝓇 · 𝒯𝒶𝒾𝓁𝓈𝒸𝒶𝓁𝑒 · 𝒲𝒢** (`𝒮𝓊𝓇𝑔𝑒 ℳ𝑜𝓃𝒾𝓉𝑜𝓇 · 𝒯𝒶𝒾𝓁𝓈𝒸𝒶𝓁𝑒 · 𝒲𝒢`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surgemonitor-2.sgmodule`
 - **内存** (`内存`)
@@ -3781,6 +3799,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/touchretouch.sgmodule`
 - **淘票票评分** (`淘票票评分`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tpp.sgmodule`
+- **Trakt 简体中文与播放器跳转** (`Trakt 简体中文与播放器跳转`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Trakt-Redirect.sgmodule`
 - **Trakt 中文与播放器跳转** (`Trakt 中文与播放器跳转`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/trakt-zh-redirect.sgmodule`
 - **Trakt 增强** (`Trakt`)
