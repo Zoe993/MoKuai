@@ -1,9 +1,8 @@
 #!name=BoxJs
-#!desc=JavaScript数据管理器，用于管理脚本储存的数据。使用前请在本插件的详情页面为[PROXY]项分配代理策略。（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、son.zhiaon.top（chavyleung）、son.zhiaon.top（deezertidal）、BOBO Module Hub（chavyleung）。
-#!category=功能增强
-#!author=Servant9527
-#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/Other_icon/120px/BoxJS.png
-#!date=2026-12-17 21:33
+#!desc=BoxJs for Surge (converted from chavyleung QuanX rewrite) 融合来源：son.zhiaon.top（chavyleung）、hub.kelee.one（chavyleung）、BOBO Module Hub（chavyleung）。
+#!category=去广告
+#!author=chavyleung
+#!icon=https://raw.githubusercontent.com/chavyleung/scripts/master/box/icon.png
 #!arguments=policy:Proxy
 
 [General]
@@ -13,8 +12,7 @@ force-http-engine-hosts = %APPEND% boxjs.com, boxjs.net
 DOMAIN-SUFFIX, jsdelivr.net,{{{policy}}}
 
 [Script]
-BoxJS = type=http-request, pattern=^https?:\/\/(.+\.)?boxjs\.(com|net), script-path=https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js, requires-body=true, timeout=120, max-size=-1
-Rewrite: BoxJs = type=http-request, pattern=https?:\/\/boxjs\.(com|net), script-path=https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js, requires-body=true, timeout=120
+Rewrite: BoxJs = type=http-request, pattern=^https?:\/\/(.+\.)?boxjs\.(com|net), script-path=https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js, requires-body=true, timeout=120
 BoxJs = type=http-request, pattern=^https?:\/\/(.+\.)?boxjs\.(com|net), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/BoxJs/JS/BoxJs.js, requires-body=true, timeout=120
 
 [MITM]

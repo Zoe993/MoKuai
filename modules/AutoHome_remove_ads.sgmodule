@@ -3,7 +3,7 @@
 #!category=去广告
 #!author=Servant9527
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/AutoHome.png
-#!date=2026-12-17 21:33
+#!date=2026-12-23 19:00
 
 [Rule]
 DOMAIN-KEYWORD,adm3.autoimg.cn,REJECT

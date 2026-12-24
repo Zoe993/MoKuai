@@ -285,6 +285,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/appledirect.sgmodule`
 - **Apple News双语去广告** (`Apple News双语去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AppleNews.sgmodule`
+- **Hey News！** (`Hey News！`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/applenewsbilingual.sgmodule`
 - **AppleOS Monitor** (`AppleOSMonitor`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AppleOSMonitor.sgmodule`
 - **Apple天气增强** (`Apple天气增强`)
@@ -473,7 +475,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili-7.sgmodule`
 - **📺 BiliBili: 🛡️ ADBlock (Rewrite)** (`📺 BiliBili: 🛡️ ADBlock (Rewrite)`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili-adblock-workers.sgmodule`
-- **B站签到(此版为原作，测试通知弹窗无二维码，请改用二次创作版本)** (`B站签到(此版为原作，测试通知弹窗无二维码，请改用本人二次创作版本)`)
+- **B站签到(此版为原作，测试通知弹窗无二维码，请改用二次创作版本)** (`B站签到(此版为原作，测试通知弹窗无二维码，请改用二次创作版本)`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Bilibili-Checkin.sgmodule`
 - **Bilibili Feed Cleanup** (`Bilibili Feed Cleanup`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili-feed-cleanup.sgmodule`
@@ -2761,6 +2763,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pconlinetech.sgmodule`
 - **拼多多打卡积分** (`拼多多打卡积分`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pdd-checkin-points.sgmodule`
+- **拼多多打卡 · 可配置版** (`拼多多打卡 · 可配置版`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pdddk.sgmodule`
 - **Hey拼多多！** (`Hey拼多多！`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pddpure.sgmodule`
 - **PDF Viewer** (`PDF Viewer`)

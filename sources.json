@@ -2420,6 +2420,23 @@
   }
  },
  {
+  "name": "Hey News！",
+  "output": "modules/applenewsbilingual.sgmodule",
+  "url": "https://son.zhiaon.top/m/applenewsbilingual.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "heynews",
+  "updated_at": "2026-12-24",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（Hey-sayiwanna）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/applenewsbilingual.sgmodule"
+  }
+ },
+ {
   "name": "AppleOSMonitor",
   "output": "modules/AppleOSMonitor.sgmodule",
   "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/AppleOSMonitor.stoverride",
@@ -2845,7 +2862,7 @@
   "url": "https://son.zhiaon.top/m/autohome-remove-ads.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "汽车之家",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-23",
   "popularity": 203,
   "sites_count": 2,
   "candidates_count": 3,
@@ -3247,9 +3264,9 @@
   "candidates_count": 8,
   "fused_sources": [
    "son.zhiaon.top（奶思）",
+   "son.zhiaon.top（Servant9527）",
    "Thelongdarkorg/loon-plugins（FFDNS）",
    "hub.kelee.one（可莉🅥）",
-   "son.zhiaon.top（Servant9527）",
    "Rule-Hub",
    "BOBO Module Hub（伟人WeiGiegie）"
   ],
@@ -3330,8 +3347,8 @@
   "fused_sources": [
    "hub.kelee.one（可莉🅥, app2smile）",
    "son.zhiaon.top（Kefat）",
-   "Rule-Hub",
    "son.zhiaon.top（Servant9527）",
+   "Rule-Hub",
    "ddgksf2013.top（app2smile）"
   ],
   "formats": {
@@ -3958,14 +3975,16 @@
   "site": "son.zhiaon.top",
   "kind": "b站签到",
   "updated_at": "2026-12-10",
-  "popularity": 202,
+  "popularity": 203,
   "sites_count": 2,
-  "candidates_count": 2,
+  "candidates_count": 3,
   "fused_sources": [
-   "son.zhiaon.top（zhiaon）"
+   "son.zhiaon.top（zhiaon）",
+   "BOBO Module Hub（波波老师, Gemini, zhiaon）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bili-checkin.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bili-checkin.sgmodule",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/bili-checkin.plugin"
   }
  },
  {
@@ -4089,11 +4108,11 @@
   }
  },
  {
-  "name": "B站签到(此版为原作，测试通知弹窗无二维码，请改用本人二次创作版本)",
+  "name": "B站签到(此版为原作，测试通知弹窗无二维码，请改用二次创作版本)",
   "output": "modules/Bilibili-Checkin.sgmodule",
   "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/Bilibili/JS/JS-2/Bilibili-Checkin.sgmodule",
   "site": "BOBO Module Hub",
-  "kind": "b站签到此版为原作测试通知弹窗无二维码请改用本人二次创作版本",
+  "kind": "b站签到此版为原作测试通知弹窗无二维码请改用二次创作版本",
   "updated_at": "2026-12-23",
   "popularity": 101,
   "sites_count": 1,
@@ -5052,17 +5071,16 @@
  {
   "name": "BoxJs",
   "output": "modules/boxjs-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/boxjs-4.sgmodule",
+  "url": "https://son.zhiaon.top/m/boxjs-3.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "boxjs",
   "updated_at": "2026-12-19",
-  "popularity": 614,
+  "popularity": 613,
   "sites_count": 6,
-  "candidates_count": 14,
+  "candidates_count": 13,
   "fused_sources": [
-   "son.zhiaon.top（Servant9527）",
    "son.zhiaon.top（chavyleung）",
-   "son.zhiaon.top（deezertidal）",
+   "hub.kelee.one（chavyleung）",
    "BOBO Module Hub（chavyleung）"
   ],
   "formats": {
@@ -16580,7 +16598,7 @@
   "url": "https://son.zhiaon.top/m/ithome-remove-ads.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "it之家",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-23",
   "popularity": 203,
   "sites_count": 2,
   "candidates_count": 3,
@@ -24363,6 +24381,23 @@
   }
  },
  {
+  "name": "拼多多打卡 · 可配置版",
+  "output": "modules/pdddk.sgmodule",
+  "url": "https://son.zhiaon.top/m/pdddk.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "拼多多打卡可配置版",
+  "updated_at": "2026-12-23",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（TG@ZenMoFiShi / Patato-H）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pdddk.sgmodule"
+  }
+ },
+ {
   "name": "Hey拼多多！",
   "output": "modules/pddpure.sgmodule",
   "url": "https://son.zhiaon.top/m/pddpure.sgmodule",
@@ -30047,7 +30082,7 @@
   "url": "https://son.zhiaon.top/m/spotify-ios15.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "spotify",
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-23",
   "popularity": 734,
   "sites_count": 7,
   "candidates_count": 34,
@@ -35220,7 +35255,6 @@
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vscopro.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vscopro.module",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/vscopro.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/vscopro.plugin"
   }
@@ -35364,9 +35398,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft-2.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/WallCraft-2.module"
@@ -36024,13 +36056,15 @@
    "ddgksf2013.top（ddgksf2013）",
    "Rule-Hub",
    "Thelongdarkorg/loon-plugins（FFDNS）",
-   "son.zhiaon.top（Tartarus2014）"
+   "son.zhiaon.top（Tartarus2014）",
+   "yfamilys.com"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WeiBo.plugin",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WeiBo.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/WeiBo.module"
   }
  },
  {
@@ -36276,9 +36310,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wfw.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wfw.module"

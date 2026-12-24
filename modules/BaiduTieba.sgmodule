@@ -1,5 +1,5 @@
 #!name=百度贴吧去广告
-#!desc=移除开屏广告、信息流广告和帖内广告，精简侧拉抽屉及我的页面。 融合来源：hub.kelee.one（可莉🅥, app2smile）、son.zhiaon.top（Kefat）、Rule-Hub、son.zhiaon.top（Servant9527）、ddgksf2013.top（app2smile）。
+#!desc=移除开屏广告、信息流广告和帖内广告，精简侧拉抽屉及我的页面。 融合来源：hub.kelee.one（可莉🅥, app2smile）、son.zhiaon.top（Kefat）、son.zhiaon.top（Servant9527）、Rule-Hub、ddgksf2013.top（app2smile）。
 #!category=去广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md], app2smile[https://github.com/app2smile]
 #!homepage=https://apps.apple.com/app/id477927812
@@ -38,15 +38,18 @@ http-response-jq ^https?:\/\/tieba(c)?\.baidu\.com\/mo\/q\/search\/startPage 'de
 ^https?://tieba\.baidu\.com/c/f/search/discover$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://tieba\.baidu\.com/c/f/forum/getForumAlbum$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^http://c\.tieba\.baidu\.com/c/f/forum/hotforum$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/tiebac\.baidu\.com\/c\/f\/search\/discover data-type=text data="{}" status-code=200
-^https?://tiebac\.baidu\.com/c/f/(?:forum/getInterestClassList|search/discover)$ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https?://tieba\.baidu\.com/c/f/(?:search/discover|forum/getForumAlbum)$ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https?://c\.tieba\.baidu\.com/c/f/forum/hotforum$ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/(f\/ad\/getFeedAd|b\/ad\/adBid) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/(tiebac|c\.tieba)\.baidu\.com\/tiebaads\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/tieba\.baidu\.com\/c\/f\/member\/getMemberPopups$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/forum\/getInterestClassList$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/search\/discover$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https?:\/\/tieba\.baidu\.com\/c\/f\/search\/discover$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/tieba\.baidu\.com\/c\/f\/forum\/getForumAlbum$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^http:\/\/c\.tieba\.baidu\.com\/c\/f\/forum\/hotforum$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/tiebac\.baidu\.com\/c\/f\/search\/discover data-type=text data="{}" status-code=200
+^https?://tiebac\.baidu\.com/c/f/(?:forum/getInterestClassList|search/discover)$ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://tieba\.baidu\.com/c/f/(?:search/discover|forum/getForumAlbum)$ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://c\.tieba\.baidu\.com/c/f/forum/hotforum$ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https?:\/\/tieba(c)?\.baidu\.com\/c\/f\/ad\/getFeedAd data-type=text data="" status-code=200 header="Content-Type: application/json"
 
 [Script]
@@ -58,10 +61,10 @@ tieba-settings = type=http-request, pattern=^https?://tieba\.baidu\.com/tbpure/,
 tieba-history-req = type=http-request, pattern=^https?://tieba\.baidu\.com/c/f/forum/gethistoryforum, script-path=https://raw.githubusercontent.com/Kefat/Scripts/main/Crack/settings.js, requires-body=true, argument="{\'hideVideoPost\':{{{arg_9e9828c0}}},\'hideTopMaterial\':{{{arg_27f95739}}},\'hideTopLive\':{{{arg_80536036}}},\'hideSearchWord\':{{{arg_a19a3171}}},\'hideRank\':{{{arg_24205ed6}}},\'hideQuickAccess\':{{{arg_ea6b7398}}},\'hideSearchHot\':{{{arg_0dd2ad70}}},\'hideGuessLike\':{{{arg_2631c7b8}}},\'hideRelatedUser\':{{{arg_dbd96ef9}}},\'hideBang\':{{{arg_de2e80af}}},\'hideForumHead\':{{{arg_a7825e83}}},\'hideRecForum\':{{{arg_73303349}}},\'hideHotTopic\':{{{arg_97a5f1db}}},\'hideHotDiscuss\':{{{arg_75411663}}},\'hideDailyTopic\':{{{arg_a86c5059}}},\'hideAux\':{{{arg_47f6717d}}},\'hideProfilePromo\':{{{arg_e69e0ab5}}},\'hideCommonFunc\':{{{arg_5609c329}}}}"
 tieba-settings-resp = type=http-response, pattern=^https?://(?:(?:tiebac|c\.tieba)\.baidu\.com/c/s/sync$|tiebac\.baidu\.com/(?:c/u/user/profile|c/(?:f/(?:search/discover|frs/frsBottom|forum/forumGuide)))|tieba\.baidu\.com/(?:mo/q/search/(?:startPage|getRankList|multsearch)\?|c/f/forum/(?:gethistoryforum|getForumAlbum))), script-path=https://raw.githubusercontent.com/Kefat/Scripts/main/Crack/settings.js, requires-body=true, argument="{\'hideVideoPost\':{{{arg_9e9828c0}}},\'hideTopMaterial\':{{{arg_27f95739}}},\'hideTopLive\':{{{arg_80536036}}},\'hideSearchWord\':{{{arg_a19a3171}}},\'hideRank\':{{{arg_24205ed6}}},\'hideQuickAccess\':{{{arg_ea6b7398}}},\'hideSearchHot\':{{{arg_0dd2ad70}}},\'hideGuessLike\':{{{arg_2631c7b8}}},\'hideRelatedUser\':{{{arg_dbd96ef9}}},\'hideBang\':{{{arg_de2e80af}}},\'hideForumHead\':{{{arg_a7825e83}}},\'hideRecForum\':{{{arg_73303349}}},\'hideHotTopic\':{{{arg_97a5f1db}}},\'hideHotDiscuss\':{{{arg_75411663}}},\'hideDailyTopic\':{{{arg_a86c5059}}},\'hideAux\':{{{arg_47f6717d}}},\'hideProfilePromo\':{{{arg_e69e0ab5}}},\'hideCommonFunc\':{{{arg_5609c329}}}}", max-size=-1
 tieba-proto = type=http-response, pattern=^https?://(?:tiebac|c\.tieba)\.baidu\.com/c/(?:b/ad/adBid|f/(?:frs/(?:page|threadlist|generalTabList)|ad/getFeedAd|pb/page|excellent/personalized))\?cmd, script-path=https://raw.githubusercontent.com/Kefat/Scripts/main/Crack/proto.js, requires-body=true, binary-body-mode=true, argument="{\'hideVideoPost\':{{{arg_9e9828c0}}},\'hideRecForum\':{{{arg_73303349}}},\'hideHotTopic\':{{{arg_97a5f1db}}},\'hideHotDiscuss\':{{{arg_75411663}}},\'hideDailyTopic\':{{{arg_a86c5059}}}}", max-size=-1
+ProtoBuf处理 = type=http-response, pattern=^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/(f\/excellent\/personalized|f\/frs\/page|b\/ad\/adBid|f\/ad\/getFeedAd|f\/pb\/page|f\/frs\/threadlist|f\/frs\/generalTabList)\?cmd, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Tieba_tieba-proto.js, requires-body=true, binary-body-mode=true, timeout=10, argument=per_filter_video_thread={{{per_filter_video_thread}}}, max-size=-1
 贴吧json = type=http-response, pattern=^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/(c\/(s\/sync|f\/(frs\/(page|threadlist|generalTabList)|pb\/(pic)?page|excellent\/personalized))$|tiebaads\/commonbatch\?), script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-json.js, requires-body=true, max-size=0, script-update-interval=0
 贴吧proto = type=http-response, pattern=^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)\?cmd, script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-proto.js, requires-body=true, binary-body-mode=true, argument=per_filter_video_thread={{{per_filter_video}}}, max-size=-1
 Tieba.proto = type=http-response,pattern=^https?://tieba(?:c)?\.baidu\.com/c/(?:f/excellent/personalized|f/frs/page|f/frs/threadlist|b/ad/adBid|f/ad/getFeedAd|f/pb/page|f/frs/generalTabList)\?cmd=\d+&format=protobuf,requires-body=true,binary-body-mode=true,max-size=3145728,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/Tieba.proto.js,script-update-interval=86400,argument={"filterVideo":{{{filter_video_thread}}}}
-ProtoBuf处理 = type=http-response, pattern=^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/(f\/excellent\/personalized|f\/frs\/page|b\/ad\/adBid|f\/ad\/getFeedAd|f\/pb\/page|f\/frs\/threadlist|f\/frs\/generalTabList)\?cmd, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Tieba_tieba-proto.js, requires-body=true, binary-body-mode=true, timeout=10, argument=per_filter_video_thread={{{per_filter_video_thread}}}, max-size=-1
 
 [MITM]
 hostname = %APPEND% tiebac.baidu.com, tieba.baidu.com, c.tieba.baidu.com
