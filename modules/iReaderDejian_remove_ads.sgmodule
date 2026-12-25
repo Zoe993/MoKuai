@@ -1,9 +1,9 @@
 #!name=得间小说去广告
 #!desc=移除开屏广告、章末广告，移除扉页广告提示、听书界面广告提示、搜索栏填充词。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、BOBO Module Hub（叮当猫chxm1023）。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!homepage=https://apps.apple.com/app/id1454487240
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/iReaderDejian.png
+#!icon=https://hub.kelee.one/icons/app/iReaderDejian.png
 #!date=2026-10-02 13:57:49
 
 [Rule]

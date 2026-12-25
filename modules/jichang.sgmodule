@@ -1,7 +1,7 @@
 #!name=机场流量
 #!desc=机场流量面板：填写机场名、订阅链接与每月重置日，显示各机场已用与剩余流量；不用的组留空即可。
 #!category=网络
-#!author=许舟
+#!author=zhiaon
 #!icon=gauge.with.needle
 #!version=v1.1.1
 #!arguments=name1:填写机场名, URL1:填写URL, arg_8576c71c:填写重置日, name2:填写机场名, URL2:填写URL, arg_47f7a6e2:填写重置日, name3:填写机场名, URL3:填写URL, arg_d9096287:填写重置日, name4:填写机场名, URL4:填写URL, arg_a9612128:填写重置日, name5:填写机场名, URL5:填写URL, arg_8ddeb6e5:填写重置日, name6:填写机场名, URL6:填写URL, arg_abaa5860:填写重置日

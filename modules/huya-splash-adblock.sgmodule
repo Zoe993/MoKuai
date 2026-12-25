@@ -1,0 +1,20 @@
+#!name=虎牙开屏广告屏蔽
+#!desc=基于 2026-12-25 虎牙(kiwi)启动抓包:拦截广点通(GDT/AMS)与穿山甲(Pangle)开屏广告的素材、配置与上报请求。REJECT 快速失败,避免开屏等超时。
+#!category=AdBlock
+#!author=Muse
+
+[Rule]
+DOMAIN,pgdt.gtimg.cn,REJECT
+DOMAIN,adsmind.gdtimg.com,REJECT
+DOMAIN,rpt.gdt.qq.com,REJECT
+DOMAIN,sdkreport.e.qq.com,REJECT
+DOMAIN,tangram.e.qq.com,REJECT
+DOMAIN,xs.gdt.qq.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+URL-REGEX,^https?://business\.msstatic\.com/dsp/,REJECT
+
+[MITM]
+hostname = %APPEND% business.msstatic.com

@@ -1,5 +1,5 @@
 #!name=拼多多去广告
-#!desc=移除开屏广告。 融合来源：ree.vki.im、hub.kelee.one（ZenmoFeiShi, 可莉🅥）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（许舟）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）。
+#!desc=移除开屏广告。 融合来源：ree.vki.im、hub.kelee.one（ZenmoFeiShi, 可莉🅥）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（zhiaon）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）。
 #!category=去广告
 #!date=2026-11-16
 #!version=2026.11.16.2
@@ -129,7 +129,7 @@ http-response ^https://m\.pinduoduo\.net/mdkd/package\? </head> '<style>#goods-l
 
 [Script]
 移除扫码取件页面商品推荐及弹窗 = type=http-response, pattern=(?i)^https:\/\/m\.pinduoduo\.net(?::443)?\/mdkd\/package\/?\?(?:[^#?&]+&)*from_app_scan(?:=[^&#]*)?(?:&[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/pinduoduo.js?v=a12d8c81199d, requires-body=true, timeout=5, max-size=2097152
-PinDuoDuo_remove_ads = type=http-response, pattern=^https://m\.pinduoduo\.net/mdkd/package\?from_app_scan, script-path=https://kelee.one/Resource/JavaScript/PinDuoDuo/PinDuoDuo_remove_ads.js, requires-body=true
+PinDuoDuo_remove_ads = type=http-response, pattern=^https://m\.pinduoduo\.net/mdkd/package\?from_app_scan, script-path=https://hub.kelee.one/plugins/js/PinDuoDuo/PinDuoDuo_remove_ads.js, requires-body=true
 PDD首页推广过滤 = type=http-response, pattern=^https://api\.pinduoduo\.com/api/alexa/cells/hub/v3(?:\?|$), script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pinduoduo-clean.js, requires-body=true, timeout=10, max-size=1048576, script-update-interval=86400
 
 [MITM]

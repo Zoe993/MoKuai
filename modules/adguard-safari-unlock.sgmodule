@@ -1,7 +1,7 @@
 #!name=AdGuard Safari 扩展解锁
 #!desc=修改 AdGuard Safari 扩展收据校验响应，将产品状态设为 ACTIVE 以解锁高级功能
 #!category=解锁
-#!author=chxm1023 (Minis 转换)
+#!author=zhiaon
 #!homepage=https://github.com/chxm1023/Rewrite
 #!version=v1.0.0
 

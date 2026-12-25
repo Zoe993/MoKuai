@@ -28,7 +28,7 @@ IP-CIDR,115.236.121.195/32,REJECT,no-resolve
 
 [Script]
 网易大神去广告 = type=http-response, pattern=^https:\/\/app-conf\.ds\.163\.com\/v1\/app\/base\/conf\/static\/start-config\?os=ios, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/NetEaseGodlike_NetEaseGodlike_remove_ads.js, requires-body=true, timeout=10, max-size=-1
-NetEaseGodlike_remove_ads = type=http-response, pattern=^https://app-conf\.ds\.163\.com/v1/app/base/conf/static/start-config\?os=ios, script-path=https://kelee.one/Resource/JavaScript/NetEaseGodlike/NetEaseGodlike_remove_ads.js, requires-body=true, timeout=10
+NetEaseGodlike_remove_ads = type=http-response, pattern=^https://app-conf\.ds\.163\.com/v1/app/base/conf/static/start-config\?os=ios, script-path=https://hub.kelee.one/plugins/js/NetEaseGodlike/NetEaseGodlike_remove_ads.js, requires-body=true, timeout=10
 
 [MITM]
 hostname = %APPEND% god.gameyw.netease.com, app-conf.ds.163.com

@@ -278,7 +278,7 @@
  {
   "name": "两步路户外助手去广告",
   "output": "modules/2bulu_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/2bulu_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/2bulu_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "两步路户外助手",
   "updated_at": "2026-10-02",
@@ -331,7 +331,7 @@
  {
   "name": "360摄像机去广告",
   "output": "modules/360SmartCamera_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/360SmartCamera_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/360SmartCamera_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "360摄像机",
   "updated_at": "2026-10-02",
@@ -381,7 +381,7 @@
  {
   "name": "36氪去广告",
   "output": "modules/36Kr_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/36Kr_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/36Kr_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "36氪",
   "updated_at": "2026-10-02",
@@ -486,7 +486,7 @@
  {
   "name": "前程无忧去广告",
   "output": "modules/51Job_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/51Job_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/51Job_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "前程无忧",
   "updated_at": "2026-10-02",
@@ -593,7 +593,7 @@
  {
   "name": "5EPlay去广告",
   "output": "modules/5EPlay_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/5EPlay_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/5EPlay_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "5eplay",
   "updated_at": "2026-10-02",
@@ -643,7 +643,7 @@
  {
   "name": "健康160去广告",
   "output": "modules/91160_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/91160_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/91160_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "健康",
   "updated_at": "2026-10-02",
@@ -990,12 +990,12 @@
   "url": "https://son.zhiaon.top/m/adguard-safari-unlock.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "adguardsafari扩展",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（chxm1023 (Minis 转换)）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/adguard-safari-unlock.sgmodule"
@@ -1859,17 +1859,16 @@
   }
  },
  {
-  "name": "懂球帝去广告",
+  "name": "懂球帝",
   "output": "modules/allfootball.sgmodule",
-  "url": "https://son.zhiaon.top/m/module-21.sgmodule",
+  "url": "https://son.zhiaon.top/m/allfootball.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "懂球帝",
-  "updated_at": "2026-12-23",
-  "popularity": 102,
+  "updated_at": "2026-12-09",
+  "popularity": 101,
   "sites_count": 1,
-  "candidates_count": 2,
+  "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（#!category=去广告）",
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
@@ -2119,12 +2118,12 @@
   "url": "https://son.zhiaon.top/m/api-balance-overview.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "api余额总览",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（许舟）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/api-balance-overview.sgmodule"
@@ -2302,12 +2301,12 @@
   "url": "https://son.zhiaon.top/m/apple-push-proxy.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "apple推送代理",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（未提供（Minis 转换））"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/apple-push-proxy.sgmodule"
@@ -2552,12 +2551,12 @@
   "url": "https://son.zhiaon.top/m/appstore-price-alert.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "appstore降价提醒",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（许舟）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/appstore-price-alert.sgmodule"
@@ -2821,7 +2820,7 @@
  {
   "name": "自动加入TestFlight",
   "output": "modules/Auto_Join_TF.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Auto_Join_TF.lpx",
+  "url": "https://hub.kelee.one/plugins/Auto_Join_TF.lpx",
   "site": "hub.kelee.one",
   "kind": "自动加入testflight",
   "updated_at": "2026-10-02",
@@ -3110,12 +3109,12 @@
   "url": "https://son.zhiaon.top/m/baidu-tieba-checkin.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "百度贴吧签到",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-25",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "son.zhiaon.top（Minis）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/baidu-tieba-checkin.sgmodule"
@@ -3232,7 +3231,7 @@
  {
   "name": "百度地图去广告",
   "output": "modules/BaiduMap.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/BaiduMap_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/BaiduMap_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "百度地图",
   "updated_at": "2026-10-02",
@@ -3280,7 +3279,7 @@
  {
   "name": "一刻相册去广告",
   "output": "modules/BaiduPhoto_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/BaiduPhoto_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/BaiduPhoto_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "一刻相册",
   "updated_at": "2026-10-02",
@@ -3337,7 +3336,7 @@
  {
   "name": "百度贴吧去广告",
   "output": "modules/BaiduTieba.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Tieba_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Tieba_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "百度贴吧",
   "updated_at": "2026-10-02",
@@ -3361,7 +3360,7 @@
  {
   "name": "百度翻译去广告",
   "output": "modules/baidutranslation.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/BaiduTranslate_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/BaiduTranslate_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "百度翻译",
   "updated_at": "2026-10-02",
@@ -3399,7 +3398,7 @@
  {
   "name": "百度文库去广告",
   "output": "modules/BaiduWenku_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/BaiduWenku_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/BaiduWenku_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "百度文库",
   "updated_at": "2026-10-02",
@@ -3865,7 +3864,7 @@
  {
   "name": "贝壳找房去广告",
   "output": "modules/beikezhaofang.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Beike_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Beike_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "贝壳找房",
   "updated_at": "2026-10-02",
@@ -4620,7 +4619,7 @@
  {
   "name": "比心去广告",
   "output": "modules/Bixin_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Bixin_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Bixin_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "比心",
   "updated_at": "2026-10-02",
@@ -4745,7 +4744,7 @@
  {
   "name": "广告平台拦截器",
   "output": "modules/BlockAdvertisers.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx",
+  "url": "https://hub.kelee.one/plugins/BlockAdvertisers.lpx",
   "site": "hub.kelee.one",
   "kind": "平台拦截器",
   "updated_at": "2026-10-02",
@@ -4937,7 +4936,7 @@
  {
   "name": "波点音乐去广告",
   "output": "modules/BodianMusic_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/BodianMusic_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/BodianMusic_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "波点音乐",
   "updated_at": "2026-10-02",
@@ -5397,12 +5396,12 @@
   "url": "https://son.zhiaon.top/m/caiyun-weather.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "彩云天气vip",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（Minis (移植自 6otho/Loon_tool + chxm1023/Rewrite)）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/caiyun-weather.sgmodule"
@@ -5632,7 +5631,7 @@
  {
   "name": "CC直播去广告",
   "output": "modules/CCLive_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/CCLive_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/CCLive_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "cc直播",
   "updated_at": "2026-10-02",
@@ -5753,7 +5752,7 @@
  {
   "name": "测测去广告",
   "output": "modules/Cece_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Cece_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Cece_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "测测",
   "updated_at": "2026-10-02",
@@ -5808,7 +5807,7 @@
   "url": "https://son.zhiaon.top/m/cf-ip-optimizer.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "cfip优选工具",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
@@ -5928,7 +5927,7 @@
  {
   "name": "学习通去广告",
   "output": "modules/ChaoXingStudy_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/ChaoXingStudy_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/ChaoXingStudy_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "学习通",
   "updated_at": "2026-10-02",
@@ -6054,7 +6053,7 @@
  {
   "name": "车来了去广告",
   "output": "modules/Chelaile_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Chelaile_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Chelaile_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "车来了",
   "updated_at": "2026-10-02",
@@ -6076,7 +6075,7 @@
  {
   "name": "成分喵去广告",
   "output": "modules/ChengFenMiao_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/ChengFenMiao_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/ChengFenMiao_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "成分喵",
   "updated_at": "2026-10-02",
@@ -6492,7 +6491,7 @@
  {
   "name": "触站去广告",
   "output": "modules/Chuzhan_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Chuzhan_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Chuzhan_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "触站",
   "updated_at": "2026-10-02",
@@ -6896,7 +6895,7 @@
  {
   "name": "小宇宙去广告",
   "output": "modules/CosmosFM.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/CosmosPodcast_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/CosmosPodcast_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "小宇宙",
   "updated_at": "2026-10-02",
@@ -7074,7 +7073,7 @@
  {
   "name": "南网在线去广告",
   "output": "modules/CSG_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/CSG_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/CSG_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "南网在线",
   "updated_at": "2026-10-02",
@@ -7532,7 +7531,7 @@
  {
   "name": "大姨妈月经期助手去广告",
   "output": "modules/Dayima_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Dayima_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Dayima_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "大姨妈月经期助手",
   "updated_at": "2026-10-02",
@@ -7758,7 +7757,7 @@
  {
   "name": "得物去广告",
   "output": "modules/DeWu.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Dewu_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Dewu_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "得物",
   "updated_at": "2026-10-02",
@@ -8025,7 +8024,7 @@
  {
   "name": "数字心动去广告",
   "output": "modules/DigitalHeartbeat_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/DigitalHeartbeat_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/DigitalHeartbeat_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "数字心动",
   "updated_at": "2026-10-02",
@@ -8649,12 +8648,12 @@
   "url": "https://son.zhiaon.top/m/dnsrefresh.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "dns清理缓存",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（许舟）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dnsrefresh.sgmodule"
@@ -8748,7 +8747,7 @@
   "url": "https://son.zhiaon.top/m/domaincollector.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "surge域名规则采集器",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
@@ -9008,7 +9007,7 @@
   "candidates_count": 7,
   "fused_sources": [
    "Rule-Hub",
-   "son.zhiaon.top（许舟）",
+   "son.zhiaon.top（zhiaon）",
    "son.zhiaon.top（zqzess）",
    "son.zhiaon.top（奶思）",
    "yfamilys.com",
@@ -9024,7 +9023,7 @@
  {
   "name": "DREAME去广告",
   "output": "modules/DREAME_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/DREAME_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/DREAME_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "dreame",
   "updated_at": "2026-10-02",
@@ -9133,12 +9132,12 @@
   "url": "https://son.zhiaon.top/m/dual-ip.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "双出口ip面板",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（许舟）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dual-ip.sgmodule"
@@ -9394,7 +9393,7 @@
  {
   "name": "堆糖去广告",
   "output": "modules/DuiTang_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/DuiTang_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/DuiTang_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "堆糖",
   "updated_at": "2026-10-02",
@@ -9566,12 +9565,12 @@
   "url": "https://son.zhiaon.top/m/earthquake-alert.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "地震速报中国地震台网",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "son.zhiaon.top（Minis）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/earthquake-alert.sgmodule"
@@ -9635,7 +9634,7 @@
  {
   "name": "ECOVACS HOME去广告",
   "output": "modules/EcovacsHome_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/EcovacsHome_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/EcovacsHome_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "ecovacshome",
   "updated_at": "2026-10-02",
@@ -9974,12 +9973,12 @@
   "url": "https://son.zhiaon.top/m/episode-watch.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "追更提醒",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（许舟）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/episode-watch.sgmodule"
@@ -10008,12 +10007,12 @@
   "url": "https://son.zhiaon.top/m/exchange-rates.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "汇率显示面板",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（许舟）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/exchange-rates.sgmodule"
@@ -10459,7 +10458,7 @@
  {
   "name": "粉笔去广告",
   "output": "modules/FenBi_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/FenBi_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/FenBi_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "粉笔",
   "updated_at": "2026-10-02",
@@ -10781,7 +10780,7 @@
  {
   "name": "华尔街见闻去广告",
   "output": "modules/FinanceNews_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/FinanceNews_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/FinanceNews_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "华尔街见闻",
   "updated_at": "2026-10-02",
@@ -11033,7 +11032,7 @@
  {
   "name": "Follow每日签到",
   "output": "modules/FollowRSS_checkin.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/FollowRSS_checkin.lpx",
+  "url": "https://hub.kelee.one/plugins/FollowRSS_checkin.lpx",
   "site": "hub.kelee.one",
   "kind": "follow每日签到",
   "updated_at": "2026-10-02",
@@ -11125,7 +11124,7 @@
  {
   "name": "盒马去广告",
   "output": "modules/Freshippo.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/MrHema_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/MrHema_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "盒马",
   "updated_at": "2026-10-02",
@@ -11538,7 +11537,7 @@
  {
   "name": "稿定设计去广告",
   "output": "modules/GaoDing_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/GaoDing_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/GaoDing_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "稿定设计",
   "updated_at": "2026-10-02",
@@ -11933,12 +11932,12 @@
   "url": "https://son.zhiaon.top/m/github-429-zh-hant.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "github429繁中修复",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（6otho（Minis 转换））"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/github-429-zh-hant.sgmodule"
@@ -12220,12 +12219,12 @@
   "url": "https://son.zhiaon.top/m/going-out-weather.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "出门天气卡",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（许舟）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/going-out-weather.sgmodule"
@@ -12365,7 +12364,7 @@
  {
   "name": "Google搜索重定向",
   "output": "modules/Google-2.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Google.lpx",
+  "url": "https://hub.kelee.one/plugins/Google.lpx",
   "site": "hub.kelee.one",
   "kind": "google搜索重定向",
   "updated_at": "2026-10-02",
@@ -13470,7 +13469,7 @@
  {
   "name": "盖得排行去广告",
   "output": "modules/GuideRank_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/GuideRank_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/GuideRank_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "盖得排行",
   "updated_at": "2026-10-02",
@@ -14001,7 +14000,7 @@
   "candidates_count": 4,
   "fused_sources": [
    "BOBO Module Hub（怎么肥事ZenmoFeiShi）",
-   "son.zhiaon.top（怎么肥事 (Minis 转换)）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/heiliao-adblock.sgmodule",
@@ -14596,7 +14595,7 @@
  {
   "name": "HTTPDNS拦截器",
   "output": "modules/HTTPDNSGuard.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx",
+  "url": "https://hub.kelee.one/plugins/Block_HTTPDNS.lpx",
   "site": "hub.kelee.one",
   "kind": "httpdns",
   "updated_at": "2026-10-02",
@@ -14819,7 +14818,7 @@
  {
   "name": "华住会去广告",
   "output": "modules/huazhuclub.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/HantingHotels_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/HantingHotels_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "华住会",
   "updated_at": "2026-10-02",
@@ -15056,7 +15055,7 @@
  {
   "name": "虎嗅去广告",
   "output": "modules/Huxiu_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Huxiu_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Huxiu_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "虎嗅",
   "updated_at": "2026-10-02",
@@ -15071,6 +15070,23 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Huxiu_remove_ads.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Huxiu_remove_ads.lpx"
+  }
+ },
+ {
+  "name": "虎牙开屏广告屏蔽",
+  "output": "modules/huya-splash-adblock.sgmodule",
+  "url": "https://son.zhiaon.top/m/huya-splash-adblock.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "虎牙开屏广告屏蔽",
+  "updated_at": "2026-12-25",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（Muse）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huya-splash-adblock.sgmodule"
   }
  },
  {
@@ -15324,7 +15340,7 @@
  {
   "name": "凤凰新闻去广告",
   "output": "modules/ifengNews_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/ifengNews_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/ifengNews_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "凤凰新闻",
   "updated_at": "2026-10-02",
@@ -15416,12 +15432,12 @@
   "url": "https://son.zhiaon.top/m/ikuuu.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "ikuuu每日签到",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（Yjwj205 / 许舟（Surge 移植））"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ikuuu.sgmodule"
@@ -15965,12 +15981,12 @@
   "url": "https://son.zhiaon.top/m/ipinfo.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "网络ip信息",
-  "updated_at": "2026-11-27",
-  "popularity": 101,
+  "updated_at": "2026-12-25",
+  "popularity": 102,
   "sites_count": 1,
-  "candidates_count": 1,
+  "candidates_count": 2,
   "fused_sources": [
-   "son.zhiaon.top（许舟）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipinfo.sgmodule"
@@ -16022,12 +16038,12 @@
   "url": "https://son.zhiaon.top/m/ippurity.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "ip纯净度",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 102,
   "sites_count": 1,
   "candidates_count": 2,
   "fused_sources": [
-   "son.zhiaon.top（许舟）",
+   "son.zhiaon.top（zhiaon）",
    "son.zhiaon.top（vfelix7）"
   ],
   "formats": {
@@ -16184,7 +16200,7 @@
  {
   "name": "掌阅去广告",
   "output": "modules/iReader_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/iReader_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/iReader_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "掌阅",
   "updated_at": "2026-10-02",
@@ -16204,7 +16220,7 @@
  {
   "name": "天气预报去广告",
   "output": "modules/iReaderCityWeather_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/iReaderCityWeather_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/iReaderCityWeather_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "天气预报",
   "updated_at": "2026-10-02",
@@ -16222,7 +16238,7 @@
  {
   "name": "得间小说去广告",
   "output": "modules/iReaderDejian_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/iReaderDejian_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/iReaderDejian_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "得间小说",
   "updated_at": "2026-10-02",
@@ -16949,7 +16965,7 @@
  {
   "name": "京东外卖去广告",
   "output": "modules/JDWaimai_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/JDWaimai_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/JDWaimai_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "京东外卖",
   "updated_at": "2026-10-02",
@@ -17129,12 +17145,12 @@
   "url": "https://son.zhiaon.top/m/jichang.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "机场流量",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（许舟）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jichang.sgmodule"
@@ -17598,7 +17614,7 @@
  {
   "name": "Jump去广告",
   "output": "modules/Jump_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Jump_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Jump_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "jump",
   "updated_at": "2026-10-02",
@@ -18067,7 +18083,7 @@
  {
   "name": "KOOK去广告",
   "output": "modules/KOOK_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/KOOK_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/KOOK_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "kook",
   "updated_at": "2026-10-02",
@@ -18205,7 +18221,7 @@
  {
   "name": "快对去广告",
   "output": "modules/KuaiDuiZuoYe_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/KuaiDuiZuoYe_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/KuaiDuiZuoYe_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "快对",
   "updated_at": "2026-10-02",
@@ -18584,7 +18600,7 @@
  {
   "name": "快影去广告",
   "output": "modules/KwaiVideoeditor_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/KwaiVideoeditor_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/KwaiVideoeditor_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "快影",
   "updated_at": "2026-10-02",
@@ -19395,7 +19411,7 @@
  {
   "name": "纷玩岛去广告",
   "output": "modules/LiveLab_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/LiveLab_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/LiveLab_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "纷玩岛",
   "updated_at": "2026-10-02",
@@ -20188,7 +20204,7 @@
  {
   "name": "猫耳FM去广告",
   "output": "modules/maoerfm.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/CatEarFM_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/CatEarFM_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "猫耳fm",
   "updated_at": "2026-10-02",
@@ -20211,12 +20227,12 @@
   "url": "https://son.zhiaon.top/m/maoyan-2.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "猫眼票房",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（Minis）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/maoyan-2.sgmodule"
@@ -20494,7 +20510,7 @@
  {
   "name": "每日赛车去广告",
   "output": "modules/MeiRiSaiChe_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/MeiRiSaiChe_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/MeiRiSaiChe_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "每日赛车",
   "updated_at": "2026-10-02",
@@ -20529,7 +20545,7 @@
  {
   "name": "美食杰去广告",
   "output": "modules/MeiShiJie_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/MeiShiJie_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/MeiShiJie_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "美食杰",
   "updated_at": "2026-10-02",
@@ -20691,7 +20707,7 @@
  {
   "name": "美颜相机去广告",
   "output": "modules/MeituMYXJ_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/MeituMYXJ_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/MeituMYXJ_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "美颜相机",
   "updated_at": "2026-10-02",
@@ -20753,7 +20769,7 @@
  {
   "name": "美丽修行去广告",
   "output": "modules/Meizhixiuxing_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Meizhixiuxing_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Meizhixiuxing_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "美丽修行",
   "updated_at": "2026-10-02",
@@ -21021,26 +21037,6 @@
   }
  },
  {
-  "name": "米游社去广告",
-  "output": "modules/mihoyobbs-remove-ads.sgmodule",
-  "url": "https://son.zhiaon.top/m/mihoyobbs-remove-ads.sgmodule",
-  "site": "son.zhiaon.top",
-  "kind": "米游社",
-  "updated_at": "2026-12-19",
-  "popularity": 203,
-  "sites_count": 2,
-  "candidates_count": 3,
-  "fused_sources": [
-   "son.zhiaon.top（Servant9527）",
-   "hub.kelee.one（可莉🅥）",
-   "son.zhiaon.top（奶思）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mihoyobbs-remove-ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/mihoyobbs-remove-ads.lpx"
-  }
- },
- {
   "name": "miHoYoBBS",
   "output": "modules/miHoYoBBS.sgmodule",
   "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/miHoYoBBS.stoverride",
@@ -21056,6 +21052,26 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/miHoYoBBS.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/miHoYoBBS.stoverride"
+  }
+ },
+ {
+  "name": "米游社去广告",
+  "output": "modules/miHoYoBBS_remove_ads.sgmodule",
+  "url": "https://hub.kelee.one/plugins/miHoYoBBS_remove_ads.lpx",
+  "site": "hub.kelee.one",
+  "kind": "米游社",
+  "updated_at": "2026-10-02",
+  "popularity": 203,
+  "sites_count": 2,
+  "candidates_count": 3,
+  "fused_sources": [
+   "hub.kelee.one（可莉🅥）",
+   "son.zhiaon.top（Servant9527）",
+   "son.zhiaon.top（奶思）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/miHoYoBBS_remove_ads.sgmodule",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/miHoYoBBS_remove_ads.lpx"
   }
  },
  {
@@ -21662,9 +21678,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "son.zhiaon.top（#!category=去广告）"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-39.sgmodule"
   }
@@ -21687,6 +21701,23 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-4.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/module-4.stoverride"
+  }
+ },
+ {
+  "name": "自用去广告合集",
+  "output": "modules/module-40.sgmodule",
+  "url": "https://son.zhiaon.top/m/module-40.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "自用",
+  "updated_at": "2026-12-25",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（#!category=去广告）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-40.sgmodule"
   }
  },
  {
@@ -22042,7 +22073,7 @@
  {
   "name": "摩托范去广告",
   "output": "modules/MotorFans_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/MotorFans_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/MotorFans_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "摩托范",
   "updated_at": "2026-10-02",
@@ -23393,7 +23424,7 @@
   "url": "https://son.zhiaon.top/m/nodeseek-checkin.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "nodeseek签到",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-24",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -23832,7 +23863,7 @@
  {
   "name": "行者户外去广告",
   "output": "modules/OnTheWay_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/OnTheWay_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/OnTheWay_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "行者户外",
   "updated_at": "2026-10-02",
@@ -24144,12 +24175,12 @@
   "url": "https://son.zhiaon.top/m/pako-adblock.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "pako自用",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（未提供（Minis 转换））"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pako-adblock.sgmodule"
@@ -24208,7 +24239,7 @@
  {
   "name": "胖乖生活去广告",
   "output": "modules/PangguaiLife_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/PangguaiLife_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/PangguaiLife_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "胖乖生活",
   "updated_at": "2026-10-02",
@@ -24537,7 +24568,7 @@
  {
   "name": "配音秀去广告",
   "output": "modules/peiyinxiu.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/DubbingShow_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/DubbingShow_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "配音秀",
   "updated_at": "2026-10-02",
@@ -24646,7 +24677,7 @@
  {
   "name": "完美世界电竞去广告",
   "output": "modules/perfectworldesports.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/PerfectWorldEsport_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/PerfectWorldEsport_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "完美世界电竞",
   "updated_at": "2026-10-02",
@@ -25023,7 +25054,7 @@
    "hub.kelee.one（ZenmoFeiShi, 可莉🅥）",
    "son.zhiaon.top（Servant9527）",
    "Rule-Hub",
-   "son.zhiaon.top（许舟）",
+   "son.zhiaon.top（zhiaon）",
    "son.zhiaon.top（奶思）",
    "Thelongdarkorg/loon-plugins（FFDNS）"
   ],
@@ -25209,12 +25240,12 @@
   "url": "https://son.zhiaon.top/m/pingme-auto.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "pingme自动助手",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（6otho）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pingme-auto.sgmodule"
@@ -25281,7 +25312,7 @@
  {
   "name": "皮皮虾去广告",
   "output": "modules/PiPiXia_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/PiPiXia_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/PiPiXia_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "皮皮虾",
   "updated_at": "2026-10-02",
@@ -25722,7 +25753,7 @@
  {
   "name": "DNS防泄露",
   "output": "modules/Prevent_DNS_Leaks.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Prevent_DNS_Leaks.lpx",
+  "url": "https://hub.kelee.one/plugins/Prevent_DNS_Leaks.lpx",
   "site": "hub.kelee.one",
   "kind": "dns防泄露",
   "updated_at": "2026-10-02",
@@ -26157,7 +26188,7 @@
  {
   "name": "起点读书去广告",
   "output": "modules/qidianreading.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/QiDian_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/QiDian_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "起点读书",
   "updated_at": "2026-10-02",
@@ -26234,12 +26265,12 @@
   "url": "https://son.zhiaon.top/m/qimao.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "七猫小说",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 407,
   "sites_count": 4,
   "candidates_count": 7,
   "fused_sources": [
-   "son.zhiaon.top（许舟）",
+   "son.zhiaon.top（zhiaon）",
    "son.zhiaon.top（Servant9527）",
    "hub.kelee.one（可莉🅥）",
    "son.zhiaon.top（奶思）",
@@ -26731,7 +26762,7 @@
  {
   "name": "蜻蜓FM去广告",
   "output": "modules/QtingFM_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/QtingFM_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/QtingFM_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "蜻蜓fm",
   "updated_at": "2026-10-02",
@@ -26840,7 +26871,7 @@
  {
   "name": "夸克去广告",
   "output": "modules/QuarkBrowser.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/QuarkBrowser_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/QuarkBrowser_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "夸克浏览器",
   "updated_at": "2026-10-02",
@@ -26880,7 +26911,7 @@
  {
   "name": "夸克扫描王去广告",
   "output": "modules/QuarkScanking_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/QuarkScanking_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/QuarkScanking_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "夸克扫描王",
   "updated_at": "2026-10-02",
@@ -27357,8 +27388,8 @@
    "son.zhiaon.top（奶思）",
    "ree.vki.im",
    "Rule-Hub",
+   "son.zhiaon.top（zhiaon）",
    "BOBO Module Hub（可莉🅥, RuCu6, fmz200）",
-   "son.zhiaon.top（未注明 (Minis 转换)）",
    "son.zhiaon.top（Servant9527）",
    "ddgksf2013.top（ddgksf2013）",
    "hub.kelee.one（RuCu6, fmz200）",
@@ -27374,7 +27405,7 @@
  {
   "name": "ReelShort去广告",
   "output": "modules/ReelShort_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/ReelShort_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/ReelShort_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "reelshort",
   "updated_at": "2026-10-02",
@@ -27467,12 +27498,12 @@
   "url": "https://son.zhiaon.top/m/release-radar.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "版本更新雷达",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（许舟）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/release-radar.sgmodule"
@@ -27514,7 +27545,7 @@
  {
   "name": "可莉广告过滤器",
   "output": "modules/Remove_ads_by_keli.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Remove_ads_by_keli.lpx",
+  "url": "https://hub.kelee.one/plugins/Remove_ads_by_keli.lpx",
   "site": "hub.kelee.one",
   "kind": "可莉广告过滤器",
   "updated_at": "2026-10-02",
@@ -27802,7 +27833,7 @@
  {
   "name": "Roborock去广告",
   "output": "modules/Roborock_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Roborock_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Roborock_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "roborock",
   "updated_at": "2026-10-02",
@@ -27928,12 +27959,12 @@
   "url": "https://son.zhiaon.top/m/rss-reader.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "rss订阅",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（许舟）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/rss-reader.sgmodule"
@@ -28464,7 +28495,7 @@
  {
   "name": "闪动校园去广告",
   "output": "modules/ShandongSchool_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/ShandongSchool_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/ShandongSchool_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "闪动校园",
   "updated_at": "2026-10-02",
@@ -29024,7 +29055,7 @@
  {
   "name": "新浪财经去广告",
   "output": "modules/SinaStock_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/SinaStock_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/SinaStock_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "新浪财经",
   "updated_at": "2026-10-02",
@@ -29418,7 +29449,7 @@
  {
   "name": "慧生活798去广告",
   "output": "modules/SmartLife_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/SmartLife_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/SmartLife_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "慧生活",
   "updated_at": "2026-10-02",
@@ -30077,27 +30108,28 @@
   }
  },
  {
-  "name": "Spotify会员解锁(>=iOS15)",
+  "name": "Spotify Premium",
   "output": "modules/Spotify.sgmodule",
-  "url": "https://son.zhiaon.top/m/spotify-ios15.sgmodule",
-  "site": "son.zhiaon.top",
+  "url": "https://raw.githubusercontent.com/Reukix/ukix/main/Script/Spotify.sgmodule",
+  "site": "ree.vki.im",
   "kind": "spotify",
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "popularity": 734,
   "sites_count": 7,
   "candidates_count": 34,
   "fused_sources": [
-   "son.zhiaon.top（Servant9527）",
+   "ree.vki.im",
    "BOBO Module Hub（Amlabort, Reukix, YuTalk）",
    "BOBO Module Hub（Amlabort, Reukix, LinkPass888）",
    "BOBO Module Hub（app2smile, Amlabort, devchristian1337）",
    "BOBO Module Hub（app2smile, Amlabort）",
    "yfamilys.com",
    "Rule-Hub",
-   "son.zhiaon.top（6otho, app2smile, 001ProMax (Minis 转换)）",
+   "son.zhiaon.top（zhiaon）",
    "son.zhiaon.top（奶思）",
    "BOBO Module Hub（app2smile）",
    "ddgksf2013.top（app2smile）",
+   "son.zhiaon.top（Servant9527）",
    "son.zhiaon.top（@app2smile）",
    "BOBO Module Hub（app2smile, 001ProMax）",
    "BOBO Module Hub（app2smile, 001）",
@@ -30417,12 +30449,12 @@
   "url": "https://son.zhiaon.top/m/streaming.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "流媒体",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 102,
   "sites_count": 1,
   "candidates_count": 2,
   "fused_sources": [
-   "son.zhiaon.top（许舟）",
+   "son.zhiaon.top（zhiaon）",
    "son.zhiaon.top（vfelix7）"
   ],
   "formats": {
@@ -30756,12 +30788,12 @@
   "url": "https://son.zhiaon.top/m/surge-runtime.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "surge运行监控",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-25",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "fused_sources": [
-   "son.zhiaon.top（许舟）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-runtime.sgmodule"
@@ -30940,7 +30972,7 @@
  {
   "name": "智慧苏州去广告",
   "output": "modules/SuZhouCitizenCard_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/SuZhouCitizenCard_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/SuZhouCitizenCard_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "智慧苏州",
   "updated_at": "2026-10-02",
@@ -31236,7 +31268,7 @@
    "gholts/surge（gholts）",
    "Thelongdarkorg/loon-plugins（FFDNS）",
    "Rule-Hub",
-   "son.zhiaon.top（Minis）",
+   "son.zhiaon.top（zhiaon）",
    "qsoyq/stash（qsoyq）"
   ],
   "formats": {
@@ -31411,7 +31443,7 @@
  {
   "name": "他趣去广告",
   "output": "modules/Taqu_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Taqu_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Taqu_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "他趣",
   "updated_at": "2026-10-02",
@@ -31534,7 +31566,7 @@
  {
   "name": "多屏互动去广告",
   "output": "modules/TCLnScreen_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/TCLnScreen_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/TCLnScreen_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "多屏互动",
   "updated_at": "2026-10-02",
@@ -32575,7 +32607,7 @@
  {
   "name": "天气通去广告",
   "output": "modules/TianQiTong_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/TianQiTong_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/TianQiTong_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "天气通",
   "updated_at": "2026-10-02",
@@ -33436,7 +33468,7 @@
  {
   "name": "天猫校园去广告",
   "output": "modules/TmallCampus_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/TmallCampus_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/TmallCampus_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "天猫校园",
   "updated_at": "2026-10-02",
@@ -33662,12 +33694,12 @@
   "url": "https://son.zhiaon.top/m/trakt-zh-redirect.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "trakt中文",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（6otho (Minis 转换)）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/trakt-zh-redirect.sgmodule"
@@ -34611,7 +34643,7 @@
  {
   "name": "知识星球去水印",
   "output": "modules/UnnooQuan_remove_watermark.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/UnnooQuan_remove_watermark.lpx",
+  "url": "https://hub.kelee.one/plugins/UnnooQuan_remove_watermark.lpx",
   "site": "hub.kelee.one",
   "kind": "知识星球",
   "updated_at": "2026-10-02",
@@ -35302,7 +35334,7 @@
  {
   "name": "挖财记账去广告",
   "output": "modules/WaCaiJiZhang_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Wacai_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Wacai_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "挖财记账",
   "updated_at": "2026-10-02",
@@ -35356,7 +35388,7 @@
  {
   "name": "WakeUp课程表去广告",
   "output": "modules/WakeupSchedule_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/WakeupSchedule_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/WakeupSchedule_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "wakeup课程表",
   "updated_at": "2026-10-02",
@@ -35426,7 +35458,7 @@
  {
   "name": "沃尔玛去广告",
   "output": "modules/Walmart_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Walmart_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Walmart_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "沃尔玛",
   "updated_at": "2026-10-02",
@@ -35907,13 +35939,11 @@
   "fused_sources": [
    "son.zhiaon.top（@RuCu6）",
    "hub.kelee.one（RuCu6）",
-   "yfamilys.com",
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatadblock.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wechatadblock.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx"
   }
  },
  {
@@ -35986,7 +36016,7 @@
  {
   "name": "微博轻享版去广告",
   "output": "modules/weibo-2.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Weibo_intl_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Weibo_intl_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "微博轻享版",
   "updated_at": "2026-10-02",
@@ -36056,15 +36086,13 @@
    "ddgksf2013.top（ddgksf2013）",
    "Rule-Hub",
    "Thelongdarkorg/loon-plugins（FFDNS）",
-   "son.zhiaon.top（Tartarus2014）",
-   "yfamilys.com"
+   "son.zhiaon.top（Tartarus2014）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WeiBo.plugin",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WeiBo.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/WeiBo.module"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride"
   }
  },
  {
@@ -36180,7 +36208,7 @@
  {
   "name": "微脉圈去广告",
   "output": "modules/Weimai_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Weimai_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Weimai_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "微脉圈",
   "updated_at": "2026-10-02",
@@ -36252,12 +36280,12 @@
   "url": "https://son.zhiaon.top/m/wetalk-auto.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "wetalk自动助手",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（6otho (Minis 转换)）"
+   "son.zhiaon.top（zhiaon）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wetalk-auto.sgmodule"
@@ -36284,7 +36312,7 @@
  {
   "name": "微信小程序去广告",
   "output": "modules/WexinMiniPrograms_Remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/WexinMiniPrograms_Remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/WexinMiniPrograms_Remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "微信小程序",
   "updated_at": "2026-10-02",
@@ -36804,7 +36832,7 @@
  {
   "name": "WPS每日签到",
   "output": "modules/WPS_checkin.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/WPS_checkin.lpx",
+  "url": "https://hub.kelee.one/plugins/WPS_checkin.lpx",
   "site": "hub.kelee.one",
   "kind": "wps每日签到",
   "updated_at": "2026-10-02",
@@ -36975,7 +37003,7 @@
   "url": "https://raw.githubusercontent.com/qsoyq/stash/main/override/ad/x.stoverride",
   "site": "qsoyq/stash",
   "kind": "推特web",
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -37104,7 +37132,7 @@
  {
   "name": "下厨房去广告",
   "output": "modules/xiachufang.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/XiaChuFang_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/XiaChuFang_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "下厨房",
   "updated_at": "2026-10-02",
@@ -37192,7 +37220,7 @@
  {
   "name": "小白智慧打印去广告",
   "output": "modules/XiaobaiPrint_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/XiaobaiPrint_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/XiaobaiPrint_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "小白智慧打印",
   "updated_at": "2026-10-02",
@@ -38946,7 +38974,7 @@
  {
   "name": "一甜相机去广告",
   "output": "modules/Yitian_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Yitian_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Yitian_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "一甜相机",
   "updated_at": "2026-10-02",
@@ -38965,7 +38993,7 @@
  {
   "name": "易校园去广告",
   "output": "modules/yixiaoyuan.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/YiSchool_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/YiSchool_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "易校园",
   "updated_at": "2026-10-02",
@@ -39302,12 +39330,12 @@
   "url": "https://son.zhiaon.top/m/youtube-adblock.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "youtube",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-25",
   "popularity": 820,
   "sites_count": 8,
   "candidates_count": 20,
   "fused_sources": [
-   "son.zhiaon.top（devchristian1337 (Minis 转换)）",
+   "son.zhiaon.top（zhiaon）",
    "son.zhiaon.top（Tartarus2014）",
    "gholts/surge（gholts）",
    "son.zhiaon.top（Maasea）",
@@ -39788,7 +39816,7 @@
  {
   "name": "省钱快报去广告",
   "output": "modules/YueDanBa_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/YueDanBa_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/YueDanBa_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "省钱快报",
   "updated_at": "2026-10-02",
@@ -39826,7 +39854,7 @@
  {
   "name": "阅友去广告",
   "output": "modules/Yueyou_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Yueyou_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Yueyou_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "阅友",
   "updated_at": "2026-10-02",
@@ -39895,7 +39923,7 @@
  {
   "name": "好轻去广告",
   "output": "modules/YunmaiScale_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/YunmaiScale_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/YunmaiScale_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "好轻",
   "updated_at": "2026-10-02",
@@ -40015,7 +40043,7 @@
  {
   "name": "YY去广告",
   "output": "modules/YY_Voice_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/YY_Voice_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/YY_Voice_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "yy",
   "updated_at": "2026-10-02",
@@ -40066,7 +40094,7 @@
  {
   "name": "YY语音去广告",
   "output": "modules/YYVoiceTool_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/YYVoiceTool_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/YYVoiceTool_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "yy语音",
   "updated_at": "2026-10-02",
@@ -40101,7 +40129,7 @@
  {
   "name": "ZAKER去广告",
   "output": "modules/ZAKER_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/ZAKER_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/ZAKER_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "zaker",
   "updated_at": "2026-10-02",
@@ -40355,7 +40383,7 @@
  {
   "name": "直播吧去广告",
   "output": "modules/Zhibo8_remove_ads.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/Zhibo8_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/Zhibo8_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "直播吧",
   "updated_at": "2026-10-02",
@@ -40455,8 +40483,8 @@
    "BOBO Module Hub（墨鱼ddgksf2013）",
    "son.zhiaon.top（zqzess）",
    "hub.kelee.one（可莉🅥）",
-   "son.zhiaon.top（@blackmatrix7）",
    "Rule-Hub",
+   "son.zhiaon.top（@blackmatrix7）",
    "Thelongdarkorg/loon-plugins（FFDNS）",
    "son.zhiaon.top（Servant9527）",
    "son.zhiaon.top（Tartarus2014）",
@@ -40575,7 +40603,7 @@
  {
   "name": "中华万年历去广告",
   "output": "modules/zhonghuawannianli.sgmodule",
-  "url": "https://kelee.one/Tool/Loon/Lpx/EtouchEcalendar_remove_ads.lpx",
+  "url": "https://hub.kelee.one/plugins/EtouchEcalendar_remove_ads.lpx",
   "site": "hub.kelee.one",
   "kind": "中华万年历",
   "updated_at": "2026-10-02",

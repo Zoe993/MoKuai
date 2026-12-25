@@ -1,9 +1,9 @@
 #!name=美颜相机去广告
 #!desc=移除开屏广告、应用内弹窗，精简首页和我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、BOBO Module Hub（叮当猫chxm1023）、son.zhiaon.top（奶思）。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!homepage=https://apps.apple.com/app/id592331499
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MeituMYXJ.png
+#!icon=https://hub.kelee.one/icons/app/MeituMYXJ.png
 #!date=2026-10-02 13:57:49
 
 [Rule]
@@ -20,7 +20,7 @@ http-response-jq ^https://api\.meiyan\.com/operation/get_config\.json\? 'del(.re
 (?i)^https:\/\/api\.meiyan\.com\/vip\/permission_update_popup\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-MeituMYXJ_remove_ads = type=http-response, pattern=^https://api\.meiyan\.com/operation/home\.json\?, script-path=https://kelee.one/Resource/JavaScript/MeituMYXJ/MeituMYXJ_remove_ads.js, requires-body=true
+MeituMYXJ_remove_ads = type=http-response, pattern=^https://api\.meiyan\.com/operation/home\.json\?, script-path=https://hub.kelee.one/plugins/js/MeituMYXJ/MeituMYXJ_remove_ads.js, requires-body=true
 精简首页功能栏目并移除美颜推荐 = type=http-response, pattern=^https:\/\/api\.meiyan\.com\/operation\/home\.json\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/MeituMYXJ_MeituMYXJ_remove_ads.js, requires-body=true, max-size=-1
 MeiYanXJ = type=http-response, pattern=^https:\/\/(api|community)\.meiyan\.com\/(vip|v\d)\/(user_center|user_info|user\/(.*?)), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/MeiYanXJ/JS/MeiYanXJ.js, requires-body=true
 

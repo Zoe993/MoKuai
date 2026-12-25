@@ -1,5 +1,5 @@
 #!name=微博去广告&净化
-#!desc=去除常见的广告和部分多余的模块 融合来源：son.zhiaon.top（奶思[https://github.com/fmz200]）、son.zhiaon.top（Servant9527）、BOBO Module Hub（奶思）、hub.kelee.one（RuCu6, zmqcherish）、ddgksf2013.top（ddgksf2013）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）、yfamilys.com。
+#!desc=去除常见的广告和部分多余的模块 融合来源：son.zhiaon.top（奶思[https://github.com/fmz200]）、son.zhiaon.top（Servant9527）、BOBO Module Hub（奶思）、hub.kelee.one（RuCu6, zmqcherish）、ddgksf2013.top（ddgksf2013）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）。
 #!category=奶思的模块
 #!author=奶思[https://github.com/fmz200]
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -238,26 +238,26 @@ weibo_launch = type=http-response, pattern=^https?:\/\/(sdk|wb)app\.uve\.weibo\.
 weibo_main_3 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/2\/!\/client\/light_skin, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Weibo/JS/weibo_main.js, requires-body=true, timeout=60
 weibo_main_4 = type=http-response, pattern=^https?:\/\/new\.vip\.weibo\.c(n|om)\/littleskin\/preview, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Weibo/JS/weibo_main.js, requires-body=true, timeout=60
 weibo_vip = type=http-response, pattern=^https?:\/\/new\.vip\.weibo\.c(n|om)\/aj\/appicon\/list, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Weibo/JS/weibo_vip.js, requires-body=true, timeout=60
-Weibo_remove_ads = type=http-response, pattern=^https://api\.weibo\.cn/2/(?:checkin/show|client/publisher_list|push/active), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_2 = type=http-response, pattern=^https://api\.weibo\.cn/2/groups/allgroups/v2\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_3 = type=http-response, pattern=^https://api\.weibo\.cn/2/(?:cardlist|page), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_4 = type=http-response, pattern=^https://api\.weibo\.cn/2/comments/build_comments\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_5 = type=http-response, pattern=^https://api\.weibo\.cn/2/(?:container/asyn|flowlist|flowpage), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_6 = type=http-response, pattern=^https://api\.weibo\.cn/2/friendships/(?:create|destroy), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_7 = type=http-response, pattern=^https://api\.weibo\.cn/2/profile/(?:container_timeline|dealatt|me|statuses/tab|userinfo), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_8 = type=http-response, pattern=^https://api\.weibo\.cn/2/shproxy/chaohua/discovery/searchactive\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_9 = type=http-response, pattern=^https://api\.weibo\.cn/2/statuses/(?:comments_expand_child|container_detail_comment), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_10 = type=http-response, pattern=^https://api\.weibo\.cn/2/statuses/(?:container_detail\?|container_timeline(?:_hot|_topic|_topicpage|_unread)?|repost_timeline|unread_hot_timeline), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_11 = type=http-response, pattern=^https://api\.weibo\.cn/2/statuses/(?:extend|show)\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_12 = type=http-response, pattern=^https://api\.weibo\.cn/2/video/(?:full_screen_stream|tiny_stream_mid_detail|tiny_stream_video_list)\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_13 = type=http-response, pattern=^https://api\.weibo\.cn/2/!/huati/discovery_home_bottom_channels\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_14 = type=http-response, pattern=^https://api\.weibo\.cn/2/direct_messages/user_list\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_15 = type=http-response, pattern=^https://api\.weibo\.cn/2/messageflow/notice\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_16 = type=http-response, pattern=^https://api\.weibo\.cn/2/search/(?:container_timeline|finder)\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_17 = type=http-response, pattern=^https://api\.weibo\.cn/2/searchall\?, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_18 = type=http-response, pattern=^https://bootpreload\.uve\.weibo\.com/v[12]/ad/preload, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_19 = type=http-response, pattern=^https://sdkapp\.uve\.weibo\.com/interface/sdk/sdkad\.php, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
-Weibo_remove_ads_20 = type=http-response, pattern=^https://wbapp\.uve\.weibo\.com/(?:preload/get_ad|wbapplua/wbpullad\.lua), script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads = type=http-response, pattern=^https://api\.weibo\.cn/2/(?:checkin/show|client/publisher_list|push/active), script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_2 = type=http-response, pattern=^https://api\.weibo\.cn/2/groups/allgroups/v2\?, script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_3 = type=http-response, pattern=^https://api\.weibo\.cn/2/(?:cardlist|page), script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_4 = type=http-response, pattern=^https://api\.weibo\.cn/2/comments/build_comments\?, script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_5 = type=http-response, pattern=^https://api\.weibo\.cn/2/(?:container/asyn|flowlist|flowpage), script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_6 = type=http-response, pattern=^https://api\.weibo\.cn/2/friendships/(?:create|destroy), script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_7 = type=http-response, pattern=^https://api\.weibo\.cn/2/profile/(?:container_timeline|dealatt|me|statuses/tab|userinfo), script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_8 = type=http-response, pattern=^https://api\.weibo\.cn/2/shproxy/chaohua/discovery/searchactive\?, script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_9 = type=http-response, pattern=^https://api\.weibo\.cn/2/statuses/(?:comments_expand_child|container_detail_comment), script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_10 = type=http-response, pattern=^https://api\.weibo\.cn/2/statuses/(?:container_detail\?|container_timeline(?:_hot|_topic|_topicpage|_unread)?|repost_timeline|unread_hot_timeline), script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_11 = type=http-response, pattern=^https://api\.weibo\.cn/2/statuses/(?:extend|show)\?, script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_12 = type=http-response, pattern=^https://api\.weibo\.cn/2/video/(?:full_screen_stream|tiny_stream_mid_detail|tiny_stream_video_list)\?, script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_13 = type=http-response, pattern=^https://api\.weibo\.cn/2/!/huati/discovery_home_bottom_channels\?, script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_14 = type=http-response, pattern=^https://api\.weibo\.cn/2/direct_messages/user_list\?, script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_15 = type=http-response, pattern=^https://api\.weibo\.cn/2/messageflow/notice\?, script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_16 = type=http-response, pattern=^https://api\.weibo\.cn/2/search/(?:container_timeline|finder)\?, script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_17 = type=http-response, pattern=^https://api\.weibo\.cn/2/searchall\?, script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_18 = type=http-response, pattern=^https://bootpreload\.uve\.weibo\.com/v[12]/ad/preload, script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_19 = type=http-response, pattern=^https://sdkapp\.uve\.weibo\.com/interface/sdk/sdkad\.php, script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
+Weibo_remove_ads_20 = type=http-response, pattern=^https://wbapp\.uve\.weibo\.com/(?:preload/get_ad|wbapplua/wbpullad\.lua), script-path=https://hub.kelee.one/plugins/js/Weibo/Weibo_remove_ads.js, requires-body=true
 weibo_json = type=http-response, pattern=^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_detail, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
 weibo_json_2 = type=http-response, pattern=^https?:\/\/api\.weibo\.cn\/\d\/groups\/allgroups\/v\d, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
 weibo_json_3 = type=http-response, pattern=^https?:\/\/boot.*weibo\.com\/v\d\/ad\/preload, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js, requires-body=true
@@ -293,9 +293,6 @@ weibo_cardlist = type=http-response, pattern=^https://(api\.weibo\.cn|mapi\.weib
 weibo_cardlist_discover = type=http-response, pattern=^https://(api\.weibo\.cn|mapi\.weibo\.com)/2/cardlist\?, script-path=https://raw.githubusercontent.com/yjqiang/surge_scripts/main/scripts/weibo/weibo_cardlist_discover.js, requires-body=true, max-size=0
 weibo_statuses_extend = type=http-response, pattern=^https://(api\.weibo\.cn|mapi\.weibo\.com)/2/statuses/extend\?, script-path=https://raw.githubusercontent.com/yjqiang/surge_scripts/main/scripts/weibo/weibo_statuses_extend.js, requires-body=true, max-size=0
 weibo_sdkad = type=http-response, pattern=^https://sdkapp\.uve\.weibo\.com/interface/sdk/sdkad\.php$, script-path=https://raw.githubusercontent.com/yjqiang/surge_scripts/main/scripts/weibo/weibo_sdkad.js, requires-body=true, max-size=0
-微博去广告 = type=http-response, pattern=^https?://m?api\.weibo\.c(n|om)/2/(cardlist|searchall|page|messageflow|statuses/(unread_)?friends(/|_)timeline|groups/timeline|statuses/(unread_hot_timeline|extend|video_mixtimeline)|profile/(me|statuses)|video/(community_tab|remind_info|tiny_stream_video_list)|checkin/show|\!/live/media_homelist|comments/build_comments|container/get_item|search/(finder|container_timeline|container_discover)), script-path=https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_main.js, requires-body=true
-微博去广告2 = type=http-response, pattern=^https://api.weibo.cn/2/!/client/light_skin, script-path=https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_main.js, requires-body=true
-微博去广告3 = type=http-response, pattern=^https://new.vip.weibo.cn/littleskin/preview, script-path=https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_main.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% *.weibo.cn, *.weibo.com, weibo.com, api.weibo.*, *.api.weibo.*, mapi.weibo.*

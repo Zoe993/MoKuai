@@ -8,7 +8,7 @@
 #!arguments=whyiyzdccidm_enable:true
 
 [Rule]
-DOMAIN,ad-sdk-config.youdao.com,REJECT
+DOMAIN, ad-sdk-config.youdao.com, REJECT
 
 [URL Rewrite]
 ^https?:\/\/oimage([a-z])([0-9])\.ydstatic\.com\/.+adpublish _ reject

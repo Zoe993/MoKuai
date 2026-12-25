@@ -1,9 +1,9 @@
 #!name=天气预报去广告
 #!desc=移除开屏广告、弹窗广告、横幅广告、悬浮挂件，精简我的页面。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!homepage=https://apps.apple.com/app/id455611831
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/iReaderCityWeather.png
+#!icon=https://hub.kelee.one/icons/app/iReaderCityWeather.png
 #!date=2026-10-02 13:57:49
 
 [Rule]

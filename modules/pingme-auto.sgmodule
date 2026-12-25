@@ -1,7 +1,7 @@
 #!name=PingMe 自动助手
 #!desc=自动抓取多个账号凭据并按定时执行签到与视频奖励；运行后输出每个账号的余额、签到与视频结果，到结算时间推送当日汇总。
 #!category=工具
-#!author=6otho
+#!author=zhiaon
 #!icon=https://upicon.iknn.eu.org/admin/pingme1_1779180397938.jpeg
 #!version=v1.0.2
 #!arguments=cron_time:50 */2 * * *, settle_time:50 23 * * *, task_arg:23:50, capture:true, policy:Proxy

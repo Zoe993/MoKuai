@@ -21,7 +21,7 @@ DOMAIN,richmanrules.jxedt.com,REJECT
 ^https?:\/\/richmanrules\.ksedt\.com\/intellectWaterfallBidding\/find _ reject
 
 [Body Rewrite]
-http-response-jq http-response 'del(["^https:\\/\\/api\\"]["ksedt\\"]["com\\/api\\/config\\/"])'
+http-response-jq ^https://api\.ksedt\.com/api/config/ 'del(.result.homead, .result.h5_promotion_page, .result.advert_interval, .result.abtest_h5url, .result.launchApp, .result.goucheConfig, .result.gouche, .result.mainLiveConfig, .result.discover, .result.adSdkSwitch4testPointVideo, .result.adSdkSwitch4simulationExam, .result.examPageLoadADSwitch)'
 http-response-jq ^https?:\/\/api\.ksedt\.com\/appSearch\/getDefaultWord '.result={}'
 
 [Map Local]

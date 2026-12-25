@@ -1,9 +1,9 @@
 #!name=前程无忧去广告
 #!desc=移除开屏广告、弹窗、信息流推广、职位页面推广和各类横幅推广。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!homepage=https://apps.apple.com/app/id415443644
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/51Job.png
+#!icon=https://hub.kelee.one/icons/app/51Job.png
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]

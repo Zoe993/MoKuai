@@ -1,9 +1,9 @@
 #!name=美丽修行去广告
 #!desc=移除开屏广告、首页广告、发现页广告、美修盒页面广告、下拉广告、弹窗广告、搜索推广、版本更新弹窗及我的页面广告。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!homepage=https://apps.apple.com/app/id1089854728
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Meizhixiuxing.png
+#!icon=https://hub.kelee.one/icons/app/Meizhixiuxing.png
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]

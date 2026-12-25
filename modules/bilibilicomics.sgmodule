@@ -64,8 +64,8 @@ http-response-jq ^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/Reco
 哔哩哔哩漫画_4 = type=http-response, pattern=^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comment\/Main, script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/bilibiliManga.js, requires-body=true, timeout=60,enable={{{bilimanhua_enable}}}
 移除顶部标签 = type=http-response, pattern=^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetClassPageAllTabs, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/BiliComic_BiliComic_remove_ads.js, requires-body=true, max-size=-1
 精简我的页面 = type=http-response, pattern=^https:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.User\/UCenterConf, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/BiliComic_BiliComic_remove_ads.js, requires-body=true, max-size=-1
-BiliComic_remove_ads = type=http-response, pattern=^https://manga\.bilibili\.com/twirp/comic\.v\d\.Comic/GetClassPageAllTabs, script-path=https://kelee.one/Resource/JavaScript/BiliComic/BiliComic_remove_ads.js, requires-body=true
-BiliComic_remove_ads_2 = type=http-response, pattern=^https://manga\.bilibili\.com/twirp/user\.v\d\.User/UCenterConf, script-path=https://kelee.one/Resource/JavaScript/BiliComic/BiliComic_remove_ads.js, requires-body=true
+BiliComic_remove_ads = type=http-response, pattern=^https://manga\.bilibili\.com/twirp/comic\.v\d\.Comic/GetClassPageAllTabs, script-path=https://hub.kelee.one/plugins/js/BiliComic/BiliComic_remove_ads.js, requires-body=true
+BiliComic_remove_ads_2 = type=http-response, pattern=^https://manga\.bilibili\.com/twirp/user\.v\d\.User/UCenterConf, script-path=https://hub.kelee.one/plugins/js/BiliComic/BiliComic_remove_ads.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% manga.bilibili.com, i*.hdslb.com

@@ -1,9 +1,9 @@
 #!name=测测去广告
 #!desc=移除开屏广告、活动皮肤、各类弹窗及横幅、金刚位红点文字，精简首页标签及搜索页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!homepage=https://apps.apple.com/app/id756771906
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Cece.png
+#!icon=https://hub.kelee.one/icons/app/Cece.png
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]

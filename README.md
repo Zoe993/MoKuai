@@ -221,7 +221,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/all-in-one.sgmodule`
 - **All about AI** (`All about AI`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/allai.sgmodule`
-- **懂球帝去广告** (`懂球帝去广告`)
+- **懂球帝** (`懂球帝`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/allfootball.sgmodule`
 - **aloha** (`aloha`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/aloha.sgmodule`
@@ -1713,6 +1713,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HuPu.sgmodule`
 - **虎嗅去广告** (`虎嗅去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Huxiu_remove_ads.sgmodule`
+- **虎牙开屏广告屏蔽** (`虎牙开屏广告屏蔽`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huya-splash-adblock.sgmodule`
 - **虎牙直播** (`虎牙直播`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huyalive.sgmodule`
 - **幻休** (`幻休`)
@@ -2383,10 +2385,10 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MiguVideo.sgmodule`
 - **米家去广告** (`米家去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MiHome.sgmodule`
-- **米游社去广告** (`米游社去广告`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mihoyobbs-remove-ads.sgmodule`
 - **米游社 去广告** (`miHoYoBBS`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/miHoYoBBS.sgmodule`
+- **米游社去广告** (`米游社去广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/miHoYoBBS_remove_ads.sgmodule`
 - **MitM All Hostnames** (`MitM All Hostnames`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mimt-all-hostnames.sgmodule`
 - **mindkit** (`mindkit`)
@@ -2459,6 +2461,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-39.sgmodule`
 - **大众点评去广告** (`大众点评去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-4.sgmodule`
+- **自用去广告合集** (`自用去广告合集`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-40.sgmodule`
 - **广告过滤整理** (`广告过滤整理`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-5.sgmodule`
 - **WeChat优化** (`WeChat优化`)
@@ -3403,7 +3407,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Spotify-Lyric.sgmodule`
 - **SpotifyTest** (`SpotifyTest`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/spotify-test.sgmodule`
-- **Spotify会员解锁(>=iOS15)** (`Spotify会员解锁(>=iOS15)`)
+- **Spotify Premium** (`Spotify Premium`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Spotify.sgmodule`
 - **Spotify歌词增强** (`Spotify歌词增强`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Spotify_lyrics_translation.sgmodule`

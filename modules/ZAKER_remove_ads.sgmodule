@@ -1,9 +1,9 @@
 #!name=ZAKER去广告
 #!desc=移除开屏广告、置顶轮播图广告和文末广告。 融合来源：hub.kelee.one（可莉🅥）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（Servant9527）。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!homepage=https://apps.apple.com/app/id462149227
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ZAKER.png
+#!icon=https://hub.kelee.one/icons/app/ZAKER.png
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]

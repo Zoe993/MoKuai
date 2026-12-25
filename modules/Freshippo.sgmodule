@@ -1,9 +1,9 @@
 #!name=盒马去广告
 #!desc=移除开屏广告、首页信息流广告及推广、弹窗广告、悬浮挂件、商品及购物车推荐，精简底栏及我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、qsoyq/stash（qsoyq）、son.zhiaon.top（nuvora-f44c84）、Rule-Hub。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!homepage=https://apps.apple.com/app/id1063183999
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MrHema.png
+#!icon=https://hub.kelee.one/icons/app/MrHema.png
 #!date=2026-10-02 13:57:49
 #!arguments=hema_enable:true, clean_home_feed:true, clean_bottom_tabs:true
 

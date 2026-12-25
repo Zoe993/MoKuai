@@ -1,5 +1,5 @@
 #!name=知乎
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、BOBO Module Hub（墨鱼ddgksf2013）、son.zhiaon.top（zqzess）、hub.kelee.one（可莉🅥）、son.zhiaon.top（@blackmatrix7）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Servant9527）、son.zhiaon.top（Tartarus2014）、qsoyq/stash（qsoyq）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、BOBO Module Hub（墨鱼ddgksf2013）、son.zhiaon.top（zqzess）、hub.kelee.one（可莉🅥）、Rule-Hub、son.zhiaon.top（@blackmatrix7）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Servant9527）、son.zhiaon.top（Tartarus2014）、qsoyq/stash（qsoyq）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -35,9 +35,9 @@ URL-REGEX,^https?:\/\/www\.zhihu\.com\/api\/v4/(questions|anwsers)\/\d+/related-
 URL-REGEX,^https?:\/\/api\.zhihu\.com\/moments\/recent,REJECT-TINYGIF
 URL-REGEX,^https?:\/\/zhuanlan\.zhihu\.com\/api\/articles\/\d+\/recommendation,REJECT-TINYGIF
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/zhihu/zhihu_remove_ads.list,REJECT-NO-DROP
+DOMAIN,lens.zhihu.com,{{{domain_policy}}},pre-matching
 URL-REGEX,^https?:\/\/api\.zhihu\.com\/commercial_api\/launch_v2\?,REJECT
 URL-REGEX,^https?:\/\/api\.zhihu\.com\/commercial_api\/real_time_launch_v2\?,REJECT
-DOMAIN,lens.zhihu.com,{{{domain_policy}}},pre-matching
 
 [URL Rewrite]
 ^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card _ reject

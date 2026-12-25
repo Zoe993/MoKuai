@@ -1,14 +1,14 @@
 #!name=Follow每日签到
 #!desc=Follow每日签到，需要进入此插件的主页链接，阅读使用说明操作。
 #!category=签到
-#!author=gideonsenku[https://github.com/gideonsenku], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=gideonsenku[https://github.com/gideonsenku], 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!homepage=https://follow.is
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/FollowRSS.png
+#!icon=https://hub.kelee.one/icons/app/FollowRSS.png
 #!date=2026-10-02 13:57:49
 #!arguments=token:"", cookie:"", cron:"0 1 * * *"
 
 [Script]
-FollowRSS_checkin = type=cron, cronexp="{{{cron}}}", script-path=https://kelee.one/Resource/JavaScript/FollowRSS/FollowRSS_checkin.js, argument=token={{{token}}}&cookie={{{cookie}}}, timeout=120
+FollowRSS_checkin = type=cron, cronexp="{{{cron}}}", script-path=https://hub.kelee.one/plugins/js/FollowRSS/FollowRSS_checkin.js, argument=token={{{token}}}&cookie={{{cookie}}}, timeout=120
 
 [MITM]
 hostname = %APPEND% api.follow.is

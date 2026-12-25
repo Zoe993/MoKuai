@@ -1,9 +1,9 @@
 #!name=比心去广告
 #!desc=移除弹窗广告、悬浮广告、横幅广告、轮播图广告，精简搜索页及我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。
 #!category=去广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!homepage=https://apps.apple.com/app/id1286964732
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bixin.png
+#!icon=https://hub.kelee.one/icons/app/Bixin.png
 #!date=2026-10-02 13:57:49
 
 [URL Rewrite]
@@ -41,8 +41,8 @@ http-response-jq ^https://api\.hibixin\.com/resource/v\d/common/tab$ '.result |=
 (?i)^https:\/\/api\.hibixin\.com\/biggie\/query\/skill\/detail\/relateRecommendBiggieV\d$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-common_tab = type=http-response, pattern=^https://gateway\.hibixin\.com/resource/v\d/common/tab/query$, script-path=https://kelee.one/Resource/JavaScript/Bixin/common_tab.js, requires-body=true
-my_page = type=http-response, pattern=^https://gateway\.hibixin\.com/resource/v\d/my/page$, script-path=https://kelee.one/Resource/JavaScript/Bixin/my_page.js, requires-body=true
+common_tab = type=http-response, pattern=^https://gateway\.hibixin\.com/resource/v\d/common/tab/query$, script-path=https://hub.kelee.one/plugins/js/Bixin/common_tab.js, requires-body=true
+my_page = type=http-response, pattern=^https://gateway\.hibixin\.com/resource/v\d/my/page$, script-path=https://hub.kelee.one/plugins/js/Bixin/my_page.js, requires-body=true
 精简首页标签 = type=http-response, pattern=^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/common\/tab\/query$, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Bixin_common_tab.js, requires-body=true, max-size=-1
 精简我的页面 = type=http-response, pattern=^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/my\/page$, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Bixin_my_page.js, requires-body=true, max-size=-1
 

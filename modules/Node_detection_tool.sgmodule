@@ -9,6 +9,6 @@
 入口落地查询 = type=generic, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Node_detection_tool_NetworkEntryAndExitQueries.js, timeout=10
 地理位置查询 = type=generic, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Node_detection_tool_LocationDetection.js, timeout=10
 节点解锁查询 = type=generic, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Node_detection_tool_NodeUnlockDetection.js, timeout=20
-NetworkEntryAndExitQueries = type=generic, script-path=https://kelee.one/Resource/JavaScript/Node_detection_tool/NetworkEntryAndExitQueries.js, timeout=10
-LocationDetection = type=generic, script-path=https://kelee.one/Resource/JavaScript/Node_detection_tool/LocationDetection.js, timeout=10
-NodeUnlockDetection = type=generic, script-path=https://kelee.one/Resource/JavaScript/Node_detection_tool/NodeUnlockDetection.js, timeout=20
+NetworkEntryAndExitQueries = type=generic, script-path=https://hub.kelee.one/plugins/js/Node_detection_tool/NetworkEntryAndExitQueries.js, timeout=10
+LocationDetection = type=generic, script-path=https://hub.kelee.one/plugins/js/Node_detection_tool/LocationDetection.js, timeout=10
+NodeUnlockDetection = type=generic, script-path=https://hub.kelee.one/plugins/js/Node_detection_tool/NodeUnlockDetection.js, timeout=20

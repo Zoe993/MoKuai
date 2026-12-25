@@ -1,7 +1,7 @@
 #!name=百度贴吧签到
 #!desc=百度贴吧每日签到：自动捕获登录 Cookie，按设定时间调度签到，关闭自动签到后仍可手动运行；账号信息仅保存在本机。
 #!category=工具
-#!author=Minis
+#!author=zhiaon
 #!homepage=https://tieba.baidu.com
 #!icon=https://tieba.baidu.com/favicon.ico
 #!version=v1.0.5
