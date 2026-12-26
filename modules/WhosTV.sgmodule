@@ -14,4 +14,4 @@ WhosTV获取Cookie = type=http-request, pattern=^https:\/\/whos\.tv\/api\/(login
 WhosTV自动签到 = type=cron, cronexp="{{{arg_b83666f4}}}", script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/WhosTV/JS/JS-1/WhosTV.js, argument={"WHOSTV_COOKIE":"{{{WhosTV_Cookie}}}"}
 
 [MITM]
-hostname = %APPEND% whos.tv, www.whos.tv
+hostname = %APPEND% whos.tv

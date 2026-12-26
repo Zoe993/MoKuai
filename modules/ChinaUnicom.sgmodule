@@ -1,23 +1,21 @@
 #!name=联通
-#!desc=过滤中国联通 App 广告（开屏 / 搜索框推广 / 首页浮窗与瀑布流 / 我的页面钱包、积分、彩铃、横幅 / 新人专享 / 广告推送 / 账户页广告位）；纯本地规则，零远程脚本、不上报、不联网。需开启 Loon MITM 并信任证书。；规则更新 2026-09-18 15:26 融合来源：Thelongdarkorg/loon-plugins（FFDNS）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）、Rule-Hub、son.zhiaon.top（sanqi37777）。
+#!desc=过滤中国联通 App 广告（开屏 / 搜索框推广 / 首页浮窗与瀑布流 / 我的页面钱包、积分、彩铃、横幅 / 新人专享 / 广告推送 / 账户页广告位）；纯本地规则，零远程脚本、不上报、不联网。需开启 Loon MITM 并信任证书。；规则更新 2026-09-18 15:26 融合来源：Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、son.zhiaon.top（sanqi37777）。
 #!category=去广告
 #!author=FFDNS[https://github.com/Thelongdarkorg/loon-plugins]
 #!icon=https://raw.githubusercontent.com/Thelongdarkorg/loon-plugins/main/icons/chinaunicom.jpg
 #!system=ios
-#!arguments=clean_search_nav:true, clean_mine_assets:true
 
 [General]
 force-http-engine-hosts = %APPEND% m.client.10010.com
 
 [Rule]
 DOMAIN, m1.ad.10010.com, REJECT
-DOMAIN-SUFFIX,ad.10010.com,REJECT
+DOMAIN-SUFFIX,m1.ad.10010.com,REJECT
 
 [URL Rewrite]
 ^https?:\/\/m\.client\.10010\.com\/mobileserviceimportant\/customer\/querySmartServicekhd\.htm _ reject
 ^https?:\/\/m\.client\.10010\.com\/clientIndex\/api\/v1\/index\/queryIndexExclusiveOffers _ reject
 ^https?:\/\/img\.client\.10010\.com\/homejingxuan12\/js\/(pubuliu|1homeView) _ reject
-^https?:\/\/m\.client\.10010\.com\/mobileserviceimportant\/customer\/querySmartServicekhd.htm _ reject
 
 [Body Rewrite]
 http-response-jq ^https:\/\/m\.client\.10010\.com\/search_service\/tyfbSearch\/searchDiscoverListExpress '.data = []'
@@ -26,19 +24,6 @@ http-response-jq ^https:\/\/m\.client\.10010\.com\/clientIndex\/v1\/api\/navHome
 http-response-jq ^https:\/\/m\.client\.10010\.com\/clientIndex\/homefusion\/fuInter 'del(.["HomeFusion.backGroundQuery"], .["HomeFusion.fuchuangAdv_A8"], .["HomeFusion.bottomLabel"])'
 http-response-jq ^https:\/\/m\.client\.10010\.com\/clientMyPage\/v1\/api\/myWallet '.data.payShowFlag = false'
 http-response-jq ^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/(myWallet|myPoints|myColorfulRingtone|newUserInfo|getDeviceInfo) '.data={}'
-http-response-jq ^https?:\/\/m\.client\.10010\.com\/search_service\/search\/searchScrollWord '.["113000004"]=[]'
-http-response-jq ^https?:\/\/m\.client\.10010\.com\/clientIndex\/homefusion\/fuInter 'del(.["HomeFusion.backGroundQuery"], .["HomeFusion.bottomLabel"].bottomMallKey)'
-http-response-jq ^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/myWallet '.data={}'
-http-response-jq ^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/myPoints '.data={}'
-http-response-jq ^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/myColorfulRingtone '.data={}'
-http-response-jq ^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/newUserInfo '.data={}'
-http-response-jq ^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/getDeviceInfo '.data={}'
-http-response-jq ^https://m\.client\.10010\.com/search_service/tyfbSearch/searchDiscoverListExpress 'if ({{{clean_search_nav}}} and type == "object") then .data = [] else . end'
-http-response-jq ^https://m\.client\.10010\.com/search_service/search/searchScrollWord 'if ({{{clean_search_nav}}} and type == "object") then .["113000004"] = [] else . end'
-http-response-jq ^https://m\.client\.10010\.com/clientIndex/v1/api/navHome '["通通","vowifi","签到",""] as $drop | if ({{{clean_search_nav}}} and type == "object" and (.datas | type) == "object" and (.datas.homeTopMenuItems | type) == "array") then .datas.homeTopMenuItems |= map(select(type != "object" or ((.menuName? // "") as $m | ($drop | index($m)) == null))) else . end'
-http-response-jq ^https://m\.client\.10010\.com/clientIndex/homefusion/fuInter 'if ({{{clean_search_nav}}} and type == "object") then del(.["HomeFusion.backGroundQuery"], .["HomeFusion.fuchuangAdv_A8"], .["HomeFusion.bottomLabel"]) else . end'
-http-response-jq ^https://m\.client\.10010\.com/clientMyPage/v1/api/myWallet 'if ({{{clean_mine_assets}}} and type == "object" and (.data | type) == "object") then .data.payShowFlag = false else . end'
-http-response-jq ^https?://m\.client\.10010\.com/clientMyPage/v\d/api/(?:myWallet|myPoints|myColorfulRingtone|newUserInfo|getDeviceInfo) 'if ({{{clean_mine_assets}}} and type == "object") then .data = {} else . end'
 
 [Map Local]
 ^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/getWelcomeAd data-type=text data="" status-code=200 header="Content-Type: application/json"
@@ -49,7 +34,6 @@ http-response-jq ^https?://m\.client\.10010\.com/clientMyPage/v\d/api/(?:myWalle
 ^https?:\/\/[^(apple|10010)]+\.(com|cn)\/(a|A)d(s|v)?(\/|\.js) data-type=tiny-gif status-code=200
 ^https?:\/\/m1\.ad\.10010\.com\/noticeMag\/images\/imageUpload\/2\d{3} data-type=tiny-gif status-code=200
 ^https?:\/\/res\.mall\.10010\.cn\/mall\/common\/js\/fa\.js?referer= data-type=tiny-gif status-code=200
-^https?://(?:m\.client\.10010\.com/(?:mobileserviceimportant/customer/querySmartServicekhd\.htm|clientIndex/api/v1/index/queryIndexExclusiveOffers)|img\.client\.10010\.com/homejingxuan12/js/(?:pubuliu|1homeView)) data-type=base64 data="" status-code=404
 
 [MITM]
 hostname = %APPEND% m.client.10010.com, img.client.10010.com, m1.ad.10010.com, res.mall.10010.cn

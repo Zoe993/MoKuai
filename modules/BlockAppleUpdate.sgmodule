@@ -1,5 +1,5 @@
 #!name=屏蔽iOS更新
-#!desc=屏蔽 iOS 系统更新。添加到分流规则资源，且需匹配REJECT策略组。
+#!desc=屏蔽 iOS 系统更新且需匹配REJECT策略组
 #!category=🐹 BOBO Enhance
 #!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/Qure/Image/Color/Apple_Update.png
 #!date=2026-05-01

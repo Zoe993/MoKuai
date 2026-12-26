@@ -24,7 +24,7 @@ http-response-jq ^https://(h3\.)?open\.taou\.com/maimai/feed/v6/detail_recommend
 [Script]
 脉脉帖子末尾 = type=http-response, pattern=^https:\/\/(h3\.)?open\.taou\.com\/maimai\/feed\/v6\/detail_recommend_feeds\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/maimai/maimai_ads.js, requires-body=true, timeout=60,enable={{{mdmd_enable}}}
 脉脉 = type=http-response, pattern=^https:\/\/(h3\.)?open\.taou\.com\/maimai\/(feed|gossip)\/v\d\/(focus_feed|gossip_detail_comment|feed_detail_comment?)\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/maimai/maimai_ads.js, requires-body=true, timeout=60,enable={{{mdmd_enable}}}
-MaiMai_remove_ads = type=http-response, pattern=^https://(h3\.)?open\.taou\.com/maimai/(feed|gossip)/v\d/(focus_feed|gossip_detail_comment|feed_detail_comment?)\?, script-path=https://hub.kelee.one/plugins/js/MaiMai/MaiMai_remove_ads.js, requires-body=true
+MaiMai_remove_ads = type=http-response, pattern=^https://(h3\.)?open\.taou\.com/maimai/(feed|gossip)/v\d/(focus_feed|gossip_detail_comment|feed_detail_comment?)\?, script-path=https://hub.kelee.one/js/MaiMai/MaiMai_remove_ads.js, requires-body=true
 移除信息流和评论区大块广告 = type=http-response, pattern=^https:\/\/(h3\.)?open\.taou\.com\/maimai\/(feed|gossip)\/v\d\/(focus_feed|gossip_detail_comment|feed_detail_comment?)\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/MaiMai_MaiMai_remove_ads.js, requires-body=true, max-size=-1
 
 [MITM]

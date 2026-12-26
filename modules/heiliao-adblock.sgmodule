@@ -1,28 +1,16 @@
 #!name=黑料不打烊净化
-#!desc=黑料不打烊净化，去恶心的开屏，首页各种乱七八糟的玩意 融合来源：BOBO Module Hub（怎么肥事ZenmoFeiShi）、son.zhiaon.top（zhiaon）。
-#!category=🐹 BOBO AD
-#!author=怎么肥事ZenmoFeiShi[https://github.com/ZenmoFeiShi/Qx]
-#!homepage=https://hlwxx.com/
-#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/HeiLiaoWang.png
-#!date=2026-05-11
+#!desc=拦截黑料网各线路的统计与广告域名请求，并覆盖网页请求的 Accept-Encoding 头，避免响应被压缩后无法处理。
+#!category=去广告
+#!author=zhiaon
+#!version=v1.0.0
 
 [URL Rewrite]
-^https?:\/\/mc\.yandex\.ru _ reject
 ^https?:\/\/stats\.kwvprfcr\.xyz _ reject
-^https?:\/\/static\.cloudflareinsights\.com\/beacon _ reject
+^https?:\/\/mc\.yandex\.ru _ reject
 ^https?:\/\/www\.googletagmanager\.com _ reject
 
 [Header Rewrite]
 http-request ^https?:\/\/(?:www\.)?(?:35kih\.rawwbrr\.cc|qu4j3\.rbenxbb\.cc|d2pm67mge2h119\.cloudfront\.net|heiliao\.com|519c\.jzrihhq\.cc|a9b\.kareckqx\.com)\/.* header-replace Accept-Encoding identity
 
-[Map Local]
-^https?:\/\/api1\.cghhqca\.cc\/api\/eventTracking data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https?:\/\/api\.shuifeng\.cc\/api\/eventTracking data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https?:\/\/ads\.zyudkkup\.com\/api\/eventTracking data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-
-[Script]
-HeiLiaoWang = type=http-response, pattern=^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/statistics|uploads\/), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/HeiLiaoWang/JS/HeiLiaoWang.js, requires-body=true, timeout=60
-replace_header = type=http-request, pattern=^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/statistics|uploads\/), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Script-Hub/JS/scripts/replace-header.js, requires-body=true, argument=(%5Cr%5Cn)Accept-Encoding%3A.%2B(%5Cr%5Cn)-%3E%241Accept-Encoding%3A%20identity%242, timeout=30
-
 [MITM]
-hostname = %APPEND% *heiliao*, *hlwxx*, *hlcx*, stats.kwvprfcr.xyz, mc.yandex.ru, api1.cghhqca.cc, api.shuifeng.cc, ads.zyudkkup.com, static.cloudflareinsights.com, 35kih.rawwbrr.cc, qu4j3.rbenxbb.cc, d2pm67mge2h119.cloudfront.net, *.heiliao.com, heiliao.com, 519c.jzrihhq.cc, a9b.kareckqx.com, www.googletagmanager.com
+hostname = %APPEND% 35kih.rawwbrr.cc, qu4j3.rbenxbb.cc, d2pm67mge2h119.cloudfront.net, *.heiliao.com, heiliao.com, 519c.jzrihhq.cc, a9b.kareckqx.com, stats.kwvprfcr.xyz, mc.yandex.ru, www.googletagmanager.com

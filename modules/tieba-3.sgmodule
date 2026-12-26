@@ -1,5 +1,5 @@
 #!name=贴吧去广告
-#!desc=开屏广告;推荐和吧内帖子列表的直播及广告;详情页直播/关联商品/广告;看图模式广告;首页和帖子详情页右下角悬浮广告;部分吧内的置顶/最新中间的广告/head图片广告/head直播 融合来源：BOBO Module Hub（app2smile, 可莉🅥）、son.zhiaon.top（app2smile）、son.zhiaon.top（Rabbit-Spec）、son.zhiaon.top（@app2smile）、nutrepo.com（app2smile）。
+#!desc=开屏广告;推荐和吧内帖子列表的直播及广告;详情页直播/关联商品/广告;看图模式广告;首页和帖子详情页右下角悬浮广告;部分吧内的置顶/最新中间的广告/head图片广告/head直播 融合来源：BOBO Module Hub（app2smile, 可莉🅥）、son.zhiaon.top（app2smile）、son.zhiaon.top（Rabbit-Spec）、son.zhiaon.top（@app2smile）。
 #!category=🐹 BOBO Premium
 #!author=app2smile[https://github.com/app2smile/rules], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://apps.apple.com/app/id477927812
@@ -33,8 +33,6 @@ BaiDuTieBa_Proto = type=http-response, pattern=^https?:\/\/(tiebac|c\.tieba)\.ba
 贴吧Proto = type=http-response, pattern=^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized), script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-proto.js, requires-body=true, binary-body-mode=true, max-size=0, script-update-interval=0
 贴吧 Json = type=http-response, pattern=^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/(c\/(s\/sync|f\/(frs\/(page|threadlist|generalTabList)|pb\/(pic)?page|excellent\/personalized))$|tiebaads\/commonbatch\?), script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-json.js, requires-body=true, max-size=0, script-update-interval=0
 贴吧 Proto = type=http-response, pattern=^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)\?cmd, script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-proto.js, requires-body=true, binary-body-mode=true, max-size=0, script-update-interval=0
-smile_bili_json = type=http-response,pattern=^https:\/\/app\.bilibili\.com\/x\/(v2\/(splash\/(list|show)|feed\/index\?)|resource\/show\/tab\/v2),requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-json.js,script-update-interval=86400
-smile_bili_proto = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.(viewunite\.v1\.View\/View|dynamic\.v2\.Dynamic\/DynAll)$,requires-body=true,binary-body-mode=true,timeout=10,script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-proto.js,script-update-interval=86400
 
 [MITM]
-hostname = %APPEND% tiebac.baidu.com, app.bilibili.com, grpc.biliapi.net
+hostname = %APPEND% tiebac.baidu.com

@@ -1,5 +1,5 @@
 #!name=QQ音乐
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、BOBO Module Hub（奶思）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -37,24 +37,9 @@ DOMAIN,amsweb-cdn-gz-1258344696.file.myqcloud.com,REJECT
 DOMAIN,wallpaper-1258344696.file.myqcloud.com,REJECT
 DOMAIN,xs.gdt.qq.com,REJECT
 IP-CIDR,120.222.240.171/32,REJECT,no-resolve
-DOMAIN, report.tencentmusic.com, REJECT
 DOMAIN, mc.tencentmusic.com, REJECT
 DOMAIN, tmeadbak.y.qq.com, REJECT
 DOMAIN, tmeadquic.y.qq.com, REJECT
-DOMAIN, iadsdk.qtlcdn.com.cdnmg.com, REJECT
-DOMAIN-SUFFIX, gdtimg.com, REJECT
-DOMAIN-SUFFIX, l.qq.com, REJECT
-DOMAIN-SUFFIX, rdelivery.qq.com, REJECT
-DOMAIN-SUFFIX, mdt.qq.com, REJECT
-DOMAIN-SUFFIX, trace.qq.com, REJECT
-DOMAIN, aegis.qq.com, REJECT
-DOMAIN, mazu.m.qq.com, REJECT
-DOMAIN, d3g.qq.com, REJECT
-DOMAIN, tp2p.kg.qq.com, REJECT
-DOMAIN, twns.p2ptun.qq.com, REJECT
-AND,((DOMAIN,y.gtimg.cn),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,music.y.qq.com),(PROTOCOL,QUIC)),REJECT
-DOMAIN-SUFFIX,beacon.qq.com,REJECT
 
 [URL Rewrite]
 ^https?:\/\/us\.l\.qq\.com\/exapp _ reject
@@ -66,7 +51,6 @@ DOMAIN-SUFFIX,beacon.qq.com,REJECT
 [Map Local]
 ^https?:\/\/y\.gtimg\.cn\/music\/common\/\/upload\/kg_ad/.*?\d{4}\.jpg data-type=tiny-gif status-code=200
 ^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/targeted_ads data-type=tiny-gif status-code=200
-^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/kg_ad data-type=tiny-gif status-code=200
 
 [MITM]
 hostname = %APPEND% us.l.qq.com, y.gtimg.cn, music.y.qq.com

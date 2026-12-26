@@ -1,5 +1,5 @@
 #!name=VVebo
-#!desc=Fix the problem that VVebo can't see other users' timeline 融合来源：son.zhiaon.top（Siriusrry）、son.zhiaon.top（suiyuran）、Rule-Hub。
+#!desc=Fix the problem that VVebo can't see other users' timeline 融合来源：son.zhiaon.top（Siriusrry）、son.zhiaon.top（suiyuran）。
 #!category=Enhancement
 #!author=Siriusrry
 
@@ -13,10 +13,6 @@ fix-vvebo-user-timeline = type=http-request, pattern=^https:\/\/api\.weibo\.cn\/
 fix-vvebo-user-timeline2 = type=http-request, pattern=^https:\/\/api\.weibo\.cn\/2\/statuses\/user_timeline\?, script-path=https://gitlab.com/androidcn/userscripts/-/raw/main/suiyuran/fix-vvebo-user-timeline.js
 fix-vvebo-user-timeline3 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/profile\/statuses\/tab\?, script-path=https://gitlab.com/androidcn/userscripts/-/raw/main/suiyuran/fix-vvebo-user-timeline.js, requires-body=true
 fix-vvebo-fans = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/cardlist\?, script-path=https://gitlab.com/androidcn/userscripts/-/raw/main/suiyuran/fix-vvebo-fans.js, requires-body=true
-vvebo-user-timeline = type=http-request,pattern=^https://api\.weibo\.cn/2/remind/unread_count\?,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vvebo-user-timeline.js,script-update-interval=86400
-vvebo-user-timeline_2 = type=http-request,pattern=^https://api\.weibo\.cn/2/statuses/user_timeline\?,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vvebo-user-timeline.js,script-update-interval=86400
-vvebo-user-timeline_3 = type=http-response,pattern=^https://api\.weibo\.cn/2/profile/statuses/tab\?,requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vvebo-user-timeline.js,script-update-interval=86400
-vvebo-fans = type=http-response,pattern=^https://api\.weibo\.cn/2/cardlist\?,requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vvebo-fans.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% api.weibo.cn

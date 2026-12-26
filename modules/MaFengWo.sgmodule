@@ -1,21 +1,32 @@
-#!name=马蜂窝 去广告
-#!desc=马蜂窝广告域建连前拦截、成长提示、发现页商业推广与特卖横幅纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
-#!category=去广告
-#!author=your98k
-#!homepage=https://github.com/your98k/Rule-Hub
-#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/MaFengWo.png
-#!arguments=clean_discovery_feed:true, clean_sales_banner:true
-#!arguments-desc=clean_discovery_feed: 过滤发现页商业信息流广告，true 开 / false 关。 clean_sales_banner: 移除特卖首页轮播横幅，true 开 / false 关。
+#!name=马蜂窝
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Mafengwo.png
+#!date=2026-11-11 21:17:23
+#!arguments=mafgwo_enable:true
 
 [Rule]
-DOMAIN,advert.mafengwo.cn,REJECT,pre-matching
+DOMAIN, advert.mafengwo.cn, REJECT
+
+[URL Rewrite]
+^https?:\/\/mapi\.mafengwo\.cn\/(travelguide\/)?ad _ reject
+^https?:\/\/mapi\.mafengwo\.cn\/widget\/note\/get_widget_note _ reject
+^https?:\/\/mapi\.mafengwo\.cn\/system\/push\/get_local_push_config _ reject
 
 [Body Rewrite]
-http-response-jq ^https://mapi\.mafengwo\.cn/discovery/get_index/v7\? 'if ({{{clean_discovery_feed}}} and type == "object" and (.data | type) == "object" and (.data.list | type) == "array") then .data.list |= map(select(type != "object" or .data?.business_type? != "gdcpm")) else . end'
-http-response-jq ^https://mapi\.mafengwo\.cn/sales/home/get_header/v3\? 'if ({{{clean_sales_banner}}} and type == "object" and (.data | type) == "object" and (.data.list | type) == "array") then .data.list |= map(if (type == "object" and (.data? | type) == "object") then .data |= del(.banners) else . end) else . end'
+http-response-jq ^https://mapi\.mafengwo\.cn/discovery/get_index/v7\? '.data.list |= map(select(.data.business_type != "gdcpm"))'
+http-response-jq ^https://mapi\.mafengwo\.cn/sales/home/get_header/v3\? '.data.list[] |= ( .data |= del(.banners) )'
 
 [Map Local]
-^https://mapi\.mafengwo\.cn/user/growth/get_growth_tip/v1\? data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?:\/\/mapi\.mafengwo\.cn\/system\/update\/check_update data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/mapi\.mafengwo\.cn\/system\/config\/(get|mark)_(push|alert)_config data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://mapi\.mafengwo\.cn/user/growth/get_growth_tip/v1\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/mapi\.mafengwo\.cn\/user\/growth\/get_growth_tip\/v1\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+马蜂窝 = type=http-response, pattern=^https?:\/\/mapi\.mafengwo\.cn\/user\/profile\/get_(list|profile), script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/mafengwo.js, requires-body=true, timeout=60,enable={{{mafgwo_enable}}}
 
 [MITM]
 hostname = %APPEND% mapi.mafengwo.cn

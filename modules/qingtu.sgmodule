@@ -7,7 +7,7 @@
 #!date=2026-01-21
 
 [Script]
-QingTu = type=http-request, pattern=^https?:\/\/(purchase-qingtu-api.b612kaji|api-qingtu.kajicam).com\/(v1\/purchase\/subscription\/subscriber\/status|xht\/api\/user\/info), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/QingTu/JS/JS-1/QingTu.js
+QingTu = type=http-request, pattern=^https?:\/\/(purchase-qingtu-api.b612kaji|api-qingtu.kajicam).com\/(v1\/purchase\/subscription\/subscriber\/status|xht\/api\/user\/info), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/QingTu/JS/JS-1/QingTu.js, timeout=60
 
 [MITM]
 hostname = %APPEND% purchase-qingtu-api.b612kaji.com, api-qingtu.kajicam.com

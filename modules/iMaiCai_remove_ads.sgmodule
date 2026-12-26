@@ -26,7 +26,7 @@
 
 [Script]
 移除下发广告 = type=http-response, pattern=^https:\/\/portal-portm\.meituan\.com\/horn_ios\/mergeRequest, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/iMaiCai_iMaiCai_remove_ads.js, requires-body=true, max-size=-1
-iMaiCai_remove_ads = type=http-response, pattern=^https://portal-portm\.meituan\.com/horn_ios/mergeRequest, script-path=https://hub.kelee.one/plugins/js/iMaiCai/iMaiCai_remove_ads.js, requires-body=true
+iMaiCai_remove_ads = type=http-response, pattern=^https://portal-portm\.meituan\.com/horn_ios/mergeRequest, script-path=https://hub.kelee.one/js/iMaiCai/iMaiCai_remove_ads.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% portal-portm.meituan.com, mall.meituan.com, businessapi.ksedt.com

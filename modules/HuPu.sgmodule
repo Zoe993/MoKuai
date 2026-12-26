@@ -61,10 +61,10 @@ DOMAIN,lamps-api.hoorahgo.com,REJECT
 移除虎扑广告2 = type=http-response, pattern=^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/lego\/data, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/HUPU_HUPU_remove_ads.js, requires-body=true, max-size=-1
 移除虎扑广告3 = type=http-response, pattern=^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/buffer\/hotList, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/HUPU_HUPU_remove_ads.js, requires-body=true, max-size=-1
 移除虎扑广告4 = type=http-response, pattern=^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/user\/v1\/more, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/HUPU_HUPU_remove_ads.js, requires-body=true, max-size=-1
-HUPU_remove_ads = type=http-response, pattern=^https://fairy\.mobileapi\.hupu\.com/mang/preview/banners, script-path=https://hub.kelee.one/plugins/js/HUPU/HUPU_remove_ads.js, requires-body=true
-HUPU_remove_ads_2 = type=http-response, pattern=^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/lego/data, script-path=https://hub.kelee.one/plugins/js/HUPU/HUPU_remove_ads.js, requires-body=true
-HUPU_remove_ads_3 = type=http-response, pattern=^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/buffer/hotList, script-path=https://hub.kelee.one/plugins/js/HUPU/HUPU_remove_ads.js, requires-body=true
-HUPU_remove_ads_4 = type=http-response, pattern=^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplapi/user/v1/more, script-path=https://hub.kelee.one/plugins/js/HUPU/HUPU_remove_ads.js, requires-body=true
+HUPU_remove_ads = type=http-response, pattern=^https://fairy\.mobileapi\.hupu\.com/mang/preview/banners, script-path=https://hub.kelee.one/js/HUPU/HUPU_remove_ads.js, requires-body=true
+HUPU_remove_ads_2 = type=http-response, pattern=^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/lego/data, script-path=https://hub.kelee.one/js/HUPU/HUPU_remove_ads.js, requires-body=true
+HUPU_remove_ads_3 = type=http-response, pattern=^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/buffer/hotList, script-path=https://hub.kelee.one/js/HUPU/HUPU_remove_ads.js, requires-body=true
+HUPU_remove_ads_4 = type=http-response, pattern=^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplapi/user/v1/more, script-path=https://hub.kelee.one/js/HUPU/HUPU_remove_ads.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% games.mobileapi.hupu.com, fairy.mobileapi.hupu.com, bbs.mobileapi.hupu.com, goblin.hupu.com, du.hupucdn.com, i*.hoopchina.com.cn, match-api.hupu.com

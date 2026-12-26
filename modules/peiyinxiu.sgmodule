@@ -13,7 +13,7 @@ http-response-jq ^https://iosapi\.peiyinxiu\.com/Api/Friend/GetRecommendUsers 'd
 http-response-jq ^https://iosapi\.peiyinxiu\.com/api/Union/HomeData 'del(.obj.data)'
 
 [Script]
-DubbingShow_remove_ads = type=http-response, pattern=^https://iosapi\.peiyinxiu\.com/Api/Film/GetConfigValue, script-path=https://hub.kelee.one/plugins/js/DubbingShow/DubbingShow_remove_ads.js, requires-body=true
+DubbingShow_remove_ads = type=http-response, pattern=^https://iosapi\.peiyinxiu\.com/Api/Film/GetConfigValue, script-path=https://hub.kelee.one/js/DubbingShow/DubbingShow_remove_ads.js, requires-body=true
 移除首页底部弹窗 = type=http-response, pattern=^https:\/\/iosapi\.peiyinxiu\.com\/Api\/Film\/GetConfigValue, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/DubbingShow_DubbingShow_remove_ads.js, requires-body=true, max-size=-1
 配音秀 = type=http-response, pattern=^https?:\/\/iosapi.peiyinxiu.com, script-path=https://raw.githubusercontent.com/lutqhysky/quantumultx/mylove/peiyinxiu/Script/peiyinxiu.js, requires-body=true
 

@@ -24,10 +24,10 @@
 移除密友横幅 = type=http-response, pattern=^https:\/\/api\.chenlongtech\.cn\/v\d\/friends\/closeFriend\/home, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Uki_Uki_remove_ads.js, requires-body=true, max-size=-1
 移除娱乐页面横幅和悬浮窗配置 = type=http-response, pattern=^https:\/\/api\.chenlongtech\.cn\/v\d\/party\/config$, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Uki_Uki_remove_ads.js, requires-body=true, max-size=-1
 移除广场搜索填充词 = type=http-response, pattern=^https:\/\/api\.chenlongtech\.cn\/v1\/post\/fetchSearchRecommend$, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Uki_Uki_remove_ads.js, requires-body=true, max-size=-1
-Uki_remove_ads = type=http-response, pattern=^https://api\.chenlongtech\.cn/v\d/lover/productList, script-path=https://hub.kelee.one/plugins/js/Uki/Uki_remove_ads.js, requires-body=true
-Uki_remove_ads_2 = type=http-response, pattern=^https://api\.chenlongtech\.cn/v\d/friends/closeFriend/home, script-path=https://hub.kelee.one/plugins/js/Uki/Uki_remove_ads.js, requires-body=true
-Uki_remove_ads_3 = type=http-response, pattern=^https://api\.chenlongtech\.cn/v\d/party/config$, script-path=https://hub.kelee.one/plugins/js/Uki/Uki_remove_ads.js, requires-body=true
-Uki_remove_ads_4 = type=http-response, pattern=^https://api\.chenlongtech\.cn/v1/post/fetchSearchRecommend$, script-path=https://hub.kelee.one/plugins/js/Uki/Uki_remove_ads.js, requires-body=true
+Uki_remove_ads = type=http-response, pattern=^https://api\.chenlongtech\.cn/v\d/lover/productList, script-path=https://hub.kelee.one/js/Uki/Uki_remove_ads.js, requires-body=true
+Uki_remove_ads_2 = type=http-response, pattern=^https://api\.chenlongtech\.cn/v\d/friends/closeFriend/home, script-path=https://hub.kelee.one/js/Uki/Uki_remove_ads.js, requires-body=true
+Uki_remove_ads_3 = type=http-response, pattern=^https://api\.chenlongtech\.cn/v\d/party/config$, script-path=https://hub.kelee.one/js/Uki/Uki_remove_ads.js, requires-body=true
+Uki_remove_ads_4 = type=http-response, pattern=^https://api\.chenlongtech\.cn/v1/post/fetchSearchRecommend$, script-path=https://hub.kelee.one/js/Uki/Uki_remove_ads.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% api.chenlongtech.cn

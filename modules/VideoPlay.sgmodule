@@ -4,7 +4,6 @@
 #!author=Sheep[https://github.com/SheepFJ]
 #!homepage=https://v.qq.com/sheep/VidSheep/main/
 #!date=2026-01-21
-#!arguments=policy:Proxy
 
 [Rule]
 DOMAIN,caiji.moduapi.cc,DIRECT
@@ -22,10 +21,9 @@ DOMAIN,bfzyapi.com,DIRECT
 DOMAIN,api.zuidapi.com,DIRECT
 DOMAIN,mars-prod.whalean.com,DIRECT
 DOMAIN,at.alicdn.com,DIRECT
-DOMAIN,omp7djvjwc5rouckyjz3q74nt40bgpgg.lambda-url.us-east-2.on.aws,{{{policy}}}
 
 [Script]
-API = type=http-response, pattern=^https:\/\/v\.qq\.com\/sheep\/VidSheep\/, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Video-Play/JS/API/API.js, requires-body=true
+API = type=http-response, pattern=^https:\/\/v\.qq\.com\/sheep\/VidSheep\/, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Video-Play/JS/API/API.js
 
 [MITM]
 hostname = %APPEND% v.qq.com

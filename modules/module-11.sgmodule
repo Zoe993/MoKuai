@@ -1,20 +1,15 @@
 #!name=肯德基
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、qsoyq/stash（qsoyq）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/KFC.png
 #!date=2026-11-11 21:17:23
 
-[General]
-force-http-engine-hosts = %APPEND% dynamicad.kfc.com.cn, res.kfc.com.cn
-
 [URL Rewrite]
 ^https?:\/\/res\.kfc\.com.cn\/advertisement\/ _ reject
 ^https?:\/\/res\.kfc\.com\.cn\/advertisement\/ _ reject
 ^https?:\/\/dynamicad\.kfc\.com\.cn\/api\/app5\/homepage\/ai\/popup _ reject
-^https?://res.kfc.com.cn/advertisement/ _ reject
-^https?://dynamicad.kfc.com.cn/api/app5/homepage/ai/popup _ reject
 
 [Map Local]
 ^https?:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/apphome5\/apphome data-type=base64 data=IA== status-code=200

@@ -7,8 +7,8 @@
 #!date=2026-01-21
 
 [Script]
-Y1 = type=http-response, pattern=^https?:\/\/app-ios\.y2002\.com\/api\/v2\/User\/Info?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Y2002DianYin/JS/Y1.js, requires-body=true
-Y2 = type=http-response, pattern=^https?:\/\/app-ios\.y2002\.com\/API\/V2\/Processer\.ashx?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Y2002DianYin/JS/Y2.js, requires-body=true
+Y1 = type=http-response, pattern=^https?:\/\/app-ios\.y2002\.com\/api\/v2\/User\/Info?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Y2002DianYin/JS/Y1.js, requires-body=true, timeout=60
+Y2 = type=http-response, pattern=^https?:\/\/app-ios\.y2002\.com\/API\/V2\/Processer\.ashx?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Y2002DianYin/JS/Y2.js, requires-body=true, timeout=60
 
 [MITM]
 hostname = %APPEND% app-ios.y2002.com

@@ -1,10 +1,10 @@
-#!name=快手 去广告
-#!desc=过滤快手广告。移除开屏广告、视频流广告、底栏皮肤、右下角悬浮推广，精简我的页面。 融合来源：BOBO Module Hub（可莉🅥）、hub.kelee.one（可莉🅥）、Rule-Hub、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）。
-#!category=🐹 BOBO AD
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!name=快手去广告
+#!desc=移除开屏广告、视频流广告、底栏皮肤、右下角悬浮推广，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、BOBO Module Hub（可莉🅥）、Rule-Hub、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）。
+#!category=去广告
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!homepage=https://apps.apple.com/app/id440948110
-#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Kwai.png
-#!date=2026-01-21
+#!icon=https://hub.kelee.one/icons/app/KuaiShou.png
+#!date=2026-10-02 13:57:49
 #!arguments=clean_startup_sidebar:true, clean_feed_ads:true, clean_live_im:true
 
 [Rule]
@@ -14,19 +14,17 @@ DOMAIN-SUFFIX,cm.ad.gifshow.com,REJECT
 DOMAIN-SUFFIX,cm.kwad.com,REJECT
 
 [Body Rewrite]
-http-response-jq ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? 'delpaths([["reskinConfig"]])'
-http-response-jq ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? 'delpaths([["sidebarExSquareStyle","moreList"]])'
-http-response-jq ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? 'delpaths([["sidebarExSquareStyle","topList"]])'
-http-response-jq ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? '.sidebarExSquareStyle.commonlyUsedList |= map(select(.title == "设置" or .title == "历史记录" or .title == "草稿箱" or .title == "我的钱包" or .title == "小程序" or .title == "未成年人模式" or .title == "官方客服" or .title == "内容偏好" or .title == "离线模式" or .title == "稍后再看" or .title == "举报中心" or .title == "挂件"))'
-http-response-jq ^https:\/\/(apissl|az\d-live|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/live\/feed\/square\/refresh\? 'delpaths([["data","banners"]])'
-http-response-jq ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/feed\/(selection|selectionFast)\? 'if (.feeds | type) == "array" then .feeds |= map(select(.ad | not)) else . end'
-http-response-jq ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/user\/profile\/v2\? 'delpaths([["postRecommends"]])'
-http-response-jq ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/im\/wd\/top\/navigation\/getRecommendedSession\? 'delpaths([["data","operationRecommendationList"]])'
 http-response-jq ^https://(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com/rest/system/startup\? 'del(.reskinConfig, .sidebarExSquareStyle.moreList, .sidebarExSquareStyle.topList)'
+http-response-jq ^https://(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com/rest/system/startup\? '.sidebarExSquareStyle.commonlyUsedList |= map(select(.title == "设置" or .title == "历史记录" or .title == "草稿箱" or .title == "我的钱包" or .title == "小程序" or .title == "未成年人模式" or .title == "官方客服" or .title == "内容偏好" or .title == "离线模式" or .title == "稍后再看" or .title == "举报中心" or .title == "挂件"))'
 http-response-jq ^https://(apissl|az\d-live|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com/rest/n/live/feed/square/refresh\? 'del(.data.banners)'
 http-response-jq ^https://(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com/rest/n/feed/(selection|selectionFast)\? 'if (.feeds | type) == "array" then .feeds |= map(select(.ad | not)) else . end'
 http-response-jq ^https://(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com/rest/n/user/profile/v2\? 'del(.postRecommends)'
 http-response-jq ^https://(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com/rest/im/wd/top/navigation/getRecommendedSession\? 'del(.data.operationRecommendationList)'
+http-response-jq ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? 'del(.reskinConfig, .sidebarExSquareStyle.moreList, .sidebarExSquareStyle.topList)'
+http-response-jq ^https:\/\/(apissl|az\d-live|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/live\/feed\/square\/refresh\? 'del(.data.banners)'
+http-response-jq ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/feed\/(selection|selectionFast)\? 'if (.feeds | type) == "array" then .feeds |= map(select(.ad | not)) else . end'
+http-response-jq ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/user\/profile\/v2\? 'del(.postRecommends)'
+http-response-jq ^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/im\/wd\/top\/navigation\/getRecommendedSession\? 'del(.data.operationRecommendationList)'
 http-response-jq ^https://(?:apissl|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/system/startup\? '["设置","历史记录","草稿箱","我的钱包","小程序","未成年人模式","官方客服","内容偏好","离线模式","稍后再看","举报中心","挂件"] as $keep | if ({{{clean_startup_sidebar}}} and type == "object") then (del(.reskinConfig) | if (.sidebarExSquareStyle? | type) == "object" then .sidebarExSquareStyle |= (del(.moreList, .topList) | if (.commonlyUsedList? | type) == "array" then .commonlyUsedList |= map(select(type == "object" and ((.title? // "") as $t | ($keep | index($t)) != null))) else . end) else . end) else . end'
 http-response-jq ^https://(?:apissl|az\d-live|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/n/live/feed/square/refresh\? 'if ({{{clean_live_im}}} and type == "object" and (.data? | type) == "object") then .data |= del(.banners) else . end'
 http-response-jq ^https://(?:apissl|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/n/feed/(?:selection|selectionFast)\? 'if ({{{clean_feed_ads}}} and type == "object" and (.feeds? | type) == "array") then .feeds |= map(select(type != "object" or (.ad | not))) else . end'
@@ -34,14 +32,14 @@ http-response-jq ^https://(?:apissl|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapis
 http-response-jq ^https://(?:apissl|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/im/wd/top/navigation/getRecommendedSession\? 'if ({{{clean_live_im}}} and type == "object" and (.data? | type) == "object") then .data |= del(.operationRecommendationList) else . end'
 
 [Map Local]
-^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/nearby\/widget\/info\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/taskCenter\/task\/report\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/live\/feed\/info\/simplelive\/card\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com/rest/n/nearby/widget/info\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com/rest/n/taskCenter/task/report\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com/rest/n/ad/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com/rest/n/live/feed/info/simplelive/card\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/nearby\/widget\/info\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/taskCenter\/task\/report\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/live\/feed\/info\/simplelive\/card\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://(?:apissl|az\d-api(?:-(?:js|idc))?)\.(?:gifshow|ksapisrv)\.com/rest/n/(?:nearby/widget/info\?|taskCenter/task/report\?|ad/|live/feed/info/simplelive/card\?) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 (?i)^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/nearby\/widget\/info\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/taskCenter\/task\/report\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"

@@ -7,7 +7,7 @@
 #!date=2026-01-21
 
 [Script]
-WorkingCopy = type=http-response, pattern=^https?:\/\/education\.github\.com\/api\/user$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/WorkingCopy/JS/WorkingCopy.js, requires-body=true
+WorkingCopy = type=http-response, pattern=^https?:\/\/education\.github\.com\/api\/user$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/WorkingCopy/JS/WorkingCopy.js, requires-body=true, timeout=60
 
 [MITM]
 hostname = %APPEND% education.github.com

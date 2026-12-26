@@ -7,8 +7,8 @@
 #!date=2026-01-21
 
 [Script]
-danbovip = type=http-response, pattern=^https://api-sub\.meitu\.com/v2/user/vip_info_by_group, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/DanBo/JS/danbovip.js, requires-body=true
-danboai = type=http-response, pattern=^https://ai\.xiuxiu\.meitu\.com/v1/tool/mtlab/ai_graffiti_permission, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/DanBo/JS/danboai.js, requires-body=true
+danbovip = type=http-response, pattern=^https://api-sub\.meitu\.com/v2/user/vip_info_by_group, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/DanBo/JS/danbovip.js, requires-body=true, timeout=60
+danboai = type=http-response, pattern=^https://ai\.xiuxiu\.meitu\.com/v1/tool/mtlab/ai_graffiti_permission, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/DanBo/JS/danboai.js, requires-body=true, timeout=60
 
 [MITM]
 hostname = %APPEND% ai.xiuxiu.meitu.com, api-sub.meitu.com

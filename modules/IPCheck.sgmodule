@@ -1,14 +1,10 @@
 #!name=IP 纯净度检测
-#!desc=判定当前出口/指定 IP 是机房、住宅还是移动网络,识别代理/VPN/Tor/滥用标记并给出纯净度评分.\n多源交叉验证(ipapi.is + ip-api.com + ipinfo.io)，免 API Key. 融合来源：BOBO Module Hub（nuanyangccto）、BOBO Module Hub（ybb963416867）。
+#!desc=显示 IP 类型、风险及纯净度评分
 #!category=🐹 BOBO面板模块
-#!author=nuanyangccto[https://github.com/nuanyangccto/loon-ipcheck]
-#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/IPPure/JS/JS-9/IMG/IPCheck.png
-#!date=2026-08-06
-#!arguments=QueryIP:"", IPInfoToken:"", CopyReport:true, AutoCheck:false
+#!author=ybb963416867[https://github.com/ybb963416867/surge_pannel]
+#!date=2026-04-06
 
 [Script]
-IPCheck = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/IPPure/JS/JS-9/IPCheck.js, argument=[{{{QueryIP}}},{{{IPInfoToken}}},{{{CopyReport}}}]
-IPCheck_2 = type=event, event-name=network-changed, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/IPPure/JS/JS-9/IPCheck.js,argument=AutoCheck={{{AutoCheck}}}
 IP-Quality = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/IPPure/JS/JS-8/IP-Quality.js, timeout=10
 
 [Panel]

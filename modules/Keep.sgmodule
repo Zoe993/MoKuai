@@ -1,5 +1,5 @@
 #!name=Keep
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（@Maasea）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（89996462）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（@Maasea）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（89996462）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -46,20 +46,6 @@ http-response-jq ^https://api\.gotokeep\.com/pencil-webapp/play/v\d/games\? 'if 
 
 [Map Local]
 ^https?:\/\/static1\.keepcdn\.com\/ark_optimus\/202\d\/*\/*\/.*.(png|jpg) data-type=base64 data=IA== status-code=200
-^https?:\/\/api\.gotokeep\.com\/guide-webapp\/v\d\/popup\/getPopUp data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https?:\/\/api\.gotokeep\.com\/running\/v\d\/home\/dialog data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https?:\/\/api\.gotokeep\.com\/kprime\/v\d\/popups\/primeGuide data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https?:\/\/hc-ssp\.sm\.cn data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https?:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v\d\/ad data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https?:\/\/api.gotokeep.com/cauchy/growth/init data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https?:\/\/api\.gotokeep\.com\/search\/v\d\/default\/keyword\/list data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotword\/list data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotHashtag\/list data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotCourse\/list data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https?:\/\/api\.gotokeep\.com\/op-engine-webapp\/v\d\/ad data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https?:\/\/api\.gotokeep\.com\/ads\/v\d\/ads\/preload data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https?:\/\/api\.gotokeep\.com\/training\/box\/config data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https?:\/\/api\.gotokeep\.com\/anno\/v\d\/upgrade\/check data-type=text data="" status-code=200 header="Content-Type: application/json"
 ^https://api\.gotokeep\.com/op-engine-webapp/v1/ad/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.gotokeep\.com/search/v6/default/keyword/list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.gotokeep\.com/twins/v4/feed/followPage\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
@@ -85,9 +71,6 @@ keep_2 = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/config\/v\d
 keep_3 = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/homepage\/v\d\/tab, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js, requires-body=true, timeout=60,enable={{{keep_enable}}}
 keep_4 = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/nuocha\/course\/v\d/\w+\/preview, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js, requires-body=true, timeout=60,enable={{{keep_enable}}}
 keep_5 = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/sportpage\/sport\/v\d\/mysport, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js, requires-body=true, timeout=60,enable={{{keep_enable}}}
-keepStyle = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/athena\/v\d\/people\/my$, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/keepStyle.js, requires-body=true
-keepStyle_2 = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/config\/v\d\/basic, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/keepStyle.js, requires-body=true
-keepStyle_3 = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/course, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/keepStyle.js, requires-body=true
 K-My = type=http-response, pattern=https:\/\/api\.gotokeep\.com\/athena\/v\d\/people\/my, script-path=https://raw.githubusercontent.com/Maasea/surgeModule/master/Script/Keep/my.js, requires-body=true, max-size=0
 K-Basic = type=http-response, pattern=https:\/\/api\.gotokeep\.com\/config\/v3/basic, script-path=https://raw.githubusercontent.com/Maasea/surgeModule/master/Script/Keep/basic.js, requires-body=true, max-size=0
 K-Ad = type=http-response, pattern=https:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v1\/ad, script-path=https://raw.githubusercontent.com/Maasea/surgeModule/master/Script/Keep/kad.js, requires-body=true, max-size=0
@@ -95,4 +78,4 @@ K-Course = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/athena\/v
 KEEP = type=http-response, pattern=^https:\/\/api\.gotokeep\.com, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/keep.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% api.gotokeep.com, kad.gotokeep.com, static1.keepcdn.com, hc-ssp.sm.cn, 42.187.199.248
+hostname = %APPEND% api.gotokeep.com, kad.gotokeep.com, static1.keepcdn.com, 42.187.199.248

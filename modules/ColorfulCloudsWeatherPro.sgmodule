@@ -1,46 +1,41 @@
-#!name=彩云天气Pro
-#!desc=彩云天气及 Pro 版纯声明式去广告、弹窗与卡片流净化及底栏精简（7.20.2+ 因证书固定不支持解锁 SVIP），需 MitM。（由 Stash 覆写转换，源版本 2.1.0，2026-12-18）
+#!name=彩云天气
+#!desc=彩云天气去广告 + 解锁SVIP，转换自 wf021325 的 Quantumult X 脚本，脚本仍指向原作者地址、上游更新自动生效。注意：大于 7.20.2 的版本不可以 MITM 解锁，需使用最新版（如 7.22.0），可通过登录旧版解锁后在线升级到新版；广告无法消除时可卸载重装，或清除 App 数据后重新登录。 融合来源：son.zhiaon.top（wf021325（原作））、BOBO Module Hub、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6）、yfamilys.com、son.zhiaon.top（奶思）。
 #!category=去广告
-#!author=your98k
-#!homepage=https://github.com/your98k/Rule-Hub
-#!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/ColorfulCloudsWeatherPro.png
-#!arguments=domain_policy:REJECT-DROP, clean_ad_cards:true, clean_activity_promo:true
-#!arguments-desc=domain_policy: 广告与追踪域拦截策略，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。 clean_ad_cards: 净化卡片流广告与搜索推广，true 开 / false 关。 clean_activity_promo: 净化底栏助手与推广活动卡，true 开 / false 关。
+#!author=wf021325（原作）
 
 [Rule]
-AND,((DOMAIN-SUFFIX,cyapi.cn),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,cyapi.cn),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-AND,((DOMAIN-SUFFIX,caiyunapp.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,caiyunapp.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-DOMAIN,abyss.cyapi.cn,{{{domain_policy}}},pre-matching
-DOMAIN,gather.colorfulclouds.net,{{{domain_policy}}},pre-matching
-DOMAIN-SUFFIX,ctrace.yuanqizhiguang.cn,{{{domain_policy}}},pre-matching
-DOMAIN-SUFFIX,sigmob.cn,{{{domain_policy}}},pre-matching
-DOMAIN-SUFFIX,fancyapi.com,{{{domain_policy}}},pre-matching
-DOMAIN-SUFFIX,fancydsp.com,{{{domain_policy}}},pre-matching
-DOMAIN-SUFFIX,adview.cn,{{{domain_policy}}},pre-matching
-DOMAIN-SUFFIX,vipliangmei.com,{{{domain_policy}}},pre-matching
-DOMAIN,yumao.puata.info,{{{domain_policy}}},pre-matching
+DOMAIN,gather.colorfulclouds.net,REJECT
+DOMAIN, abyss.cyapi.cn, REJECT
+DOMAIN, ad.cyapi.cn, REJECT
 
-[Header Rewrite]
-http-response ^https://(?:wrapper|starplucker|ad)\.cyapi\.cn/ header-del alt-svc
-http-response ^https://(?:api|cdn-w)\.caiyunapp\.com/ header-del alt-svc
-
-[Body Rewrite]
-http-response-jq ^https://starplucker\.cyapi\.cn/v\d+/config(?:\?.*)?$ 'if ({{{clean_ad_cards}}} and type == "object") then del(.search_suggestions) | (if (.pic_page_card_orders | type) == "array" then .pic_page_card_orders |= ([.[] | select((type != "object") or (((.name? // "") | tostring | test("^(?:AD[0-9]+|C01)"; "i")) | not))] | to_entries | map(.key as $i | .value | if (type == "object" and has("order")) then .order = ($i + 1) else . end)) else . end) | (if (.map_page_card_orders | type) == "array" then .map_page_card_orders |= ([.[] | select((type != "object") or (((.name? // "") | tostring | test("^(?:AD[0-9]+|C01)"; "i")) | not))] | to_entries | map(.key as $i | .value | if (type == "object" and has("order")) then .order = ($i + 1) else . end)) else . end) else . end'
-http-response-jq ^https://(?:wrapper\.cyapi\.cn|(?:api|cdn-w)\.caiyunapp\.com)/v\d+/activity\?(?:.*&)?type_id=A03(?:&|$) 'if ({{{clean_activity_promo}}} and type == "object") then (if has("interval") then .interval = 2592000 else . end) | (if (.activities | type) == "array" then .activities |= map(if (type == "object" and has("feature") and .feature != null) then .feature = false else . end) else . end) else . end'
-http-response-jq ^https://(?:wrapper\.cyapi\.cn|(?:api|cdn-w)\.caiyunapp\.com)/v\d+/activity\? '["guide_svip","invite_svip","identity_tag","ads","ad","banner","promotion"] as $drop | if ({{{clean_activity_promo}}} and type == "object" and (.activities | type) == "array") then .activities |= map(select((type != "object") or has("feature") or (((.name? // "") | tostring | ascii_downcase) as $n | ($drop | index($n)) == null)) | if (type == "object" and (has("feature") | not) and ((.name? // "") != "rainfall_fcst") and (.items | type) == "array") then .items = [] else . end) else . end'
+[URL Rewrite]
+^https:\/\/ad\.caiyunapp\.com\/ _ reject
 
 [Map Local]
-^https://ad\.cyapi\.cn/v\d+/req data-type=base64 data="eyJzdGF0dXMiOiJvayIsInRpbWVvdXQiOjAsImludGVydmFsIjo5OTk5OTksInZpZGVvX2ludGVydmFsIjo5OTk5OTksImlzX3Bvc3RfYWQiOmZhbHNlLCJpbnRlcnN0aXRpYWxfb25jZSI6MCwiY2xvc2VfYWZ0ZXJfY2xpY2siOmZhbHNlLCJhZHMiOltdLCJhZHNfY291bnQiOjB9" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://ad\.cyapi\.cn/ data-type=base64 data="eyJzdGF0dXMiOiJvayIsImFkcyI6W119" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://adx\.yuanqizhiguang\.cn/sdk/ad/setting data-type=base64 data="eyJjb2RlIjowLCJtc2ciOiJTVUNDRVNTIiwiZGF0YSI6W119" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://adx\.yuanqizhiguang\.cn/sdk/ad/init data-type=base64 data="eyJjb2RlIjowLCJtc2ciOiJTVUNDRVNTIiwiZGF0YSI6eyJpbmZvcyI6W10sImNhY2hlcyI6W119fQ==" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://adx\.yuanqizhiguang\.cn/sdk/ad/get data-type=base64 data="eyJjb2RlIjowLCJtc2ciOiJTVUNDRVNTIiwiZGF0YSI6eyJ0YXNrcyI6W10sInRhc2tzVGltZW91dHMiOltdfX0=" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://adx\.yuanqizhiguang\.cn/sdk/ad/appList data-type=base64 data="eyJjb2RlIjowLCJtc2ciOiJTVUNDRVNTIiwiZGF0YSI6eyJhbCI6e319fQ==" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://(?:api\.yuanqizhiguang\.cn|ssp\.yg84\.com)/ssp/ data-type=base64 data="eyJjb2RlIjowLCJtZXNzYWdlIjoib2siLCJkYXRhIjpbXX0=" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://starplucker\.cyapi\.cn/v\d+/config/cypage/[^/]+/conditions data-type=base64 data="eyJwb3B1cHMiOltdLCJhY3Rpb25zIjpbXSwicmVzdWx0cyI6W119" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://starplucker\.cyapi\.cn/v\d+/(?:notification/message_center|operation/(?:homefeatures|banners)|campaigns) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https:\/\/biz\.cyapi\.cn\/(p\/v1\/entries|p\/v1\/trial_card\/info|v2\/product) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/starplucker\.cyapi\.cn\/v3\/(config\/cypage\/\w+\/conditions|notification\/message_center|operation\/homefeatures) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/biz\.cyapi\.cn\/(p\/v1\/entries|p\/v1\/trial_card\/info|v2\/product) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/starplucker\.cyapi\.cn\/v3\/(config\/cypage\/\w+\/conditions|notification\/message_center|operation\/homefeatures) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://biz\.cyapi\.cn/(p/v1/entries|p/v1/trial_card/info|v2/product) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://starplucker\.cyapi\.cn/v3/(config/cypage/\w+/conditions|notification/message_center|operation/homefeatures) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.caiyunapp\.com\/v1\/activity data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+彩云天气-活动 = type=http-response, pattern=^https:\/\/wrapper\.cyapi\.cn\/v1\/activity\?app_name=weather, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, requires-body=true, timeout=60
+彩云天气-旧版VIP = type=http-response, pattern=^https:\/\/biz\.cyapi\.cn\/v2\/user, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, requires-body=true, timeout=60
+彩云天气-卫星云图 = type=http-request, pattern=^https:\/\/wrapper\.cyapi\.cn\/v1\/(satellite|nafp\/origin_images), script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, timeout=60
+彩云天气-VIP详情 = type=http-response, pattern=^https?:\/\/biz\.cyapi\.cn\/api\/v1\/user_detail$, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, requires-body=true, timeout=60
+彩云天气-星图请求 = type=http-request, pattern=^https:\/\/starplucker\.cyapi\.cn\/v3\/, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, requires-body=true, timeout=60
+彩云天气-轮播 = type=http-response, pattern=^https:\/\/starplucker\.cyapi\.cn\/v3\/operation\/banners\?user_type=, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, requires-body=true, timeout=60
+彩云天气-宫格 = type=http-response, pattern=^https:\/\/starplucker\.cyapi\.cn\/v3\/operation\/features\?user_type=, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, requires-body=true, timeout=60
+彩云天气-官方活动 = type=http-response, pattern=^https:\/\/starplucker\.cyapi\.cn\/v3\/campaigns$, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, requires-body=true, timeout=60
+彩云天气-瀑布流 = type=http-response, pattern=^https:\/\/starplucker\.cyapi\.cn\/v3\/operation\/feeds, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, requires-body=true, timeout=60
+ColorfulCloudsWeatherPro = type=http-request, pattern=^https:\/\/wrapper\.cyapi\.cn\/v1\/(nafp\/origin_images|satellite)\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/ColourfulWeather/JS/JS-6/ColorfulCloudsWeatherPro.js, tag = 彩云天气共享会员, requires-body=true
+ColorfulCloudsWeatherPro_2 = type=http-response, pattern=^https:\/\/biz\.cyapi\.cn\/(api\/v1\/user_detail|p\/v1\/vip_info|v2\/user), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/ColourfulWeather/JS/JS-6/ColorfulCloudsWeatherPro.js, requires-body = true, tag = 彩云天气共享会员, requires-body=true
+ColorfulCloudsWeatherPro_3 = type=http-response, pattern=^https:\/\/(wrapper\.cyapi\.cn|api\.caiyunapp\.com|cdn-w\.caiyunapp\.com)\/v1\/activity\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/ColourfulWeather/JS/JS-6/ColorfulCloudsWeatherPro.js, requires-body = true, tag = 彩云天气去广告, requires-body=true
+彩云天气去广告 = type=http-response, pattern=^https:\/\/(wrapper\.cyapi\.cn|api\.caiyunapp\.com|cdn-w\.caiyunapp\.com)\/v1\/activity\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/ColorfulClouds_ColorfulClouds_remove_ads.js, requires-body=true, max-size=-1
+ColorfulClouds_remove_ads = type=http-response, pattern=^https://(wrapper\.cyapi\.cn|api\.caiyunapp\.com|cdn-w\.caiyunapp\.com)/v1/activity\?, script-path=https://hub.kelee.one/js/ColorfulClouds/ColorfulClouds_remove_ads.js, requires-body=true
+彩云天气pro = type=http-response, pattern=^http[s]?:\/\/biz\.(caiyunapp|cyapi)\.(com|cn)\/v2\/user.*$, script-path=https://raw.githubusercontent.com/WeiRen0/Scripts/main/cytq.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% -biz.cyapi.cn, wrapper.cyapi.cn, starplucker.cyapi.cn, ad.cyapi.cn, api.caiyunapp.com, cdn-w.caiyunapp.com, adx.yuanqizhiguang.cn, api.yuanqizhiguang.cn, ssp.yg84.com
+hostname = %APPEND% *.cyapi.cn, api.caiyunapp.com, cdn-w.caiyunapp.com, *.caiyunapp.com, *.cyapi.com, *.caiyunapp.cn

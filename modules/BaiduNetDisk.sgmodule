@@ -1,15 +1,10 @@
 #!name=百度网盘
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、Thelongdarkorg/loon-plugins（FFDNS）、hub.kelee.one（可莉🅥）、Rule-Hub、BOBO Module Hub（伟人WeiGiegie）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/BaiduNetdisk.png
 #!date=2026-11-11 21:17:23
-
-[Rule]
-AND,((DOMAIN,pan.baidu.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,vlion.cn),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,advlion.cn),(PROTOCOL,QUIC)),REJECT
 
 [URL Rewrite]
 ^https?:\/\/pan\.baidu\.com\/rest\/\d\.\d\/pcs\/adx _ reject
@@ -29,11 +24,9 @@ AND,((DOMAIN-SUFFIX,advlion.cn),(PROTOCOL,QUIC)),REJECT
 ^https?:\/\/update\.pan\.baidu\.com\/statistics _ reject
 ^https?:\/\/fc-video\.cdn\.bcebos\.com _ reject
 ^https?:\/\/rp\.hpplay\.cn\/logouts _ reject
-^https://pan\.baidu\.com/api/streaming\?(app_id=\d+&type=)M3U8_HQ_1080(.*)$ https://pan.baidu.com/api/streaming?$1M3U8_AUTO_1080$2 header
 
 [Body Rewrite]
 http-response-jq ^https://pan\.baidu\.com/feed/kingkongdistrict\? '.data.data |= map(select(.type != "novel" and .type != "shortplay" and .type != "print" and .type != "job_hunt"))'
-http-response-jq ^https?://afd\.baidu\.com/afd/entry 'if (type == "object" and (.res | type) == "object") then .res |= ((if has("ad") then .ad = [] else . end) | (if has("splash") then .splash = {} else . end)) else . end'
 
 [Map Local]
 ^https:\/\/pan\.baidu\.com\/rest\/2\.0\/membership\/user\?method=gamecenter data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -44,15 +37,6 @@ http-response-jq ^https?://afd\.baidu\.com/afd/entry 'if (type == "object" and (
 (?i)^https:\/\/pan\.baidu\.com\/rest\/\d\.\d\/pcs\/adv\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/pan\.baidu\.com\/api\/plugin\/get\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/pan\.baidu\.com\/recommend\/query\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https://pan\.baidu\.com/buy/ad/conf data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://pan\.baidu\.com/buy/ad/get data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://pan\.baidu\.com/buy/ad/analytics data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://pan\.baidu\.com/rest/2\.0/membership/advertise/dsp data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://pan\.baidu\.com/rest/\d+\.\d+/pcs/adv data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://pan\.baidu\.com/api/analytics\?.*(?:splash|bidding|iOS_key_splash|iOS_bidding) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://.*\.vlion\.cn/.+ data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https://.*\.advlion\.com/.+ data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https://.*\.baidu\.com.*ad/.* data-type=text data="" status-code=200 header="Content-Type: application/json"
 ^https://pan\.baidu\.com/api/getconfig\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://pan\.baidu\.com/api/getsyscfg\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://pan\.baidu\.com/api/taskscore/tasklist\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
@@ -60,14 +44,6 @@ http-response-jq ^https?://afd\.baidu\.com/afd/entry 'if (type == "object" and (
 ^https://pan\.baidu\.com/rest/\d\.\d/pcs/adv\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://pan\.baidu\.com/api/plugin/get\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://pan\.baidu\.com/recommend/query/list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://pan\.baidu\.com/(?:api/(?:getconfig|getsyscfg|taskscore/tasklist|plugin/get)|act/api/activityentry|rest/\d\.\d/pcs/adv|recommend/query/list)\? data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https://pan\.baidu\.com/(?:queryintent/queryhint|coins/center/notice|recommend/shortseries/list) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https?://pan\.baidu\.com/(?:act/v\d/(?:bchannel|welfare)/list|feed/hotlist) data-type=base64 data="" status-code=404
-^https?://(?:.*baidu\.com/rest/.*/membership/proxy/guide|.*zhangyuyidong\.cn/api/zysdk) data-type=base64 data="" status-code=404
-
-[Script]
-bdcloud = type=http-response,pattern=^https?://pan\.baidu\.com/(?:act/.+/(?:activityentry|bchannel|cardwelfare|skin)|rest/.+/(?:membership/user|pcs/adv)|feed/cardinfos|api/(?:user/getinfo|quota|loginstatus|account/getprivilege)|buy/ad/conf|wap/vip|coins/taskcenter/homensr),requires-body=true,max-size=5242880,timeout=10,script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/bdcloud.js,script-update-interval=86400
-BaiDuYun = type=http-response, pattern=^https?:\/\/pan.baidu.com.+(rest\/.+\/membership\/user|api\/user\/getinfo|act\/v2\/welfare\/list|api\/taskscore\/tasklist)\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/BaiDuYun/JS/JS-1/BaiDuYun.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% pan.baidu.com, ndstatic.cdn.bcebos.com, staticsns.cdn.bcebos.com, issuecdn.baidupcs.com, update.pan.baidu.com, fc-video.cdn.bcebos.com, rp.hpplay.cn, *.vlion.cn, *.advlion.com, afd.baidu.com, baidu.com, zhangyuyidong.cn
+hostname = %APPEND% pan.baidu.com, ndstatic.cdn.bcebos.com, staticsns.cdn.bcebos.com, issuecdn.baidupcs.com, update.pan.baidu.com, fc-video.cdn.bcebos.com, rp.hpplay.cn

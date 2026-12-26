@@ -3,10 +3,11 @@
 #!category=🐹 BOBO Task
 #!author=桂林仔Yuheng0101[https://github.com/Yuheng0101/X]
 #!date=2026-05-30
+#!arguments=CAPTURE_ENABLE:"true", QDREADER_DEBUG:"false"
+#!arguments-desc=- 是否开启抓取重写: ["起点读书","#"] \n\n- CRONEXP: 默认每天9点30分执行, 建议自行配置。\n\n- 是否开启调试模式: ["true","false"]\n\n - TIMEOUT: 脚本执行超时时间, 默认60秒。\n\n- 激励任务: ["true","false"]\n\n- 每日任务: ["true","false"]\n\n- 每日抽奖: ["true","false"]\n\n- 每周兑换: ["true","false"]\n\n- 章节卡片: ["true","false"]\n\n- 大咖荐书: ["true","false"]
 
 [Script]
-QDReader = type=http-response, pattern=^https?:\/\/h5\.if\.qidian\.com\/argus\/api\/v1\/user\/getlogininfo, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/QDReader/JS/QDReader.js, requires-body=true
-QDReader_2 = type=cron, cronexp="30 9 * * *", script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/QDReader/JS/QDReader.js,
+QDReader = type=http-response, pattern=^https?:\/\/h5\.if\.qidian\.com\/argus\/api\/v1\/user\/getlogininfo, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/QDReader/JS/QDReader.js, requires-body=true, argument=QDREADER_DEBUG={{{QDREADER_DEBUG}}}, enable={{{CAPTURE_ENABLE}}}
 
 [MITM]
 hostname = %APPEND% h5.if.qidian.com

@@ -1,16 +1,10 @@
-#!name=Soundcloud
-#!desc=解锁 SoundCloud Go+ 功能。\n可选择隐藏“升级”选项卡以及“无广告收听”标识。 融合来源：BOBO Module Hub（Marol62926, devchristian1337）、yfamilys.com。
-#!category=🐹 BOBO Premium
-#!author=Marol62926[https://github.com/Marol62926/Quantumultx],devchristian1337[https://github.com/devchristian1337/loon-plugins]
-#!homepage=https://apps.apple.com/app/id336353151
-#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/SoundCloud.png
-#!date=2026-12-21
-#!arguments=arg_0145fdac:true
+#!name=soundcloud
+#!desc=SoundCloudGo+ 融合来源：yfamilys.com、BOBO Module Hub（Marol62926）。
+#!category=去广告
 
 [Script]
-Soundcloud = type=http-response, pattern=https://api-mobile.soundcloud.com/configuration/ios, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Soundcloud/JS/JS-2/Soundcloud.js, requires-body=true, argument=arg_0145fdac={{{arg_0145fdac}}}, timeout=60
-Soundcloud_Upsells = type=http-response, pattern=https://graph.soundcloud.com/graphql, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Soundcloud/JS/JS-2/Soundcloud-Upsells.js, requires-body=true, timeout=10, enable={{{arg_0145fdac}}}
 SoundCloudGo+ = type=http-response, pattern=https://api-mobile.soundcloud.com/configuration/ios, script-path=https://raw.githubusercontent.com/Marol62926/MarScrpt/main/soundcloud.js, requires-body=true
+Soundcloud = type=http-response, pattern=https://api-mobile.soundcloud.com/configuration/ios, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Soundcloud/JS/Soundcloud.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% api-mobile.soundcloud.com, graph.soundcloud.com
+hostname = %APPEND% api-mobile.soundcloud.com

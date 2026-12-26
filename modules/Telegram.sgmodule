@@ -1,31 +1,12 @@
-#!name=Telegram 链接跳转
-#!desc=把 t.me 等网页链接交给指定的 Telegram 客户端。（由 Stash 覆写转换，源版本 1.1.0，2026-11-02） 融合来源：Rule-Hub、son.zhiaon.top（pandaX (Upstream) / Orion）、qsoyq/stash（qsoyq）。
-#!category=功能增强
-#!author=your98k
-#!homepage=https://github.com/your98k/Rule-Hub
-#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/telegram.png
-#!arguments=tgapp:Telegram, open_mode:redirect, proxy_policy:Telegram, CLIENT:Reza
-#!arguments-desc=tgapp: 跳转至对应客户端，可选 Telegram / Swiftgram / Nagram / Turrit / iMe / Nicegram / Lingogram，默认 Telegram。填错值会报错。 open_mode: 打开方式，可选 redirect（直接跳转（307）） / page（兼容打开页（点击按钮）），默认 redirect。填错值会报错。 proxy_policy: 代理指向的策略，默认 Telegram。
-
-[General]
-force-http-engine-hosts = %APPEND% t.me:80, t.me:443, telegram.me:80, telegram.me:443, telegram.dog:80, telegram.dog:443
-
-[Rule]
-AND,((DOMAIN,t.me),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,telegram.me),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,telegram.dog),(PROTOCOL,QUIC)),REJECT
-DOMAIN-SUFFIX,nagram.app,{{{proxy_policy}}}
-DOMAIN-SUFFIX,swiftgram.app,{{{proxy_policy}}}
-DOMAIN-SUFFIX,iturrit.com,{{{proxy_policy}}}
-DOMAIN-SUFFIX,imem.app,{{{proxy_policy}}}
-DOMAIN-SUFFIX,nicegram.app,{{{proxy_policy}}}
-DOMAIN-SUFFIX,nicegram.cloud,{{{proxy_policy}}}
-DOMAIN-SUFFIX,intentchat.app,{{{proxy_policy}}}
+#!name=Telegram302
+#!desc=将 Telegram 链接重定向到指定客户端（默认 Reza）。
+#!category=重定向
+#!author=pandaX (Upstream) / Orion
+#!arguments=CLIENT:Reza
+#!arguments-desc=目标客户端：Telegram / Reza / Nagram / Swiftgram / Turrit / iMe / Nicegram / Lingogram（默认 Reza，Telegram 不重定向）。
 
 [Script]
-Telegram.Redirect = type=http-request,pattern=^https?://(?i:t\.me|telegram\.me|telegram\.dog)(?::(?:80|443))?(?:/|\?|$),timeout=5,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/Telegram.Telegram.Redirect.js,argument='{"tgapp":"{{{tgapp}}}","open_mode":"{{{open_mode}}}"}'
 Telegram 链接重定向 = type=http-request, pattern=^https?://(?:t\.me|telegram\.me|telegram\.dog)/.+, script-path=https://raw.githubusercontent.com/OrionG-hub/Script-Lib/refs/heads/master/module/telegram/surge/js/Telegram302.js?v=f87cb19e, timeout=5, argument={{{CLIENT}}}
-telegram = type=http-response,pattern=https://t.me/,requires-body=true,binary-body-mode=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/qsoyq/stash/main/script/ad/telegram.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% t.me, telegram.me, telegram.dog

@@ -1,19 +1,26 @@
-#!name=中国移动云盘 去广告
-#!desc=开屏、首页与存储盘 banner、搜索推荐位、营销弹窗去广告；按广告位精准置空，不破坏文件选择与知识库导入。（由 Stash 覆写转换，源版本 1.0.0，2026-12-05）
-#!category=去广告
-#!author=your98k
-#!homepage=https://github.com/your98k/Rule-Hub
-#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/chinamobilemcloud.png
-#!arguments=AIRecommend:false, MessageCenter:false
-#!arguments-desc=AIRecommend: [AI] 隐藏推荐位，true 开 / false 关。 MessageCenter: [消息] 隐藏营销信件，true 开 / false 关。
+#!name=中国移动云盘
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6）。
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChinaMobileCloudDrive.png
+#!date=2026-11-11 21:17:23
 
-[Body Rewrite]
-http-response-jq ^https://ad\.mcloud\.139\.com/advertapi/ '.body |= (if type=="object" then with_entries(.key as $k | if ([188,2206,2904,2906,9810,66550,66714]|index(($k|tonumber?)//-1)) then .value=[] else . end) elif type=="array" then map(((.adpostid // .adPosId) // -1) as $p | if ([188,2206,2904,2906,9810,66550,66714]|index($p)) then (if has("adverts") then .adverts=[] else empty end) else . end) else . end)'
-http-response-jq ^https://ad\.mcloud\.139\.com/advertapi/ 'if "{{{AIRecommend}}}"=="true" then (.body |= (if type=="object" then with_entries(.key as $k | if ([66165,66168,66172,66572,66718,66730]|index(($k|tonumber?)//-1)) then .value=[] else . end) elif type=="array" then map(((.adpostid // .adPosId) // -1) as $p | if ([66165,66168,66172,66572,66718,66730]|index($p)) then (if has("adverts") then .adverts=[] else empty end) else . end) else . end)) else . end'
-http-response-jq ^https://mrp\.mcloud\.139\.com/mc/mc-client-service/openapi/letter/query 'if "{{{MessageCenter}}}"=="true" then (.data = []) else . end'
+[Rule]
+DOMAIN,ad.mcloud.139.com,REJECT
 
 [Map Local]
-^https?://dc\.cmicapm\.com:7080/gmp/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/mcmm\.caiyun\.feixin\.10086\.cn:80\/mcmm\/api\/IAdvert data-type=base64 data=IA== status-code=200
+^https?:\/\/mcmm\.caiyun\.feixin\.10086\.cn:80\/mcmm\/api\/v\d\/getAdverts data-type=base64 data=IA== status-code=200
+^https?:\/\/middle\.yun\.139\.com\/openapi\/cardConfig\/queryCardInfoV3 data-type=base64 data=IA== status-code=200
+^https?:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/mrp\.mcloud\.139\.com\/mc\/mc-client-service\/openapi\/letter\/query data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+移除开屏广告 = type=http-response, pattern=^https:\/\/jzts\.cmpassport\.com\/personalized\/getPushContent, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/mobileClouds_mobileClouds_remove_ads.js, requires-body=true, max-size=-1
+移除应用内广告 = type=http-response, pattern=^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/mobileClouds_mobileClouds_remove_ads.js, requires-body=true, max-size=-1
+mobileClouds_remove_ads = type=http-response, pattern=^https://jzts\.cmpassport\.com/personalized/getPushContent, script-path=https://hub.kelee.one/js/mobileClouds/mobileClouds_remove_ads.js, requires-body=true
+mobileClouds_remove_ads_2 = type=http-response, pattern=^https://ad\.mcloud\.139\.com/advertapi/adv-filter/, script-path=https://hub.kelee.one/js/mobileClouds/mobileClouds_remove_ads.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% ad.mcloud.139.com, mrp.mcloud.139.com, dc.cmicapm.com:7080
+hostname = %APPEND% mcmm.caiyun.feixin.10086.cn, mrp.mcloud.139.com, ad.mcloud.139.com, middle.yun.139.com, jzts.cmpassport.com

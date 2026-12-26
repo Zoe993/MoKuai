@@ -1,5 +1,5 @@
 #!name=中国移动净化[墨鱼版]
-#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、Rule-Hub、son.zhiaon.top（BlackSpacee）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）。
+#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、Rule-Hub、son.zhiaon.top（BlackSpacee）、son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）。
 #!category=去广告
 #!author=@ddgksf2013
 #!date=2026-12-04
@@ -9,10 +9,6 @@
 force-http-engine-hosts = %APPEND% client.app.coc.10086.cn
 
 [Rule]
-AND,((DOMAIN,client.app.coc.10086.cn),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,app.10086.cn),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,touch.10086.cn),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,ad.mcloud.139.com),(PROTOCOL,QUIC)),REJECT
 IP-CIDR,120.240.95.37/32,REJECT,no-resolve
 
 [URL Rewrite]
@@ -27,15 +23,11 @@ http-response-jq ^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-fil
 http-response-jq ^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/floor\/banner 'if (.list? | type) == "array" then .list = [] else . end'
 http-response-jq ^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/cornerContentQuery 'if (.list? | type) == "array" then .list |= map(select(((.angularContent? | type) == "string" and .angularContent != "") | not)) else . end'
 http-response-jq ^https://ad\.mcloud\.139\.com/advertapi/adv-filter/adv-filter/AdInfoFilter/getAdInfos(?:\?|$) 'if type == "object" then .body = [] else . end'
-http-response-jq ^https?:\/\/touch\.10086\.cn\/i\/v1\/pay\/popWindowQry\/[^?]+(?:\?.*)?$ 'if type == "object" then .data = null else . end'
-http-response-jq ^https?:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos(?:\?.*)?$ 'if type == "object" then .body = [] else . end'
 
 [Map Local]
 ^https?://(?:client\.app\.coc|app)\.10086\.cn/biz-orange/DN/(?:explorePage/getAdverList|init/startInit|emotionMarket)(?:\?|$) data-type=base64 data="" status-code=404
 ^https?://client\.app\.coc\.10086\.cn/biz-orange/(?:DN/(?:dropsAdverService/getDropsAdverNew|homepagePopup/getSortInfo|toast/getToastRule)|DH/toast/august/getToast|DA/liveSuspension/getPageCode)(?:\?|$) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/popupWindow\/getDetail data-type=base64 data=IA== status-code=200
-^https?:\/\/(client\.app\.coc|app)\.10086\.cn\/biz-orange\/DN\/(explorePage\/getAdverList|init\/startInit|emotionMarket) data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(?:DN\/(?:dropsAdverService\/getDropsAdverNew|homepagePopup\/getSortInfo|toast\/getToastRule)|DH\/toast\/august\/getToast|DA\/liveSuspension\/getPageCode)(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit data-type=base64 data=IA== status-code=200
 
 [Script]

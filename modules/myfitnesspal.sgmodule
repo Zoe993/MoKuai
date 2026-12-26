@@ -1,10 +1,9 @@
 #!name=myfitnesspal
-#!desc=MyFitnessPal 融合来源：yfamilys.com、BOBO Module Hub（Mike-offers）。
+#!desc=MyFitnessPal
 #!category=去广告
 
 [Script]
 MyFitnessPal = type=http-response, pattern=https://premium-api.myfitnesspal.com/v3/subscriptions/MFP/*, script-path=https://raw.githubusercontent.com/Marol62926/MarScrpt/main/myFitnessPal.js, requires-body=true
-MyFitnessPal解锁Premium = type=http-response, pattern=^https?:\/\/premium-api\.myfitnesspal\.com\/v\d\/subscriptions\/MFP\/*, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/MyFitnessPal/JS/MyFitnessPal.js, requires-body=true, timeout=60, max-size=-1
 
 [MITM]
 hostname = %APPEND% premium-api.myfitnesspal.com

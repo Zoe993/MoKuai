@@ -7,7 +7,7 @@
 #!date=2026-01-21
 
 [Script]
-QuanBenXiaoShuo = type=http-response, pattern=^https?:\/\/t(f|y)book.taoyuewenhua.net\/(auth\/account\?adid|auth\/task_account_ios.do\?|wx_register.do\?|auth\/try_wx_bind\?).*$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/QuanBenXS/JS/QuanBenXiaoShuo.js, requires-body=true
+QuanBenXiaoShuo = type=http-response, pattern=^https?:\/\/t(f|y)book.taoyuewenhua.net\/(auth\/account\?adid|auth\/task_account_ios.do\?|wx_register.do\?|auth\/try_wx_bind\?).*$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/QuanBenXS/JS/QuanBenXiaoShuo.js, requires-body=true, timeout=60, max-size=-1
 
 [MITM]
 hostname = %APPEND% tfbook.taoyuewenhua.net, tybook.taoyuewenhua.net

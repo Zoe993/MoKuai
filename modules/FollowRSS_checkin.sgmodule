@@ -8,7 +8,7 @@
 #!arguments=token:"", cookie:"", cron:"0 1 * * *"
 
 [Script]
-FollowRSS_checkin = type=cron, cronexp="{{{cron}}}", script-path=https://hub.kelee.one/plugins/js/FollowRSS/FollowRSS_checkin.js, argument=token={{{token}}}&cookie={{{cookie}}}, timeout=120
+FollowRSS_checkin = type=cron, cronexp="{{{cron}}}", script-path=https://hub.kelee.one/js/FollowRSS/FollowRSS_checkin.js, argument=token={{{token}}}&cookie={{{cookie}}}, timeout=120
 
 [MITM]
 hostname = %APPEND% api.follow.is

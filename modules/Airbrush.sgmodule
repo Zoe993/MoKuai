@@ -7,7 +7,7 @@
 #!date=2026-01-30
 
 [Script]
-Airbrush = type=http-response, pattern=https://api-sub.pixocial.com/v2/user/vip_info_by_group, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Airbrush/JS/Airbrush.js, requires-body=true
+Airbrush = type=http-response, pattern=https://api-sub.pixocial.com/v2/user/vip_info_by_group, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Airbrush/JS/Airbrush.js, requires-body=true, timeout=60
 
 [MITM]
 hostname = %APPEND% api-sub.pixocial.com

@@ -1,16 +1,13 @@
 #!name=Filmix解锁Pro
-#!desc=Filmix解锁Pro. 融合来源：BOBO Module Hub（Mike-offers）、Rule-Hub。
+#!desc=Filmix解锁Pro.
 #!category=🐹 BOBO Premium
 #!author=Mike-offers[https://github.com/Mike-offers/Rewrite]
 #!homepage=https://apps.apple.com/app/id6476475132
 #!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Filmix.png
 #!date=2026-01-21
 
-[Body Rewrite]
-http-response-jq ^https://appv3\.filmix\.com\.cn/api/v2/user/user/info '.is_vip = true | .vip_level = 1 | .vip_start_time = "2025-01-01T00:00:00.000Z" | .vip_end_time = "2099-12-31T23:59:59.999Z" | .first_vip_start_time = "2025-01-01T00:00:00.000Z" | .user.vip_level = 1'
-
 [Script]
 Filmix = type=http-response, pattern=https:\/\/appv2\.filmix\.com\.cn\/api\/(v2|v4)\/users, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Filmix/JS/JS-1/Filmix.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% appv2.filmix.com.cn, appv3.filmix.com.cn
+hostname = %APPEND% appv2.filmix.com.cn

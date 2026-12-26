@@ -1,5 +1,5 @@
 #!name=Sur2b
-#!desc=YouTube字幕翻译脚本。Claude修改适配QX。搭配捷径使用，捷径报错无需理会。 融合来源：BOBO Module Hub（狗哥Neurogram-R, Claude）、BOBO Module Hub（狗哥Neurogram-R）。
+#!desc=YouTube字幕翻译脚本。Claude修改适配QX。搭配捷径使用，捷径报错无需理会。
 #!category=🐹 BOBO Enhance
 #!author=狗哥Neurogram-R[https://github.com/Neurogram-R],Claude[https://claude.ai/]
 #!homepage=https://www.icloud.com/shortcuts/cb51b08d31a54f1184e81e72bad84039
@@ -8,8 +8,6 @@
 [Script]
 Sur2b_for_QX = type=http-response, pattern=https:\/\/www.youtube.com\/api\/timedtext\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Sur2b/JS/Sur2b-for-QX.js, requires-body=true
 Sur2b_for_QX_2 = type=http-request, pattern=https:\/\/www.youtube.com\/api\/timedtextConf, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Sur2b/JS/Sur2b-for-QX.js, requires-body=true
-Sur2b = type=http-response, pattern=https:\/\/www.youtube.com\/api\/timedtext\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Sur2b/JS/Sur2b.js, requires-body=true, timeout=30
-Sur2b_2 = type=http-request, pattern=https:\/\/www.youtube.com\/api\/timedtextConf, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Sur2b/JS/Sur2b.js, requires-body=true, timeout=20
 
 [MITM]
 hostname = %APPEND% www.youtube.com

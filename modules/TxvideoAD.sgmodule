@@ -1,47 +1,62 @@
-#!name=腾讯视频净化
-#!desc=腾讯视频全场景净化：开屏与预载排期、互动/贴片/暂停/信息流广告、激励挂件与活动浮层、个人中心及顶部强推专题标签，需 MitM。（由 Stash 覆写转换，源版本 2.2.0，2026-12-21）
+#!name=腾讯视频去广告
+#!desc=过滤腾讯视频客户端广告，如遇失效，则需要重新安装腾讯视频客户端。由于此插件不再维护，客户端版本高于8.9.40可能会导致此插件失效，请勿升级客户端。（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、son.zhiaon.top（MeChenCC）、hub.kelee.one（RuCu6）、son.zhiaon.top（TG@ZenMoFiShi）、ddgksf2013.top（ZenmoFeiShi）。
 #!category=去广告
-#!author=your98k
-#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/tengxunshipin.png
-#!arguments=drop_more:true
-#!arguments-desc=drop_more: 隐藏个人中心「更多功能」，true 开 / false 关。
-
-[General]
-force-http-engine-hosts = %APPEND% i.video.qq.com:80, pbaccess.video.qq.com:80, tpbaccess.video.qq.com:80, iacc.qq.com:80
+#!author=Servant9527
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Tencent_Video.png
+#!date=2026-12-17 21:33
 
 [Rule]
-AND,((PROTOCOL,QUIC),(OR,((DOMAIN,i.video.qq.com),(DOMAIN,pbaccess.video.qq.com),(DOMAIN,tpbaccess.video.qq.com),(DOMAIN,iacc.qq.com),(DOMAIN,config.ab.qq.com),(DOMAIN,rdelivery.qq.com)))),REJECT-NO-DROP
-AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,l.qq.com),(NOT,((DOMAIN,fairplay.l.qq.com)))),REJECT-NO-DROP
-AND,((NOT,((DOMAIN-WILDCARD,*))),(OR,((IP-CIDR,119.29.29.98/32,no-resolve),(IP-CIDR,113.108.28.233/32,no-resolve),(IP-CIDR,61.181.203.226/32,no-resolve)))),REJECT-NO-DROP
-DOMAIN,iacc.stgw.qq.com,REJECT-NO-DROP
-DOMAIN,tacc.video.qq.com,REJECT-NO-DROP
-URL-REGEX,^https?://(?:^)(?::\d+)?/(?:v6-)?accvideo\.wns\.qq\.com$,REJECT-NO-DROP
-DOMAIN,disp-qryapi.3g.qq.com,REJECT-NO-DROP
-DOMAIN,iacc.rec.qq.com,REJECT-NO-DROP
-DOMAIN,dp3.qq.com,REJECT-NO-DROP
-DOMAIN-SUFFIX,gdt.qq.com,REJECT-NO-DROP
-URL-REGEX,^https?://(?:^)(?::\d+)?/(?:pgdt|adsmind|qzs|review)\.u?gdtimg\.com$,REJECT-NO-DROP
-DOMAIN,pgdt.gtimg.cn,REJECT-NO-DROP
-URL-REGEX,^https?://(?:^)(?::\d+)?/(?:wa|ugd)\.gtimg\.com$,REJECT-NO-DROP
-DOMAIN,amsweb-cdn-gz-1258344696.file.myqcloud.com,REJECT-NO-DROP
-DOMAIN-SUFFIX,tanx.com,REJECT-NO-DROP
-DOMAIN-SUFFIX,reachmax.cn,REJECT-NO-DROP
-DOMAIN-SUFFIX,miaozhen.com,REJECT-NO-DROP
+DOMAIN, adsmind.gdtimg.com, REJECT
+DOMAIN, info4.video.qq.com, REJECT
+DOMAIN, info6.video.qq.com, REJECT
+DOMAIN, ios.video.mpush.qq.com, REJECT
+DOMAIN, otheve.beacon.qq.com, REJECT
+DOMAIN, pgdt.gtimg.cn, REJECT
+DOMAIN, tpns.qq.com, REJECT
+DOMAIN, vv6.video.qq.com, REJECT
+DOMAIN-SUFFIX, gdt.qq.com, REJECT
+DOMAIN-SUFFIX, l.qq.com, REJECT
+DOMAIN-KEYWORD, trace.qq.com, REJECT
+DOMAIN-KEYWORD, trace.video.qq.com, REJECT
+IP-CIDR,47.110.187.87/32, REJECT, no-resolve
+URL-REGEX,"^http:\/\/[\d\.:]*\/?(defaultts\.tc|vmind\.qqvideo\.tc|finderpdd\.video)\.qq\.com\/\w+", REJECT
+URL-REGEX,"^http:\/\/apd-vlive\.apdcdn\.tc\.qq\.com\/vmind\.qqvideo\.tc\.qq\.com\/\w+", REJECT
+URL-REGEX,"^http:\/\/apd-\w+\.v\.smtcdns\.com\/(defaultts|omts|vmind\.qqvideo)\.tc\.qq\.com\/\w+", REJECT
+AND,((USER-AGENT,live4iphoneRel*), (IP-CIDR,0.0.0.0/0,no-resolve)),REJECT-DROP
+DOMAIN, vv.video.qq.com, REJECT, extended-matching, pre-matching
+DOMAIN, ugchsy.gtimg.com, REJECT, extended-matching, pre-matching
+DOMAIN, wxsmsdy.video.qq.com, REJECT, extended-matching, pre-matching
+DOMAIN, sdkconfig.video.qq.com, REJECT, extended-matching, pre-matching
+DOMAIN, activity.video.qq.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, video.mpush.qq.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, video.wap.mpush.qq.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, video.ureport.push.qq.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, api.poll.video.qq.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, livep.l.ott.video.qq.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, news-l.play.ott.video.qq.com, REJECT, extended-matching, pre-matching
+DOMAIN-SUFFIX, vlive.qqvideo.tc.qq.com, REJECT, extended-matching, pre-matching
+IP-CIDR,183.201.213.194/24, REJECT, no-resolve, pre-matching
+DOMAIN,iacc.stgw.qq.com,REJECT
+DOMAIN,tacc.video.qq.com,REJECT
 
 [URL Rewrite]
-^https?://ossgw\.alicdn\.com/creatives-assets/ _ reject
-^https?://video-(?:mobile-tech|public)-1258344701\.shiply-cdn\.qq\.com/reshub/qqvideo/(?:app_cold_launch_home_splash_|ams_immediate_wns/) _ reject
-
-[Header Rewrite]
-http-response ^https?://(?:(?:i|t?pbaccess)\.video|iacc|config\.ab|rdelivery)\.qq\.com/ header-del Alt-Svc
+^https?:\/\/apd-vlive\.apdcdn\.tc\.qq\.com\/vmind\.qqvideo\.tc\.qq\.com\/\w+ _ reject
+^https?:\/\/apd-\w+\.v\.smtcdns\.com\/(defaultts|omts|vmind\.qqvideo)\.tc\.qq\.com\/\w+ _ reject
 
 [Map Local]
-^https://[\w-]+(?:\.[\w-]+)*\.l\.qq\.com/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https?:\/\/vv\.video\.qq\.com\/(diff|get)vmind data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/vv\.video\.qq\.com\/(?>diff|get)vmind data-type=text data="{}" status-code=200
+^https?://vv\.video\.qq\.com/(diff|get)vmind data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
-txvideo-clean = type=http-request,pattern=^https?:\/\/(?:i|t?pbaccess)\.video\.qq\.com\/(?:trpc\.[^?]*)?(?:\?.*)?$,requires-body=true,binary-body-mode=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/txvideo-ad.stash.js,script-update-interval=86400,argument=drop_more={{{drop_more}}}
-txvideo-clean_2 = type=http-response,pattern=^https?:\/\/(?:(?:i|t?pbaccess)\.video\.qq\.com\/(?:trpc\.[^?]*)?|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTab(?:RemoteConfig|Toggle))(?:\?.*)?$,requires-body=true,binary-body-mode=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/txvideo-ad.stash.js,script-update-interval=86400,argument=drop_more={{{drop_more}}}
-txvideo-clean_3 = type=http-response,pattern=^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$,requires-body=true,max-size=262144,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/txvideo-ad.stash.js,script-update-interval=86400,argument=drop_more={{{drop_more}}}
+TxvideoAD-0 = type=http-request, pattern=^https?://i\.video\.qq\.com/(?:\?.*)?$, script-path=https://raw.githubusercontent.com/RoaycL/Surge/main/JS/Txvideoad.surge.js, requires-body=true, binary-body-mode=true, timeout=10, max-size=1048576
+TxvideoAD-2 = type=http-response, pattern=^https?://iacc\.qq\.com/(?:\?.*)?$, script-path=https://raw.githubusercontent.com/RoaycL/Surge/main/JS/Txvideoad.surge.js, requires-body=true, binary-body-mode=true, timeout=10, max-size=1048576
+TxvideoAD-3 = type=http-response, pattern=^https?://config\.ab\.qq\.com/tab/GetTabRemoteConfig(?:\?.*)?$, script-path=https://raw.githubusercontent.com/RoaycL/Surge/main/JS/Txvideoad.surge.js, requires-body=true, binary-body-mode=true, timeout=10, max-size=1048576
+TxvideoAD-4 = type=http-response, pattern=^https://rdelivery\.qq\.com/v1/sdkconfig/get(?:\?.*)?$, script-path=https://raw.githubusercontent.com/RoaycL/Surge/main/JS/Txvideoad.surge.js, requires-body=true, binary-body-mode=false, timeout=10, max-size=1048576
+Txvideoad = type=http-request, pattern=^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Txvideoad.js, requires-body=true
+Txvideoad_3 = type=http-response, pattern=^https?:\/\/iacc\.qq\.com\/(?:\?.*)?$, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Txvideoad.js, requires-body=true
+Txvideoad_4 = type=http-response, pattern=^https?:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Txvideoad.js, requires-body=true
+Txvideoad_5 = type=http-response, pattern=^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Txvideoad.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% i.video.qq.com, pbaccess.video.qq.com, tpbaccess.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, *.l.qq.com, -fairplay.l.qq.com, ossgw.alicdn.com, video-mobile-tech-1258344701.shiply-cdn.qq.com, video-public-1258344701.shiply-cdn.qq.com
+hostname = %APPEND% vv.video.qq.com, ossgw.alicdn.com, apd-vlive.apdcdn.tc.qq.com, apd-*.v.smtcdns.com, i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com

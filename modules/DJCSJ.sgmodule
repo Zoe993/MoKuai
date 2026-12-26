@@ -1,5 +1,5 @@
 #!name=DJ串烧集-大型DJ串烧歌曲
-#!desc=登陆后解锁VIP，下载&音质选择 融合来源：BOBO Module Hub（伟人WeiGiegie）、BOBO Module Hub（彭于晏89996462）。
+#!desc=登陆后解锁VIP，下载&音质选择
 #!category=🐹 BOBO Premium
 #!author=伟人WeiGiegie[https://github.com/WeiGiegie/666]
 #!homepage=https://apps.apple.com/app/id6469281582
@@ -7,8 +7,7 @@
 #!date=2025-12-31
 
 [Script]
-DJCSJ = type=http-response, pattern=^http:\/\/csj\.yy-5\.com\/api\/User\/Info, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/DJChuanShaoJi/JS/JS-1/DJCSJ.js, requires-body=true
-DJ串烧集 = type=http-response, pattern=^http[s]?:\/\/csj\.yy-5\.com\/api\/User\/Info, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/DJChuanShaoJi/JS/JS-2/DJCSJ.js, requires-body=true, timeout=60, max-size=-1
+DJCSJ = type=http-response, pattern=^http:\/\/csj\.yy-5\.com\/api\/User\/Info, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/DJChuanShaoJi/JS/JS-1/DJCSJ.js, requires-body=true, timeout=60
 
 [MITM]
 hostname = %APPEND% csj.yy-5.com

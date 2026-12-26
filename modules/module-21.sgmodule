@@ -6,7 +6,7 @@
 #!date=2026-06-01
 
 [Script]
-DanDan_VIP = type=http-response, pattern=^http:\/\/38\.76\.202\.248:8000\/.*profiles.*, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/DanDan_VIP/JS/DanDan_VIP.js, requires-body=true
+DanDan_VIP = type=http-response, pattern=^http:\/\/38\.76\.202\.248:8000\/.*profiles.*, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/DanDan_VIP/JS/DanDan_VIP.js, requires-body=true, timeout=60
 蛋蛋不语VIP解锁 = type=http-response, pattern=^http:\/\/38\.76\.202\.248:8000\/.*profiles.*$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/DanDan_VIP/JS/DanDan_VIP.js, requires-body=true, binary-body-mode=false, timeout=888, max-size=1048576
 
 [MITM]

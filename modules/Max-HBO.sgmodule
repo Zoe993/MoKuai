@@ -5,11 +5,11 @@
 #!date=2025-12-18
 
 [Script]
-Max_HBO_ = type=http-response, pattern=^https:\/\/default\.prd\.api\.discomax\.com\/cms\/routes\/video\/watch\/.*?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Max(HBO)/JS/Max(HBO).js, requires-body=true
-Max_HBO__2 = type=http-response, pattern=^https:\/\/cf\.prod\.media\.h264\.io\/r\/hlsMedia\.m3u8\?r\.host=.*?_(a|v|t)\d+\.m3u8&, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Max(HBO)/JS/Max(HBO).js, requires-body=true
-Max_HBO__3 = type=http-response, pattern=^https:\/\/cf\.prod\.media\.h264\.io\/subtitles\/.*?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Max(HBO)/JS/Max(HBO).js, requires-body=true
-Max_HBO__4 = type=http-response, pattern=^https:\/\/default\.prd\.api\.discomax\.com\/playback-orchestrator\/any\/playback-orchestrator\/v\d+\/playbackInfo$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Max(HBO)/JS/Max(HBO).js, requires-body=true
-Max_HBO__5 = type=http-response, pattern=^https:\/\/cf\.(prod|prd)\.media\.h264\.io\/r\/hls\.m3u8\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Max(HBO)/JS/Max(HBO).js, requires-body=true
+Max(HBO)外挂srt字幕 = type=http-response, pattern=^https:\/\/default\.prd\.api\.discomax\.com\/cms\/routes\/video\/watch\/.*?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Max(HBO)/JS/Max(HBO).js, requires-body=true, timeout=60, max-size=-1
+Max(HBO)外挂srt字幕_2 = type=http-response, pattern=^https:\/\/cf\.prod\.media\.h264\.io\/r\/hlsMedia\.m3u8\?r\.host=.*?_(a|v|t)\d+\.m3u8&, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Max(HBO)/JS/Max(HBO).js, requires-body=true, timeout=60, max-size=-1
+Max(HBO)外挂srt字幕_3 = type=http-response, pattern=^https:\/\/cf\.prod\.media\.h264\.io\/subtitles\/.*?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Max(HBO)/JS/Max(HBO).js, requires-body=true, timeout=60, max-size=-1
+Max(HBO)外挂srt字幕_4 = type=http-response, pattern=^https:\/\/default\.prd\.api\.discomax\.com\/playback-orchestrator\/any\/playback-orchestrator\/v\d+\/playbackInfo$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Max(HBO)/JS/Max(HBO).js, requires-body=true, timeout=60, max-size=-1
+Max(HBO)强制1080p = type=http-response, pattern=^https:\/\/cf\.(prod|prd)\.media\.h264\.io\/r\/hls\.m3u8\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Media_Helper/Max(HBO)/JS/Max(HBO).js, requires-body=true, timeout=60, max-size=-1
 
 [MITM]
 hostname = %APPEND% default.prd.api.discomax.com, cf.prod.media.h264.io, cf.prd.media.h264.io

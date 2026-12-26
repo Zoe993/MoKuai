@@ -1,15 +1,13 @@
-#!name=米家去广告
-#!desc=移除米家开屏、我的页面轮播推广及底栏活动图标 融合来源：ree.vki.im、son.zhiaon.top（奶思）。
-#!category=去广告
-#!date=2026-11-11
+#!name=米家
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Mijia.png
+#!date=2026-11-11 21:17:23
 
 [Rule]
 DOMAIN,sdkconfig.ad.xiaomi.com,REJECT
-
-[Body Rewrite]
-http-response-jq ^https:\/\/home\.mi\.com(?::443)?\/cgi-op\/api\/v1\/recommendation\/openingBanner\/?(?:\?[^#]*)?$ 'if (try (.code == 0 and (.data.list | type) == "array") catch false) then .data.list = [] else . end'
-http-response-jq ^https:\/\/home\.mi\.com(?::443)?\/cgi-op\/api\/v1\/recommendation\/myTab\/?(?:\?[^#]*)?$ 'if (try (.code == 0 and (.data.banners | type) == "array") catch false) then .data.banners = [] else . end'
-http-response-jq ^https:\/\/home\.mi\.com(?::443)?\/cgi-op\/api\/v1\/recommendation\/mihome\/bottom\/tab\/?(?:\?[^#]*)?$ 'if (try (.code == 0 and (.data.list | type) == "array") catch false) then .data.list = [] else . end'
 
 [Map Local]
 ^https?:\/\/home\.mi\.com\/cgi-op\/api\/v1\/recommendation\/(banner|carousel\/banners|myTab|openingBanner) data-type=text data="{}" status-code=200 header="Content-Type:application/json"

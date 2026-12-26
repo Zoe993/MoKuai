@@ -1,8 +1,7 @@
 #!name=Twitch
-#!desc=- 直播页｜置顶消息（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、ddgksf2013.top（Yswag）、son.zhiaon.top（奶思）。
+#!desc=- 直播页｜置顶消息（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、son.zhiaon.top（奶思）。
 #!category=ad
 #!icon=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Twitch.png
-#!arguments=luminous:https://as.luminous.dev
 
 [General]
 force-http-engine-hosts = %APPEND% gql.twitch.tv
@@ -14,8 +13,5 @@ DOMAIN-SUFFIX,spade.twitch.tv,REJECT
 [Body Rewrite]
 http-response-jq https://gql.twitch.tv/gql 'walk(if type == "object" and has("pinnedChatMessages") then .pinnedChatMessages.edges = [] else . end)'
 
-[Script]
-Twitch去廣告 = type=http-response, pattern=https://usher.ttvnw.net/(api/channel/hls|vod), script-path=https://raw.githubusercontent.com/Yswag/for-own-use/main/js/twitchAdBlock.js, requires-body=true, binary-body-mode=false, argument={{{luminous}}}, max-size=0
-
 [MITM]
-hostname = %APPEND% gql.twitch.tv, usher.ttvnw.net
+hostname = %APPEND% gql.twitch.tv

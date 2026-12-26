@@ -1,27 +1,27 @@
 #!name=京东
-#!desc=- 开屏广告\n- 首页｜banner\n- 首页｜活动\n- 首页｜动态icon\n- 首页｜右侧浮动icon\n- 首页｜资质与规则\n- 首页｜顶部背景图\n- 首页｜右上角促销\n- 首页｜顶部标签｜特价\n- 秒送活动弹窗（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、Rule-Hub、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、ree.vki.im、hub.kelee.one（RuCu6, Maasea）。
+#!desc=- 开屏广告\n- 首页｜banner\n- 首页｜活动\n- 首页｜动态icon\n- 首页｜右侧浮动icon\n- 首页｜资质与规则\n- 首页｜顶部背景图\n- 首页｜右上角促销\n- 首页｜顶部标签｜特价\n- 秒送活动弹窗（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、Rule-Hub、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6, Maasea）。
 #!category=ad
 #!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/jd.png
-#!arguments=show_inapp_panel:true, clean_jd_ads:true, top_keep_tejia:true, top_keep_new:false, keep_wallet:false, ms_keep_top_grid:false, ms_keep_subsidy:false, jd_live_layer:true, jd_live_api:(?:), jd_splash_clean:true, jd_splash_image:(?:), manmanbuy_cookie:(?:), jdprice_title_embed:(?:), jdprice_detail_notify:(?!), jdprice_detail_table:(?:)
+#!arguments=show_inapp_panel:true, clean_jd_ads:true, top_keep_tejia:true, top_keep_new:false, keep_wallet:false, ms_keep_top_grid:false, ms_keep_subsidy:false, jd_live_layer:true, jd_live_api:(?:), jd_splash_clean:true, jd_splash_image:(?:), manmanbuy_cookie:(?:), jdprice_detail_notify:(?!), jdprice_detail_table:(?:)
 
 [General]
 force-http-engine-hosts = %APPEND% api.m.jd.com
 
 [Rule]
-AND,((DOMAIN-SUFFIX,jd.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT
-AND,((DOMAIN-SUFFIX,jddj.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT
-AND,((DOMAIN-SUFFIX,360buyimg.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT
-AND,((DOMAIN-SUFFIX,360buy.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT
-AND,((DOMAIN-SUFFIX,3.cn),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT
-AND,((DOMAIN-SUFFIX,jdcloud.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT
-DOMAIN,dns.jd.com,REJECT,pre-matching
-DOMAIN,httpdns.jdcloud.com,REJECT,pre-matching
-IP-CIDR,101.124.19.122/32,REJECT,no-resolve,pre-matching
-IP-CIDR,103.224.222.208/32,REJECT,no-resolve,pre-matching
-IP-CIDR,106.39.206.21/32,REJECT,no-resolve,pre-matching
-IP-CIDR,106.39.206.25/32,REJECT,no-resolve,pre-matching
-IP-CIDR,106.39.206.70/32,REJECT,no-resolve,pre-matching
-IP-CIDR6,2402:db40:5100:1011::5/128,REJECT,no-resolve,pre-matching
+AND,((DOMAIN-SUFFIX,jd.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jddj.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,360buyimg.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,360buy.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,3.cn),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jdcloud.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT-NO-DROP
+DOMAIN,dns.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN,httpdns.jdcloud.com,REJECT-NO-DROP,pre-matching
+IP-CIDR,101.124.19.122/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,103.224.222.208/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,106.39.206.21/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,106.39.206.25/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,106.39.206.70/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR6,2402:db40:5100:1011::5/128,REJECT-NO-DROP,no-resolve,pre-matching
 DOMAIN,zt-pull-las.jdcloud.com,REJECT,pre-matching
 DOMAIN,zt-pull-ai.jdcloud.com,REJECT,pre-matching
 DOMAIN,jdpull-las.jd.com,REJECT,pre-matching
@@ -37,6 +37,7 @@ DOMAIN-SUFFIX,bdsp-x.jd.com,REJECT,pre-matching
 DOMAIN-SUFFIX,dsp-x.jd.com,REJECT,pre-matching
 DOMAIN-SUFFIX,jd.c-ptsp.com.cn,REJECT,pre-matching
 DOMAIN-SUFFIX,janapi.jd.com,REJECT,pre-matching
+DOMAIN-SUFFIX,ccc-wt.jd.com,REJECT,pre-matching
 DOMAIN,im-x.jd.com,REJECT
 DOMAIN,xlog.jd.com,REJECT
 DOMAIN-SUFFIX,du.jd.com,REJECT
@@ -45,9 +46,9 @@ DOMAIN-SUFFIX,kepler.jd.com,REJECT
 DOMAIN-SUFFIX,keplerapi.jd.com,REJECT
 DOMAIN-SUFFIX,mapi.m.jd.com,REJECT
 URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com\/diagnose\?", REJECT
-URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com(?::80)?\/diagnose\?",REJECT,extended-matching
 
 [URL Rewrite]
+^{{{jd_splash_image}}}https?://storage\.360buyimg\.com/material-video/video/ _ reject
 ^https:\/\/m15\.360buyimg\.com\/mobilecms\/jfs\/t1\/459540\/14\/ _ reject
 ^https:\/\/m15\.360buyimg\.com\/mobilecms\/jfs\/t1\/407509\/6\/ _ reject
 ^https:\/\/m15\.360buyimg\.com\/mobilecms\/jfs\/t1\/400113\/17\/ _ reject
@@ -59,8 +60,8 @@ URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com(?::80)?\/diagnose\?",REJECT,extended-m
 ^https?:\/\/(bdsp-x|dsp-x)\.jd\.com\/adx\/ _ reject
 
 [Header Rewrite]
-http-request ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)/ header-del j-e-c
-http-response ^https://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com|pro\.m\.jd\.com|h5static\.m\.jd\.com)/ header-del alt-svc
+http-request ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com|color\.jddj\.com)/ header-del j-e-c
+http-response ^https://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com|color\.jddj\.com|pro\.m\.jd\.com|h5static\.m\.jd\.com)/ header-del alt-svc
 
 [Body Rewrite]
 http-response-jq https://api.m.jd.com/client.action\?functionId=start '.images=[]'
@@ -78,8 +79,8 @@ http-response-jq https://api.m.jd.com/client.action\?functionId=readCustomSurfac
 http-response-jq https://api.m.jd.com/client.action\?functionId=queryPagePopWindow '.activityId=""'
 http-response-jq https://api.m.jd.com/client.action\?functionId=queryPagePopWindow '.channelPoint=[]'
 http-response-jq https://api.m.jd.com/client.action\?functionId=hours_home '.result.config.startPopupFloor.data=[]'
-http-response-jq ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=lite_advertising(?:&|$) 'if ({{{clean_jd_ads}}} and (type == "object" or type == "array")) then walk(if type == "object" and has("jdLiteAdvertisingVO") then del(.jdLiteAdvertisingVO) else . end) else . end'
-http-response-jq ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/client\.action\?$ 'if {{{jd_splash_clean}}} then walk(if type=="object" then (del(.images?,.imagesV2?,.splashImages?,.startImages?,.adImages?,.adList?,.splashAd?) | (if has("showTimesDaily") then .showTimesDaily=0 else . end) | (if has("fixedDisplayTime") then .fixedDisplayTime=0 else . end)) else . end) else . end'
+http-response-jq ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=lite_advertising(?:&|$) 'if ({{{clean_jd_ads}}} and (type == "object" or type == "array")) then walk(if type == "object" and has("jdLiteAdvertisingVO") then del(.jdLiteAdvertisingVO) else . end) else . end'
+http-response-jq ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com)/client\.action\?$ 'if {{{jd_splash_clean}}} then walk(if type=="object" then (del(.images?,.imagesV2?,.splashImages?,.startImages?,.adImages?,.adList?,.splashAd?) | (if has("showTimesDaily") then .showTimesDaily=0 else . end) | (if has("fixedDisplayTime") then .fixedDisplayTime=0 else . end) | (if has("countdown") then .countdown=0 else . end) | (if has("isNewCarousel") then .isNewCarousel=0 else . end) | (if has("showStartMins") then .showStartMins="999999" else . end) | (if has("requestStartMins") then .requestStartMins="999999" else . end)) else . end) else . end'
 http-response ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=lite_advertising jdLiteAdvertisingVO sooyaaabo
 http-response-jq ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=cart 'del(.cartLocationMap.loc_emptyCartFloor2, .emptyCartRecommendFloor)'
 http-response-jq ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=start '. as $o | try ((if (.images|type)=="array" then .images=[] else . end) | (if (.showTimesDaily|type)=="number" then .showTimesDaily=0 else . end)) catch $o'
@@ -93,12 +94,12 @@ http-response-jq ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=deliver
 ^https?://sh\.jd\.com/j/ data-type=base64 data="eyJjb2RlIjoiMCIsInN0YXRlIjoiMSJ9" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https?://ccc-x\.jd\.com/dsp/ data-type=base64 data="eyJzdGF0ZSI6IjEifQ==" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https?://(?:mars\.jd\.com/log/|uranus\.jd\.com/log/|saturn\.jd\.com/log/|perf\.m\.jd\.com/app_monitor/|perf-lite\.m\.jd\.com/app_monitor/|ex\.m\.jd\.com/exception_monitor/|cactus\.jd\.com/behavior_report|h5speed\.m\.jd\.com/(?:v\d+|event)/|cltm\.jd\.com/event/|anti-sdk-report\.m\.jd\.com/|dsap\.jd\.com/api/v\d+/websdk/report|mllog\.jd\.com/|policy\.jd\.com/m/log/|sgm-w\.jd\.com/h5|talos-transfer\.jd\.com/upload) data-type=base64 data="eyJjb2RlIjowLCJjIjoiMCIsImVyckNvZGUiOiIwIn0=" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=cfc_traces(?:&|$) data-type=base64 data="eyJyZXN1bHQiOiLor7fmsYLmiJDlip8iLCJyZXN1bHRDb2RlIjoiMSJ9" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*)(?:&|$) data-type=base64 data="eyJjb2RlIjoiMCIsInN1YkNvZGUiOiIwIiwiaXNTaG93IjoiMCIsIm1zZyI6InN1Y2Nlc3MiLCJyZXN1bHQiOnt9LCJzdWNjZXNzIjp0cnVlfQ==" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=cornerCarousel(?:&|$) data-type=base64 data="eyJjb2RlIjoiMCIsImJpekNvZGUiOiIwIiwibWVzc2FnZSI6InN1Y2Nlc3MiLCJkYXRhIjp7ImNvcm5lckluZm9MaXN0IjpbXX19" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=getBubbleInfo(?:&|$) data-type=base64 data="eyJjb2RlIjoiMCIsInJlc3VsdCI6W119" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=obtainBffGrowingInfo(?:&|$) data-type=base64 data="eyJjb2RlIjowLCJkYXRhIjp7ImZsb29yTGlzdCI6W119LCJzdWNjZXNzIjp0cnVlLCJtZXNzYWdlIjoic3VjY2VzcyJ9" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=searchBoxWord(?:&|$) data-type=base64 data="eyJjb2RlIjoiMCIsImRhdGEiOltdLCJsaXN0IjpbXX0=" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=cfc_traces(?:&|$) data-type=base64 data="eyJyZXN1bHQiOiLor7fmsYLmiJDlip8iLCJyZXN1bHRDb2RlIjoiMSJ9" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|(?:getWidgetV\d+|widgetV\d+)|stationPullService\w*|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*)(?:&|$) data-type=base64 data="eyJjb2RlIjoiMCIsInN1YkNvZGUiOiIwIiwiaXNTaG93IjoiMCIsIm1zZyI6InN1Y2Nlc3MiLCJyZXN1bHQiOnt9LCJzdWNjZXNzIjp0cnVlfQ==" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=cornerCarousel(?:&|$) data-type=base64 data="eyJjb2RlIjoiMCIsImJpekNvZGUiOiIwIiwibWVzc2FnZSI6InN1Y2Nlc3MiLCJkYXRhIjp7ImNvcm5lckluZm9MaXN0IjpbXX19" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=getBubbleInfo(?:&|$) data-type=base64 data="eyJjb2RlIjoiMCIsInJlc3VsdCI6W119" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=obtainBffGrowingInfo(?:&|$) data-type=base64 data="eyJjb2RlIjowLCJkYXRhIjp7ImZsb29yTGlzdCI6W119LCJzdWNjZXNzIjp0cnVlLCJtZXNzYWdlIjoic3VjY2VzcyJ9" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=searchBoxWord(?:&|$) data-type=base64 data="eyJjb2RlIjoiMCIsImRhdGEiOltdLCJsaXN0IjpbXX0=" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https?://color\.jddj\.com/client\.action\?(?:[^#]*&)?functionId=search_recommendRanking(?:&|$) data-type=base64 data="eyJjb2RlIjoiMCIsInJlc3VsdCI6W119" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https?://(?:storage\.jd\.com/appcms/\d+homeLabel\w*\.json|storage\.360buyimg\.com/appcartsoa/(?:client/cart_egg_entry|datataro)\.json) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https?://api\.m\.jd\.com/(?:\?loginType=11|client\.action\?functionId=(?:cartCouponRecommendGoods|intelligentRecommendSku|obtainGrowingInfo|recommendShop)) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
@@ -108,21 +109,18 @@ http-response-jq ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=deliver
 ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(?:cartCouponRecommendGoods|intelligentRecommendSku|obtainGrowingInfo|recommendShop|searchBoxWord|stationPullService|uniformRecommend) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) data-type=text data="{}" status-code=200
 (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action\?(?:[^#?&]+&)*functionId=(searchBoxWord|stationPullService|uniformRecommend[06])(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://api\.m\.jd\.com/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
 jd-pure = type=http-request,pattern=^https?://pro\.m\.jd\.com/rulehub-jd-panel(?:/|\?|$),timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/JingDongPure.js,script-update-interval=86400,argument='{"show_inapp_panel":{{{show_inapp_panel}}},"clean_jd_ads":{{{clean_jd_ads}}},"top_keep_tejia":{{{top_keep_tejia}}},"top_keep_new":{{{top_keep_new}}},"keep_wallet":{{{keep_wallet}}},"ms_keep_top_grid":{{{ms_keep_top_grid}}},"ms_keep_subsidy":{{{ms_keep_subsidy}}},"jd_live_layer":{{{jd_live_layer}}},"jd_splash_clean":{{{jd_splash_clean}}}}'
-jd-pure_2 = type=http-response,pattern=^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|asyncWare|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$),requires-body=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/JingDongPure.js,script-update-interval=86400,argument='{"show_inapp_panel":{{{show_inapp_panel}}},"clean_jd_ads":{{{clean_jd_ads}}},"top_keep_tejia":{{{top_keep_tejia}}},"top_keep_new":{{{top_keep_new}}},"keep_wallet":{{{keep_wallet}}},"ms_keep_top_grid":{{{ms_keep_top_grid}}},"ms_keep_subsidy":{{{ms_keep_subsidy}}},"jd_live_layer":{{{jd_live_layer}}},"jd_splash_clean":{{{jd_splash_clean}}}}'
+jd-pure_2 = type=http-response,pattern=^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com|color\.jddj\.com)/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|startup|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|asyncWare|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$),requires-body=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/JingDongPure.js,script-update-interval=86400,argument='{"show_inapp_panel":{{{show_inapp_panel}}},"clean_jd_ads":{{{clean_jd_ads}}},"top_keep_tejia":{{{top_keep_tejia}}},"top_keep_new":{{{top_keep_new}}},"keep_wallet":{{{keep_wallet}}},"ms_keep_top_grid":{{{ms_keep_top_grid}}},"ms_keep_subsidy":{{{ms_keep_subsidy}}},"jd_live_layer":{{{jd_live_layer}}},"jd_splash_clean":{{{jd_splash_clean}}}}'
 jd-pure_3 = type=http-response,pattern=^https?://(?:pro\.m\.jd\.com|h5static\.m\.jd\.com)/mall/active/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)/,requires-body=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/JingDongPure.js,script-update-interval=86400,argument='{"show_inapp_panel":{{{show_inapp_panel}}},"clean_jd_ads":{{{clean_jd_ads}}},"top_keep_tejia":{{{top_keep_tejia}}},"top_keep_new":{{{top_keep_new}}},"keep_wallet":{{{keep_wallet}}},"ms_keep_top_grid":{{{ms_keep_top_grid}}},"ms_keep_subsidy":{{{ms_keep_subsidy}}},"jd_live_layer":{{{jd_live_layer}}},"jd_splash_clean":{{{jd_splash_clean}}}}'
 jd-price-cookie = type=http-request,pattern=^{{{manmanbuy_cookie}}}https?://apapia-sqk-weblogic\.manmanbuy\.com/baoliao/center/menu/?(?:\?.*)?$,requires-body=true,max-size=1048576,timeout=10,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/JingDong.jd-price-cookie.js
-jd-price-title-embed = type=http-response,pattern=^{{{jdprice_title_embed}}}https?://api\.m\.jd\.com/client\.action\?functionId=(?:wareBusiness|serverConfig|basicConfig),requires-body=true,max-size=2097152,timeout=15,script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js,script-update-interval=86400
 jd-price-detail-notify = type=http-request,pattern=^{{{jdprice_detail_notify}}}https?://in\.m\.jd\.com/product/graphext/\d+\.html,timeout=15,script-path=https://raw.githubusercontent.com/mw418/Loon/main/script/jd_price.js,script-update-interval=86400
 jd-price-detail-embed-table = type=http-response,pattern=^{{{jdprice_detail_table}}}https?://in\.m\.jd\.com/product/graphext/\d+\.html,requires-body=true,max-size=2097152,timeout=15,script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js,script-update-interval=86400
 京东 = type=http-response, pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/jingdong/jingdong.js, requires-body=true, timeout=60
 移除京东广告 = type=http-response, pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://kelee.one/Resource/JavaScript/JD/JD_remove_ads.js, requires-body=true
-jd-adblock = type=http-response, pattern=(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action(?:\?|$), script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/jd.js?v=a8c2ac0c50f1, requires-body=true, timeout=5, max-size=2097152
-JD_remove_ads = type=http-response, pattern=^https://api\.m\.jd\.com/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://hub.kelee.one/plugins/js/JD/JD_remove_ads.js, requires-body=true
+JD_remove_ads = type=http-response, pattern=^https://api\.m\.jd\.com/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://hub.kelee.one/js/JD/JD_remove_ads.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% api.m.jd.com, beta-api.m.jd.com, api-ai.jd.com, color.jddj.com, pro.m.jd.com, h5static.m.jd.com, in.m.jd.com, apapia-sqk-weblogic.manmanbuy.com, m.360buyimg.com, storage.jd.com, storage.360buyimg.com, sh.jd.com, ccc-x.jd.com, mars.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com, m15.360buyimg.com, dns.jd.com
+hostname = %APPEND% api.m.jd.com, beta-api.m.jd.com, squnit-api.m.jd.com, color.jddj.com, pro.m.jd.com, h5static.m.jd.com, in.m.jd.com, apapia-sqk-weblogic.manmanbuy.com, m.360buyimg.com, storage.jd.com, storage.360buyimg.com, sh.jd.com, ccc-x.jd.com, mars.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com, m15.360buyimg.com, dns.jd.com

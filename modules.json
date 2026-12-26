@@ -457,8 +457,7 @@
   "sites_count": 1,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/52PoJie.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/52PoJie.conf"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/52PoJie.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/52PoJie.sgmodule"
  },
@@ -907,9 +906,7 @@
   "sites_count": 2,
   "candidates_count": 4,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AdGuard.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/AdGuard.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/AdGuard.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AdGuard.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AdGuard.sgmodule"
  },
@@ -1123,8 +1120,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AGC.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/AGC.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/AGC.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/AGC.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AGC.sgmodule"
  },
@@ -1344,7 +1340,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Airbrush.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Airbrush.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Airbrush.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Airbrush.sgmodule"
@@ -1593,7 +1588,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Alipan.sgmodule",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Alipan.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Alipan.plugin",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Alipan.lpx",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Alipan.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Alipan.sgmodule"
@@ -1701,8 +1696,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AlohaBrowser.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/AlohaBrowser.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/AlohaBrowser.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/AlohaBrowser.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AlohaBrowser.sgmodule"
  },
@@ -1739,9 +1733,9 @@
  {
   "file": "Amap.sgmodule",
   "name": "高德地图",
-  "desc": "过滤高德地图开屏广告，页面推广，精简我的页面。 融合来源：BOBO Module Hub（可莉🅥, RuCu6, kokoryh, kelv1n1n）、hub.kelee.one（可莉🅥）、ddgksf2013.top（ddgksf2013）、Rule-Hub、son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）、son.zhiaon.top（bunizao）、son.zhiaon.top（Servant9527）。",
+  "desc": "过滤高德地图开屏广告，页面推广，精简我的页面。 融合来源：BOBO Module Hub（可莉🅥, RuCu6, kokoryh, kelv1n1n）、hub.kelee.one（可莉🅥）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）、son.zhiaon.top（bunizao）、son.zhiaon.top（Servant9527）。",
   "category": "功能增强",
-  "source": "BOBO Module Hub（可莉🅥, RuCu6, kokoryh, kelv1n1n）、hub.kelee.one（可莉🅥）、ddgksf2013.top（ddgksf2013）、Rule-Hub、son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）、son.zhiaon.top（bunizao）、son.zhiaon.top（Servant9527）",
+  "source": "BOBO Module Hub（可莉🅥, RuCu6, kokoryh, kelv1n1n）、hub.kelee.one（可莉🅥）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）、son.zhiaon.top（bunizao）、son.zhiaon.top（Servant9527）",
   "updated_at": "2026-01-21",
   "popularity": 711,
   "sites_count": 7,
@@ -1757,10 +1751,10 @@
  {
   "file": "amappure.sgmodule",
   "name": "Hey高德地图！",
-  "desc": "v5：支持高德地图 17.06.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、打车页和我的页面；探索页和导航、打车等正常功能不动。",
+  "desc": "v6：支持高德地图 17.06.0。修复：Loon 上部分页面内容可能加载失败。",
   "category": "去广告",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -2213,7 +2207,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AppRaven.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/AppRaven.module",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/AppRaven.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/AppRaven.plugin",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/AppRaven.stoverride"
   },
@@ -2544,7 +2537,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AutoCAD.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/AutoCAD.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/AutoCAD.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AutoCAD.sgmodule"
@@ -2640,8 +2632,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/b612-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/b612-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/b612-2.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/b612-2.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/b612-2.sgmodule"
  },
@@ -2756,16 +2747,15 @@
  {
   "file": "baidu-no-redirect.sgmodule",
   "name": "百度搜索防跳转AppStore",
-  "desc": "使用网页版百度搜索,在搜索结果中点击关键词时防跳转AppStore 融合来源：son.zhiaon.top（app2smile）、BOBO Module Hub（app2smile）。",
+  "desc": "使用网页版百度搜索,在搜索结果中点击关键词时防跳转AppStore",
   "category": "功能增强",
-  "source": "son.zhiaon.top（app2smile）、BOBO Module Hub（app2smile）",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-11-14",
   "popularity": 204,
   "sites_count": 2,
   "candidates_count": 4,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/baidu-no-redirect.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/baidu-no-redirect.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/baidu-no-redirect.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/baidu-no-redirect.sgmodule"
  },
@@ -2873,7 +2863,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduJump.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/BaiduJump.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/BaiduJump.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduJump.sgmodule"
@@ -2881,35 +2870,32 @@
  {
   "file": "BaiduMap.sgmodule",
   "name": "百度地图去广告",
-  "desc": "移除开屏广告、出行页面推广、周边页面推广、打车页面推广，精简我的页面。此插件需要IPA签名方可使用，App Store用户请勿使用此插件，务必点击下方主页链接查看详细教程。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（app2smile）。",
+  "desc": "移除开屏广告、出行页面推广、周边页面推广、打车页面推广，精简我的页面。此插件需要IPA签名方可使用，App Store用户请勿使用此插件，务必点击下方主页链接查看详细教程。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、son.zhiaon.top（app2smile）。",
   "category": "去广告",
-  "source": "hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（app2smile）",
+  "source": "hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、son.zhiaon.top（app2smile）",
   "updated_at": "2026-10-02",
   "popularity": 305,
   "sites_count": 3,
   "candidates_count": 5,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduMap.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/BaiduMap.lpx",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/BaiduMap.stoverride"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/BaiduMap.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduMap.sgmodule"
  },
  {
   "file": "BaiduNetDisk.sgmodule",
   "name": "百度网盘",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、Thelongdarkorg/loon-plugins（FFDNS）、hub.kelee.one（可莉🅥）、Rule-Hub、BOBO Module Hub（伟人WeiGiegie）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、Thelongdarkorg/loon-plugins（FFDNS）、hub.kelee.one（可莉🅥）、Rule-Hub、BOBO Module Hub（伟人WeiGiegie）",
+  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）",
   "updated_at": "2026-12-09",
   "popularity": 508,
   "sites_count": 5,
   "candidates_count": 8,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduNetDisk.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/BaiduNetDisk.plugin",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/BaiduNetDisk.stoverride",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/BaiduNetDisk.conf"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/BaiduNetDisk.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduNetDisk.sgmodule"
  },
@@ -2948,9 +2934,9 @@
  {
   "file": "BaiDuTieBa-2.sgmodule",
   "name": "贴吧签到",
-  "desc": "自动签到贴吧。 融合来源：BOBO Module Hub（ClydeTime）、BOBO Module Hub（NobyDa）。",
+  "desc": "自动签到贴吧。",
   "category": "功能增强",
-  "source": "BOBO Module Hub（ClydeTime）、BOBO Module Hub（NobyDa）",
+  "source": "BOBO Module Hub",
   "updated_at": "2026-08-14",
   "popularity": 102,
   "sites_count": 1,
@@ -2996,22 +2982,6 @@
  },
  {
   "file": "BaiduWenku.sgmodule",
-  "name": "百度文库 去广告",
-  "desc": "百度文库热搜词、会员弹窗、任务列表、首页横幅与信息流纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
-  "category": "去广告",
-  "source": "Rule-Hub",
-  "updated_at": "2026-12-04",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduWenku.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/BaiduWenku.stoverride"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduWenku.sgmodule"
- },
- {
-  "file": "BaiduWenku_remove_ads.sgmodule",
   "name": "百度文库去广告",
   "desc": "移除开屏广告、横幅广告、弹窗广告、信息流推广、搜索发现、热门搜索、资料库搜索推荐，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）。",
   "category": "去广告",
@@ -3021,10 +2991,10 @@
   "sites_count": 3,
   "candidates_count": 4,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduWenku_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/BaiduWenku_remove_ads.lpx"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduWenku.sgmodule",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/BaiduWenku.lpx"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduWenku_remove_ads.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiduWenku.sgmodule"
  },
  {
   "file": "baiduwp-tpl.sgmodule",
@@ -3100,7 +3070,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiMiao.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/BaiMiao.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/BaiMiao.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BaiMiao.sgmodule"
@@ -3749,10 +3718,10 @@
   "candidates_count": 39,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Bilibili.ADBlock.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Bilibili.ADBlock.stoverride",
    "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/Bilibili.ADBlock.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Bilibili.ADBlock.plugin",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Bilibili.ADBlock.conf"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Bilibili.ADBlock.conf",
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Bilibili.ADBlock.stoverride",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Bilibili.ADBlock.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Bilibili.ADBlock.sgmodule"
  },
@@ -3775,9 +3744,9 @@
  {
   "file": "BiliBili.Global.sgmodule",
   "name": "📺 BiliBili: 🌐 Global",
-  "desc": "哔哩哔哩：全球模式\\n中国站自动线路及全区搜索 融合来源：son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）、nutrepo.com（哔哩万象）、BOBO Module Hub（VirgilClyne）。",
+  "desc": "哔哩哔哩：全球模式\\n中国站自动线路及全区搜索 融合来源：son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）、nutrepo.com（哔哩万象）。",
   "category": "功能增强",
-  "source": "son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）、nutrepo.com（哔哩万象）、BOBO Module Hub（VirgilClyne）",
+  "source": "son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）、nutrepo.com（哔哩万象）",
   "updated_at": "2026-11-14",
   "popularity": 309,
   "sites_count": 3,
@@ -3803,9 +3772,7 @@
   "candidates_count": 7,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliBili.Modified.sgmodule",
-   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/BiliBili.Modified.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/BiliBili.Modified.plugin",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/BiliBili.Modified.conf"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/BiliBili.Modified.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliBili.Modified.sgmodule"
  },
@@ -3839,8 +3806,7 @@
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/bilibili.stoverride",
-   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/bilibili.sgmodule"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/bilibili.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili.sgmodule"
  },
@@ -3878,36 +3844,19 @@
  },
  {
   "file": "bilibilicomics.sgmodule",
-  "name": "哔哩哔哩漫画净化[墨鱼版]",
-  "desc": "如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）。",
+  "name": "哔哩哔哩漫画",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）。",
   "category": "去广告",
-  "source": "ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）",
-  "updated_at": "2026-06-14",
+  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）",
+  "updated_at": "2026-12-09",
   "popularity": 304,
   "sites_count": 3,
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibilicomics.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/bilibilicomics.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/bilibilicomics.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibilicomics.sgmodule"
- },
- {
-  "file": "BiliComicsDailyBonus.sgmodule",
-  "name": "🐻 哔哩哔哩漫画 [签到]",
-  "desc": "每日定时签到，模块参数可调整签到时间。\\n打开哔哩哔哩漫画APP点击\"我的\"即可获取cookie.",
-  "category": "功能增强",
-  "source": "nutrepo.com",
-  "updated_at": "2024-06-02",
-  "popularity": 102,
-  "sites_count": 1,
-  "candidates_count": 2,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliComicsDailyBonus.sgmodule",
-   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/BiliComicsDailyBonus.sgmodule"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliComicsDailyBonus.sgmodule"
  },
  {
   "file": "BiliComicsExchangePoints.sgmodule",
@@ -3920,8 +3869,7 @@
   "sites_count": 1,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliComicsExchangePoints.sgmodule",
-   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/BiliComicsExchangePoints.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliComicsExchangePoints.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliComicsExchangePoints.sgmodule"
  },
@@ -4220,17 +4168,15 @@
  {
   "file": "BlockAppleUpdate.sgmodule",
   "name": "屏蔽iOS更新",
-  "desc": "屏蔽 iOS 系统更新。添加到分流规则资源，且需匹配REJECT策略组。",
-  "category": "网络隐私",
+  "desc": "屏蔽 iOS 系统更新且需匹配REJECT策略组",
+  "category": "功能增强",
   "source": "BOBO Module Hub",
   "updated_at": "2026-05-01",
   "popularity": 103,
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BlockAppleUpdate.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/BlockAppleUpdate.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/BlockAppleUpdate.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BlockAppleUpdate.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BlockAppleUpdate.sgmodule"
  },
@@ -4480,7 +4426,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/boom.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/boom.module",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/boom.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/boom.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/boom.sgmodule"
@@ -4498,7 +4443,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/boxjs-2.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/boxjs-2.lpx",
-   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/boxjs-2.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/boxjs-2.stoverride",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/boxjs-2.conf"
   },
@@ -4531,8 +4475,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Britbox.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Britbox.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Britbox.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Britbox.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Britbox.sgmodule"
  },
@@ -4676,16 +4619,15 @@
  {
   "file": "CaiNiao.sgmodule",
   "name": "菜鸟",
-  "desc": "菜鸟开屏、首页瀑布流、搜索热词、寄件券、我的页与发现页去广告，含 QUIC/直连 IP/AMDC 与广告 SDK 拦截，需 MitM。（由 Stash 覆写转换，源版本 2.2.2，2026-12-23） 融合来源：Rule-Hub、son.zhiaon.top（@ddgksf2013）、hub.kelee.one（小白脸）、son.zhiaon.top（Servant9527）。",
+  "desc": "菜鸟[菜鸟裹裹](支付宝小程序)净化 融合来源：son.zhiaon.top（@ddgksf2013）、hub.kelee.one（小白脸）、son.zhiaon.top（Servant9527）。",
   "category": "去广告",
-  "source": "Rule-Hub、son.zhiaon.top（@ddgksf2013）、hub.kelee.one（小白脸）、son.zhiaon.top（Servant9527）",
-  "updated_at": "2026-12-23",
+  "source": "son.zhiaon.top（@ddgksf2013）、hub.kelee.one（小白脸）、son.zhiaon.top（Servant9527）",
+  "updated_at": "2026-11-10",
   "popularity": 304,
   "sites_count": 3,
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CaiNiao.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/CaiNiao.stoverride",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/CaiNiao.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CaiNiao.sgmodule"
@@ -4786,24 +4728,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/caiyun-weather.sgmodule"
  },
  {
-  "file": "CaiYunAds.sgmodule",
-  "name": "彩云天气净化[墨鱼版]",
-  "desc": "如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、son.zhiaon.top（wf021325（原作））、BOBO Module Hub、BOBO Module Hub（zhiaon）、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6）、yfamilys.com、son.zhiaon.top（奶思）。",
-  "category": "去广告",
-  "source": "ddgksf2013.top（ddgksf2013）、son.zhiaon.top（wf021325（原作））、BOBO Module Hub、BOBO Module Hub（zhiaon）、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6）、yfamilys.com、son.zhiaon.top（奶思）",
-  "updated_at": "2024-09-27",
-  "popularity": 508,
-  "sites_count": 5,
-  "candidates_count": 8,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CaiYunAds.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/CaiYunAds.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/CaiYunAds.plugin",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/CaiYunAds.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CaiYunAds.sgmodule"
- },
- {
   "file": "caiyunweather-2.sgmodule",
   "name": "彩云天气Notification🥳",
   "desc": "随时了解天气状况☁️使用Surge通知您身边的天气怎么样",
@@ -4869,17 +4793,16 @@
  },
  {
   "file": "CamScanner.sgmodule",
-  "name": "扫描全能王 解锁至尊会员",
-  "desc": "改写扫描全能王至尊会员属性与配额，节点缺失自动补建（需 Stash 3.7+）。（由 Stash 覆写转换，源版本 2.1.0，2026-11-19） 融合来源：Rule-Hub、son.zhiaon.top（funnyzak）。",
+  "name": "CamScanner Pro",
+  "desc": "Unlock VIP",
   "category": "会员解锁",
-  "source": "Rule-Hub、son.zhiaon.top（funnyzak）",
-  "updated_at": "2026-11-27",
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-11-10",
   "popularity": 203,
   "sites_count": 2,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CamScanner.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/CamScanner.stoverride"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CamScanner.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CamScanner.sgmodule"
  },
@@ -4894,9 +4817,7 @@
   "sites_count": 3,
   "candidates_count": 6,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CamScanner.VIP.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/CamScanner.VIP.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/CamScanner.VIP.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CamScanner.VIP.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CamScanner.VIP.sgmodule"
  },
@@ -5311,9 +5232,7 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ChatGPT.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/ChatGPT.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/ChatGPT.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ChatGPT.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ChatGPT.sgmodule"
  },
@@ -5424,13 +5343,12 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Chigua_Clean.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Chigua_Clean.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Chigua_Clean.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Chigua_Clean.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Chigua_Clean.sgmodule"
  },
  {
-  "file": "ChinaBroadAds.sgmodule",
+  "file": "ChinaBroadnet.sgmodule",
   "name": "中国广电净化[墨鱼版]",
   "desc": "如果有需要的去除广告的APP，可自行在共享表格中添加需求",
   "category": "去广告",
@@ -5440,24 +5358,8 @@
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ChinaBroadAds.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/ChinaBroadAds.conf"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ChinaBroadAds.sgmodule"
- },
- {
-  "file": "ChinaBroadnet.sgmodule",
-  "name": "中国广电 去广告",
-  "desc": "中国广电开屏页拦截，以及海报展位与导航「视听」推广子菜单纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
-  "category": "去广告",
-  "source": "Rule-Hub",
-  "updated_at": "2026-12-04",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ChinaBroadnet.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/ChinaBroadnet.stoverride"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/ChinaBroadnet.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ChinaBroadnet.sgmodule"
  },
@@ -5584,9 +5486,9 @@
  {
   "file": "ChinaMobile.sgmodule",
   "name": "中国移动净化[墨鱼版]",
-  "desc": "如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、Rule-Hub、son.zhiaon.top（BlackSpacee）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）。",
+  "desc": "如果有需要的去除广告的APP，可自行在共享表格中添加需求 融合来源：ddgksf2013.top（ddgksf2013）、Rule-Hub、son.zhiaon.top（BlackSpacee）、son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）。",
   "category": "去广告",
-  "source": "ddgksf2013.top（ddgksf2013）、Rule-Hub、son.zhiaon.top（BlackSpacee）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）",
+  "source": "ddgksf2013.top（ddgksf2013）、Rule-Hub、son.zhiaon.top（BlackSpacee）、son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）",
   "updated_at": "2026-12-04",
   "popularity": 506,
   "sites_count": 5,
@@ -5594,26 +5496,9 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ChinaMobile.sgmodule",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/ChinaMobile.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/ChinaMobile.stoverride",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/ChinaMobile.plugin"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/ChinaMobile.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ChinaMobile.sgmodule"
- },
- {
-  "file": "chinamobileclouddrive.sgmodule",
-  "name": "中国移动云盘",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6）。",
-  "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6）",
-  "updated_at": "2026-12-09",
-  "popularity": 203,
-  "sites_count": 2,
-  "candidates_count": 3,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/chinamobileclouddrive.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/chinamobileclouddrive.lpx"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/chinamobileclouddrive.sgmodule"
  },
  {
   "file": "chinasouthernairlines.sgmodule",
@@ -5648,18 +5533,16 @@
  {
   "file": "ChinaUnicom.sgmodule",
   "name": "联通",
-  "desc": "过滤中国联通 App 广告（开屏 / 搜索框推广 / 首页浮窗与瀑布流 / 我的页面钱包、积分、彩铃、横幅 / 新人专享 / 广告推送 / 账户页广告位）；纯本地规则，零远程脚本、不上报、不联网。需开启 Loon MITM 并信任证书。；规则更新 2026-09-18 15:26 融合来源：Thelongdarkorg/loon-plugins（FFDNS）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）、Rule-Hub、son.zhiaon.top（sanqi37777）。",
+  "desc": "过滤中国联通 App 广告（开屏 / 搜索框推广 / 首页浮窗与瀑布流 / 我的页面钱包、积分、彩铃、横幅 / 新人专享 / 广告推送 / 账户页广告位）；纯本地规则，零远程脚本、不上报、不联网。需开启 Loon MITM 并信任证书。；规则更新 2026-09-18 15:26 融合来源：Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、son.zhiaon.top（sanqi37777）。",
   "category": "去广告",
-  "source": "Thelongdarkorg/loon-plugins（FFDNS）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（奶思）、Rule-Hub、son.zhiaon.top（sanqi37777）",
+  "source": "Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、son.zhiaon.top（sanqi37777）",
   "updated_at": "2026-09-24",
   "popularity": 406,
   "sites_count": 4,
   "candidates_count": 6,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ChinaUnicom.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/ChinaUnicom.plugin",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/ChinaUnicom.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/ChinaUnicom.stoverride"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/ChinaUnicom.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ChinaUnicom.sgmodule"
  },
@@ -5705,7 +5588,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CHSJ.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/CHSJ.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/CHSJ.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CHSJ.sgmodule"
@@ -5973,17 +5855,18 @@
  },
  {
   "file": "ColorfulCloudsWeatherPro.sgmodule",
-  "name": "彩云天气Pro",
-  "desc": "彩云天气及 Pro 版纯声明式去广告、弹窗与卡片流净化及底栏精简（7.20.2+ 因证书固定不支持解锁 SVIP），需 MitM。（由 Stash 覆写转换，源版本 2.1.0，2026-12-18）",
+  "name": "彩云天气",
+  "desc": "彩云天气去广告 + 解锁SVIP，转换自 wf021325 的 Quantumult X 脚本，脚本仍指向原作者地址、上游更新自动生效。注意：大于 7.20.2 的版本不可以 MITM 解锁，需使用最新版（如 7.22.0），可通过登录旧版解锁后在线升级到新版；广告无法消除时可卸载重装，或清除 App 数据后重新登录。 融合来源：son.zhiaon.top（wf021325（原作））、BOBO Module Hub、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6）、yfamilys.com、son.zhiaon.top（奶思）。",
   "category": "去广告",
-  "source": "Rule-Hub",
-  "updated_at": "2026-12-18",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
+  "source": "son.zhiaon.top（wf021325（原作））、BOBO Module Hub、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6）、yfamilys.com、son.zhiaon.top（奶思）",
+  "updated_at": "2026-12-19",
+  "popularity": 508,
+  "sites_count": 5,
+  "candidates_count": 8,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ColorfulCloudsWeatherPro.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/ColorfulCloudsWeatherPro.stoverride"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/ColorfulCloudsWeatherPro.plugin",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ColorfulCloudsWeatherPro.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ColorfulCloudsWeatherPro.sgmodule"
  },
@@ -6006,7 +5889,7 @@
  {
   "file": "ColourfulWeatherSVIP.sgmodule",
   "name": "彩云天气SVIP",
-  "desc": "彩云天气解锁SVIP.最高支持版本：6.7.2(旧版)",
+  "desc": "彩云天气 解锁SVIP.最高支持版本：6.7.2(旧版)",
   "category": "会员解锁",
   "source": "BOBO Module Hub",
   "updated_at": "2026-01-21",
@@ -6015,7 +5898,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ColourfulWeatherSVIP.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/ColourfulWeatherSVIP.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/ColourfulWeatherSVIP.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ColourfulWeatherSVIP.sgmodule"
@@ -6069,17 +5951,16 @@
  {
   "file": "CoolApk.AdBlock.sgmodule",
   "name": "酷安",
-  "desc": "过滤酷安 App 广告（开屏 SDK 广告域名 / 热搜 / 首页信息流 / 帖子详情推广卡 / 回复楼层 / 页面卡片 / 我的页面入口）；纯本地规则，零远程脚本、不上报、不联网。开屏部分免 MITM，其余需开启 Loon MITM 并信任证书。 融合来源：Thelongdarkorg/loon-plugins（FFDNS）、hub.kelee.one（RuCu6, 可莉🅥）、son.zhiaon.top（奶思）、Rule-Hub、son.zhiaon.top（@RuCu6）、son.zhiaon.top（zhiaon）、son.zhiaon.top（Servant9527）。",
+  "desc": "过滤酷安 App 广告（开屏 SDK 广告域名 / 热搜 / 首页信息流 / 帖子详情推广卡 / 回复楼层 / 页面卡片 / 我的页面入口）；纯本地规则，零远程脚本、不上报、不联网。开屏部分免 MITM，其余需开启 Loon MITM 并信任证书。 融合来源：Thelongdarkorg/loon-plugins（FFDNS）、hub.kelee.one（RuCu6, 可莉🅥）、son.zhiaon.top（奶思）、son.zhiaon.top（@RuCu6）、son.zhiaon.top（zhiaon）、son.zhiaon.top（Servant9527）。",
   "category": "去广告",
-  "source": "Thelongdarkorg/loon-plugins（FFDNS）、hub.kelee.one（RuCu6, 可莉🅥）、son.zhiaon.top（奶思）、Rule-Hub、son.zhiaon.top（@RuCu6）、son.zhiaon.top（zhiaon）、son.zhiaon.top（Servant9527）",
-  "updated_at": "2026-10-28",
+  "source": "Thelongdarkorg/loon-plugins（FFDNS）、hub.kelee.one（RuCu6, 可莉🅥）、son.zhiaon.top（奶思）、son.zhiaon.top（@RuCu6）、son.zhiaon.top（zhiaon）、son.zhiaon.top（Servant9527）",
+  "updated_at": "2026-12-25",
   "popularity": 408,
   "sites_count": 4,
   "candidates_count": 8,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CoolApk.AdBlock.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/CoolApk.AdBlock.plugin",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/CoolApk.AdBlock.stoverride"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/CoolApk.AdBlock.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/CoolApk.AdBlock.sgmodule"
  },
@@ -6307,22 +6188,6 @@
  },
  {
   "file": "Ctrip.fmz200.sgmodule",
-  "name": "携程旅行去广告",
-  "desc": "携程 App 更新弹窗、开屏广告、瀑布流数据与小程序热门活动纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
-  "category": "去广告",
-  "source": "Rule-Hub",
-  "updated_at": "2026-12-04",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Ctrip.fmz200.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Ctrip.fmz200.stoverride"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Ctrip.fmz200.sgmodule"
- },
- {
-  "file": "ctrip.sgmodule",
   "name": "携程",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
@@ -6332,9 +6197,9 @@
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ctrip.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Ctrip.fmz200.sgmodule"
   },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ctrip.sgmodule"
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Ctrip.fmz200.sgmodule"
  },
  {
   "file": "ctripdailybonus.sgmodule",
@@ -6508,7 +6373,6 @@
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/danbo.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/danbo.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/danbo.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/danbo.sgmodule"
@@ -6562,7 +6426,7 @@
  {
   "file": "Danmu.sgmodule",
   "name": "弹幕本地优先",
-  "desc": "（构建 1213-17）插件用本地网络从爱优腾芒B直取弹幕，避开机房 IP 风控（爱奇艺、优酷已知）；通过匹配来源平台，提升速度且减少请求。本地无结果时通过下方「回源地址」（选填，你自己的 danmu_api）代取。MitM 含两个虚拟域名与 B站网页域名（仅捕获开关开启时存 B站网页 cookie，不解密 B站 App 流量）；想mitm自己的弹幕api，需在「回源地址」里填同一地址。\\n【简单帮助】\\n1. 将 https://danmu.127.0.0.1.sslip.io 填到 SenPlayer 的弹幕源\\n2. 将自建 danmu_api 填到「回源地址」（可选）",
+  "desc": "本地无结果时通过「回源地址」（选填，自建 danmu_api）代取。1. 将 https://danmu.127.0.0.1.sslip.io 填到 SenPlayer 的弹幕源 2. 将自建 danmu_api 填到「回源地址」（可选）。",
   "category": "功能增强",
   "source": "BOBO Module Hub",
   "updated_at": "2026-12-21",
@@ -6570,8 +6434,7 @@
   "sites_count": 1,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Danmu.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Danmu.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Danmu.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Danmu.sgmodule"
  },
@@ -6603,7 +6466,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/darkroom.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/darkroom.module",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/darkroom.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/darkroom.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/darkroom.sgmodule"
@@ -6796,23 +6658,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ddsyxj.sgmodule"
  },
  {
-  "file": "ddxq.sgmodule",
-  "name": "叮咚买菜",
-  "desc": "- 开屏｜广告\\n- 首页｜弹窗\\n- 首页｜上方通知广告\\n- 首页｜分类高亮\\n- 首页｜悬浮\\n- 首页｜品质之爱\\n- 首页｜公告｜抱歉！受天气影响，您的订单可能延迟，请尽量错峰下单哦。\\n- 首页｜顶部右上角签到\\n- 首页｜底部导航栏移除高亮提示文字\\n- 首页｜底部导航栏移除分类\\n- 首页｜底部导航栏移除榜单\\n- 首页｜底部导航栏移除AI\\n- 首页｜人气榜\\n- 首页｜广告｜超级品牌周\\n- 我的优惠券 ｜ 邀请有礼\\n- 搜索｜ 滚动热词\\n- 搜索｜ 搜索发现\\n- 搜索｜ 叮咚热搜\\n- 搜索｜ 排行榜（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、hub.kelee.one（zirawell, 可莉🅥, wish）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、son.zhiaon.top（yxjxx）。",
-  "category": "功能增强",
-  "source": "qsoyq/stash（qsoyq）、hub.kelee.one（zirawell, 可莉🅥, wish）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、son.zhiaon.top（yxjxx）",
-  "updated_at": "2026-10-19",
-  "popularity": 306,
-  "sites_count": 3,
-  "candidates_count": 6,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ddxq.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/ddxq.stoverride",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/ddxq.lpx"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ddxq.sgmodule"
- },
- {
   "file": "deepfaker.sgmodule",
   "name": "DeepFaker换脸",
   "desc": "DeepFaker换脸解锁",
@@ -6840,7 +6685,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Deezer.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Deezer.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Deezer.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Deezer.sgmodule"
@@ -6878,17 +6722,16 @@
  {
   "file": "DeWu.sgmodule",
   "name": "得物去广告",
-  "desc": "移除开屏广告、弹窗、搜索词填充、热搜榜、猜你想搜、推荐关注、推荐信息流，精简消息中心和我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（奶思）。",
+  "desc": "移除开屏广告、弹窗、搜索词填充、热搜榜、猜你想搜、推荐关注、推荐信息流，精简消息中心和我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）。",
   "category": "去广告",
-  "source": "hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（奶思）",
+  "source": "hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）",
   "updated_at": "2026-10-02",
   "popularity": 304,
   "sites_count": 3,
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DeWu.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/DeWu.lpx",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/DeWu.stoverride"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/DeWu.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DeWu.sgmodule"
  },
@@ -7141,17 +6984,18 @@
  },
  {
   "file": "DingDongMaiCai.sgmodule",
-  "name": "叮咚买菜 去广告",
-  "desc": "叮咚买菜追踪域名拦截、推广弹窗、搜索热词、信息流广告与底部导航纯声明式及脚本净化，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
-  "category": "去广告",
-  "source": "Rule-Hub",
-  "updated_at": "2026-12-04",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
+  "name": "叮咚买菜",
+  "desc": "- 开屏｜广告\\n- 首页｜弹窗\\n- 首页｜上方通知广告\\n- 首页｜分类高亮\\n- 首页｜悬浮\\n- 首页｜品质之爱\\n- 首页｜公告｜抱歉！受天气影响，您的订单可能延迟，请尽量错峰下单哦。\\n- 首页｜顶部右上角签到\\n- 首页｜底部导航栏移除高亮提示文字\\n- 首页｜底部导航栏移除分类\\n- 首页｜底部导航栏移除榜单\\n- 首页｜底部导航栏移除AI\\n- 首页｜人气榜\\n- 首页｜广告｜超级品牌周\\n- 我的优惠券 ｜ 邀请有礼\\n- 搜索｜ 滚动热词\\n- 搜索｜ 搜索发现\\n- 搜索｜ 叮咚热搜\\n- 搜索｜ 排行榜（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、hub.kelee.one（zirawell, 可莉🅥, wish）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、son.zhiaon.top（yxjxx）。",
+  "category": "功能增强",
+  "source": "qsoyq/stash（qsoyq）、hub.kelee.one（zirawell, 可莉🅥, wish）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、son.zhiaon.top（yxjxx）",
+  "updated_at": "2026-10-19",
+  "popularity": 306,
+  "sites_count": 3,
+  "candidates_count": 6,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DingDongMaiCai.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/DingDongMaiCai.stoverride"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/DingDongMaiCai.stoverride",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/DingDongMaiCai.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DingDongMaiCai.sgmodule"
  },
@@ -7365,8 +7209,7 @@
   "sites_count": 2,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/disneyrating.sgmodule",
-   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/disneyrating.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/disneyrating.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/disneyrating.sgmodule"
  },
@@ -7416,7 +7259,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/djay.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/djay.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/djay.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/djay.sgmodule"
@@ -7424,22 +7266,22 @@
  {
   "file": "DJCSJ.sgmodule",
   "name": "DJ串烧集-大型DJ串烧歌曲",
-  "desc": "登陆后解锁VIP，下载&音质选择 融合来源：BOBO Module Hub（伟人WeiGiegie）、BOBO Module Hub（彭于晏89996462）。",
+  "desc": "登陆后解锁VIP，下载&音质选择",
   "category": "会员解锁",
-  "source": "BOBO Module Hub（伟人WeiGiegie）、BOBO Module Hub（彭于晏89996462）",
+  "source": "BOBO Module Hub",
   "updated_at": "2025-12-31",
   "popularity": 106,
   "sites_count": 1,
   "candidates_count": 6,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DJCSJ.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/DJCSJ.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/DJCSJ.plugin"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/DJCSJ.plugin",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/DJCSJ.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DJCSJ.sgmodule"
  },
  {
-  "file": "djduoduo-remove-ads.sgmodule",
+  "file": "DjDuoDuo.sgmodule",
   "name": "DJ多多去广告",
   "desc": "移除开屏广告及歌单广告（2026-12-16 09:48:23 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）。",
   "category": "去广告",
@@ -7449,24 +7291,8 @@
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/djduoduo-remove-ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/djduoduo-remove-ads.lpx"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/djduoduo-remove-ads.sgmodule"
- },
- {
-  "file": "DjDuoDuo.sgmodule",
-  "name": "DJ多多去广告",
-  "desc": "DJ多多配置响应净化，移除开屏与歌单广告配置，纯原生 JS 实现（无 WASM），需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-03）",
-  "category": "去广告",
-  "source": "Rule-Hub",
-  "updated_at": "2026-12-03",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DjDuoDuo.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/DjDuoDuo.stoverride"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/DjDuoDuo.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DjDuoDuo.sgmodule"
  },
@@ -7497,8 +7323,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DJYinYueKu.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/DJYinYueKu.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/DJYinYueKu.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/DJYinYueKu.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DJYinYueKu.sgmodule"
  },
@@ -7696,9 +7521,7 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Documents.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Documents.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Documents.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Documents.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Documents.sgmodule"
  },
@@ -7790,8 +7613,7 @@
   "sites_count": 2,
   "candidates_count": 4,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/donghuafeng.sgmodule",
-   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/donghuafeng.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/donghuafeng.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/donghuafeng.sgmodule"
  },
@@ -7859,9 +7681,9 @@
  {
   "file": "DouBan.sgmodule",
   "name": "豆瓣去广告",
-  "desc": "移除开屏广告、各页面信息流广告、首页横幅、搜索填充词。此插件需要IPA签名方可使用，App Store用户请勿使用此插件，务必点击下方主页链接查看详细教程。（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）、Rule-Hub、hub.kelee.one（可莉🅥）、Thelongdarkorg/loon-plugins（FFDNS）。",
+  "desc": "移除开屏广告、各页面信息流广告、首页横幅、搜索填充词。此插件需要IPA签名方可使用，App Store用户请勿使用此插件，务必点击下方主页链接查看详细教程。（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）、Rule-Hub、hub.kelee.one（可莉🅥）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）、Rule-Hub、hub.kelee.one（可莉🅥）、Thelongdarkorg/loon-plugins（FFDNS）",
+  "source": "son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）、Rule-Hub、hub.kelee.one（可莉🅥）",
   "updated_at": "2026-12-19",
   "popularity": 405,
   "sites_count": 4,
@@ -7939,16 +7761,15 @@
  {
   "file": "douyulive.sgmodule",
   "name": "斗鱼直播",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/douyulive.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/douyulive.stoverride"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/douyulive.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/douyulive.sgmodule"
  },
@@ -8006,17 +7827,15 @@
  {
   "file": "DreamFace.sgmodule",
   "name": "DreamFace解锁Pro",
-  "desc": "DreamFace解锁Pro. 融合来源：BOBO Module Hub（Mike-offers）、BOBO Module Hub（Yarmukhamedov, 作者TG）。",
+  "desc": "DreamFace解锁Pro.",
   "category": "会员解锁",
-  "source": "BOBO Module Hub（Mike-offers）、BOBO Module Hub（Yarmukhamedov, 作者TG）",
+  "source": "BOBO Module Hub",
   "updated_at": "2026-01-21",
   "popularity": 104,
   "sites_count": 1,
   "candidates_count": 4,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DreamFace.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/DreamFace.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/DreamFace.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DreamFace.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/DreamFace.sgmodule"
  },
@@ -8236,7 +8055,6 @@
   "candidates_count": 5,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dualsubs-universal-mitm.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/dualsubs-universal-mitm.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/dualsubs-universal-mitm.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dualsubs-universal-mitm.sgmodule"
@@ -8253,7 +8071,6 @@
   "candidates_count": 5,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dualsubs-youtube.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/dualsubs-youtube.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/dualsubs-youtube.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dualsubs-youtube.sgmodule"
@@ -8613,16 +8430,15 @@
  {
   "file": "eleme.sgmodule",
   "name": "饿了么",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）、gholts/surge（gholts）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）、gholts/surge（gholts）",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-12-09",
   "popularity": 303,
   "sites_count": 3,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/eleme.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/eleme.stoverride"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/eleme.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/eleme.sgmodule"
  },
@@ -8828,7 +8644,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Epik.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Epik.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Epik.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Epik.sgmodule"
@@ -8999,7 +8814,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/FaceSwapper.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/FaceSwapper.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/FaceSwapper.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/FaceSwapper.sgmodule"
@@ -9203,8 +9017,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/FeeNote.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/FeeNote.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/FeeNote.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/FeeNote.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/FeeNote.sgmodule"
  },
@@ -9468,8 +9281,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/FilmicPro.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/FilmicPro.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/FilmicPro.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/FilmicPro.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/FilmicPro.sgmodule"
  },
@@ -9491,18 +9303,16 @@
  {
   "file": "Filmix.sgmodule",
   "name": "Filmix解锁Pro",
-  "desc": "Filmix解锁Pro. 融合来源：BOBO Module Hub（Mike-offers）、Rule-Hub。",
+  "desc": "Filmix解锁Pro.",
   "category": "会员解锁",
-  "source": "BOBO Module Hub（Mike-offers）、Rule-Hub",
+  "source": "BOBO Module Hub",
   "updated_at": "2026-01-21",
   "popularity": 204,
   "sites_count": 2,
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Filmix.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Filmix.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Filmix.plugin",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Filmix.stoverride"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Filmix.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Filmix.sgmodule"
  },
@@ -9534,8 +9344,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Filmr.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Filmr.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Filmr.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Filmr.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Filmr.sgmodule"
  },
@@ -9607,7 +9416,7 @@
   "name": "Fuck Telegram bad IPs",
   "desc": "将 tg 的垃圾 IP 转移到好的 IP 上 融合来源：BOBO Module Hub（Repcz）、BOBO Module Hub（Repcz, sooyaaabo）。",
   "category": "功能增强",
-  "source": "BOBO Module Hub（Repcz）、BOBO Module Hub（Repcz, sooyaaabo）",
+  "source": "BOBO Module Hub",
   "updated_at": "2026-01-21",
   "popularity": 102,
   "sites_count": 1,
@@ -9696,7 +9505,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Flow.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Flow.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Flow.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Flow.sgmodule"
@@ -9761,7 +9569,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Focos.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Focos.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Focos.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Focos.sgmodule"
@@ -9777,9 +9584,7 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/FocosLive.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/FocosLive.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/FocosLive.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/FocosLive.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/FocosLive.sgmodule"
  },
@@ -9843,7 +9648,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Forest.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Forest.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Forest.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Forest.sgmodule"
@@ -9861,7 +9665,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Forward.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Forward.stoverride",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Forward.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Forward.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Forward.sgmodule"
@@ -9886,16 +9689,15 @@
  {
   "file": "fries-general-2.sgmodule",
   "name": "🍟 Fries: 🌐 General Enhanced",
-  "desc": "(🖥️ macOS版) 1.覆盖跳过代理部分段内容 2.添加返回真实IP段内容 3.添加不可MitM的域名，防止打断连接 融合来源：son.zhiaon.top（VirgilClyne）、BOBO Module Hub（VirgilClyne）。",
+  "desc": "(🖥️ macOS版) 1.覆盖跳过代理部分段内容 2.添加返回真实IP段内容 3.添加不可MitM的域名，防止打断连接",
   "category": "网络隐私",
-  "source": "son.zhiaon.top（VirgilClyne）、BOBO Module Hub（VirgilClyne）",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-11-14",
   "popularity": 205,
   "sites_count": 2,
   "candidates_count": 5,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general-2.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/fries-general-2.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general-2.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/fries-general-2.sgmodule"
  },
@@ -9994,7 +9796,7 @@
   "name": "FuckADS",
   "desc": "去你妈逼的广告 融合来源：ree.vki.im、Rule-Hub。",
   "category": "去广告",
-  "source": "ree.vki.im、Rule-Hub",
+  "source": "ree.vki.im",
   "updated_at": "2026-11-11",
   "popularity": 202,
   "sites_count": 2,
@@ -10626,7 +10428,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GitHub.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/GitHub.stoverride",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/GitHub.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/GitHub.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GitHub.sgmodule"
@@ -10721,7 +10522,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GitRawAutoCDN.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/GitRawAutoCDN.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/GitRawAutoCDN.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GitRawAutoCDN.sgmodule"
@@ -10753,8 +10553,7 @@
   "sites_count": 1,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GLaDOS-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/GLaDOS-2.conf"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GLaDOS-2.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GLaDOS-2.sgmodule"
  },
@@ -10923,24 +10722,22 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Goodnotes6.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Goodnotes6.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Goodnotes6.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Goodnotes6.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Goodnotes6.sgmodule"
  },
  {
   "file": "Goofish.sgmodule",
-  "name": "闲鱼 去广告",
-  "desc": "闲鱼开屏、首页组件、同城关注、搜索推荐、圈子与订单页原生参数化净化，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04） 融合来源：Rule-Hub、ree.vki.im、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（Servant9527）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（androidcn）。",
+  "name": "闲鱼去广告",
+  "desc": "移除闲鱼广告 融合来源：ree.vki.im、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（Servant9527）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（androidcn）。",
   "category": "去广告",
-  "source": "Rule-Hub、ree.vki.im、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（Servant9527）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（androidcn）",
-  "updated_at": "2026-12-04",
+  "source": "ree.vki.im、hub.kelee.one（可莉🅥）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（Servant9527）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（androidcn）",
+  "updated_at": "2026-11-16",
   "popularity": 608,
   "sites_count": 6,
   "candidates_count": 8,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Goofish.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Goofish.stoverride",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Goofish.lpx",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Goofish.conf"
   },
@@ -10980,16 +10777,15 @@
  {
   "file": "google-3.sgmodule",
   "name": "Google重定向",
-  "desc": "将google.cn/google.com.hk重定向回google.com 融合来源：son.zhiaon.top（MeChenCC）、ddgksf2013.top（DivineEngine）。",
+  "desc": "将google.cn/google.com.hk重定向回google.com",
   "category": "其他",
-  "source": "son.zhiaon.top（MeChenCC）、ddgksf2013.top（DivineEngine）",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-11-17",
   "popularity": 203,
   "sites_count": 2,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/google-3.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/google-3.conf"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/google-3.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/google-3.sgmodule"
  },
@@ -11506,16 +11302,15 @@
  {
   "file": "Google.sgmodule",
   "name": "Google",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、Rule-Hub。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、Rule-Hub",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Google.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Google.stoverride"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Google.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Google.sgmodule"
  },
@@ -11553,8 +11348,8 @@
  {
   "file": "GoogleCAPTCHA-3.sgmodule",
   "name": "Google搜索人机验证解决方案",
-  "desc": "Google搜索内容时并发使用多个代理策略、策略组尝试搜索内容，并返回最优结果。具体细节可查看脚本注释。",
-  "category": "网络隐私",
+  "desc": "Google搜索内容时并发使用多个策略/策略组，以避免可能出现的人机验证。注意：需要在模块参数填写策略/策略组名的正则表达式。",
+  "category": "功能增强",
   "source": "BOBO Module Hub",
   "updated_at": "2026-01-21",
   "popularity": 103,
@@ -11562,7 +11357,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GoogleCAPTCHA-3.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/GoogleCAPTCHA-3.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/GoogleCAPTCHA-3.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GoogleCAPTCHA-3.sgmodule"
@@ -11609,8 +11403,7 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GoogleCN_Redirect.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/GoogleCN_Redirect.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GoogleCN_Redirect.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GoogleCN_Redirect.sgmodule"
  },
@@ -11672,9 +11465,7 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GPS.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/GPS.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/GPS.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GPS.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GPS.sgmodule"
  },
@@ -11722,8 +11513,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Grammarly.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Grammarly.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Grammarly.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Grammarly.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Grammarly.sgmodule"
  },
@@ -11739,7 +11529,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GreasyFork.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/GreasyFork.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/GreasyFork.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GreasyFork.sgmodule"
@@ -11988,7 +11777,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GunDongJiePing.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/GunDongJiePing.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/GunDongJiePing.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GunDongJiePing.sgmodule"
@@ -12445,17 +12233,15 @@
  {
   "file": "heiliao-adblock.sgmodule",
   "name": "黑料不打烊净化",
-  "desc": "黑料不打烊净化，去恶心的开屏，首页各种乱七八糟的玩意 融合来源：BOBO Module Hub（怎么肥事ZenmoFeiShi）、son.zhiaon.top（zhiaon）。",
+  "desc": "拦截黑料网各线路的统计与广告域名请求，并覆盖网页请求的 Accept-Encoding 头，避免响应被压缩后无法处理。",
   "category": "去广告",
-  "source": "BOBO Module Hub（怎么肥事ZenmoFeiShi）、son.zhiaon.top（zhiaon）",
-  "updated_at": "2026-05-11",
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-12-25",
   "popularity": 204,
   "sites_count": 2,
   "candidates_count": 4,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/heiliao-adblock.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/heiliao-adblock.plugin",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/heiliao-adblock.conf"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/heiliao-adblock.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/heiliao-adblock.sgmodule"
  },
@@ -12702,8 +12488,7 @@
   "candidates_count": 5,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HKDouYin_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/HKDouYin_remove_ads.lpx",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/HKDouYin_remove_ads.conf"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/HKDouYin_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HKDouYin_remove_ads.sgmodule"
  },
@@ -12954,7 +12739,6 @@
   "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HTTPBot.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/HTTPBot.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/HTTPBot.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HTTPBot.sgmodule"
@@ -12985,9 +12769,7 @@
   "sites_count": 2,
   "candidates_count": 4,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/httpdns-block.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/httpdns-block.plugin",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/httpdns-block.conf"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/httpdns-block.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/httpdns-block.sgmodule"
  },
@@ -13082,9 +12864,7 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huangguo.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/huangguo.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/huangguo.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huangguo.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huangguo.sgmodule"
  },
@@ -13298,8 +13078,7 @@
   "sites_count": 2,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huijudongmanads.sgmodule",
-   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/huijudongmanads.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huijudongmanads.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/huijudongmanads.sgmodule"
  },
@@ -13361,8 +13140,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Hulu.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Hulu.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Hulu.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Hulu.sgmodule"
  },
@@ -13751,8 +13529,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/IFTTT.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/IFTTT.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/IFTTT.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/IFTTT.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/IFTTT.sgmodule"
  },
@@ -13784,7 +13561,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ilovepdf.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/ilovepdf.module",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/ilovepdf.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/ilovepdf.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ilovepdf.sgmodule"
@@ -13817,7 +13593,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ImageX.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/ImageX.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/ImageX.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ImageX.sgmodule"
@@ -14131,8 +13906,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipa-install.sgmodule",
    "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/ipa-install.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/ipa-install.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/ipa-install.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/ipa-install.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ipa-install.sgmodule"
  },
@@ -14202,16 +13976,15 @@
  {
   "file": "IPCheck.sgmodule",
   "name": "IP 纯净度检测",
-  "desc": "判定当前出口/指定 IP 是机房、住宅还是移动网络,识别代理/VPN/Tor/滥用标记并给出纯净度评分.\\n多源交叉验证(ipapi.is + ip-api.com + ipinfo.io)，免 API Key. 融合来源：BOBO Module Hub（nuanyangccto）、BOBO Module Hub（ybb963416867）。",
-  "category": "网络隐私",
-  "source": "BOBO Module Hub（nuanyangccto）、BOBO Module Hub（ybb963416867）",
-  "updated_at": "2026-08-06",
+  "desc": "显示 IP 类型、风险及纯净度评分",
+  "category": "功能增强",
+  "source": "BOBO Module Hub",
+  "updated_at": "2026-04-06",
   "popularity": 102,
   "sites_count": 1,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/IPCheck.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/IPCheck.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/IPCheck.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/IPCheck.sgmodule"
  },
@@ -14278,16 +14051,15 @@
  {
   "file": "IPPure.sgmodule",
   "name": "IP-Pure",
-  "desc": "节点 IP 纯净度检测（IPPure）,请先在参数内选择策略组。 融合来源：BOBO Module Hub（StashNetworks, Likhixang）、BOBO Module Hub（HotKids）、BOBO Module Hub（StashNetworks, baby）、BOBO Module Hub（StashNetworks, Roddy-D）、BOBO Module Hub（StashNetworks, sooyaaabo）。",
+  "desc": "节点 IP 纯净度检测（IPPure）,请先在参数内选择策略组。 融合来源：BOBO Module Hub（StashNetworks, Likhixang）、BOBO Module Hub（StashNetworks, baby）、BOBO Module Hub（StashNetworks, Roddy-D）、BOBO Module Hub（StashNetworks, 墨鱼）。",
   "category": "功能增强",
-  "source": "BOBO Module Hub（StashNetworks, Likhixang）、BOBO Module Hub（HotKids）、BOBO Module Hub（StashNetworks, baby）、BOBO Module Hub（StashNetworks, Roddy-D）、BOBO Module Hub（StashNetworks, sooyaaabo）",
+  "source": "BOBO Module Hub（StashNetworks, Likhixang）、BOBO Module Hub（StashNetworks, baby）、BOBO Module Hub（StashNetworks, Roddy-D）、BOBO Module Hub（StashNetworks, 墨鱼）",
   "updated_at": "2026-01-21",
   "popularity": 107,
   "sites_count": 1,
   "candidates_count": 7,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/IPPure.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/IPPure.plugin",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/IPPure.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/IPPure.sgmodule"
@@ -14381,8 +14153,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/IQIYI.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/IQIYI.lpx",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/IQIYI.stoverride",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/IQIYI.conf"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/IQIYI.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/IQIYI.sgmodule"
  },
@@ -14413,8 +14184,7 @@
   "sites_count": 2,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iqiyidailybonus.sgmodule",
-   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/iqiyidailybonus.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iqiyidailybonus.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iqiyidailybonus.sgmodule"
  },
@@ -14477,8 +14247,7 @@
   "candidates_count": 6,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iReaderDejian_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/iReaderDejian_remove_ads.lpx",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/iReaderDejian_remove_ads.conf"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/iReaderDejian_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iReaderDejian_remove_ads.sgmodule"
  },
@@ -14517,9 +14286,9 @@
  {
   "file": "iringo-maps.sgmodule",
   "name": " iRingo: 🗺️ Maps",
-  "desc": "自定义 Maps app\\n添加国际版功能\\n自定义服务版本 融合来源：son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）、BOBO Module Hub（VirgilClyne）。",
+  "desc": "自定义 Maps app\\n添加国际版功能\\n自定义服务版本",
   "category": "功能增强",
-  "source": "son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）、BOBO Module Hub（VirgilClyne）",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-11-14",
   "popularity": 309,
   "sites_count": 3,
@@ -14536,9 +14305,9 @@
  {
   "file": "iringo-news.sgmodule",
   "name": " iRingo: 📰 News",
-  "desc": "1.自定义解锁News的地区\\n2.Coming Soon…\\n注：该插件包含代理规则，安装过程中需要匹配代理策略组为🇺🇸🇬🇧🇨🇦🇦🇺线路，使用过程中gateway.icloud.com会走与News相同的代理线路。 融合来源：nutrepo.com（iRingo）、son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）、BOBO Module Hub（VirgilClyne）。",
+  "desc": "1.自定义解锁News的地区\\n2.Coming Soon…\\n注：该插件包含代理规则，安装过程中需要匹配代理策略组为🇺🇸🇬🇧🇨🇦🇦🇺线路，使用过程中gateway.icloud.com会走与News相同的代理线路。 融合来源：nutrepo.com（iRingo）、son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）。",
   "category": "会员解锁",
-  "source": "nutrepo.com（iRingo）、son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）、BOBO Module Hub（VirgilClyne）",
+  "source": "nutrepo.com（iRingo）、son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）",
   "updated_at": "2024-12-10",
   "popularity": 310,
   "sites_count": 3,
@@ -14570,17 +14339,15 @@
  {
   "file": "iringo-siri.sgmodule",
   "name": " iRingo: ⭕ Siri",
-  "desc": "iOS 18⬆️ & macOS 15⬆️\\n全面自定义「Siri 请求」功能。\\n⚠️ 不含自定义「Siri 建议」功能。 融合来源：son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）、BOBO Module Hub（VirgilClyne）。",
+  "desc": "iOS 18⬆️ & macOS 15⬆️\\n全面自定义「Siri 请求」功能。\\n⚠️ 不含自定义「Siri 建议」功能。",
   "category": "功能增强",
-  "source": "son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne]）、BOBO Module Hub（VirgilClyne）",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-11-14",
   "popularity": 204,
   "sites_count": 2,
   "candidates_count": 4,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-siri.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/iringo-siri.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/iringo-siri.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-siri.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-siri.sgmodule"
  },
@@ -14759,19 +14526,18 @@
  {
   "file": "iRingo_WeatherKit.sgmodule",
   "name": " iRingo: 🌤 WeatherKit",
-  "desc": "iOS 18 & macOS 15 & watchOS 11\\n1.解锁全部天气功能\\n2.修改空气质量数据\\n3.修改下一小时降水数据\\n4.修改天气数据\\n5.修改天气预警数据 融合来源：son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM）、Rule-Hub、BOBO Module Hub（VirgilClyne, WordlessEcho, 001）。",
+  "desc": "iOS 18 & macOS 15 & watchOS 11\\n1.解锁全部天气功能\\n2.修改空气质量数据\\n3.修改下一小时降水数据\\n4.修改天气数据\\n5.修改天气预警数据 融合来源：son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM）、BOBO Module Hub（VirgilClyne, WordlessEcho, 001）。",
   "category": "会员解锁",
-  "source": "son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM）、Rule-Hub、BOBO Module Hub（VirgilClyne, WordlessEcho, 001）",
+  "source": "son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM）、BOBO Module Hub（VirgilClyne, WordlessEcho, 001）",
   "updated_at": "2026-11-14",
   "popularity": 410,
   "sites_count": 4,
   "candidates_count": 10,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iRingo_WeatherKit.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/iRingo_WeatherKit.stoverride",
    "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/iRingo_WeatherKit.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/iRingo_WeatherKit.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/iRingo_WeatherKit.plugin"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/iRingo_WeatherKit.stoverride",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/iRingo_WeatherKit.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iRingo_WeatherKit.sgmodule"
  },
@@ -14836,8 +14602,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iTunes-3.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/iTunes-3.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/iTunes-3.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/iTunes-3.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iTunes-3.sgmodule"
  },
@@ -14900,8 +14665,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/JavDB.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/JavDB.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/JavDB.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/JavDB.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/JavDB.sgmodule"
  },
@@ -14932,7 +14696,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/javhd.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/javhd.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/javhd.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/javhd.sgmodule"
@@ -15192,7 +14955,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/JianYing.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/JianYing.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/JianYing.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/JianYing.sgmodule"
@@ -15419,9 +15181,9 @@
  {
   "file": "JingDong.sgmodule",
   "name": "京东",
-  "desc": "- 开屏广告\\n- 首页｜banner\\n- 首页｜活动\\n- 首页｜动态icon\\n- 首页｜右侧浮动icon\\n- 首页｜资质与规则\\n- 首页｜顶部背景图\\n- 首页｜右上角促销\\n- 首页｜顶部标签｜特价\\n- 秒送活动弹窗（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、Rule-Hub、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、ree.vki.im、hub.kelee.one（RuCu6, Maasea）。",
+  "desc": "- 开屏广告\\n- 首页｜banner\\n- 首页｜活动\\n- 首页｜动态icon\\n- 首页｜右侧浮动icon\\n- 首页｜资质与规则\\n- 首页｜顶部背景图\\n- 首页｜右上角促销\\n- 首页｜顶部标签｜特价\\n- 秒送活动弹窗（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、Rule-Hub、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6, Maasea）。",
   "category": "网络隐私",
-  "source": "qsoyq/stash（qsoyq）、Rule-Hub、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、ree.vki.im、hub.kelee.one（RuCu6, Maasea）",
+  "source": "qsoyq/stash（qsoyq）、Rule-Hub、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6, Maasea）",
   "updated_at": "2026-01-04",
   "popularity": 609,
   "sites_count": 6,
@@ -15912,7 +15674,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Keep-2.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Keep-2.plugin",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Keep-2.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Keep-2.sgmodule"
@@ -15920,16 +15681,15 @@
  {
   "file": "Keep.sgmodule",
   "name": "Keep",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（@Maasea）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（89996462）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（@Maasea）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（89996462）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（@Maasea）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（89996462）",
+  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（@Maasea）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（89996462）",
   "updated_at": "2026-12-09",
   "popularity": 508,
   "sites_count": 5,
   "candidates_count": 8,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Keep.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Keep.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Keep.lpx",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Keep.stoverride"
   },
@@ -16295,22 +16055,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/KuaiKanComic_remove_ads.sgmodule"
  },
  {
-  "file": "KuaiKanComicsDailyBonus.sgmodule",
-  "name": "🐻 快看漫画 [签到]",
-  "desc": "每日定时签到，模块参数可调整签到时间。\\n打开快看漫画APP点击\"我的\"即可获取cookie.",
-  "category": "功能增强",
-  "source": "nutrepo.com",
-  "updated_at": "2024-06-02",
-  "popularity": 102,
-  "sites_count": 1,
-  "candidates_count": 2,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/KuaiKanComicsDailyBonus.sgmodule",
-   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/KuaiKanComicsDailyBonus.sgmodule"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/KuaiKanComicsDailyBonus.sgmodule"
- },
- {
   "file": "kuaileguangbo.sgmodule",
   "name": "快乐广播",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
@@ -16373,17 +16117,17 @@
  {
   "file": "kugou.sgmodule",
   "name": "酷狗音乐",
-  "desc": "解锁酷狗音乐会员功能，包括VIP歌曲、无损音质、去广告、皮肤等 融合来源：BOBO Module Hub（baby）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、BOBO Module Hub（chmg2025）、BOBO Module Hub（General℡）。",
+  "desc": "解锁酷狗音乐会员功能，包括VIP歌曲、无损音质、去广告、皮肤等 融合来源：BOBO Module Hub（baby）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、BOBO Module Hub（chmg2025）、BOBO Module Hub（General℡）。",
   "category": "会员解锁",
-  "source": "BOBO Module Hub（baby）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、BOBO Module Hub（chmg2025）、BOBO Module Hub（General℡）",
+  "source": "BOBO Module Hub（baby）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、BOBO Module Hub（chmg2025）、BOBO Module Hub（General℡）",
   "updated_at": "2026-01-21",
   "popularity": 413,
   "sites_count": 4,
   "candidates_count": 13,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kugou.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/kugou.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/kugou.plugin"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/kugou.plugin",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/kugou.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/kugou.sgmodule"
  },
@@ -16399,7 +16143,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/KuGou_CV-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/KuGou_CV-2.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/KuGou_CV-2.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/KuGou_CV-2.sgmodule"
@@ -16469,9 +16212,9 @@
  {
   "file": "kuwomusic-2.sgmodule",
   "name": "酷我音乐",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、BOBO Module Hub（𝐎𝐍𝐙𝟑𝐕）、son.zhiaon.top（Kefat）、BOBO Module Hub（伟人WeiGiegie）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Kefat）、BOBO Module Hub（伟人WeiGiegie）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、BOBO Module Hub（𝐎𝐍𝐙𝟑𝐕）、son.zhiaon.top（Kefat）、BOBO Module Hub（伟人WeiGiegie）",
+  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Kefat）、BOBO Module Hub（伟人WeiGiegie）",
   "updated_at": "2026-12-09",
   "popularity": 409,
   "sites_count": 4,
@@ -16518,7 +16261,7 @@
  {
   "file": "KuWoTask.sgmodule",
   "name": "酷我音乐签到助手",
-  "desc": "酷我音乐自动签到、领金币、抽奖等任务。\\n手机号: 酷我登录手机号，用于面板自动填充 \\nOCR密钥: 填写 ocr.space 的 API Key (留空则不用) \\n\\n安装插件&模块,编辑模块&插件填写参数，然后打开 https://360.com/kuwo ，然后获取图片二维码，然后发送和填写验证码后登录 \\n\\n首次会自动完成一次任务，后续缓存ck 定时运行 \\n\\n定时任务：每天从早上 7 点到晚上 11 点之间，每小时的第 15 分钟执行一次，可自行更改 \\n\\n注意事项：如果用不上不用填ocr，脚本可以通过接入 ocr.space 的 OCR API 来识别验证码图片。",
+  "desc": "交互式登录与自动签到。QX用户在脚本手机号填入，然后打开登录控制台获取ck添加定时任务即可。",
   "category": "功能增强",
   "source": "BOBO Module Hub",
   "updated_at": "2026-01-21",
@@ -16527,7 +16270,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/KuWoTask.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/KuWoTask.plugin",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/KuWoTask.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/KuWoTask.sgmodule"
@@ -16549,11 +16291,11 @@
  },
  {
   "file": "Kwai.sgmodule",
-  "name": "快手 去广告",
-  "desc": "过滤快手广告。移除开屏广告、视频流广告、底栏皮肤、右下角悬浮推广，精简我的页面。 融合来源：BOBO Module Hub（可莉🅥）、hub.kelee.one（可莉🅥）、Rule-Hub、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）。",
+  "name": "快手去广告",
+  "desc": "移除开屏广告、视频流广告、底栏皮肤、右下角悬浮推广，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、BOBO Module Hub（可莉🅥）、Rule-Hub、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）。",
   "category": "去广告",
-  "source": "BOBO Module Hub（可莉🅥）、hub.kelee.one（可莉🅥）、Rule-Hub、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）",
-  "updated_at": "2026-01-21",
+  "source": "hub.kelee.one（可莉🅥）、BOBO Module Hub（可莉🅥）、Rule-Hub、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）",
+  "updated_at": "2026-10-02",
   "popularity": 407,
   "sites_count": 4,
   "candidates_count": 7,
@@ -16869,9 +16611,7 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/LeicaLUX.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/LeicaLUX.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/LeicaLUX.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/LeicaLUX.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/LeicaLUX.sgmodule"
  },
@@ -16963,7 +16703,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Lensa.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Lensa.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Lensa.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Lensa.sgmodule"
@@ -17106,8 +16845,7 @@
   "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Limory.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Limory.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Limory.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Limory.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Limory.sgmodule"
  },
@@ -17231,7 +16969,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/LinKey.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/LinKey.plugin",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/LinKey.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/LinKey.sgmodule"
@@ -17597,9 +17334,9 @@
  {
   "file": "LuckinCoffee.sgmodule",
   "name": "瑞幸咖啡去广告",
-  "desc": "移除开屏广告、弹窗和各类横幅推广。（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（Sliverkiss）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、Rule-Hub。",
+  "desc": "移除开屏广告、弹窗和各类横幅推广。（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（Sliverkiss）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（Servant9527）、hub.kelee.one（Sliverkiss）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、Rule-Hub",
+  "source": "son.zhiaon.top（Servant9527）、hub.kelee.one（Sliverkiss）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）",
   "updated_at": "2026-12-19",
   "popularity": 405,
   "sites_count": 4,
@@ -17607,8 +17344,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/LuckinCoffee.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/LuckinCoffee.lpx",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/LuckinCoffee.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/LuckinCoffee.stoverride"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/LuckinCoffee.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/LuckinCoffee.sgmodule"
  },
@@ -17828,7 +17564,7 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/madachuxing.sgmodule"
  },
  {
-  "file": "mafengwo-2.sgmodule",
+  "file": "MaFengWo.sgmodule",
   "name": "马蜂窝",
   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。",
   "category": "去广告",
@@ -17838,24 +17574,8 @@
   "sites_count": 2,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mafengwo-2.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/mafengwo-2.lpx"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/mafengwo-2.sgmodule"
- },
- {
-  "file": "MaFengWo.sgmodule",
-  "name": "马蜂窝 去广告",
-  "desc": "马蜂窝广告域建连前拦截、成长提示、发现页商业推广与特卖横幅纯声明式净化，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
-  "category": "去广告",
-  "source": "Rule-Hub",
-  "updated_at": "2026-12-04",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MaFengWo.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/MaFengWo.stoverride"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/MaFengWo.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MaFengWo.sgmodule"
  },
@@ -17996,7 +17716,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MangoTV.sgmodule",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/MangoTV.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/MangoTV.plugin",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/MangoTV.lpx",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/MangoTV.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MangoTV.sgmodule"
@@ -18089,9 +17809,7 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Max-HBO.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Max-HBO.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Max-HBO.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Max-HBO.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Max-HBO.sgmodule"
  },
@@ -18173,17 +17891,17 @@
  },
  {
   "file": "MCloud.sgmodule",
-  "name": "中国移动云盘 去广告",
-  "desc": "开屏、首页与存储盘 banner、搜索推荐位、营销弹窗去广告；按广告位精准置空，不破坏文件选择与知识库导入。（由 Stash 覆写转换，源版本 1.0.0，2026-12-05）",
+  "name": "中国移动云盘",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6）。",
   "category": "去广告",
-  "source": "Rule-Hub",
-  "updated_at": "2026-12-05",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
+  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6）",
+  "updated_at": "2026-12-09",
+  "popularity": 203,
+  "sites_count": 2,
+  "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MCloud.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/MCloud.stoverride"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/MCloud.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MCloud.sgmodule"
  },
@@ -18468,8 +18186,7 @@
   "candidates_count": 6,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MeituMYXJ_remove_ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/MeituMYXJ_remove_ads.lpx",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/MeituMYXJ_remove_ads.conf"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/MeituMYXJ_remove_ads.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MeituMYXJ_remove_ads.sgmodule"
  },
@@ -18485,7 +18202,6 @@
   "candidates_count": 7,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/meituxiuxiu.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/meituxiuxiu.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/meituxiuxiu.plugin",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/meituxiuxiu.module"
   },
@@ -18564,8 +18280,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MemoKit.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/MemoKit.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/MemoKit.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/MemoKit.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MemoKit.sgmodule"
  },
@@ -18689,8 +18404,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MiGuMusic.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/MiGuMusic.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/MiGuMusic.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/MiGuMusic.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MiGuMusic.sgmodule"
  },
@@ -18706,8 +18420,7 @@
   "candidates_count": 5,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/miguvideo-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/miguvideo-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/miguvideo-2.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/miguvideo-2.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/miguvideo-2.sgmodule"
  },
@@ -18744,11 +18457,11 @@
  },
  {
   "file": "MiHome.sgmodule",
-  "name": "米家去广告",
-  "desc": "移除米家开屏、我的页面轮播推广及底栏活动图标 融合来源：ree.vki.im、son.zhiaon.top（奶思）。",
+  "name": "米家",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "ree.vki.im、son.zhiaon.top（奶思）",
-  "updated_at": "2026-11-11",
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
@@ -18899,17 +18612,16 @@
  },
  {
   "file": "missav-2.sgmodule",
-  "name": "missav",
-  "desc": "- 播放页｜事件监听｜visibilitychange\\n- 播放页｜事件监听｜blur（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、BOBO Module Hub（limbopro）。",
-  "category": "功能增强",
-  "source": "qsoyq/stash（qsoyq）、BOBO Module Hub（limbopro）",
-  "updated_at": "2026-01-04",
+  "name": "MissAV",
+  "desc": "MissAV去广告",
+  "category": "去广告",
+  "source": "BOBO Module Hub",
+  "updated_at": "2026-01-21",
   "popularity": 204,
   "sites_count": 2,
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/missav-2.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/missav-2.stoverride",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/missav-2.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/missav-2.plugin"
   },
@@ -19089,16 +18801,15 @@
  {
   "file": "module-11.sgmodule",
   "name": "肯德基",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、qsoyq/stash（qsoyq）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）、qsoyq/stash（qsoyq）",
+  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（MeChenCC）",
   "updated_at": "2026-12-09",
   "popularity": 203,
   "sites_count": 2,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-11.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/module-11.stoverride"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-11.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-11.sgmodule"
  },
@@ -19175,7 +18886,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-21.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/module-21.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/module-21.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-21.sgmodule"
@@ -19191,9 +18901,7 @@
   "sites_count": 2,
   "candidates_count": 4,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-22.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/module-22.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/module-22.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-22.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-22.sgmodule"
  },
@@ -19642,9 +19350,7 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MorpholioTrace.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/MorpholioTrace.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/MorpholioTrace.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MorpholioTrace.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MorpholioTrace.sgmodule"
  },
@@ -19723,8 +19429,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Movavi.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Movavi.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Movavi.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Movavi.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Movavi.sgmodule"
  },
@@ -19756,8 +19461,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MTCMusic.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/MTCMusic.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/MTCMusic.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/MTCMusic.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MTCMusic.sgmodule"
  },
@@ -19852,8 +19556,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MusicMate.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/MusicMate.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/MusicMate.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/MusicMate.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MusicMate.sgmodule"
  },
@@ -19886,7 +19589,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MWeb.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/MWeb.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/MWeb.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/MWeb.sgmodule"
@@ -19924,9 +19626,9 @@
  {
   "file": "myfitnesspal.sgmodule",
   "name": "myfitnesspal",
-  "desc": "MyFitnessPal 融合来源：yfamilys.com、BOBO Module Hub（Mike-offers）。",
+  "desc": "MyFitnessPal",
   "category": "去广告",
-  "source": "yfamilys.com、BOBO Module Hub（Mike-offers）",
+  "source": "yfamilys.com",
   "updated_at": null,
   "popularity": 204,
   "sites_count": 2,
@@ -19934,8 +19636,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/myfitnesspal.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/myfitnesspal.module",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/myfitnesspal.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/myfitnesspal.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/myfitnesspal.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/myfitnesspal.sgmodule"
  },
@@ -20302,9 +20003,9 @@
  {
   "file": "NeteaseMusic.sgmodule",
   "name": "网易云音乐净化[墨鱼版]",
-  "desc": "应用净化 融合来源：ddgksf2013.top（ddgksf2013）、BOBO Module Hub（Keywos, anyehttp, 可莉🅥）、son.zhiaon.top（Servant9527）、BOBO Module Hub（baby）、hub.kelee.one（RuCu6, Keywos）、son.zhiaon.top（奶思）、BOBO Module Hub（Keywos）、BOBO Module Hub（chuj6329）、Rule-Hub、BOBO Module Hub。",
+  "desc": "应用净化 融合来源：ddgksf2013.top（ddgksf2013）、son.zhiaon.top（Servant9527）、BOBO Module Hub（baby）、hub.kelee.one（RuCu6, Keywos）、son.zhiaon.top（奶思）、BOBO Module Hub。",
   "category": "去广告",
-  "source": "ddgksf2013.top（ddgksf2013）、BOBO Module Hub（Keywos, anyehttp, 可莉🅥）、son.zhiaon.top（Servant9527）、BOBO Module Hub（baby）、hub.kelee.one（RuCu6, Keywos）、son.zhiaon.top（奶思）、BOBO Module Hub（Keywos）、BOBO Module Hub（chuj6329）、Rule-Hub、BOBO Module Hub",
+  "source": "ddgksf2013.top（ddgksf2013）、son.zhiaon.top（Servant9527）、BOBO Module Hub（baby）、hub.kelee.one（RuCu6, Keywos）、son.zhiaon.top（奶思）、BOBO Module Hub",
   "updated_at": "2025-03-19",
   "popularity": 516,
   "sites_count": 5,
@@ -20312,8 +20013,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/NeteaseMusic.sgmodule",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/NeteaseMusic.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/NeteaseMusic.plugin",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/NeteaseMusic.stoverride"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/NeteaseMusic.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/NeteaseMusic.sgmodule"
  },
@@ -20345,7 +20045,6 @@
   "candidates_count": 5,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/neteasesnailreading.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/neteasesnailreading.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/neteasesnailreading.sgmodule"
@@ -20719,7 +20418,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Nicegram.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Nicegram.plugin",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Nicegram.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Nicegram.sgmodule"
@@ -20952,8 +20650,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/notability.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/notability.module",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/notability.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/notability.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/notability.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/notability.sgmodule"
  },
@@ -20969,7 +20666,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Notebook.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Notebook.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Notebook.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Notebook.sgmodule"
@@ -21001,8 +20697,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Noto.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Noto.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Noto.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Noto.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Noto.sgmodule"
  },
@@ -21251,8 +20946,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/One.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/One.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/One.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/One.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/One.sgmodule"
  },
@@ -21495,7 +21189,6 @@
   "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Owlfiles.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Owlfiles.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Owlfiles.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Owlfiles.sgmodule"
@@ -21836,7 +21529,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Peacock.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Peacock.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Peacock.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Peacock.sgmodule"
@@ -21869,7 +21561,6 @@
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/peakvisor.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/peakvisor.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/peakvisor.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/peakvisor.sgmodule"
@@ -22105,9 +21796,7 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Photomator.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Photomator.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Photomator.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Photomator.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Photomator.sgmodule"
  },
@@ -22123,8 +21812,7 @@
   "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/PhotoQR.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/PhotoQR.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/PhotoQR.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/PhotoQR.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/PhotoQR.sgmodule"
  },
@@ -22234,8 +21922,7 @@
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/picesw.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/picesw.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/picesw.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/picesw.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/picesw.sgmodule"
  },
@@ -22283,7 +21970,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Picsart.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Picsart.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Picsart.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Picsart.sgmodule"
@@ -22316,8 +22002,7 @@
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pikpak.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/pikpak.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/pikpak.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/pikpak.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pikpak.sgmodule"
  },
@@ -22340,17 +22025,16 @@
  {
   "file": "PinDuoDuo.sgmodule",
   "name": "拼多多去广告",
-  "desc": "移除开屏广告。 融合来源：ree.vki.im、hub.kelee.one（ZenmoFeiShi, 可莉🅥）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（zhiaon）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）。",
+  "desc": "移除开屏广告。 融合来源：ree.vki.im、hub.kelee.one（ZenmoFeiShi, 可莉🅥）、son.zhiaon.top（Servant9527）、son.zhiaon.top（zhiaon）、son.zhiaon.top（奶思）。",
   "category": "去广告",
-  "source": "ree.vki.im、hub.kelee.one（ZenmoFeiShi, 可莉🅥）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（zhiaon）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）",
+  "source": "ree.vki.im、hub.kelee.one（ZenmoFeiShi, 可莉🅥）、son.zhiaon.top（Servant9527）、son.zhiaon.top（zhiaon）、son.zhiaon.top（奶思）",
   "updated_at": "2026-11-16",
   "popularity": 507,
   "sites_count": 5,
   "candidates_count": 7,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/PinDuoDuo.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/PinDuoDuo.lpx",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/PinDuoDuo.stoverride"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/PinDuoDuo.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/PinDuoDuo.sgmodule"
  },
@@ -22549,7 +22233,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Pinterest.sgmodule",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Pinterest.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Pinterest.plugin",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Pinterest.lpx",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Pinterest.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Pinterest.sgmodule"
@@ -22598,8 +22282,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Pix.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Pix.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Pix.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Pix.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Pix.sgmodule"
  },
@@ -22615,8 +22298,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/PixCake.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/PixCake.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/PixCake.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/PixCake.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/PixCake.sgmodule"
  },
@@ -22648,8 +22330,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pixelcut.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/pixelcut.module",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/pixelcut.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/pixelcut.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/pixelcut.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pixelcut.sgmodule"
  },
@@ -22706,17 +22387,16 @@
  },
  {
   "file": "Pixiv-Ads.sgmodule",
-  "name": "Pixiv 去广告",
-  "desc": "去广告三层（令牌标记会员 + socdm 底栏空响应 + pixon 域名拦截）＋本地浏览记录（记录看过的作品，浏览记录页用本地存档显示；只记装后看过的） 融合来源：BOBO Module Hub（thebestthing）、BOBO Module Hub（Sk-itsu, LufsX）。",
+  "name": "Unlock Pixiv",
+  "desc": "解锁 Pixiv Premium",
   "category": "会员解锁",
-  "source": "BOBO Module Hub（thebestthing）、BOBO Module Hub（Sk-itsu, LufsX）",
+  "source": "BOBO Module Hub",
   "updated_at": "2026-12-21",
   "popularity": 103,
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Pixiv-Ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Pixiv-Ads.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Pixiv-Ads.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Pixiv-Ads.sgmodule"
  },
@@ -22732,7 +22412,6 @@
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/PixivEnhanced.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/PixivEnhanced.plugin",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/PixivEnhanced.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/PixivEnhanced.sgmodule"
@@ -22780,8 +22459,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Plex.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Plex.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Plex.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Plex.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Plex.sgmodule"
  },
@@ -22859,8 +22537,8 @@
   "candidates_count": 9,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Polarr_CN.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Polarr_CN.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Polarr_CN.plugin"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Polarr_CN.plugin",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Polarr_CN.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Polarr_CN.sgmodule"
  },
@@ -22892,7 +22570,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pornhub.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/pornhub.stoverride",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/pornhub.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/pornhub.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/pornhub.sgmodule"
@@ -23050,8 +22727,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prisma.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Prisma.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Prisma.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Prisma.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Prisma.sgmodule"
  },
@@ -23348,7 +23024,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/QDReader.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/QDReader.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/QDReader.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/QDReader.sgmodule"
@@ -23461,9 +23136,7 @@
   "sites_count": 2,
   "candidates_count": 4,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qingtu.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/qingtu.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/qingtu.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qingtu.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qingtu.sgmodule"
  },
@@ -23531,9 +23204,9 @@
  {
   "file": "qishuimusic.sgmodule",
   "name": "汽水音乐",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、BOBO Module Hub（可莉🅥）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、ddgksf2013.top（ddgksf2013）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、BOBO Module Hub（可莉🅥）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、BOBO Module Hub（可莉🅥）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、ddgksf2013.top（ddgksf2013）",
+  "source": "son.zhiaon.top（奶思）、BOBO Module Hub（可莉🅥）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）",
   "updated_at": "2026-12-09",
   "popularity": 407,
   "sites_count": 4,
@@ -23683,13 +23356,12 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Qobuz.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Qobuz.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Qobuz.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Qobuz.sgmodule"
  },
  {
-  "file": "qq-redirect.sgmodule",
+  "file": "QQ.sgmodule",
   "name": "QQ链接解锁",
   "desc": "解除QQ内访问非白名单之外的地址提示停止访问该页面的限制，并移除跟踪参数，使用前需要清除QQ的缓存数据。（2026-12-11 更新）（2026-12-17 21:33 更新）",
   "category": "去广告",
@@ -23699,23 +23371,7 @@
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qq-redirect.sgmodule"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qq-redirect.sgmodule"
- },
- {
-  "file": "QQ.sgmodule",
-  "name": "QQ 链接解锁",
-  "desc": "通过请求重定向解析 QQ 内置浏览器中转链接中的真实目标地址，直连访问免除跳转提示，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）",
-  "category": "功能增强",
-  "source": "Rule-Hub",
-  "updated_at": "2026-12-04",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/QQ.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/QQ.stoverride"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/QQ.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/QQ.sgmodule"
  },
@@ -23768,9 +23424,9 @@
  {
   "file": "QQMusic.sgmodule",
   "name": "QQ音乐",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、BOBO Module Hub（奶思）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、BOBO Module Hub（奶思）",
+  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）",
   "updated_at": "2026-12-09",
   "popularity": 509,
   "sites_count": 5,
@@ -23778,7 +23434,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/QQMusic.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/QQMusic.plugin",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/QQMusic.conf",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/QQMusic.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/QQMusic.sgmodule"
@@ -23900,9 +23555,7 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/QuanBenXS.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/QuanBenXS.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/QuanBenXS.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/QuanBenXS.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/QuanBenXS.sgmodule"
  },
@@ -24246,9 +23899,7 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/RawPix.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/RawPix.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/RawPix.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/RawPix.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/RawPix.sgmodule"
  },
@@ -24284,19 +23935,18 @@
  },
  {
   "file": "reddit.sgmodule",
-  "name": "reddit",
-  "desc": "- 首页列表广告\\n- 社区主页列表广告    \\n- 详情页评论广告\\n- 详情页主题下方广告（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、son.zhiaon.top（奶思）、son.zhiaon.top（bunizao）、BOBO Module Hub（baby）、ddgksf2013.top（RavelloH）。",
-  "category": "功能增强",
-  "source": "qsoyq/stash（qsoyq）、son.zhiaon.top（奶思）、son.zhiaon.top（bunizao）、BOBO Module Hub（baby）、ddgksf2013.top（RavelloH）",
-  "updated_at": "2026-01-04",
+  "name": "Reddit",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（bunizao）、ddgksf2013.top（RavelloH）。",
+  "category": "去广告",
+  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（bunizao）、ddgksf2013.top（RavelloH）",
+  "updated_at": "2026-12-09",
   "popularity": 511,
   "sites_count": 5,
   "candidates_count": 11,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/reddit.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/reddit.stoverride",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/reddit.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/reddit.plugin"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/reddit.plugin",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/reddit.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/reddit.sgmodule"
  },
@@ -24312,8 +23962,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Reddit_ZH.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Reddit_ZH.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Reddit_ZH.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Reddit_ZH.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Reddit_ZH.sgmodule"
  },
@@ -24336,16 +23985,15 @@
  {
   "file": "Redirect.sgmodule",
   "name": "Redirect",
-  "desc": "最后更新时间 2024-04-29 13:37:18 融合来源：son.zhiaon.top（blackmatrix7）、Rule-Hub、ree.vki.im。",
+  "desc": "最后更新时间 2024-04-29 13:37:18",
   "category": "功能增强",
-  "source": "son.zhiaon.top（blackmatrix7）、Rule-Hub、ree.vki.im",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-11-11",
   "popularity": 303,
   "sites_count": 3,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Redirect.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Redirect.stoverride"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Redirect.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Redirect.sgmodule"
  },
@@ -24407,7 +24055,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/RedNote-Feed-Time.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/RedNote-Feed-Time.plugin",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/RedNote-Feed-Time.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/RedNote-Feed-Time.sgmodule"
@@ -24415,9 +24062,9 @@
  {
   "file": "RedNote.sgmodule",
   "name": "小红书",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、ree.vki.im、Rule-Hub、son.zhiaon.top（zhiaon）、BOBO Module Hub（可莉🅥, RuCu6, fmz200）、son.zhiaon.top（Servant9527）、ddgksf2013.top（ddgksf2013）、hub.kelee.one（RuCu6, fmz200）、Thelongdarkorg/loon-plugins（FFDNS）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、ree.vki.im、Rule-Hub、son.zhiaon.top（zhiaon）、BOBO Module Hub（可莉🅥, RuCu6, fmz200）、son.zhiaon.top（Servant9527）、ddgksf2013.top（ddgksf2013）、hub.kelee.one（RuCu6, fmz200）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、ree.vki.im、Rule-Hub、son.zhiaon.top（zhiaon）、BOBO Module Hub（可莉🅥, RuCu6, fmz200）、son.zhiaon.top（Servant9527）、ddgksf2013.top（ddgksf2013）、hub.kelee.one（RuCu6, fmz200）、Thelongdarkorg/loon-plugins（FFDNS）",
+  "source": "son.zhiaon.top（奶思）、ree.vki.im、Rule-Hub、son.zhiaon.top（zhiaon）、BOBO Module Hub（可莉🅥, RuCu6, fmz200）、son.zhiaon.top（Servant9527）、ddgksf2013.top（ddgksf2013）、hub.kelee.one（RuCu6, fmz200）",
   "updated_at": "2026-12-09",
   "popularity": 712,
   "sites_count": 7,
@@ -24599,7 +24246,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/RenRenZhuiJu.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/RenRenZhuiJu.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/RenRenZhuiJu.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/RenRenZhuiJu.sgmodule"
@@ -24631,9 +24277,7 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/RetouchPics.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/RetouchPics.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/RetouchPics.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/RetouchPics.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/RetouchPics.sgmodule"
  },
@@ -24682,8 +24326,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Revenuecat-3.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Revenuecat-3.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Revenuecat-3.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Revenuecat-3.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Revenuecat-3.sgmodule"
  },
@@ -25163,8 +24806,7 @@
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/script-hub-surge.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/script-hub-surge.plugin",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/script-hub-surge.conf"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/script-hub-surge.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/script-hub-surge.sgmodule"
  },
@@ -25180,9 +24822,7 @@
   "candidates_count": 6,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Script-Hub.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Script-Hub.lpx",
-   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/Script-Hub.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Script-Hub.stoverride"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Script-Hub.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Script-Hub.sgmodule"
  },
@@ -25454,16 +25094,15 @@
  {
   "file": "shaoshupai.sgmodule",
   "name": "少数派",
-  "desc": "- 开屏广告\\n- apple-itunes-app（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、son.zhiaon.top（奶思）。",
-  "category": "功能增强",
-  "source": "qsoyq/stash（qsoyq）、son.zhiaon.top（奶思）",
-  "updated_at": "2026-01-04",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "category": "去广告",
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-12-09",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/shaoshupai.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/shaoshupai.stoverride"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/shaoshupai.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/shaoshupai.sgmodule"
  },
@@ -25737,7 +25376,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ShouYinJi.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/ShouYinJi.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/ShouYinJi.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ShouYinJi.sgmodule"
@@ -25786,8 +25424,7 @@
   "candidates_count": 6,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/shuqinovel.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/shuqinovel.lpx",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/shuqinovel.conf"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/shuqinovel.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/shuqinovel.sgmodule"
  },
@@ -26188,8 +25825,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SkyShowtime.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/SkyShowtime.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/SkyShowtime.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/SkyShowtime.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SkyShowtime.sgmodule"
  },
@@ -26235,9 +25871,7 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Slidebox.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Slidebox.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Slidebox.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Slidebox.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Slidebox.sgmodule"
  },
@@ -26318,7 +25952,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/smwd.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/smwd.module",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/smwd.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/smwd.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/smwd.sgmodule"
@@ -26352,7 +25985,6 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/smzdm-2.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/smzdm-2.lpx",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/smzdm-2.conf",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/smzdm-2.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/smzdm-2.sgmodule"
@@ -26400,7 +26032,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/snailsleep.sgmodule",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/snailsleep.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/snailsleep.plugin"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/snailsleep.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/snailsleep.sgmodule"
  },
@@ -26477,7 +26109,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Snow.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Snow.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Snow.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Snow.sgmodule"
@@ -26517,10 +26148,10 @@
  {
   "file": "Sofascore.sgmodule",
   "name": "Sofascore去广告",
-  "desc": "移除信息流广告 融合来源：ree.vki.im、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。",
+  "desc": "移除横幅及信息流广告 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。",
   "category": "去广告",
-  "source": "ree.vki.im、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）",
-  "updated_at": "2026-11-16",
+  "source": "hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）",
+  "updated_at": "2026-10-02",
   "popularity": 303,
   "sites_count": 3,
   "candidates_count": 3,
@@ -26673,17 +26304,16 @@
  },
  {
   "file": "soundcloud.sgmodule",
-  "name": "Soundcloud",
-  "desc": "解锁 SoundCloud Go+ 功能。\\n可选择隐藏“升级”选项卡以及“无广告收听”标识。 融合来源：BOBO Module Hub（Marol62926, devchristian1337）、yfamilys.com。",
-  "category": "会员解锁",
-  "source": "BOBO Module Hub（Marol62926, devchristian1337）、yfamilys.com",
-  "updated_at": "2026-12-21",
+  "name": "soundcloud",
+  "desc": "SoundCloudGo+ 融合来源：yfamilys.com、BOBO Module Hub（Marol62926）。",
+  "category": "去广告",
+  "source": "yfamilys.com、BOBO Module Hub（Marol62926）",
+  "updated_at": null,
   "popularity": 205,
   "sites_count": 2,
   "candidates_count": 5,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/soundcloud.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/soundcloud.plugin",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/soundcloud.module",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/soundcloud.conf"
   },
@@ -26882,9 +26512,9 @@
  {
   "file": "Spotify.sgmodule",
   "name": "Spotify Premium",
-  "desc": "会员配置、首页与播放页去广告，集成歌词补全和双语翻译 融合来源：ree.vki.im、BOBO Module Hub（Amlabort, Reukix, YuTalk）、BOBO Module Hub（Amlabort, Reukix, LinkPass888）、BOBO Module Hub（app2smile, Amlabort, devchristian1337）、BOBO Module Hub（app2smile, Amlabort）、yfamilys.com、Rule-Hub、son.zhiaon.top（zhiaon）、son.zhiaon.top（奶思）、BOBO Module Hub（app2smile）、ddgksf2013.top（app2smile）、son.zhiaon.top（Servant9527）、son.zhiaon.top（@app2smile）、BOBO Module Hub（app2smile, 001ProMax）、BOBO Module Hub（app2smile, 001）、hub.kelee.one（001ProMax）。",
+  "desc": "会员配置、首页与播放页去广告，集成歌词补全和双语翻译 融合来源：ree.vki.im、BOBO Module Hub（Amlabort, Reukix, YuTalk）、BOBO Module Hub（app2smile, Amlabort, devchristian1337）、yfamilys.com、BOBO Module Hub（app2smile, Amlabort）、son.zhiaon.top（zhiaon）、son.zhiaon.top（奶思）、ddgksf2013.top（app2smile）、son.zhiaon.top（Servant9527）、son.zhiaon.top（@app2smile）、BOBO Module Hub（app2smile, 001ProMax）、BOBO Module Hub（app2smile, 001）、hub.kelee.one（001ProMax）。",
   "category": "去广告",
-  "source": "ree.vki.im、BOBO Module Hub（Amlabort, Reukix, YuTalk）、BOBO Module Hub（Amlabort, Reukix, LinkPass888）、BOBO Module Hub（app2smile, Amlabort, devchristian1337）、BOBO Module Hub（app2smile, Amlabort）、yfamilys.com、Rule-Hub、son.zhiaon.top（zhiaon）、son.zhiaon.top（奶思）、BOBO Module Hub（app2smile）、ddgksf2013.top（app2smile）、son.zhiaon.top（Servant9527）、son.zhiaon.top（@app2smile）、BOBO Module Hub（app2smile, 001ProMax）、BOBO Module Hub（app2smile, 001）、hub.kelee.one（001ProMax）",
+  "source": "ree.vki.im、BOBO Module Hub（Amlabort, Reukix, YuTalk）、BOBO Module Hub（app2smile, Amlabort, devchristian1337）、yfamilys.com、BOBO Module Hub（app2smile, Amlabort）、son.zhiaon.top（zhiaon）、son.zhiaon.top（奶思）、ddgksf2013.top（app2smile）、son.zhiaon.top（Servant9527）、son.zhiaon.top（@app2smile）、BOBO Module Hub（app2smile, 001ProMax）、BOBO Module Hub（app2smile, 001）、hub.kelee.one（001ProMax）",
   "updated_at": "2026-12-24",
   "popularity": 734,
   "sites_count": 7,
@@ -26893,8 +26523,7 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Spotify.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Spotify.plugin",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/Spotify.module",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Spotify.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Spotify.stoverride"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Spotify.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Spotify.sgmodule"
  },
@@ -26956,8 +26585,7 @@
   "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SQYD.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/SQYD.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/SQYD.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/SQYD.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SQYD.sgmodule"
  },
@@ -27113,8 +26741,7 @@
   "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/StepsApp.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/StepsApp.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/StepsApp.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/StepsApp.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/StepsApp.sgmodule"
  },
@@ -27130,7 +26757,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/StormCam.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/StormCam.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/StormCam.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/StormCam.sgmodule"
@@ -27247,9 +26873,9 @@
  {
   "file": "sub-store-2.sgmodule",
   "name": "Sub-Store",
-  "desc": "支持 Surge 正式版的参数设置功能. 测落地功能 ability: http-client-policy, 同步配置的定时 cronexp: 40 4 * * * 融合来源：son.zhiaon.top（sanqi37777）、son.zhiaon.top（Servant9527）、nutrepo.com（Sub-Store）、yfamilys.com。",
+  "desc": "支持 Surge 正式版的参数设置功能. 测落地功能 ability: http-client-policy, 同步配置的定时 cronexp: 40 4 * * * 融合来源：son.zhiaon.top（sanqi37777）、son.zhiaon.top（Servant9527）、yfamilys.com。",
   "category": "功能增强",
-  "source": "son.zhiaon.top（sanqi37777）、son.zhiaon.top（Servant9527）、nutrepo.com（Sub-Store）、yfamilys.com",
+  "source": "son.zhiaon.top（sanqi37777）、son.zhiaon.top（Servant9527）、yfamilys.com",
   "updated_at": "2026-12-19",
   "popularity": 512,
   "sites_count": 5,
@@ -27258,7 +26884,6 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sub-store-2.sgmodule",
    "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/sub-store-2.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/sub-store-2.lpx",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/sub-store-2.stoverride",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/sub-store-2.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sub-store-2.sgmodule"
@@ -27372,17 +26997,16 @@
  {
   "file": "Sur2b.sgmodule",
   "name": "Sur2b",
-  "desc": "YouTube字幕翻译脚本。Claude修改适配QX。搭配捷径使用，捷径报错无需理会。 融合来源：BOBO Module Hub（狗哥Neurogram-R, Claude）、BOBO Module Hub（狗哥Neurogram-R）。",
+  "desc": "YouTube字幕翻译脚本。Claude修改适配QX。搭配捷径使用，捷径报错无需理会。",
   "category": "功能增强",
-  "source": "BOBO Module Hub（狗哥Neurogram-R, Claude）、BOBO Module Hub（狗哥Neurogram-R）",
+  "source": "BOBO Module Hub",
   "updated_at": "2026-03-09",
   "popularity": 103,
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Sur2b.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Sur2b.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Sur2b.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Sur2b.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Sur2b.sgmodule"
  },
@@ -27479,9 +27103,9 @@
  {
   "file": "surge-memory-panel.sgmodule",
   "name": "Surge 运行状态面板",
-  "desc": "在 Surge 首页显示引擎内存占用、活跃请求数和运行时长，数据来自本机 HTTP API 的 /v1/metrics，只连 127.0.0.1 不出网。需先在 [General] 开启 http-api。 融合来源：son.zhiaon.top（vfelix7）、BOBO Module Hub（vfelix7）。",
+  "desc": "在 Surge 首页显示引擎内存占用、活跃请求数和运行时长，数据来自本机 HTTP API 的 /v1/metrics，只连 127.0.0.1 不出网。需先在 [General] 开启 http-api。",
   "category": "功能增强",
-  "source": "son.zhiaon.top（vfelix7）、BOBO Module Hub（vfelix7）",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-12-20",
   "popularity": 202,
   "sites_count": 2,
@@ -27699,7 +27323,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SwiftyCompiler.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/SwiftyCompiler.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/SwiftyCompiler.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SwiftyCompiler.sgmodule"
@@ -27763,8 +27386,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Symbolab.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Symbolab.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Symbolab.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Symbolab.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Symbolab.sgmodule"
  },
@@ -27801,17 +27423,15 @@
  {
   "file": "talkatone-2-2.sgmodule",
   "name": "Talkatone",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、BOBO Module Hub（奶思）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、BOBO Module Hub（奶思）",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-12-09",
   "popularity": 204,
   "sites_count": 2,
   "candidates_count": 4,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/talkatone-2-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/talkatone-2-2.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2-2.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/talkatone-2-2.sgmodule"
  },
@@ -27910,9 +27530,9 @@
  {
   "file": "TaoBao.sgmodule",
   "name": "淘宝",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、son.zhiaon.top（MeChenCC）、ree.vki.im、hub.kelee.one（RuCu6）、gholts/surge（gholts）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（zhiaon）、qsoyq/stash（qsoyq）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、son.zhiaon.top（MeChenCC）、hub.kelee.one（RuCu6）、gholts/surge（gholts）、Rule-Hub、son.zhiaon.top（zhiaon）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、son.zhiaon.top（MeChenCC）、ree.vki.im、hub.kelee.one（RuCu6）、gholts/surge（gholts）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（zhiaon）、qsoyq/stash（qsoyq）",
+  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、son.zhiaon.top（MeChenCC）、hub.kelee.one（RuCu6）、gholts/surge（gholts）、Rule-Hub、son.zhiaon.top（zhiaon）",
   "updated_at": "2026-12-09",
   "popularity": 710,
   "sites_count": 7,
@@ -28372,26 +27992,25 @@
  },
  {
   "file": "Telegram.sgmodule",
-  "name": "Telegram 链接跳转",
-  "desc": "把 t.me 等网页链接交给指定的 Telegram 客户端。（由 Stash 覆写转换，源版本 1.1.0，2026-11-02） 融合来源：Rule-Hub、son.zhiaon.top（pandaX (Upstream) / Orion）、qsoyq/stash（qsoyq）。",
+  "name": "Telegram302",
+  "desc": "将 Telegram 链接重定向到指定客户端（默认 Reza）。",
   "category": "功能增强",
-  "source": "Rule-Hub、son.zhiaon.top（pandaX (Upstream) / Orion）、qsoyq/stash（qsoyq）",
-  "updated_at": "2026-12-04",
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-12-19",
   "popularity": 303,
   "sites_count": 3,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Telegram.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/Telegram.stoverride"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Telegram.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Telegram.sgmodule"
  },
  {
   "file": "Telegram302.sgmodule",
   "name": "Telegram重定向",
-  "desc": "适用于安装了多个不同Telegram客户端的用户，用于在指定客户端中打开公开或私有群组及频道的Telegram短链。（2026-12-19 11:41 更新） 融合来源：son.zhiaon.top（Servant9527）、ree.vki.im。",
+  "desc": "适用于安装了多个不同Telegram客户端的用户，用于在指定客户端中打开公开或私有群组及频道的Telegram短链。（2026-12-19 11:41 更新）",
   "category": "功能增强",
-  "source": "son.zhiaon.top（Servant9527）、ree.vki.im",
+  "source": "son.zhiaon.top",
   "updated_at": "2026-12-19",
   "popularity": 303,
   "sites_count": 3,
@@ -28446,23 +28065,6 @@
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/tencent-video-remove-ads-2.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads-2.sgmodule"
- },
- {
-  "file": "tencent-video-remove-ads.sgmodule",
-  "name": "腾讯视频去广告",
-  "desc": "过滤腾讯视频客户端广告，如遇失效，则需要重新安装腾讯视频客户端。由于此插件不再维护，客户端版本高于8.9.40可能会导致此插件失效，请勿升级客户端。（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、son.zhiaon.top（MeChenCC）、hub.kelee.one（RuCu6）、son.zhiaon.top（TG@ZenMoFiShi）、ddgksf2013.top（ZenmoFeiShi）。",
-  "category": "去广告",
-  "source": "son.zhiaon.top（Servant9527）、son.zhiaon.top（MeChenCC）、hub.kelee.one（RuCu6）、son.zhiaon.top（TG@ZenMoFiShi）、ddgksf2013.top（ZenmoFeiShi）",
-  "updated_at": "2026-12-19",
-  "popularity": 306,
-  "sites_count": 3,
-  "candidates_count": 6,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/tencent-video-remove-ads.lpx",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/tencent-video-remove-ads.conf"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tencent-video-remove-ads.sgmodule"
  },
  {
   "file": "tencent.sgmodule",
@@ -28765,8 +28367,7 @@
   "sites_count": 2,
   "candidates_count": 5,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/testflightaccount-2.sgmodule",
-   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/testflightaccount-2.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/testflightaccount-2.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/testflightaccount-2.sgmodule"
  },
@@ -29221,9 +28822,9 @@
  {
   "file": "tieba-3.sgmodule",
   "name": "贴吧去广告",
-  "desc": "开屏广告;推荐和吧内帖子列表的直播及广告;详情页直播/关联商品/广告;看图模式广告;首页和帖子详情页右下角悬浮广告;部分吧内的置顶/最新中间的广告/head图片广告/head直播 融合来源：BOBO Module Hub（app2smile, 可莉🅥）、son.zhiaon.top（app2smile）、son.zhiaon.top（Rabbit-Spec）、son.zhiaon.top（@app2smile）、nutrepo.com（app2smile）。",
+  "desc": "开屏广告;推荐和吧内帖子列表的直播及广告;详情页直播/关联商品/广告;看图模式广告;首页和帖子详情页右下角悬浮广告;部分吧内的置顶/最新中间的广告/head图片广告/head直播 融合来源：BOBO Module Hub（app2smile, 可莉🅥）、son.zhiaon.top（app2smile）、son.zhiaon.top（Rabbit-Spec）、son.zhiaon.top（@app2smile）。",
   "category": "去广告",
-  "source": "BOBO Module Hub（app2smile, 可莉🅥）、son.zhiaon.top（app2smile）、son.zhiaon.top（Rabbit-Spec）、son.zhiaon.top（@app2smile）、nutrepo.com（app2smile）",
+  "source": "BOBO Module Hub（app2smile, 可莉🅥）、son.zhiaon.top（app2smile）、son.zhiaon.top（Rabbit-Spec）、son.zhiaon.top（@app2smile）",
   "updated_at": "2026-01-21",
   "popularity": 309,
   "sites_count": 3,
@@ -29232,8 +28833,7 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tieba-3.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/tieba-3.plugin",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/tieba-3.conf",
-   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/tieba-3.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/tieba-3.stoverride"
+   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/tieba-3.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tieba-3.sgmodule"
  },
@@ -29730,7 +29330,6 @@
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TikTok-TW.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/TikTok-TW.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/TikTok-TW.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TikTok-TW.sgmodule"
@@ -29740,7 +29339,7 @@
   "name": "TikTok UK",
   "desc": "解锁 TikTok 英國 地区 融合来源：BOBO Module Hub、son.zhiaon.top（Tartarus2014）。",
   "category": "会员解锁",
-  "source": "BOBO Module Hub、son.zhiaon.top（Tartarus2014）",
+  "source": "BOBO Module Hub",
   "updated_at": "2026-01-20",
   "popularity": 204,
   "sites_count": 2,
@@ -29757,7 +29356,7 @@
   "name": "TikTok US",
   "desc": "解锁 TikTok 美國 地区 融合来源：BOBO Module Hub、son.zhiaon.top（Siriusrry）、son.zhiaon.top（Tartarus2014）。",
   "category": "会员解锁",
-  "source": "BOBO Module Hub、son.zhiaon.top（Siriusrry）、son.zhiaon.top（Tartarus2014）",
+  "source": "BOBO Module Hub",
   "updated_at": "2026-01-20",
   "popularity": 205,
   "sites_count": 2,
@@ -30096,7 +29695,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TransmissionHub.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/TransmissionHub.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/TransmissionHub.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TransmissionHub.sgmodule"
@@ -30222,8 +29820,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TubePod.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/TubePod.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/TubePod.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/TubePod.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TubePod.sgmodule"
  },
@@ -30307,11 +29904,11 @@
  },
  {
   "file": "tumblr.sgmodule",
-  "name": "Tumblr去广告",
-  "desc": "Tumblr移除信息流广告 融合来源：BOBO Module Hub（可莉🅥）、son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）。",
+  "name": "Tumblr",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）、BOBO Module Hub（可莉🅥）。",
   "category": "去广告",
-  "source": "BOBO Module Hub（可莉🅥）、son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）",
-  "updated_at": "2026-05-09",
+  "source": "son.zhiaon.top（奶思）、hub.kelee.one（可莉🅥）、BOBO Module Hub（可莉🅥）",
+  "updated_at": "2026-12-09",
   "popularity": 305,
   "sites_count": 3,
   "candidates_count": 5,
@@ -30353,17 +29950,16 @@
  },
  {
   "file": "Turrit.sgmodule",
-  "name": "Turrit",
-  "desc": "Telegram外部链接跳转至Turrit 融合来源：BOBO Module Hub（BOBOLAOSHIV587）、ddgksf2013.top（ddgksf2013）。",
+  "name": "Redirect2Turrit",
+  "desc": "TG外链接跳转Turrit",
   "category": "功能增强",
-  "source": "BOBO Module Hub（BOBOLAOSHIV587）、ddgksf2013.top（ddgksf2013）",
-  "updated_at": "2026-01-21",
+  "source": "ddgksf2013.top",
+  "updated_at": null,
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Turrit.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Turrit.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Turrit.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Turrit.sgmodule"
  },
@@ -30427,17 +30023,16 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TVOE.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/TVOE.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/TVOE.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/TVOE.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TVOE.sgmodule"
  },
  {
   "file": "TwitchAdBlock.sgmodule",
   "name": "Twitch",
-  "desc": "- 直播页｜置顶消息（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、ddgksf2013.top（Yswag）、son.zhiaon.top（奶思）。",
+  "desc": "- 直播页｜置顶消息（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、son.zhiaon.top（奶思）。",
   "category": "功能增强",
-  "source": "qsoyq/stash（qsoyq）、ddgksf2013.top（Yswag）、son.zhiaon.top（奶思）",
+  "source": "qsoyq/stash（qsoyq）、son.zhiaon.top（奶思）",
   "updated_at": "2026-01-04",
   "popularity": 303,
   "sites_count": 3,
@@ -30481,10 +30076,10 @@
  {
   "file": "twitter-3.sgmodule",
   "name": "Twitter最高畫質",
-  "desc": "图片自动最高画质+视频播放优化+连接加速，适配推特社交策略组",
+  "desc": "图片自动最高画质+视频播放优化+连接加速，适配國際互聯策略组",
   "category": "网络隐私",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -30543,11 +30138,11 @@
  },
  {
   "file": "txsports-ad-clean.sgmodule",
-  "name": "腾讯体育净化",
-  "desc": "去除开屏广告、优化我的页面、去除底部会员tap、优化首页展示、去除搜索热词 融合来源：ddgksf2013.top（ZenmoFeiShi）、BOBO Module Hub（Hey-sayiwanna）、son.zhiaon.top（奶思）。",
-  "category": "去广告",
-  "source": "ddgksf2013.top（ZenmoFeiShi）、BOBO Module Hub（Hey-sayiwanna）、son.zhiaon.top（奶思）",
-  "updated_at": null,
+  "name": "腾讯体育去广告",
+  "desc": "拦截开屏广告，移除首页信息流、会员推广、赛事页横幅、悬浮运营组件、金币任务会员弹层及赛事 PageCard 强制弹窗 融合来源：BOBO Module Hub（Hey-sayiwanna）、son.zhiaon.top（奶思）。",
+  "category": "会员解锁",
+  "source": "BOBO Module Hub（Hey-sayiwanna）、son.zhiaon.top（奶思）",
+  "updated_at": "2026-07-30",
   "popularity": 303,
   "sites_count": 3,
   "candidates_count": 3,
@@ -30559,17 +30154,18 @@
  },
  {
   "file": "TxvideoAD.sgmodule",
-  "name": "腾讯视频净化",
-  "desc": "腾讯视频全场景净化：开屏与预载排期、互动/贴片/暂停/信息流广告、激励挂件与活动浮层、个人中心及顶部强推专题标签，需 MitM。（由 Stash 覆写转换，源版本 2.2.0，2026-12-21）",
+  "name": "腾讯视频去广告",
+  "desc": "过滤腾讯视频客户端广告，如遇失效，则需要重新安装腾讯视频客户端。由于此插件不再维护，客户端版本高于8.9.40可能会导致此插件失效，请勿升级客户端。（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、son.zhiaon.top（MeChenCC）、hub.kelee.one（RuCu6）、son.zhiaon.top（TG@ZenMoFiShi）、ddgksf2013.top（ZenmoFeiShi）。",
   "category": "去广告",
-  "source": "Rule-Hub",
-  "updated_at": "2026-12-21",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
+  "source": "son.zhiaon.top（Servant9527）、son.zhiaon.top（MeChenCC）、hub.kelee.one（RuCu6）、son.zhiaon.top（TG@ZenMoFiShi）、ddgksf2013.top（ZenmoFeiShi）",
+  "updated_at": "2026-12-19",
+  "popularity": 306,
+  "sites_count": 3,
+  "candidates_count": 6,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TxvideoAD.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/TxvideoAD.stoverride"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/TxvideoAD.lpx",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/TxvideoAD.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TxvideoAD.sgmodule"
  },
@@ -30772,8 +30368,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Unfold.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Unfold.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Unfold.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Unfold.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Unfold.sgmodule"
  },
@@ -31140,7 +30735,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VDIT.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/VDIT.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/VDIT.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VDIT.sgmodule"
@@ -31220,7 +30814,6 @@
   "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VideoPlay.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/VideoPlay.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/VideoPlay.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VideoPlay.sgmodule"
@@ -31410,7 +31003,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VN.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/VN.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/VN.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VN.sgmodule"
@@ -31458,6 +31050,7 @@
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vscopro.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vscopro.module",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/vscopro.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/vscopro.plugin"
   },
@@ -31466,16 +31059,15 @@
  {
   "file": "VVebo.sgmodule",
   "name": "VVebo",
-  "desc": "Fix the problem that VVebo can't see other users' timeline 融合来源：son.zhiaon.top（Siriusrry）、son.zhiaon.top（suiyuran）、Rule-Hub。",
+  "desc": "Fix the problem that VVebo can't see other users' timeline 融合来源：son.zhiaon.top（Siriusrry）、son.zhiaon.top（suiyuran）。",
   "category": "功能增强",
-  "source": "son.zhiaon.top（Siriusrry）、son.zhiaon.top（suiyuran）、Rule-Hub",
+  "source": "son.zhiaon.top（Siriusrry）、son.zhiaon.top（suiyuran）",
   "updated_at": "2026-11-17",
   "popularity": 204,
   "sites_count": 2,
   "candidates_count": 4,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VVebo.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/VVebo.stoverride"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VVebo.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VVebo.sgmodule"
  },
@@ -31601,9 +31193,7 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WallCraft.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WallCraft.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft.sgmodule"
  },
@@ -31922,17 +31512,16 @@
  {
   "file": "wechat-2.sgmodule",
   "name": "WeChat",
-  "desc": "1. Auto open the link which blocked by WeChat in Safari 2. Remove ads in WeChat Official Accounts. 融合来源：son.zhiaon.top（Siriusrry）、Thelongdarkorg/loon-plugins（FFDNS）、ddgksf2013.top（zZPiglet）。",
+  "desc": "1. Auto open the link which blocked by WeChat in Safari 2. Remove ads in WeChat Official Accounts. 融合来源：son.zhiaon.top（Siriusrry）、Thelongdarkorg/loon-plugins（FFDNS）。",
   "category": "网络隐私",
-  "source": "son.zhiaon.top（Siriusrry）、Thelongdarkorg/loon-plugins（FFDNS）、ddgksf2013.top（zZPiglet）",
+  "source": "son.zhiaon.top（Siriusrry）、Thelongdarkorg/loon-plugins（FFDNS）",
   "updated_at": "2026-11-17",
   "popularity": 303,
   "sites_count": 3,
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechat-2.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechat-2.plugin",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/wechat-2.conf"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechat-2.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechat-2.sgmodule"
  },
@@ -32031,16 +31620,17 @@
  {
   "file": "wechatadblock.sgmodule",
   "name": "微信公众号去广告",
-  "desc": "不包含公众号信息流AD、朋友圈AD , 推荐开启青少年模式可去除朋友圈AD或换区 融合来源：son.zhiaon.top（@RuCu6）、hub.kelee.one（RuCu6）、son.zhiaon.top（奶思）。",
+  "desc": "不包含公众号信息流AD、朋友圈AD , 推荐开启青少年模式可去除朋友圈AD或换区 融合来源：son.zhiaon.top（@RuCu6）、hub.kelee.one（RuCu6）、yfamilys.com、son.zhiaon.top（奶思）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（@RuCu6）、hub.kelee.one（RuCu6）、son.zhiaon.top（奶思）",
+  "source": "son.zhiaon.top（@RuCu6）、hub.kelee.one（RuCu6）、yfamilys.com、son.zhiaon.top（奶思）",
   "updated_at": "2026-11-10",
   "popularity": 304,
   "sites_count": 3,
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatadblock.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wechatadblock.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatadblock.sgmodule"
  },
@@ -32156,18 +31746,16 @@
  {
   "file": "WeiBo.sgmodule",
   "name": "微博去广告&净化",
-  "desc": "去除常见的广告和部分多余的模块 融合来源：son.zhiaon.top（奶思[https://github.com/fmz200]）、son.zhiaon.top（Servant9527）、BOBO Module Hub（奶思）、hub.kelee.one（RuCu6, zmqcherish）、ddgksf2013.top（ddgksf2013）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）。",
+  "desc": "去除常见的广告和部分多余的模块 融合来源：son.zhiaon.top（奶思[https://github.com/fmz200]）、son.zhiaon.top（Servant9527）、BOBO Module Hub（奶思）、hub.kelee.one（RuCu6, zmqcherish）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思[https://github.com/fmz200]）、son.zhiaon.top（Servant9527）、BOBO Module Hub（奶思）、hub.kelee.one（RuCu6, zmqcherish）、ddgksf2013.top（ddgksf2013）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）",
+  "source": "son.zhiaon.top（奶思[https://github.com/fmz200]）、son.zhiaon.top（Servant9527）、BOBO Module Hub（奶思）、hub.kelee.one（RuCu6, zmqcherish）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）",
   "updated_at": "2026-12-12",
   "popularity": 712,
   "sites_count": 7,
   "candidates_count": 12,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WeiBo.plugin",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WeiBo.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WeiBo.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule"
  },
@@ -32448,8 +32036,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WhosTV.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WhosTV.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WhosTV.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WhosTV.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WhosTV.sgmodule"
  },
@@ -32603,7 +32190,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WIS.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WIS.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WIS.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WIS.sgmodule"
@@ -32619,9 +32205,7 @@
   "sites_count": 1,
   "candidates_count": 4,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WLOC-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WLOC-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WLOC-2.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WLOC-2.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WLOC-2.sgmodule"
  },
@@ -32637,7 +32221,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WLOC.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WLOC.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WLOC.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WLOC.sgmodule"
@@ -32747,7 +32330,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WorkingCopy.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WorkingCopy.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WorkingCopy.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WorkingCopy.sgmodule"
@@ -32795,8 +32377,7 @@
   "candidates_count": 6,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wps-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/wps-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wps-2.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/wps-2.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wps-2.sgmodule"
  },
@@ -33007,10 +32588,10 @@
  {
   "file": "x.sgmodule",
   "name": "twitter",
-  "desc": "参数功能需要 Stash 5.0+（iOS、tvOS、macOS）\\n可在覆写详情 → 参数中调整，修改后请刷新已打开的 X 页面。桌面端若仍沿用旧设置，请完全退出浏览器后重新打开 X\\n\\n1. 屏蔽广告与推荐（默认开）：过滤首页、探索页、搜索结果、评论区和个人主页的广告、置顶/社区/创作者/关注推荐及 Premium 订阅推广，隐藏桌面右栏的推荐关注和条款页脚\\n2. 隐藏新推文提示（默认开）\\n3. 隐藏「显示 N 帖子」提示（默认开）：隐藏时间线顶部的新帖子加载条，刷新页面后可看到新帖子\\n4. 隐藏顶部导航（默认开）：包括首页「为你推荐 / 正在关注」和添加按钮，保留探索页搜索框和桌面左侧导航\\n5. 隐藏首页快捷发帖（默认开）\\n6. 隐藏聊天抽屉（默认开）\\n7. 隐藏右侧趋势（默认开）：保留右侧栏的其他内容\\n8. 隐藏导航 Grok（默认开）：隐藏移动端底栏和桌面左栏的 Grok 入口，不影响 Grok 浮窗和帖子内的按钮\\n9. 完整隐藏导航栏（默认关）：隐藏移动端底栏或桌面左栏，优先于滚动隐藏。桌面左栏内的发帖和账户入口也会隐藏\\n10. 滚动隐藏导航栏（默认开）：向下滚动时隐藏移动端底栏或桌面左栏，向上滚动或回到顶部时恢复。桌面保留左栏空间，避免阅读列跳动\\n11. 隐藏快捷发帖按钮（默认开）：隐藏移动端悬浮按钮和桌面左栏发帖按钮。首页发帖框由「隐藏首页快捷发帖」独立控制\\n12. 隐藏通知入口（默认开）：同时作用于移动端底部导航和桌面左侧导航\\n13. 隐藏对话入口（默认开）：同时作用于移动端底部导航和桌面左侧导航\\n14. 隐藏通知未读数角标（默认开）：关闭「隐藏通知入口」后可单独隐藏未读数\\n15. 隐藏左侧 Premium 入口（默认开）\\n16. 隐藏左侧 Verified Orgs 入口（默认开）\\n17. 隐藏左侧 Jobs 入口（默认开）\\n18. 隐藏账户菜单（默认开）\\n19. 隐藏 Grok 浮窗（默认开）\\n20. 隐藏回复权限提示（默认开）\\n21. 隐藏推文 Grok 操作按钮（默认开）\\n22. 隐藏推文翻译按钮（默认开）\\n23. 隐藏 Automated 内容块（默认开）\\n24. 隐藏垃圾回复展开提示（默认开）\\n25. 自定义阅读列宽度（仅桌面布局）（默认开）：桌面宽度至少 1000px 时生效\\n26. 首页阅读列宽度（仅桌面布局）（默认 65%）\\n27. 其他页面阅读列宽度（仅桌面布局）（默认 55%）\\n28. 阅读列居中（仅桌面布局）（默认开）：桌面端右侧栏收起时生效\\n29. 详情页 Esc 返回（默认开）\\n30. 详情页双击返回（默认开）：正文或非交互留白处双击返回上一页；不作用于链接、媒体、回复卡片和输入区\\n31. 页面布局诊断（默认关）：显示「复制诊断信息」按钮\\n32. CSP 策略（默认移除 CSP）：保留 CSP 可能导致页面功能失效\\n33. 视频文件（默认开）：在网页视频下方提供画质选择、打开原文件、复制地址、保存视频及调试信息；不改变账号订阅状态\\n34. 在 Safari 打开时关闭视频弹窗（仅移动端）（默认开）：仅 iPhone/iPad 主屏幕上的 X 网页应用\\n35. 分享菜单下载（实验）（默认开）：点击网页分享菜单的「下载视频」按保存方式处理最高画质 MP4；不改变账号订阅状态，作者明确禁止下载时保留原行为\\n36. 视频保存方式（默认系统分享）：作用于两个视频保存入口；系统分享由设备提供操作，iPhone 可尝试「存储视频」，不支持时提供浏览器下载\\n37. 图片文件（默认开）：在帖子图片区域下方选择全部或部分原图保存，也可复制单张原图地址；引用帖独立处理，不包含视频封面\\n38. 图片保存方式（默认系统分享）：浏览器下载多张原图时，支持的桌面浏览器可选择文件夹，其他浏览器逐张下载。桌面端也可下载 ZIP\\n39. 预加载轮播图片（仅移动端）（默认开）：多图轮播进入屏幕时加载整组预览图，减少左滑等待，会增加流量（由 Stash 覆写转换）",
+  "desc": "参数功能需要 Stash 5.0+（iOS、tvOS、macOS）\\n可在覆写详情 → 参数中调整，修改后请刷新已打开的 X 页面。桌面端若仍沿用旧设置，请完全退出浏览器后重新打开 X\\n\\n1. 屏蔽广告与推荐（默认开）：过滤首页、探索页、搜索结果、评论区和个人主页的广告、置顶/社区/创作者/关注推荐及 Premium 订阅推广，隐藏桌面右栏的推荐关注和条款页脚\\n2. 隐藏新推文提示（默认开）\\n3. 隐藏「显示 N 帖子」提示（默认开）：隐藏时间线顶部的新帖子加载条，刷新页面后可看到新帖子\\n4. 隐藏顶部导航（默认开）：包括首页「为你推荐 / 正在关注」和添加按钮，保留探索页搜索框和桌面左侧导航\\n5. 隐藏首页快捷发帖（默认开）\\n6. 隐藏聊天抽屉（默认开）\\n7. 隐藏右侧趋势（默认开）：保留右侧栏的其他内容\\n8. 隐藏导航 Grok（默认开）：隐藏移动端底栏和桌面左栏的 Grok 入口，不影响 Grok 浮窗和帖子内的按钮\\n9. 完整隐藏导航栏（默认关）：隐藏移动端底栏或桌面左栏，优先于滚动隐藏。桌面左栏内的发帖和账户入口也会隐藏\\n10. 滚动隐藏导航栏（默认开）：向下滚动时隐藏移动端底栏或桌面左栏，向上滚动或回到顶部时恢复。桌面保留左栏空间，避免阅读列跳动\\n11. 隐藏快捷发帖按钮（默认开）：隐藏移动端悬浮按钮和桌面左栏发帖按钮。首页发帖框由「隐藏首页快捷发帖」独立控制\\n12. 隐藏通知入口（默认开）：同时作用于移动端底部导航和桌面左侧导航\\n13. 隐藏对话入口（默认开）：同时作用于移动端底部导航和桌面左侧导航\\n14. 隐藏通知未读数角标（默认开）：关闭「隐藏通知入口」后可单独隐藏未读数\\n15. 隐藏左侧 Premium 入口（默认开）\\n16. 隐藏左侧 Verified Orgs 入口（默认开）\\n17. 隐藏左侧 Jobs 入口（默认开）\\n18. 隐藏账户菜单（默认开）\\n19. 隐藏 Grok 浮窗（默认开）\\n20. 隐藏回复权限提示（默认开）\\n21. 隐藏推文 Grok 操作按钮（默认开）\\n22. 隐藏推文翻译按钮（默认开）\\n23. 隐藏 Automated 内容块（默认开）\\n24. 隐藏垃圾回复展开提示（默认开）\\n25. 自定义阅读列宽度（仅桌面布局）（默认开）：桌面宽度至少 1000px 时生效\\n26. 首页阅读列宽度（仅桌面布局）（默认 65%）\\n27. 其他页面阅读列宽度（仅桌面布局）（默认 55%）\\n28. 阅读列居中（仅桌面布局）（默认开）：桌面端右侧栏收起时生效\\n29. 详情页 Esc 返回（默认开）\\n30. 详情页双击返回（默认开）：正文或非交互留白处双击返回上一页；不作用于链接、媒体、回复卡片和输入区\\n31. 页面布局诊断（默认关）：显示「复制诊断信息」按钮\\n32. CSP 策略（默认移除 CSP）：保留 CSP 可能导致页面功能失效\\n33. 视频文件（默认开）：在网页视频下方提供画质选择、打开原文件、复制地址、保存视频及调试信息；不改变账号订阅状态\\n34. 在 Safari 打开时关闭视频弹窗（仅移动端）（默认开）：仅 iPhone/iPad 主屏幕上的 X 网页应用\\n35. 分享菜单下载（实验）（默认开）：点击网页分享菜单的「下载视频」按保存方式处理最高画质 MP4；不改变账号订阅状态，作者明确禁止下载时保留原行为\\n36. 视频保存方式（默认系统分享）：作用于两个视频保存入口；系统分享由设备提供操作，iPhone 可尝试「存储视频」，不支持时提供浏览器下载\\n37. 图片文件（默认开）：在帖子图片区域下方选择全部或部分原图保存，也可复制单张原图地址；引用帖独立处理，不包含视频封面\\n38. 图片保存方式（默认系统分享）：浏览器下载多张原图时，支持的桌面浏览器可选择文件夹，其他浏览器逐张下载。桌面端也可下载 ZIP\\n39. 预加载轮播图片（仅移动端）（默认开）：多图轮播距屏幕约一屏时按顺序加载并解码整组预览图，减少左滑等待，会增加流量（由 Stash 覆写转换）",
   "category": "会员解锁",
   "source": "qsoyq/stash",
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -33178,10 +32759,10 @@
  {
   "file": "xianyupure.sgmodule",
   "name": "Hey闲鱼！",
-  "desc": "v7：支持闲鱼 7.29.60。优化：撤除全部大网段拦截以恢复全机图片刷新与启动速度，仅精准拦截抓包实锤的单点裸 IP 与 AMDC 调度。自定义：我的 → 去广告设置。",
+  "desc": "v9：支持闲鱼 7.29.60。修复：「去广告设置」可能命中私有协议或 302 缓存导致跳 404 打不开。自定义：我的 → 去广告设置。",
   "category": "去广告",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-26",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -33286,10 +32867,10 @@
  {
   "file": "xiaocanpure.sgmodule",
   "name": "Hey小蚕霸王餐！",
-  "desc": "v12：支持小蚕霸王餐 3.23.8。修复：放行开屏聚合初始化消除广告拦截器引发的早撤幕布掉登录与 0.2 秒切游客，修正日志空串导致倍孜闪退并切回 jsc 引擎。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
+  "desc": "v16：支持小蚕霸王餐 3.23.8。修复：点进「购物返利」再离开后，底栏图标消失。自定义：模块参数「去掉首页金刚区」「金刚区保留」。",
   "category": "去广告",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-26",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -33315,18 +32896,18 @@
  },
  {
   "file": "XiaoHeiHe.sgmodule",
-  "name": "小黑盒",
-  "desc": "- 开屏广告\\n- 首页推荐推广\\n- 首页下方推荐条数提醒 | 已推荐 10 条内容\\n- 签到弹窗\\n- 底部弹窗 | 来看看你的游戏库能折现多少？（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。",
-  "category": "功能增强",
-  "source": "qsoyq/stash（qsoyq）、hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）",
-  "updated_at": "2026-01-04",
+  "name": "小黑盒去广告",
+  "desc": "移除开屏广告和热点板块信息流广告 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）。",
+  "category": "去广告",
+  "source": "hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）",
+  "updated_at": "2026-10-02",
   "popularity": 404,
   "sites_count": 4,
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XiaoHeiHe.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/XiaoHeiHe.stoverride",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/XiaoHeiHe.lpx"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/XiaoHeiHe.lpx",
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/XiaoHeiHe.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XiaoHeiHe.sgmodule"
  },
@@ -33751,8 +33332,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XimalayaJiSuBan.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/XimalayaJiSuBan.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/XimalayaJiSuBan.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/XimalayaJiSuBan.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XimalayaJiSuBan.sgmodule"
  },
@@ -33999,8 +33579,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XMNDXS.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/XMNDXS.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/XMNDXS.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/XMNDXS.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XMNDXS.sgmodule"
  },
@@ -34078,18 +33657,16 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xTerminal.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/xTerminal.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/xTerminal.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xTerminal.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/xTerminal.sgmodule"
  },
  {
   "file": "XueQiu.sgmodule",
   "name": "雪球去广告",
-  "desc": "移除开屏广告、各类横幅广告、信息流广告、帖内广告、新用户定向广告、各类弹窗、股票精选推荐、基金精选推荐、聪明的投资者推荐、私募推荐、直播推荐。（2026-12-16 10:08:29 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、Rule-Hub。",
+  "desc": "移除开屏广告、各类横幅广告、信息流广告、帖内广告、新用户定向广告、各类弹窗、股票精选推荐、基金精选推荐、聪明的投资者推荐、私募推荐、直播推荐。（2026-12-16 10:08:29 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、Rule-Hub",
+  "source": "son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）",
   "updated_at": "2026-12-19",
   "popularity": 506,
   "sites_count": 5,
@@ -34097,8 +33674,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XueQiu.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/XueQiu.lpx",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/XueQiu.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/XueQiu.stoverride"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/XueQiu.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XueQiu.sgmodule"
  },
@@ -34192,8 +33768,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XWebEnhance.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/XWebEnhance.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/XWebEnhance.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/XWebEnhance.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XWebEnhance.sgmodule"
  },
@@ -34225,8 +33800,7 @@
   "candidates_count": 2,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XXFSYJ.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/XXFSYJ.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/XXFSYJ.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/XXFSYJ.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XXFSYJ.sgmodule"
  },
@@ -34338,8 +33912,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XZiMu.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/XZiMu.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/XZiMu.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/XZiMu.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/XZiMu.sgmodule"
  },
@@ -34403,7 +33976,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Y2002DY.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Y2002DY.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Y2002DY.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Y2002DY.sgmodule"
@@ -34773,7 +34345,6 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YiSouXS.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/YiSouXS.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/YiSouXS.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YiSouXS.sgmodule"
@@ -34983,7 +34554,7 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/youku.sgmodule"
  },
  {
-  "file": "YoukuVideo-2.sgmodule",
+  "file": "YoukuVideo.sgmodule",
   "name": "优酷视频",
   "desc": "去除播放详情页、首页信息流、顶部标签页、我的页面、评论区广告 融合来源：BOBO Module Hub（可莉🅥, RuCu6）、hub.kelee.one（可莉🅥, RuCu6）。",
   "category": "功能增强",
@@ -34993,25 +34564,9 @@
   "sites_count": 3,
   "candidates_count": 5,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YoukuVideo-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/YoukuVideo-2.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/YoukuVideo-2.plugin"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YoukuVideo-2.sgmodule"
- },
- {
-  "file": "YoukuVideo.sgmodule",
-  "name": "优酷视频 去广告",
-  "desc": "优酷全场景去广告与界面净化，内置 47 项原生开关及 App 内面板，含云控接管与防绕过，需 MitM，卸载重装后冷启动至少 2 次生效。（由 Stash 覆写转换，源版本 3.0.0，2026-12-20）",
-  "category": "去广告",
-  "source": "Rule-Hub",
-  "updated_at": "2026-12-20",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YoukuVideo.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/YoukuVideo.stoverride"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/YoukuVideo.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/YoukuVideo.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YoukuVideo.sgmodule"
  },
@@ -35109,9 +34664,9 @@
  {
   "file": "YouTube-ADBlock-Enhanced.sgmodule",
   "name": "YouTube 去广告",
-  "desc": "拦截 YouTube 播放与信息流接口的广告配置，提供后台播放、字幕目标语言与日志记录开关；依赖当前 YouTube 接口协议与 MITM。 融合来源：son.zhiaon.top（zhiaon）、son.zhiaon.top（Tartarus2014）、gholts/surge（gholts）、son.zhiaon.top（Maasea）、Rule-Hub、BOBO Module Hub（Maasea, ZenmoFeiShi）、BOBO Module Hub（Maasea, Aioneas）、ddgksf2013.top（Maasea）、son.zhiaon.top（Servant9527）、hub.kelee.one（Maasea, VirgilClyne, Choler, DivineEngine, app2smile）、nutrepo.com（Maasea）、son.zhiaon.top（app2smile）。",
+  "desc": "拦截 YouTube 播放与信息流接口的广告配置，提供后台播放、字幕目标语言与日志记录开关；依赖当前 YouTube 接口协议与 MITM。 融合来源：son.zhiaon.top（zhiaon）、son.zhiaon.top（Tartarus2014）、BOBO Module Hub、son.zhiaon.top（Maasea）、Rule-Hub、BOBO Module Hub（Maasea, Aioneas）、son.zhiaon.top（Servant9527）、hub.kelee.one（Maasea, VirgilClyne, Choler, DivineEngine, app2smile）、nutrepo.com（Maasea）、son.zhiaon.top（app2smile）、BOBO Module Hub（app2smile）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（zhiaon）、son.zhiaon.top（Tartarus2014）、gholts/surge（gholts）、son.zhiaon.top（Maasea）、Rule-Hub、BOBO Module Hub（Maasea, ZenmoFeiShi）、BOBO Module Hub（Maasea, Aioneas）、ddgksf2013.top（Maasea）、son.zhiaon.top（Servant9527）、hub.kelee.one（Maasea, VirgilClyne, Choler, DivineEngine, app2smile）、nutrepo.com（Maasea）、son.zhiaon.top（app2smile）",
+  "source": "son.zhiaon.top（zhiaon）、son.zhiaon.top（Tartarus2014）、BOBO Module Hub、son.zhiaon.top（Maasea）、Rule-Hub、BOBO Module Hub（Maasea, Aioneas）、son.zhiaon.top（Servant9527）、hub.kelee.one（Maasea, VirgilClyne, Choler, DivineEngine, app2smile）、nutrepo.com（Maasea）、son.zhiaon.top（app2smile）、BOBO Module Hub（app2smile）",
   "updated_at": "2026-12-25",
   "popularity": 820,
   "sites_count": 8,
@@ -35119,9 +34674,9 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YouTube-ADBlock-Enhanced.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/YouTube-ADBlock-Enhanced.stoverride",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/YouTube-ADBlock-Enhanced.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/YouTube-ADBlock-Enhanced.plugin",
-   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/YouTube-ADBlock-Enhanced.sgmodule"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/YouTube-ADBlock-Enhanced.lpx",
+   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/YouTube-ADBlock-Enhanced.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/YouTube-ADBlock-Enhanced.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YouTube-ADBlock-Enhanced.sgmodule"
  },
@@ -35567,8 +35122,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YueYanXJ.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/YueYanXJ.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/YueYanXJ.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/YueYanXJ.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YueYanXJ.sgmodule"
  },
@@ -36391,8 +35945,7 @@
   "candidates_count": 3,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ZhuiDuXS.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/ZhuiDuXS.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/ZhuiDuXS.plugin"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/ZhuiDuXS.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ZhuiDuXS.sgmodule"
  },
@@ -36706,9 +36259,7 @@
   "sites_count": 1,
   "candidates_count": 3,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ZuKongShe.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/ZuKongShe.conf",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/ZuKongShe.plugin"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ZuKongShe.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ZuKongShe.sgmodule"
  },

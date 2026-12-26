@@ -15,7 +15,7 @@
 
 [Script]
 IT之家去广告 = type=http-response, pattern=^https:\/\/napi\.ithome\.com\/api\/(news\/indexv2\/iphone\/\d+|topmenu\/getfeeds\?), script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/IThome_IThome_remove_ads.js, requires-body=true, argument=removeAllBanners="{{{removeAllBanners}}}"&removePinnedArticles="{{{removePinnedArticles}}}", max-size=-1
-IThome_remove_ads = type=http-response, pattern=^https://napi\.ithome\.com/api/(news/indexv2/iphone/\d+|topmenu/getfeeds\?), script-path=https://hub.kelee.one/plugins/js/IThome/IThome_remove_ads.js, requires-body=true, argument=removeAllBanners={{{removeAllBanners}}}&removePinnedArticles={{{removePinnedArticles}}}
+IThome_remove_ads = type=http-response, pattern=^https://napi\.ithome\.com/api/(news/indexv2/iphone/\d+|topmenu/getfeeds\?), script-path=https://hub.kelee.one/js/IThome/IThome_remove_ads.js, requires-body=true, argument=removeAllBanners={{{removeAllBanners}}}&removePinnedArticles={{{removePinnedArticles}}}
 ithome = type=http-response, pattern=^https?:\/\/napi\.ithome\.com\/api\/(news\/index|topmenu\/getfeeds), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/ithome/ithome.js, requires-body=true, timeout=60,enable={{{itzj_enable}}}
 
 [MITM]

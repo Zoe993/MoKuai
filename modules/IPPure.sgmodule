@@ -1,9 +1,9 @@
 #!name=IP-Pure
-#!desc=节点 IP 纯净度检测（IPPure）,请先在参数内选择策略组。 融合来源：BOBO Module Hub（StashNetworks, Likhixang）、BOBO Module Hub（HotKids）、BOBO Module Hub（StashNetworks, baby）、BOBO Module Hub（StashNetworks, Roddy-D）、BOBO Module Hub（StashNetworks, sooyaaabo）。
+#!desc=节点 IP 纯净度检测（IPPure）,请先在参数内选择策略组。 融合来源：BOBO Module Hub（StashNetworks, Likhixang）、BOBO Module Hub（StashNetworks, baby）、BOBO Module Hub（StashNetworks, Roddy-D）、BOBO Module Hub（StashNetworks, 墨鱼）。
 #!category=🐹 BOBO面板模块
 #!author=StashNetworks[https://github.com/StashNetworks],Likhixang[https://github.com/Likhixang/Egerny]
 #!date=2026-01-21
-#!arguments=Proxy:Proxy, MarkIP:false, ipqs_key:null, event_delay:2, group:Proxy
+#!arguments=Proxy:Proxy, MarkIP:false, group:Proxy
 #!arguments-desc=Proxy: 选择策略组,默认Proxy. @from wish | MarkIP: IP 打码(true/false),默认 false
 
 [Rule]
@@ -11,11 +11,9 @@ DOMAIN-SUFFIX,ippure.com,{{{Proxy}}}
 
 [Script]
 IP-Pure = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/IPPure/JS/JS-1/IPPure.js, timeout=10, argument={{{MarkIP}}}
-ip-security-panel = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/IPPure/JS/JS-7/IPPure.js, timeout=10, argument=ipqs_key={{{ipqs_key}}}
-ip-security-event = type=event, event-name=network-changed, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/IPPure/JS/JS-7/IPPure.js, timeout=10, argument=TYPE=EVENT&ipqs_key={{{ipqs_key}}}&event_delay={{{event_delay}}}
 ippure-auto = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/IPPure/JS/JS-4/IPPure.js, argument=group={{{group}}}
 IPtest = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/IPPure/JS/JS-6/IPPure-Surge.js, timeout=10, argument="{'markip':{{{MarkIP}}},'policy':'{{{Proxy}}}'}"
-IPPure = type=generic, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/IPPure/JS/JS-2/IPPure.js, timeout = 10, tag = IPPure, img-url = leaf
+IPPure = type=event, event-name=notification, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/IPPure/JS/JS-3/IPPure.js,
 
 [Panel]
 IP-Pure = script-name=IP-Pure, title=IP 纯净度, content=刷新中…, style=info, update-interval=300

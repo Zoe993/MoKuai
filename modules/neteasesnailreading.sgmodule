@@ -11,7 +11,7 @@
 ^https?:\/\/p\.du\.163\.com\/ad\/ data-type=base64 data=IA== status-code=200
 
 [Script]
-WYWNDS = type=http-response, pattern=^https?:\/\/p\.du\.163\.com\/gain\/readtime\/info, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/WYWNDS/JS/WYWNDS.js, requires-body=true
+WYWNDS = type=http-response, pattern=^https?:\/\/p\.du\.163\.com\/gain\/readtime\/info, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/WYWNDS/JS/WYWNDS.js, requires-body=true, timeout=60
 
 [MITM]
 hostname = %APPEND% easyreadfs.nosdn.127.net, p.du.163.com

@@ -40,7 +40,7 @@ DOMAIN,logs.chelaile.net.cn,REJECT
 ^https?:\/\/atrace\.chelaile\.net\.cn\/(wx_preloadAd|adAnalysis) data-type=text data="" status-code=200 header="Content-Type: application/json"
 
 [Script]
-Chelaile_remove_ads = type=http-response, pattern=^https://api\.chelaile\.net\.cn/bus-side/appToggle/getStatus\?, script-path=https://hub.kelee.one/plugins/js/Chelaile/Chelaile_remove_ads.js, requires-body=true
+Chelaile_remove_ads = type=http-response, pattern=^https://api\.chelaile\.net\.cn/bus-side/appToggle/getStatus\?, script-path=https://hub.kelee.one/js/Chelaile/Chelaile_remove_ads.js, requires-body=true
 chelaile = type=http-response, pattern=^https?:\/\/.*chelaile\.net\.cn\/goocity\/city!, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/chelaile.js, requires-body=true
 清洗配置 = type=http-response, pattern=^https:\/\/api\.chelaile\.net\.cn\/bus-side\/appToggle\/getStatus\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Chelaile_Chelaile_remove_ads.js, requires-body=true, max-size=-1
 

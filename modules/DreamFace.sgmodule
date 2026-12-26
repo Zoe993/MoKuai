@@ -1,5 +1,5 @@
 #!name=DreamFace解锁Pro
-#!desc=DreamFace解锁Pro. 融合来源：BOBO Module Hub（Mike-offers）、BOBO Module Hub（Yarmukhamedov, 作者TG）。
+#!desc=DreamFace解锁Pro.
 #!category=🐹 BOBO Premium
 #!author=Mike-offers[https://github.com/Mike-offers/Rewrite]
 #!homepage=https://apps.apple.com/app/id1624172324
@@ -7,8 +7,7 @@
 #!date=2026-01-21
 
 [Script]
-DreamFace = type=http-response, pattern=^https?:\/\/dreamfaceapp\.com\/df-server\/user\/save_user_login, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/DreamFace/JS/DreamFace.js, requires-body=true
-DreamFace解锁Pro = type=http-response, pattern=https://dreamfaceapp.com/df-server/user/save_user_login, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/DreamFace/JS/JS-2/DreamFace.js, requires-body=true, timeout=60, max-size=-1
+DreamFace解锁Pro = type=http-response, pattern=^https?:\/\/dreamfaceapp\.com\/df-server\/user\/save_user_login, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/DreamFace/JS/DreamFace.js, requires-body=true, timeout=60, max-size=-1
 
 [MITM]
 hostname = %APPEND% dreamfaceapp.com

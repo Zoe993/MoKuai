@@ -1,5 +1,5 @@
 #!name=酷狗音乐
-#!desc=解锁酷狗音乐会员功能，包括VIP歌曲、无损音质、去广告、皮肤等 融合来源：BOBO Module Hub（baby）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、BOBO Module Hub（chmg2025）、BOBO Module Hub（General℡）。
+#!desc=解锁酷狗音乐会员功能，包括VIP歌曲、无损音质、去广告、皮肤等 融合来源：BOBO Module Hub（baby）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（可莉🅥）、BOBO Module Hub（chmg2025）、BOBO Module Hub（General℡）。
 #!category=🐹 BOBO Premium
 #!author=baby[https://github.com/Yu9191/Rewrite]
 #!homepage=https://apps.apple.com/app/id472208016
@@ -7,12 +7,6 @@
 #!date=2026-01-21
 
 [Rule]
-DOMAIN,webvoobssdl.kugou.com,REJECT
-DOMAIN,ad.tencentmusic.com,REJECT
-DOMAIN,ads.service.kugou.com,REJECT
-DOMAIN,adsfile.kugou.com,REJECT
-DOMAIN,mdpfilebssdlbig.kugou.com,REJECT
-DOMAIN,adserviceretry.kugou.com,REJECT
 URL-REGEX,"^https:\/\/vipssr\.kugou\.com\/static\/js\/async\/flexPayPopup",REJECT
 URL-REGEX,"^https:\/\/gateway\.kugou\.com\/vipssr\/prepay_ios\.html",REJECT
 URL-REGEX,"^https:\/\/staticssl\.kugou\.com\/common\/js-lib\/vip\/dlg_ctrler_v2\.js$",REJECT
@@ -21,53 +15,21 @@ URL-REGEX,"^https:\/\/vipssr\.kugou\.com\/static\/js\/vip\/newUi\/vipPageUnionIo
 URL-REGEX,"^https:\/\/fx\.service\.kugou\.com\/fx\/activity\/register\/center\/sidebar\/configV2$",REJECT
 URL-REGEX,"^https:\/\/service1\.fanxing\.kugou\.com\/video\/mo\/live\/pull\/mutiline\/cfg",REJECT
 URL-REGEX,"^http:\/\/log\.web\.kugou\.com\/postEvent\.php$",REJECT
+DOMAIN, webvoobssdl.kugou.com, REJECT
+DOMAIN, ad.tencentmusic.com, REJECT
+DOMAIN, ads.service.kugou.com, REJECT
+DOMAIN, adsfile.kugou.com, REJECT
+DOMAIN, mdpfilebssdlbig.kugou.com, REJECT
+DOMAIN, adserviceretry.kugou.com, REJECT
 IP-CIDR,157.255.11.247/32, REJECT, no-resolve
 IP-CIDR,111.206.99.202/32, REJECT, no-resolve
-URL-REGEX,^https:\/\/vipssr\.kugou\.com\/static\/js\/async\/flexPayPopup, REJECT
-URL-REGEX,^https:\/\/gateway\.kugou\.com\/vipssr\/prepay_ios\.html, REJECT
-URL-REGEX,^https:\/\/staticssl\.kugou\.com\/common\/js-lib\/vip\/dlg_ctrler_v2\.js$, REJECT
-URL-REGEX,^https:\/\/h5\.kugou\.com\/apps\/vipcenter\/_next\/static\/css, REJECT
-URL-REGEX,^https:\/\/vipssr\.kugou\.com\/static\/js\/vip\/newUi\/vipPageUnionIosContent-, REJECT
-URL-REGEX,^https:\/\/fx\.service\.kugou\.com\/fx\/activity\/register\/center\/sidebar\/configV2$, REJECT
-URL-REGEX,^https:\/\/service1\.fanxing\.kugou\.com\/video\/mo\/live\/pull\/mutiline\/cfg, REJECT
-URL-REGEX,^http:\/\/log\.web\.kugou\.com\/postEvent\.php$, REJECT
-DOMAIN, adservice.kugou.com, REJECT
-DOMAIN, serveraddr.service.kugou.com, REJECT
-DOMAIN, ad.kugou.com, REJECT
-DOMAIN, mvads.kugou.com, REJECT
-DOMAIN, d.kugou.com, REJECT
-DOMAIN, g.koowo.com, REJECT
-DOMAIN, adstats.tencentmusic.com, REJECT
-DOMAIN, adsmind.gdtimg.com, REJECT
-DOMAIN, splashimgbssdl.yun.kugou.com, REJECT
-DOMAIN, splashimgretrybssdl.cloud.kugou.com, REJECT
-DOMAIN, adsfile.bssdlbig.kugou.com, REJECT
-DOMAIN, adsfilebssdlbig.ali.kugou.com, REJECT
-DOMAIN, c1img.ali.kugou.com, REJECT
-DOMAIN, kgstaticdlbssdlbig.tx.kugou.com, REJECT
-DOMAIN, log.stat.kugou.com, REJECT
-DOMAIN, log.web.kugou.com, REJECT
-DOMAIN, logwebs.kugou.com, REJECT
-DOMAIN, mobilelog.kugou.com, REJECT
-DOMAIN, kgmobilestat.kugou.com, REJECT
-DOMAIN, kgmobilestatbak.kugou.com, REJECT
-DOMAIN, kgipadstat.kugou.com, REJECT
-DOMAIN, kgipadstatbak.kugou.com, REJECT
-DOMAIN, tracker.kugou.com, REJECT
-DOMAIN, trackercdnbj.kugou.com, REJECT
-DOMAIN, nbcollect.kugou.com, REJECT
-DOMAIN, nbcollectretry.kugou.com, REJECT
-DOMAIN, searchrecommend.kugou.com, REJECT
-DOMAIN, rtmretry.kugou.com, REJECT
-DOMAIN, rt-m.kugou.com, REJECT
-AND,((DOMAIN,gateway.kugou.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,gatewayretry.kugou.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,fx.service.kugou.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,hwstore.kugou.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,ep.kugou.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,gzacshow.kugou.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,m1fxgroup.kugou.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN,adsfile.bssdlbig.kugou.com,REJECT
+DOMAIN,g.koowo.com,REJECT
+DOMAIN,kgmobilestat.kugou.com,REJECT
+DOMAIN,kgmobilestatbak.kugou.com,REJECT
+DOMAIN,mobilelog.kugou.com,REJECT
 DOMAIN,pgdt.gtimg.com,REJECT
+DOMAIN,adsmind.gdtimg.com,REJECT
 DOMAIN-KEYWORD,searchrecommend.kugou.com,REJECT
 DOMAIN-KEYWORD,nbcollectretry.kugou.com,REJECT
 DOMAIN-KEYWORD,rtmretry.kugou.com,REJECT
@@ -114,37 +76,13 @@ DOMAIN-SUFFIX,kgmobilestat.kugou.com,REJECT
 DOMAIN-SUFFIX,kgmobilestatbak.kugou.com,REJECT
 DOMAIN-SUFFIX,mobilelog.kugou.com,REJECT
 DOMAIN-SUFFIX,ad.kugou.com,REJECT
+DOMAIN, adstats.tencentmusic.com, REJECT
 DOMAIN, adserviceretry.kglink.cn, REJECT
+DOMAIN, splashimgretrybssdl.cloud.kugou.com, REJECT
 URL-REGEX,"^http:\/\/log\.stat\.kugou\.com\/mobile\/ad\.html", REJECT
 URL-REGEX,"^https:\/\/.*\.kugou\.com\/vipssr\/prepay_ios\.html",REJECT
 
-[Body Rewrite]
-http-response-jq ^https:\/\/gateway(retry)?\.kugou\.com\/ocean\/v\d\/tab\/list_v\d 'def namesToRemove:["AI帮唱","长相思2","K歌","小说","游戏"];def hit:if type=="object"then (.name as $n|(namesToRemove|index($n))!=null)else false end;def r:if type=="array"then map(if hit then empty else r end)elif type=="object"then with_entries(select(.value|hit|not))|map_values(r)else . end;. as $o|try (r) catch $o'
-
 [Map Local]
-^https:\/\/vipssr\.kugou\.com\/static\/js\/async\/flexPayPopup data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https:\/\/gateway\.kugou\.com\/vipssr\/prepay_ios\.html data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https:\/\/staticssl\.kugou\.com\/common\/js-lib\/vip\/dlg_ctrler_v2\.js$ data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https:\/\/h5\.kugou\.com\/apps\/vipcenter\/_next\/static\/css data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https:\/\/vipssr\.kugou\.com\/static\/js\/vip\/newUi\/vipPageUnionIosContent- data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https:\/\/fx\.service\.kugou\.com\/fx\/activity\/register\/center\/sidebar\/configV2$ data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https:\/\/service1\.fanxing\.kugou\.com\/video\/mo\/live\/pull\/mutiline\/cfg data-type=text data="" status-code=200 header="Content-Type: application/json"
-^http:\/\/log\.web\.kugou\.com\/postEvent\.php$ data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https:\/\/fx\.service\.kugou\.com\/mfx-kugoulive\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/gateway(retry)?\.kugou\.com\/adp\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/gateway(retry)?\.kugou\.com\/ads\.gateway\/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/gateway(retry)?\.kugou\.com\/v\d\/feeds\/follow_feed_fallback data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/gateway(retry)?\.kugou\.com\/mstc\/musicsymbol\/v\d\/system\/profile data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/gateway(retry)?\.kugou\.com\/searchnofocus\/v\d\/search_no_focus_word data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/gateway(retry)?\.kugou\.com\/adp\/bubble\/v\d\/song_play data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/gateway(retry)?\.kugou\.com\/singerdiscuss\/v\d\/entrance\/comment data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/gateway(retry)?\.kugou\.com\/r\/v\d\/general\/putin\/midad data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/gateway(retry)?\.kugou\.com\/ocean\/v\d\/sound\/banner data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/gzacshow\.kugou\.com\/mfanxing-home\/cdn\/room\/index\/list_v2 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/gzacshow\.kugou\.com\/mfx-rt-show\/cdn\/mo\/show\/headline data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/m1fxgroup\.kugou\.com\/fxsing\/yqc\/alongInfo\/getUserAlongInfo data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/hwstore\.kugou\.com\/v\d\/get_store_data data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/ep\.kugou\.com\/v\d\/album_shop\/get_entrance_info data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 (?i)^https:\/\/fx\.service\.kugou\.com\/mfx-kugoulive\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/gateway(retry)?\.kugou\.com\/adp\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/gateway(retry)?\.kugou\.com\/ads\.gateway\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -175,56 +113,62 @@ http-response-jq ^https:\/\/gateway(retry)?\.kugou\.com\/ocean\/v\d\/tab\/list_v
 ^https://m1fxgroup\.kugou\.com/fxsing/yqc/alongInfo/getUserAlongInfo data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://hwstore\.kugou\.com/v\d/get_store_data data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://ep\.kugou\.com/v\d/album_shop/get_entrance_info data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/vipssr\.kugou\.com\/static\/js\/async\/flexPayPopup data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/gateway\.kugou\.com\/vipssr\/prepay_ios\.html data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/staticssl\.kugou\.com\/common\/js-lib\/vip\/dlg_ctrler_v2\.js$ data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/h5\.kugou\.com\/apps\/vipcenter\/_next\/static\/css data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/vipssr\.kugou\.com\/static\/js\/vip\/newUi\/vipPageUnionIosContent- data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/fx\.service\.kugou\.com\/fx\/activity\/register\/center\/sidebar\/configV2$ data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https:\/\/service1\.fanxing\.kugou\.com\/video\/mo\/live\/pull\/mutiline\/cfg data-type=text data="" status-code=200 header="Content-Type: application/json"
+^http:\/\/log\.web\.kugou\.com\/postEvent\.php$ data-type=text data="" status-code=200 header="Content-Type: application/json"
 
 [Script]
-KuGou = type=http-response, pattern=^https:\/\/m\.kugou\.com\/ssr\/decocenter\/home, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_2 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v5\/login_by_token, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGouSong = type=http-response, pattern=^https?:\/\/(nacsing\.kugou\.com|acsing\.service\.kugou\.com|vipos\.kugou\.com|gateway\.kugou\.com|gamecenter\.kugou\.com|acsing\.tx\.kugou\.com)\/(sing7\/json\/v2\/user\/login|ccktv\/v1\/ktv_room\/room\/room_config|fxsing\/vip\/member\/info|sing7\/homepage\/json\/v3\/vip\/tip|v4\/price\/get_tips|vipenergy\/v2\/entrance\/vip_center_user_info|fxsing\/vip\/user\/info|sing7\/homepage\/json\/v3\/cdn\/kroom_tab_enter|v1\/home\/member_game|sing7\/homepage\/json\/v3\/cdn\/kroom_tab\/banners), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGouSong.js, requires-body=true
-KuGouV5 = type=http-response, pattern=^https?:\/\/gateway\.kugou\.com\/tracker\/v5\/url, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGouV5.js, requires-body=true
-KuGou_3 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v1\/login_by_quick_token, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_4 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v2\/get_login_extend_info, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_5 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/mobile\/vipinfoV2, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_6 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v2\/get_vip_config, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_7 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/promotionvip\/v3\/vip_level\/detail, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_8 = type=http-response, pattern=^https:\/\/vipos\.kugou\.com\/v4\/price\/get_tips, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_9 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/vip\/v1\/fusion\/userinfo, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_10 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v2\/super\/welfarelist, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_11 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/card\/v1\/pxy\/top, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_12 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/card\/v1\/pxy\/listen, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_13 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/card\/v1\/pxy\/recommend_stream$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_14 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/card\/v1\/pxy\/recommend_stream_v2, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_15 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ads\.gateway\/v2\/sidebar_link, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_16 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ads\.gateway\/v2\/sidebar_top_card, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_17 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ads\.gateway\/v2\/home_card, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_18 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ads\.gateway\/v2\/mobile_link, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_19 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ads\.gateway\/v2\/task_center_entrance, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_20 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ads\.gateway\/v5\/task_video\/qualification, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_21 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ads\.gateway\/v4\/search_banner, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_22 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v4\/mobile_splash$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_23 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v4\/mobile_splash_sort, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_24 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/els\.abt\/v1\/tmeab, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_25 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/pxy\/v1\/combo\/startup, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_26 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/playerpxy\/v1\/combo\/play_page_index, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_27 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/mstc\/musicsymbol\/v1\/system\/profile, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_28 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/pendant\/v2\/get_user_pendant, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_29 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v1\/blindbox_cabinet\/client_cabinet, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_30 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/flow\/user_config\/get_level_config_ios, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_31 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v1\/starlight\/get_campaign_infos, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_32 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/searchnofocus\/v1\/search_no_focus_word, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_33 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/updateservice\/v1\/get_dev_user, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_34 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v1\/get_res_privilege\/lite, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_35 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v1\/union\/audio_info, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_36 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ocean\/v6\/theme\/category, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_37 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/tools\.mobile\/v2\/theme\/info, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_38 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/adp\/ad\/v1\/playpage_combine, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_39 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v3\/vip_center, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_40 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/mine_top_banner, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_41 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ocean\/v6\/theme\/get_res_privilege, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_42 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/vipdress\/v1\/record_rack\/set_record_rack_check, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_43 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/vipdress\/v1\/record_rack\/set_user_record_rack, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-KuGou_44 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/vipdress\/v1\/record_rack\/get_user_record_rack, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true
-酷狗 = type=http-response, pattern=^https?:\/\/.*\.kugou\.com\/(v1|v2|v3|v5|mobile|media.store\/v1|adp\/ad\/v1|ads.gateway/v2|fxsing\/vip\/user|sing7\/homepage\/json\/v3\/vip)\/(login_by_token|get_my_info|get_login_extend_info|vipinfoV2|get_res_privilege\/lite|mine_top_banner|task_center_entrance|info|tip).*, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-4/KuGou.js, requires-body=true, max-size=0
-酷狗V5 = type=http-response, pattern=^https?:\/\/.*\.kugou\.com\/(v5|tracker\/v5)\/url, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-4/KuGou.js, requires-body=true, max-size=0
+KuGou = type=http-response, pattern=^https:\/\/m\.kugou\.com\/ssr\/decocenter\/home, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_2 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v5\/login_by_token, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGouSong = type=http-response, pattern=^https?:\/\/(nacsing\.kugou\.com|acsing\.service\.kugou\.com|vipos\.kugou\.com|gateway\.kugou\.com|gamecenter\.kugou\.com|acsing\.tx\.kugou\.com)\/(sing7\/json\/v2\/user\/login|ccktv\/v1\/ktv_room\/room\/room_config|fxsing\/vip\/member\/info|sing7\/homepage\/json\/v3\/vip\/tip|v4\/price\/get_tips|vipenergy\/v2\/entrance\/vip_center_user_info|fxsing\/vip\/user\/info|sing7\/homepage\/json\/v3\/cdn\/kroom_tab_enter|v1\/home\/member_game|sing7\/homepage\/json\/v3\/cdn\/kroom_tab\/banners), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGouSong.js, requires-body=true, timeout=20
+KuGouV5 = type=http-response, pattern=^https?:\/\/gateway\.kugou\.com\/tracker\/v5\/url, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGouV5.js, requires-body=true, timeout=20
+KuGou_3 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v1\/login_by_quick_token, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_4 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v2\/get_login_extend_info, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_5 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/mobile\/vipinfoV2, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_6 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v2\/get_vip_config, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_7 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/promotionvip\/v3\/vip_level\/detail, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_8 = type=http-response, pattern=^https:\/\/vipos\.kugou\.com\/v4\/price\/get_tips, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_9 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/vip\/v1\/fusion\/userinfo, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_10 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v2\/super\/welfarelist, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_11 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/card\/v1\/pxy\/top, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_12 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/card\/v1\/pxy\/listen, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_13 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/card\/v1\/pxy\/recommend_stream$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_14 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/card\/v1\/pxy\/recommend_stream_v2, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_15 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ads\.gateway\/v2\/sidebar_link, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_16 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ads\.gateway\/v2\/sidebar_top_card, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_17 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ads\.gateway\/v2\/home_card, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_18 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ads\.gateway\/v2\/mobile_link, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_19 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ads\.gateway\/v2\/task_center_entrance, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_20 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ads\.gateway\/v5\/task_video\/qualification, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_21 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ads\.gateway\/v4\/search_banner, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_22 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v4\/mobile_splash$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_23 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v4\/mobile_splash_sort, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_24 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/els\.abt\/v1\/tmeab, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_25 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/pxy\/v1\/combo\/startup, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_26 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/playerpxy\/v1\/combo\/play_page_index, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_27 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/mstc\/musicsymbol\/v1\/system\/profile, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_28 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/pendant\/v2\/get_user_pendant, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_29 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v1\/blindbox_cabinet\/client_cabinet, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_30 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/flow\/user_config\/get_level_config_ios, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_31 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v1\/starlight\/get_campaign_infos, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_32 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/searchnofocus\/v1\/search_no_focus_word, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_33 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/updateservice\/v1\/get_dev_user, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_34 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v1\/get_res_privilege\/lite, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_35 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v1\/union\/audio_info, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_36 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ocean\/v6\/theme\/category, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_37 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/tools\.mobile\/v2\/theme\/info, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_38 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/adp\/ad\/v1\/playpage_combine, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_39 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/v3\/vip_center, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_40 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/mine_top_banner, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_41 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/ocean\/v6\/theme\/get_res_privilege, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_42 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/vipdress\/v1\/record_rack\/set_record_rack_check, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_43 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/vipdress\/v1\/record_rack\/set_user_record_rack, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
+KuGou_44 = type=http-response, pattern=^https:\/\/.*\.kugou\.com\/vipdress\/v1\/record_rack\/get_user_record_rack, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGou.js, requires-body=true, timeout=20
 kugou_vip = type=http-response, pattern=^https?:\/\/(u\.mobile\.kugou\.com\/v\/ck\?.*|vip\.kugou\.com\/mobile\/vipinfoV2.*|loginservice\.kugou\.com\/v5\/login_by_token\?.*|userinfoservice\.kugou\.com\/v1\/get_login_extend_info.*|usercenter\.kugou\.com\/v3\/get_my_info\?.*|userinfo\.user\.kugou\.com\/v2\/get_grade_info.*|userinfo\.user\.kugou\.com\/get_bind.*|tools\.mobile\.kugou\.com\/v1\/privacy\/info\?.*|acshow\.kugou\.com\/show7\/json\/v2\/user\/switchState.*|gateway\.kugou\.com\/media\.store\/v1\/get_res_privilege\/lite\?.*)$, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-3/KuGou_For_MAC.js, requires-body=true, max-size=0
 酷狗音乐用户信息SVIP = type=http-response, pattern=^https?:\/\/.*\.kugou\.com\/(v1|v2|v3|v5|mobile|media.store\/v1|adp\/ad\/v1|ads.gateway/v2|fxsing\/vip\/user|sing7\/homepage\/json\/v3\/vip)\/(login_by_token|get_my_info|get_login_extend_info|vipinfoV2|get_res_privilege\/lite|mine_top_banner|task_center_entrance|info|tip), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-4/KuGou.js, requires-body=true, max-size=0
 酷狗播放信息SVIP = type=http-response, pattern=^https?:\/\/.*\.kugou\.com\/(v5|tracker\/v5)\/, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/KuGouMusic/JS/JS-1/KuGouV5.js, requires-body=true, max-size=0

@@ -34,7 +34,7 @@
 
 [Script]
 百度输入法去广告 = type=http-response, pattern=^https?:\/\/mime\.baidu\.com\/(imrobot\/v1\/pub\/relation\/get_robot_list|v5\/custom_page\/(layout|getdata)), script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/Baidu_input_method_Baidu_input_method_remove_ads.js, requires-body=true, max-size=-1
-Baidu_input_method_remove_ads = type=http-response, pattern=^https?://mime\.baidu\.com/(imrobot/v1/pub/relation/get_robot_list|v5/custom_page/(layout|getdata)), script-path=https://hub.kelee.one/plugins/js/Baidu_input_method/Baidu_input_method_remove_ads.js, requires-body=true
+Baidu_input_method_remove_ads = type=http-response, pattern=^https?://mime\.baidu\.com/(imrobot/v1/pub/relation/get_robot_list|v5/custom_page/(layout|getdata)), script-path=https://hub.kelee.one/js/Baidu_input_method/Baidu_input_method_remove_ads.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% r6.mo.baidu.com, res.mi.baidu.com, mime.baidu.com, mbd.baidu.com, imeres.baidu.com

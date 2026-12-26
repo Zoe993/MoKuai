@@ -18,11 +18,6 @@ Pinterest_Ads_2 = type=http-response, pattern=^https:\/\/api\.pinterest\.com\/v3
 Pinterest_Ads_3 = type=http-response, pattern=^https:\/\/api\.pinterest\.com\/v3\/boards\/[^/]+\/ideas\/feed\/(?:\?|$), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Pinterest/JS/Pinterest-Ads.js, requires-body=true
 Pinterest_Ads_4 = type=http-response, pattern=^https:\/\/api\.pinterest\.com\/v3\/pins\/[^/]+\/related\/modules\/(?:\?|$), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Pinterest/JS/Pinterest-Ads.js, requires-body=true
 Pinterest_Ads_5 = type=http-response, pattern=^https:\/\/api\.pinterest\.com\/v3\/users\/me\/shuffles\/(?:\?|$), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Pinterest/JS/Pinterest-Ads.js, requires-body=true
-pinterest_ads = type=http-response, pattern=^https://api\.pinterest\.com/v3/feeds/home/(?:\?|$), script-path=https://raw.githubusercontent.com/thebestthing/zhl2012/main/pinterest-ads.js?v=2, requires-body=true, timeout=10
-pinterest_ads_2 = type=http-response, pattern=^https://api\.pinterest\.com/v3/search/tab/(?:\?|$), script-path=https://raw.githubusercontent.com/thebestthing/zhl2012/main/pinterest-ads.js?v=2, requires-body=true, timeout=10
-pinterest_ads_3 = type=http-response, pattern=^https://api\.pinterest\.com/v3/boards/[^/]+/ideas/feed/(?:\?|$), script-path=https://raw.githubusercontent.com/thebestthing/zhl2012/main/pinterest-ads.js?v=2, requires-body=true, timeout=10
-pinterest_ads_4 = type=http-response, pattern=^https://api\.pinterest\.com/v3/pins/[^/]+/related/modules/(?:\?|$), script-path=https://raw.githubusercontent.com/thebestthing/zhl2012/main/pinterest-ads.js?v=2, requires-body=true, timeout=10
-pinterest_ads_5 = type=http-response, pattern=^https://api\.pinterest\.com/v3/users/me/shuffles/(?:\?|$), script-path=https://raw.githubusercontent.com/thebestthing/zhl2012/main/pinterest-ads.js?v=2, requires-body=true, timeout=10
 
 [MITM]
 hostname = %APPEND% api.pinterest.com

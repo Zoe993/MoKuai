@@ -7,10 +7,10 @@
 #!date=2026-07-11
 
 [Script]
-ShadowLocPro = type=http-response, pattern=https:\/\/gs-loc(-cn)?\.apple\.com\/clls\/wloc, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Apple_WLOC/JS/JS-2/JS/QX/ShadowLocPro.js, requires-body=true
-ShadowLocClear = type=http-response, pattern=https:\/\/shadowloc\.ericvip\.workers\.dev\/api\/clear-location, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Apple_WLOC/JS/JS-2/JS/QX/ShadowLocClear.js, requires-body=true
-ShadowLocStatus = type=http-response, pattern=^https:\/\/shadowloc\.ericvip\.workers\.dev\/api\/location-status, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Apple_WLOC/JS/JS-2/JS/QX/ShadowLocStatus.js, requires-body=true
-ShadowLocSaveLocation = type=http-response, pattern=^https:\/\/shadowloc\.ericvip\.workers\.dev\/api\/save-location, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Apple_WLOC/JS/JS-2/JS/QX/ShadowLocSaveLocation.js, requires-body=true
+ShadowLocSaveLocation = type=http-request, pattern=^https:\/\/shadowloc\.ericvip\.workers\.dev\/api\/save-location, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Apple_WLOC/JS/JS-2/JS/Surge/ShadowLocSaveLocation.js, requires-body=false, timeout=10
+ShadowLocStatus = type=http-request, pattern=^https:\/\/shadowloc\.ericvip\.workers\.dev\/api\/location-status, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Apple_WLOC/JS/JS-2/JS/Surge/ShadowLocStatus.js, requires-body=false, timeout=10
+ShadowLocClear = type=http-request, pattern=^https:\/\/shadowloc\.ericvip\.workers\.dev\/api\/clear-location, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Apple_WLOC/JS/JS-2/JS/Surge/ShadowLocClear.js, requires-body=false, timeout=10
+ShadowLocPro = type=http-response, pattern=^https:\/\/gs-loc(-cn)?\.apple\.com\/clls\/wloc, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Apple_WLOC/JS/JS-2/JS/Surge/ShadowLocPro.js, requires-body=true, binary-body-mode=true, timeout=30, max-size=0
 ShadowLoc = type=http-response, pattern=^https:\/\/gs-loc(-cn)?\.apple\.com\/clls\/wloc, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Apple_WLOC/JS/JS-3/JS/ShadowLoc.js, requires-body=true, binary-body-mode=true, timeout=30, max-size=0
 
 [MITM]

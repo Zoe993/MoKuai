@@ -20,9 +20,9 @@ http-response-jq ^https://api\.meiyan\.com/operation/get_config\.json\? 'del(.re
 (?i)^https:\/\/api\.meiyan\.com\/vip\/permission_update_popup\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-MeituMYXJ_remove_ads = type=http-response, pattern=^https://api\.meiyan\.com/operation/home\.json\?, script-path=https://hub.kelee.one/plugins/js/MeituMYXJ/MeituMYXJ_remove_ads.js, requires-body=true
+MeituMYXJ_remove_ads = type=http-response, pattern=^https://api\.meiyan\.com/operation/home\.json\?, script-path=https://hub.kelee.one/js/MeituMYXJ/MeituMYXJ_remove_ads.js, requires-body=true
 精简首页功能栏目并移除美颜推荐 = type=http-response, pattern=^https:\/\/api\.meiyan\.com\/operation\/home\.json\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/MeituMYXJ_MeituMYXJ_remove_ads.js, requires-body=true, max-size=-1
-MeiYanXJ = type=http-response, pattern=^https:\/\/(api|community)\.meiyan\.com\/(vip|v\d)\/(user_center|user_info|user\/(.*?)), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/MeiYanXJ/JS/MeiYanXJ.js, requires-body=true
+MeiYanXJ = type=http-response, pattern=^https:\/\/(api|community)\.meiyan\.com\/(vip|v\d)\/(user_center|user_info|user\/(.*?)), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/MeiYanXJ/JS/MeiYanXJ.js, requires-body=true, timeout=60
 
 [MITM]
 hostname = %APPEND% api.meiyan.com, *.meiyan.com

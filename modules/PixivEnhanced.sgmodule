@@ -6,13 +6,6 @@
 #!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/Pixiv.png
 #!date=2026-12-21
 
-[URL Rewrite]
-^https?:\/\/app\.pixiv\.help(?:\/.*)?$ https://app-api.pixiv.net/settings/Enhanced 302
-^https?:\/\/policies\.pixiv\.net(?:\/.*)?$ https://app-api.pixiv.net/settings/Enhanced 302
-
-[Header Rewrite]
-http-response ^https://app-api\.pixiv\.net/settings/Enhanced(?:\?[^#]*)?$ header-add Cache-Control no-store
-
 [Script]
 PixivEnhanced = type=http-request, pattern=^https:\/\/(app-api|www)\.pixiv\.net\/(settings\/Enhanced|manga\/viewer), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Pixiv/JS/PixivEnhanced/JS-1/PixivEnhanced.js
 PixivEnhanced_2 = type=http-request, pattern=^https:\/\/(app-api|www)\.pixiv\.net\/api\/, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Pixiv/JS/PixivEnhanced/JS-1/PixivEnhanced.js, requires-body=true

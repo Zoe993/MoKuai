@@ -38,12 +38,12 @@ http-response-jq ^https:\/\/gateway\.caixin\.com\/api\/app-api\/articlesHotRecom
 移除开屏广告 = type=http-response, pattern=^https:\/\/gg\.caixin\.com\/s\?z=caixin&op=\d, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/CaixinMedia_CaixinMedia_remove_ads.js, requires-body=true, max-size=-1
 移除正文广告 = type=http-response, pattern=^https:\/\/mappsv5\.caixin\.com\/articlev5\/\d+\/\d+\.json$, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/CaixinMedia_CaixinMedia_remove_ads.js, requires-body=true, max-size=-1
 移除正文广告2 = type=http-response, pattern=^https:\/\/mapps?v5\.caixin\.com\/(channelv5\/list|\/?index_page_v5\/)\w+, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/CaixinMedia_CaixinMedia_remove_ads.js, requires-body=true, max-size=-1
-CaixinMedia_remove_ads = type=http-response, pattern=^https://entities\.caixin\.com/api/dataplus/columns, script-path=https://hub.kelee.one/plugins/js/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
-CaixinMedia_remove_ads_2 = type=http-response, pattern=^https://gateway\.caixin\.com/api/app-api/(caixinapp/appinfo|search/getkeyword), script-path=https://hub.kelee.one/plugins/js/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
-CaixinMedia_remove_ads_3 = type=http-response, pattern=^https://gateway\.caixin\.com/api/app-content/fm/index/list\?, script-path=https://hub.kelee.one/plugins/js/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
-CaixinMedia_remove_ads_4 = type=http-response, pattern=^https://gg\.caixin\.com/s\?z=caixin&op=\d, script-path=https://hub.kelee.one/plugins/js/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
-CaixinMedia_remove_ads_5 = type=http-response, pattern=^https://mappsv5\.caixin\.com/articlev5/\d+/\d+\.json$, script-path=https://hub.kelee.one/plugins/js/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
-CaixinMedia_remove_ads_6 = type=http-response, pattern=^https://mapps?v5\.caixin\.com/(channelv5/list|/?index_page_v5/)\w+, script-path=https://hub.kelee.one/plugins/js/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
+CaixinMedia_remove_ads = type=http-response, pattern=^https://entities\.caixin\.com/api/dataplus/columns, script-path=https://hub.kelee.one/js/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
+CaixinMedia_remove_ads_2 = type=http-response, pattern=^https://gateway\.caixin\.com/api/app-api/(caixinapp/appinfo|search/getkeyword), script-path=https://hub.kelee.one/js/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
+CaixinMedia_remove_ads_3 = type=http-response, pattern=^https://gateway\.caixin\.com/api/app-content/fm/index/list\?, script-path=https://hub.kelee.one/js/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
+CaixinMedia_remove_ads_4 = type=http-response, pattern=^https://gg\.caixin\.com/s\?z=caixin&op=\d, script-path=https://hub.kelee.one/js/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
+CaixinMedia_remove_ads_5 = type=http-response, pattern=^https://mappsv5\.caixin\.com/articlev5/\d+/\d+\.json$, script-path=https://hub.kelee.one/js/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
+CaixinMedia_remove_ads_6 = type=http-response, pattern=^https://mapps?v5\.caixin\.com/(channelv5/list|/?index_page_v5/)\w+, script-path=https://hub.kelee.one/js/CaixinMedia/CaixinMedia_remove_ads.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% e*.caixin.com, g*.caixin.com, m*.caixin.com, gateway.caixin.com, msgapi.caixin.com, gg.caixin.com, dolphin.caixin.com, www.caixin.com

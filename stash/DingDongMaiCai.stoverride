@@ -1,91 +1,55 @@
-name: '叮咚买菜 去广告'
-desc: '叮咚买菜追踪域名拦截、推广弹窗、搜索热词、信息流广告与底部导航纯声明式及脚本净化，需 MitM。'
-author: 'your98k'
-homepage: 'https://github.com/your98k/Rule-Hub'
-openUrl: 'https://apps.apple.com/app/id1222783123'
-icon: 'https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/DingDongMaiCai.png'
-category: '去广告'
-date: '2026-12-04'
-version: '2.0.0'
-
-arguments-version: 1
-arguments:
-  domain_policy:
-    type: select
-    title: '追踪域名拦截策略'
-    description: '对叮咚买菜统计与公网分发域名的建连前处理方式；默认静默丢弃减少重试。'
-    default: 'REJECT-DROP'
-    options:
-      - value: 'REJECT-DROP'
-        label: '静默丢弃（推荐）'
-      - value: 'REJECT'
-        label: '立即拒绝'
-  clean_home_flow:
-    type: switch
-    title: '净化首页胶囊与商品流广告'
-    description: '过滤首页详情里的自由胶囊推广区及首页瀑布流嵌套广告列表；关闭后保留原生瀑布流结构。'
-    default: true
-  clean_bottom_nav:
-    type: switch
-    title: '精简底部「吃什么」入口与角标'
-    description: '移除底部导航配置广告标并隐藏「吃什么」标签页；关闭后保留全部底部标签。'
-    default: true
-
-rules:
-  - 'DOMAIN,trackercollect.ddxq.mobi,${args.domain_policy},pre-matching'
-  - 'DOMAIN,ddfs-public.ddimg.mobi,${args.domain_policy},pre-matching'
-  - 'DOMAIN,rttrack.ddxq.mobi,${args.domain_policy},pre-matching'
-
+name: 叮咚买菜
+desc: |-
+    - 开屏｜广告
+    - 首页｜弹窗
+    - 首页｜上方通知广告
+    - 首页｜分类高亮
+    - 首页｜悬浮
+    - 首页｜品质之爱
+    - 首页｜公告｜抱歉！受天气影响，您的订单可能延迟，请尽量错峰下单哦。
+    - 首页｜顶部右上角签到
+    - 首页｜底部导航栏移除高亮提示文字
+    - 首页｜底部导航栏移除分类
+    - 首页｜底部导航栏移除榜单
+    - 首页｜底部导航栏移除AI
+    - 首页｜人气榜
+    - 首页｜广告｜超级品牌周
+    - 我的优惠券 ｜ 邀请有礼
+    - 搜索｜ 滚动热词
+    - 搜索｜ 搜索发现
+    - 搜索｜ 叮咚热搜
+    - 搜索｜ 排行榜
+category: ad
+icon: https://wx.m.ddxq.mobi/favicon.ico
 http:
-  mitm:
-    - '119.29.29.*'
-    - 'maicai.api.ddxq.mobi'
-    - 'user.api.ddxq.mobi'
-    - 'gw.api.ddxq.mobi'
-
-  mock:
-    - match: '^https?://119\.29\.29\.\d+/d'
-      status-code: 200
-      base64: ''
-    - match: '^https?://maicai\.api\.ddxq\.mobi/(?:advert/|homeApi/getHomeAdPop)'
-      status-code: 404
-      base64: ''
-    - match: '^https?://gw\.api\.ddxq\.mobi/vip-app-service/vip/my/page/advertising'
-      status-code: 404
-      base64: ''
-    - match: '^https?://maicai\.api\.ddxq\.mobi/(?:vip/getVipAd/\?|homeApi/(?:marketingNotice\?|userLike\?|queryMyPagePopup)|search/(?:rollHotKeyword|rankingList|hotKeyword)\?|order/getRecommend$|guide-service/userLike/flowData$|cart/vipGuide)'
-      status-code: 200
-      headers:
-        Content-Type: 'application/json; charset=utf-8'
-      text: '{}'
-    - match: '^https://user\.api\.ddxq\.mobi/userportal-service/api/v1/user/queryMyPage/\?'
-      status-code: 200
-      headers:
-        Content-Type: 'application/json; charset=utf-8'
-      text: '{}'
-
-  body-rewrite:
-    - '^https?://maicai\.api\.ddxq\.mobi/homeApi/newDetails\? response-jq if (${args.clean_home_flow} and type == "object" and (.data | type) == "object" and (.data.list | type) == "array") then .data.list |= map(select(type != "object" or (has("capsule_freedom_zone") | not))) else . end'
-    - '^https?://maicai\.api\.ddxq\.mobi/homeApi/bottomNavi response-jq if (${args.clean_bottom_nav} and type == "object" and (.data? | type) == "object") then .data |= (del(.adId) | if (.bottom_list? | type) == "array" then .bottom_list |= map(select(type != "object" or .type? != "eatwhat")) else . end) else . end'
-    - '^https?://maicai\.api\.ddxq\.mobi/homeApi/homeFlowDetail response-jq if (${args.clean_home_flow} and (type == "object" or type == "array")) then walk(if type == "object" and (.list? | type) == "array" then .list |= map(if type == "object" then del(.multi_advertise_data_list) else . end) else . end) else . end'
-
-  script:
-    - name: 'ddxq-clean'
-      match: '^https?://maicai\.api\.ddxq\.mobi/tool/getConfig'
-      type: response
-      require-body: true
-      max-size: 10485760
-      timeout: 10
-      engine: auto
-    - name: 'ddxq-clean'
-      match: '^https?://user\.api\.ddxq\.mobi/userportal-service/api/v\d/user/queryMyPage'
-      type: response
-      require-body: true
-      max-size: 10485760
-      timeout: 10
-      engine: auto
-
-script-providers:
-  ddxq-clean:
-    url: 'https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/DingDongMaiCai.js'
-    interval: 86400
+    mitm:
+        - '*.api.ddxq.mobi'
+    force-http-engine:
+        - '*.api.ddxq.mobi'
+    body-rewrite:
+        - https://.*\.api.ddxq.mobi/advert/getAd response-jq .data={}
+        - https://.*\.api.ddxq.mobi/advert/startUpScreen response-jq .data={}
+        - https://.*\.api.ddxq.mobi/advert/getPreloadAd response-jq .data={}
+        - https://.*\.api.ddxq.mobi/advert/startUpScreen response-jq .data={}
+        - https://.*\.api.ddxq.mobi/advert/getPreloadAd response-jq .data={}
+        - https://.*\.api.ddxq.mobi/vip/getVipAd response-jq .data={}
+        - https://.*\.api.ddxq.mobi/homeApi/getAdvertTagInfo response-jq .data={}
+        - https://.*\.api.ddxq.mobi/homeApi/getHomeAdPop response-jq .data={}
+        - https://.*\.api.ddxq.mobi/homeApi/newDetails response-jq .data.suspension=[]
+        - https://.*\.api.ddxq.mobi/homeApi/newDetails response-jq .data.top_advert_data=[]
+        - https://.*\.api.ddxq.mobi/homeApi/newDetails response-jq .data.list|=map(select(.type!=28))
+        - https://.*\.api.ddxq.mobi/homeApi/newDetails response-jq .data.list|=map(select(.type!=5))
+        - https://.*\.api.ddxq.mobi/homeApi/bottomNavi response-jq .data.adId=null
+        - https://.*\.api.ddxq.mobi/homeApi/bottomNavi response-jq .data.bottom_list[].badgePopText=""
+        - https://.*\.api.ddxq.mobi/homeApi/bottomNavi response-jq .data.bottom_list|=map(select(.name!="分类"))
+        - https://.*\.api.ddxq.mobi/homeApi/bottomNavi response-jq .data.bottom_list|=map(select(.type!="eatwhat"))
+        - https://.*\.api.ddxq.mobi/homeApi/bottomNavi response-jq .data.bottom_list|=map(select(.type!="aichat"))
+        - https://.*\.api.ddxq.mobi/homeApi/homeFlowDetail response-jq .data.list|=map(select(.recommend_cate!=12))
+        - https://.*\.api.ddxq.mobi/homeApi/homeFlowDetail response-jq .data.list|=map(select(.recommend_cate!=3))
+        - https://.*\.api.ddxq.mobi/coupon/unused response-jq .data.ad_info={}
+        - https://.*\.api.ddxq.mobi/search/rollHotKeyword response-jq .data.keywords=[]
+        - https://.*\.api.ddxq.mobi/search/hotKeyword response-jq .data.new_keywords=[]
+        - https://.*\.api.ddxq.mobi/search/rankingList response-jq .data.topic_list=[]
+        - https://.*\.api.ddxq.mobi/search/rankingList response-jq .data.ranking_lists=[]
+rules:
+    - IP-CIDR,119.29.29.90/32,REJECT-DROP,no-resolve,pre-matching
