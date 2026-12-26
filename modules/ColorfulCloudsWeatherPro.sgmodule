@@ -1,41 +1,26 @@
-#!name=彩云天气
-#!desc=彩云天气去广告 + 解锁SVIP，转换自 wf021325 的 Quantumult X 脚本，脚本仍指向原作者地址、上游更新自动生效。注意：大于 7.20.2 的版本不可以 MITM 解锁，需使用最新版（如 7.22.0），可通过登录旧版解锁后在线升级到新版；广告无法消除时可卸载重装，或清除 App 数据后重新登录。 融合来源：son.zhiaon.top（wf021325（原作））、BOBO Module Hub、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6）、yfamilys.com、son.zhiaon.top（奶思）。
-#!category=去广告
-#!author=wf021325（原作）
+#!name=彩云天气Pro
+#!desc=彩云天气广告域名拦截、营销入口屏蔽与 SVIP 权益解锁（适配 7.20.2 以下版本），支持策略开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.1，2026-12-06）
+#!category=去广告, 解锁会员
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/ColorfulCloudsWeatherPro.png
+#!arguments=domain_policy:REJECT-DROP
+#!arguments-desc=domain_policy: 广告域建连前拦截策略，可选 REJECT-DROP（静默丢弃（推荐）） / REJECT（立即拒绝），默认 REJECT-DROP。填错值会报错。
 
 [Rule]
-DOMAIN,gather.colorfulclouds.net,REJECT
-DOMAIN, abyss.cyapi.cn, REJECT
-DOMAIN, ad.cyapi.cn, REJECT
-
-[URL Rewrite]
-^https:\/\/ad\.caiyunapp\.com\/ _ reject
+DOMAIN,abyss.cyapi.cn,{{{domain_policy}}},pre-matching
+DOMAIN,ad.cyapi.cn,{{{domain_policy}}},pre-matching
+DOMAIN,gather.colorfulclouds.net,{{{domain_policy}}},pre-matching
 
 [Map Local]
-^https:\/\/biz\.cyapi\.cn\/(p\/v1\/entries|p\/v1\/trial_card\/info|v2\/product) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/starplucker\.cyapi\.cn\/v3\/(config\/cypage\/\w+\/conditions|notification\/message_center|operation\/homefeatures) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-(?i)^https:\/\/biz\.cyapi\.cn\/(p\/v1\/entries|p\/v1\/trial_card\/info|v2\/product) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/starplucker\.cyapi\.cn\/v3\/(config\/cypage\/\w+\/conditions|notification\/message_center|operation\/homefeatures) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https://biz\.cyapi\.cn/(p/v1/entries|p/v1/trial_card/info|v2/product) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://starplucker\.cyapi\.cn/v3/(config/cypage/\w+/conditions|notification/message_center|operation/homefeatures) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https?:\/\/api\.caiyunapp\.com\/v1\/activity data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://biz\.cyapi\.cn/(?:p/v1/(?:entries|trial_card/info)|v2/product) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://starplucker\.cyapi\.cn/v3/(?:config/cypage/\w+/conditions|notification/message_center|operation/homefeatures) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [Script]
-彩云天气-活动 = type=http-response, pattern=^https:\/\/wrapper\.cyapi\.cn\/v1\/activity\?app_name=weather, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, requires-body=true, timeout=60
-彩云天气-旧版VIP = type=http-response, pattern=^https:\/\/biz\.cyapi\.cn\/v2\/user, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, requires-body=true, timeout=60
-彩云天气-卫星云图 = type=http-request, pattern=^https:\/\/wrapper\.cyapi\.cn\/v1\/(satellite|nafp\/origin_images), script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, timeout=60
-彩云天气-VIP详情 = type=http-response, pattern=^https?:\/\/biz\.cyapi\.cn\/api\/v1\/user_detail$, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, requires-body=true, timeout=60
-彩云天气-星图请求 = type=http-request, pattern=^https:\/\/starplucker\.cyapi\.cn\/v3\/, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, requires-body=true, timeout=60
-彩云天气-轮播 = type=http-response, pattern=^https:\/\/starplucker\.cyapi\.cn\/v3\/operation\/banners\?user_type=, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, requires-body=true, timeout=60
-彩云天气-宫格 = type=http-response, pattern=^https:\/\/starplucker\.cyapi\.cn\/v3\/operation\/features\?user_type=, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, requires-body=true, timeout=60
-彩云天气-官方活动 = type=http-response, pattern=^https:\/\/starplucker\.cyapi\.cn\/v3\/campaigns$, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, requires-body=true, timeout=60
-彩云天气-瀑布流 = type=http-response, pattern=^https:\/\/starplucker\.cyapi\.cn\/v3\/operation\/feeds, script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/caiyun.js, requires-body=true, timeout=60
-ColorfulCloudsWeatherPro = type=http-request, pattern=^https:\/\/wrapper\.cyapi\.cn\/v1\/(nafp\/origin_images|satellite)\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/ColourfulWeather/JS/JS-6/ColorfulCloudsWeatherPro.js, tag = 彩云天气共享会员, requires-body=true
-ColorfulCloudsWeatherPro_2 = type=http-response, pattern=^https:\/\/biz\.cyapi\.cn\/(api\/v1\/user_detail|p\/v1\/vip_info|v2\/user), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/ColourfulWeather/JS/JS-6/ColorfulCloudsWeatherPro.js, requires-body = true, tag = 彩云天气共享会员, requires-body=true
-ColorfulCloudsWeatherPro_3 = type=http-response, pattern=^https:\/\/(wrapper\.cyapi\.cn|api\.caiyunapp\.com|cdn-w\.caiyunapp\.com)\/v1\/activity\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/ColourfulWeather/JS/JS-6/ColorfulCloudsWeatherPro.js, requires-body = true, tag = 彩云天气去广告, requires-body=true
-彩云天气去广告 = type=http-response, pattern=^https:\/\/(wrapper\.cyapi\.cn|api\.caiyunapp\.com|cdn-w\.caiyunapp\.com)\/v1\/activity\?, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/ColorfulClouds_ColorfulClouds_remove_ads.js, requires-body=true, max-size=-1
-ColorfulClouds_remove_ads = type=http-response, pattern=^https://(wrapper\.cyapi\.cn|api\.caiyunapp\.com|cdn-w\.caiyunapp\.com)/v1/activity\?, script-path=https://hub.kelee.one/js/ColorfulClouds/ColorfulClouds_remove_ads.js, requires-body=true
-彩云天气pro = type=http-response, pattern=^http[s]?:\/\/biz\.(caiyunapp|cyapi)\.(com|cn)\/v2\/user.*$, script-path=https://raw.githubusercontent.com/WeiRen0/Scripts/main/cytq.js, requires-body=true
+ColorfulCloudsWeatherPro = type=http-request,pattern=^https://wrapper\.cyapi\.cn/v1/(?:nafp/origin_images|satellite)\?,timeout=10,script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/caiyun-weather-clean.js,script-update-interval=86400
+ColorfulCloudsWeatherPro_2 = type=http-response,pattern=^https://api\.caiyunapp\.com/v1/activity\?,requires-body=true,max-size=5242880,timeout=10,script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/caiyun-weather-clean.js,script-update-interval=86400
+ColorfulCloudsWeatherPro_3 = type=http-response,pattern=^https://biz\.cyapi\.cn/(?:api/v1/user_detail|p/v1/vip_info|v2/user),requires-body=true,max-size=5242880,timeout=10,script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/caiyun-weather-clean.js,script-update-interval=86400
+ColorfulCloudsWeatherPro_4 = type=http-response,pattern=^https://wrapper\.cyapi\.cn/v1/activity\?,requires-body=true,max-size=5242880,timeout=10,script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/caiyun-weather-clean.js,script-update-interval=86400
 
 [MITM]
-hostname = %APPEND% *.cyapi.cn, api.caiyunapp.com, cdn-w.caiyunapp.com, *.caiyunapp.com, *.cyapi.com, *.caiyunapp.cn
+hostname = %APPEND% api.caiyunapp.com, *.cyapi.cn
