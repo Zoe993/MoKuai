@@ -1,0 +1,15 @@
+#!name=中国广电净化[墨鱼版]
+#!desc=如果有需要的去除广告的APP，可自行在共享表格中添加需求
+#!category=去广告
+#!author=@ddgksf2013
+#!date=2026-01-19
+
+[Body Rewrite]
+http-response-jq ^https?:\/\/app\.10099\.com\.cn\/contact-web\/api\/content\/qryPosterStand '.data |= map(select(.posterStandName | test("中部业务菜单|导航栏|我的-特色|个人中心|客服")))'
+http-response-jq ^https?:\/\/app\.10099\.com\.cn\/contact-web\/api/content\/qryNavigationMenuList '.data[]?.children |= map(select(.catalogName!="视听"))'
+
+[Map Local]
+^https?:\/\/app\.10099\.com\.cn\/contact-web\/api\/version\/getFlashScreenPage data-type=text data="" status-code=200 header="Content-Type: application/json"
+
+[MITM]
+hostname = %APPEND% app.10099.com.cn

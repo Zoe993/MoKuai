@@ -1,21 +1,13 @@
-#!name=看理想 去广告
-#!desc=看理想 去广告，清理开屏、弹窗与会员页购买区，修正音频下载与播放链路。（由 Stash 覆写转换，源版本 1.0.0，2026-11-16）
-#!category=去广告
-#!author=your98k
-#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Vistopia.png
+#!name=看理想
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=奶思的模块
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/KanLiXiang.png
+#!date=2026-11-11 21:17:23
 
-[Map Local]
-^https?://api\.vistopia\.com\.cn/api/v2/home/advertisement(\?|$) data-type=base64 data="eyJzdGF0dXMiOiJzdWNjZXNzIiwiZGF0YSI6W119" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29u"
-^https?://api\.vistopia\.com\.cn/api/v2/other/pop-up(\?|$) data-type=base64 data="eyJzdGF0dXMiOiJlcnJvciIsImRhdGEiOm51bGx9" status-code=404 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29u"
-
-[Script]
-vistopia-no-ads = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/home/header-new(\?|$),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-no-ads.js,script-update-interval=86400
-vistopia-no-ads_2 = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/other/config(\?|$),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-no-ads.js,script-update-interval=86400
-vistopia-video-compat = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/(reader/(section-detail|detail)|user/home|vip/buy-list|services/play-token(?!\?library_article_id=)),requires-body=true,max-size=8388608,timeout=15,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-video-compat.js,script-update-interval=86400
-vistopia-vip-page = type=http-response,pattern=^https?://shop\.vistopia\.com\.cn/vip_rights(?:\?|$),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-vip-page.js,script-update-interval=86400
-vistopia-download-unlock = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/(services/articles-play-token(\?|$)|content/batch(\?|$)),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-download-unlock.js,script-update-interval=86400
-vistopia-catalog-unlock = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/content/(content-show/\d+|article_list(\?|$)),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-catalog-unlock.js,script-update-interval=86400
-vistopia-profile-clean = type=http-response,pattern=^https?://api\.vistopia\.com\.cn/api/v2/user/profile(\?|$),requires-body=true,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/vistopia-profile-clean.js,script-update-interval=86400
+[URL Rewrite]
+^https?:\/\/api\.vistopia\.com\.cn\/api\/v\d\/home\/advertisement _ reject
 
 [MITM]
-hostname = %APPEND% api.vistopia.com.cn, shop.vistopia.com.cn
+hostname = %APPEND% api.vistopia.com.cn

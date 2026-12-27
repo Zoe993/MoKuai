@@ -1,5 +1,5 @@
 #!name=京东
-#!desc=- 开屏广告\n- 首页｜banner\n- 首页｜活动\n- 首页｜动态icon\n- 首页｜右侧浮动icon\n- 首页｜资质与规则\n- 首页｜顶部背景图\n- 首页｜右上角促销\n- 首页｜顶部标签｜特价\n- 秒送活动弹窗（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、Rule-Hub、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6, Maasea）。
+#!desc=- 开屏广告\n- 首页｜banner\n- 首页｜活动\n- 首页｜动态icon\n- 首页｜右侧浮动icon\n- 首页｜资质与规则\n- 首页｜顶部背景图\n- 首页｜右上角促销\n- 首页｜顶部标签｜特价\n- 秒送活动弹窗（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、Rule-Hub、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、ree.vki.im、hub.kelee.one（RuCu6, Maasea）。
 #!category=ad
 #!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/jd.png
 #!arguments=show_inapp_panel:true, clean_jd_ads:true, top_keep_tejia:true, top_keep_new:false, keep_wallet:false, ms_keep_top_grid:false, ms_keep_subsidy:false, jd_live_layer:true, jd_live_api:(?:), jd_splash_clean:true, jd_splash_image:(?:), manmanbuy_cookie:(?:), jdprice_detail_notify:(?!), jdprice_detail_table:(?:)
@@ -46,6 +46,7 @@ DOMAIN-SUFFIX,kepler.jd.com,REJECT
 DOMAIN-SUFFIX,keplerapi.jd.com,REJECT
 DOMAIN-SUFFIX,mapi.m.jd.com,REJECT
 URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com\/diagnose\?", REJECT
+URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com(?::80)?\/diagnose\?",REJECT,extended-matching
 
 [URL Rewrite]
 ^{{{jd_splash_image}}}https?://storage\.360buyimg\.com/material-video/video/ _ reject
@@ -57,7 +58,6 @@ URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com\/diagnose\?", REJECT
 ^https:\/\/m15\.360buyimg\.com\/mobilecms\/jfs\/t1\/407783\/15\/ _ reject
 ^https:\/\/m\.360buyimg\.com\/mobilecms\/s1125x2436_jfs\/t1\/ _ reject
 ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=getWidgetV1052 _ reject
-^https?:\/\/(bdsp-x|dsp-x)\.jd\.com\/adx\/ _ reject
 
 [Header Rewrite]
 http-request ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com|color\.jddj\.com)/ header-del j-e-c
@@ -81,11 +81,6 @@ http-response-jq https://api.m.jd.com/client.action\?functionId=queryPagePopWind
 http-response-jq https://api.m.jd.com/client.action\?functionId=hours_home '.result.config.startPopupFloor.data=[]'
 http-response-jq ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=lite_advertising(?:&|$) 'if ({{{clean_jd_ads}}} and (type == "object" or type == "array")) then walk(if type == "object" and has("jdLiteAdvertisingVO") then del(.jdLiteAdvertisingVO) else . end) else . end'
 http-response-jq ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com)/client\.action\?$ 'if {{{jd_splash_clean}}} then walk(if type=="object" then (del(.images?,.imagesV2?,.splashImages?,.startImages?,.adImages?,.adList?,.splashAd?) | (if has("showTimesDaily") then .showTimesDaily=0 else . end) | (if has("fixedDisplayTime") then .fixedDisplayTime=0 else . end) | (if has("countdown") then .countdown=0 else . end) | (if has("isNewCarousel") then .isNewCarousel=0 else . end) | (if has("showStartMins") then .showStartMins="999999" else . end) | (if has("requestStartMins") then .requestStartMins="999999" else . end)) else . end) else . end'
-http-response ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=lite_advertising jdLiteAdvertisingVO sooyaaabo
-http-response-jq ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=cart 'del(.cartLocationMap.loc_emptyCartFloor2, .emptyCartRecommendFloor)'
-http-response-jq ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=start '. as $o | try ((if (.images|type)=="array" then .images=[] else . end) | (if (.showTimesDaily|type)=="number" then .showTimesDaily=0 else . end)) catch $o'
-http-response-jq ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=welcomeHome '. as $o | try ((if (.floorList|type)=="array" then .floorList |= map(select(.type as $t | $t == null or (["bottomXview","float","photoCeiling","ruleFloat","searchIcon","topRotate","tabBarAtmosphere"] | index($t) | not))) else . end) | (if (.webViewFloorList|type)=="array" then .webViewFloorList=[] else . end)) catch $o'
-http-response-jq ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=deliverLayer '. as $o | try ((del(.bannerInfo)) | (if (.floors|type)=="array" then .floors |= map(select(.mId as $m | $m == null or (["banner","jdDeliveryBanner"] | index($m) | not))) else . end)) catch $o'
 
 [Map Local]
 ^{{{jd_live_api}}}https?://api\.m\.jd\.com/client\.action\?(?:[^#]*&)?functionId=(?:liveBasicDetailV12010|liveSimpleDetailV1206)(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
@@ -103,12 +98,9 @@ http-response-jq ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=deliver
 ^https?://color\.jddj\.com/client\.action\?(?:[^#]*&)?functionId=search_recommendRanking(?:&|$) data-type=base64 data="eyJjb2RlIjoiMCIsInJlc3VsdCI6W119" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https?://(?:storage\.jd\.com/appcms/\d+homeLabel\w*\.json|storage\.360buyimg\.com/appcartsoa/(?:client/cart_egg_entry|datataro)\.json) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https?://api\.m\.jd\.com/(?:\?loginType=11|client\.action\?functionId=(?:cartCouponRecommendGoods|intelligentRecommendSku|obtainGrowingInfo|recommendShop)) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
-^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=queryMaterialAdverts data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https?:\/\/m\.360buyimg\.com\/mobilecms\/s1125x2436_jfs data-type=text data="" status-code=200 header="Content-Type: application/json"
-^https?:\/\/api\.m\.jd\.com\/\?loginType=11 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(?:cartCouponRecommendGoods|intelligentRecommendSku|obtainGrowingInfo|recommendShop|searchBoxWord|stationPullService|uniformRecommend) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) data-type=text data="{}" status-code=200
 (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action\?(?:[^#?&]+&)*functionId=(searchBoxWord|stationPullService|uniformRecommend[06])(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://api\.m\.jd\.com/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
@@ -120,6 +112,7 @@ jd-price-detail-notify = type=http-request,pattern=^{{{jdprice_detail_notify}}}h
 jd-price-detail-embed-table = type=http-response,pattern=^{{{jdprice_detail_table}}}https?://in\.m\.jd\.com/product/graphext/\d+\.html,requires-body=true,max-size=2097152,timeout=15,script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js,script-update-interval=86400
 京东 = type=http-response, pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/jingdong/jingdong.js, requires-body=true, timeout=60
 移除京东广告 = type=http-response, pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://kelee.one/Resource/JavaScript/JD/JD_remove_ads.js, requires-body=true
+jd-adblock = type=http-response, pattern=(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action(?:\?|$), script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/jd.js?v=a8c2ac0c50f1, requires-body=true, timeout=5, max-size=2097152
 JD_remove_ads = type=http-response, pattern=^https://api\.m\.jd\.com/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://hub.kelee.one/js/JD/JD_remove_ads.js, requires-body=true
 
 [MITM]

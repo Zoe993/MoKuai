@@ -6,9 +6,6 @@
 #!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/AppIcons/Image/App/One.png
 #!date=2026-07-13
 
-[URL Rewrite]
-^https?:\/\/((?:\w*api|jmtp)[\w\.-]+\.com)\/v2\.5\/(.+) https://one-api.zzxu.de/one/$1/v2.5/$2 header
-
 [Script]
 QX = type=http-request, pattern=^https?:\/\/((?:\w*api|jmtp)[\w\.-]+\.com)\/v2\.5\/(.+), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/One/JS/JS-2/QX.js, requires-body=true
 

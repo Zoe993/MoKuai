@@ -6,7 +6,7 @@
 #!date=2026-05-30
 
 [Script]
-GitRawAutoCDN = type=http-request, pattern=^https?://raw\.githubusercontent\.com/.+, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/GitRawAutoCDN/JS/GitRawAutoCDN.js, requires-body=true, timeout=5
+GitRawAutoCDN = type=http-request, pattern=https?://raw\.githubusercontent\.com/.+, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/GitRawAutoCDN/JS/GitRawAutoCDN.js
 
 [MITM]
 hostname = %APPEND% raw.githubusercontent.com

@@ -1,0 +1,115 @@
+// Telegram link routing for Stash. Derived from sooyaaabo's Telegram.redirect.js.
+// Conversion rules: https://core.telegram.org/api/links
+// No external requests, persistence, or private URLs in logs.
+(function () {
+  var VERSION = '1.1.0';
+  var MAPPING = {Telegram:'tg', Swiftgram:'sg', Nagram:'na', Turrit:'turrit', iMe:'ime', Nicegram:'ng', Lingogram:'lingo'};
+  var RESERVED = /^(?:addemoji|addlist|addstickers|addstyle|addtheme|addcollection|auction|auth|bg|boost|c|call|confirmphone|contact|giftcode|invoice|iv|joinchat|login|m|nft|proxy|s|setlanguage|share|socks|msg|a|k|z|web|apps)$/i;
+  var ALLOWED_QUERY = /^(?:start|startgroup|startchannel|startapp|startattach|attach|choose|admin|game|mode|profile|direct|text|videochat|livestream|voicechat|thread|comment|single|t|task|option|boost|ref|collection)$/;
+
+  function queryTail(raw, used) {
+    var kept = [];
+    raw.split('&').forEach(function (part) {
+      if (!part) return;
+      var key = decodeURIComponent(part.split('=')[0].replace(/\+/g, ' '));
+      if (ALLOWED_QUERY.test(key) && used.indexOf(key) < 0) {
+        // Keep encoded values as-is; never splice a decoded value into a URL.
+        if (/[\x00-\x20\x7f]/.test(part) || /%(?![0-9a-f]{2})/i.test(part)) throw new Error('bad query');
+        kept.push(part);
+        used.push(key);
+      }
+    });
+    return kept.length ? '&' + kept.join('&') : '';
+  }
+
+  function convert(raw, scheme) {
+    var match = raw.match(/^https?:\/\/(?:t\.me|telegram\.me|telegram\.dog)(?::(?:80|443))?(\/[^#]*)?(?:#.*)?$/i);
+    if (!match) return null;
+    var rest = match[1] || '/';
+    var pos = rest.indexOf('?');
+    var query = pos < 0 ? '' : rest.slice(pos + 1);
+    var path = pos < 0 ? rest : rest.slice(0, pos);
+    // A trailing slash is valid; empty middle components are not.
+    path = path.replace(/\/$/, '');
+    var parts = path.slice(1).split('/').map(function (part) {return decodeURIComponent(part);});
+    if (parts[0] === 's') {
+      if (parts.length < 2 || parts.length > 3 || RESERVED.test(parts[1]) || !/^[A-Za-z0-9_]{1,32}$/.test(parts[1]) || (parts.length === 3 && !/^\d+$/.test(parts[2]))) return null;
+      parts.shift();
+    }
+    if (!parts.length || parts.some(function (part) {return !part || /[\x00-\x20\x7f/#?&=]/.test(part);})) return null;
+    var first = parts[0], target = '', used = [], kind = '';
+    var invite = /^[A-Za-z0-9_-]+$/;
+    var username = /^[A-Za-z0-9_]{1,32}$/;
+    var numeric = /^\d+$/;
+    function build(action, values, type) {
+      var pairs = [];
+      Object.keys(values).forEach(function (key) {pairs.push(key + '=' + encodeURIComponent(values[key])); used.push(key);});
+      target = scheme + '://' + action + '?' + pairs.join('&');
+      kind = type;
+    }
+    if (first.charAt(0) === '+' && parts.length === 1 && invite.test(first.slice(1))) {
+      var token = first.slice(1);
+      if (numeric.test(token)) build('resolve', {phone:token}, 'phone');
+      else build('join', {invite:token}, 'invite');
+    } else if (first === 'joinchat' && parts.length === 2 && invite.test(parts[1])) {
+      build('join', {invite:parts[1]}, 'invite');
+    } else if (first === 'c' && (parts.length === 3 || parts.length === 4) && parts.slice(1).every(function (p) {return numeric.test(p);})) {
+      var privateValues = {channel:parts[1], post:parts[parts.length - 1]};
+      if (parts.length === 4) privateValues.thread = parts[2];
+      build('privatepost', privateValues, 'privatepost');
+    } else if (/^(?:addstickers|addemoji|addlist|setlanguage)$/.test(first) && parts.length === 2 && invite.test(parts[1])) {
+      var key = first === 'addlist' ? 'slug' : first === 'setlanguage' ? 'lang' : 'set';
+      var values = {}; values[key] = parts[1];
+      build(first, values, first);
+    } else if (!RESERVED.test(first) && username.test(first)) {
+      var publicValues = {domain:first};
+      if (parts.length === 2 && numeric.test(parts[1])) publicValues.post = parts[1];
+      else if (parts.length === 3 && numeric.test(parts[1]) && numeric.test(parts[2])) {
+        publicValues.post = parts[2]; publicValues.thread = parts[1];
+      } else if (parts.length === 3 && parts[1] === 's' && numeric.test(parts[2])) publicValues.story = parts[2];
+      else if (parts.length === 2 && /^[A-Za-z0-9_]+$/.test(parts[1]) && /(?:^|&)startapp(?:=|&|$)/.test(query)) publicValues.appname = parts[1];
+      else if (parts.length !== 1) return null;
+      build('resolve', publicValues, publicValues.post ? 'post' : 'resolve');
+    } else return null;
+    // Only resolve accepts user/bot options; invite and set links need no extra query.
+    if (target.indexOf('://resolve?') >= 0 || kind === 'privatepost') target += queryTail(query, used);
+    return {url:target, kind:kind};
+  }
+
+  function htmlEscape(value) {
+    return value.replace(/[&<>"']/g, function (c) {return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+  }
+  function page(client, target) {
+    return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>打开 ' + htmlEscape(client) + '</title>' +
+      '<style>body{font:17px -apple-system,sans-serif;max-width:420px;margin:18vh auto;padding:24px;line-height:1.65;color:#202124;background:#f5f7fa}h1{font-size:26px}a{display:block;background:#1677df;color:white;text-align:center;padding:13px;border-radius:12px;text-decoration:none}p{color:#5e6672;font-size:15px}</style>' +
+      '<h1>使用 ' + htmlEscape(client) + ' 打开</h1><p>若浏览器拦截自动跳转，请点击下方按钮并允许打开 App。</p><a href="' + htmlEscape(target) + '">打开 ' + htmlEscape(client) + '</a><p>请确认已安装该客户端；如果没有响应，请将当前链接在 Safari 中打开后再试。</p></html>';
+  }
+
+  var output = {};
+  try {
+    var rawArgument = typeof $argument === 'string' ? $argument.trim() : '';
+    var options = rawArgument.charAt(0) === '{' ? JSON.parse(rawArgument) : {tgapp:rawArgument || 'Telegram'};
+    var client = options.tgapp;
+    var mode = options.open_mode || 'redirect';
+    if (!Object.prototype.hasOwnProperty.call(MAPPING, client) || !/^(?:redirect|page)$/.test(mode)) throw new Error('invalid arguments');
+    var method = ($request.method || 'GET').toUpperCase();
+    var link = /^(?:GET|HEAD)$/.test(method) ? convert($request.url, MAPPING[client]) : null;
+    if (link) {
+      var headers = {'Cache-Control':'no-store, no-cache, must-revalidate', Pragma:'no-cache', Expires:'0'};
+      if (mode === 'page') {
+        headers['Content-Type'] = 'text/html; charset=utf-8';
+        headers['Content-Security-Policy'] = "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+        headers['Referrer-Policy'] = 'no-referrer';
+        output = {response:{status:200, headers:headers, body:method === 'HEAD' ? '' : page(client, link.url)}};
+      } else {
+        headers.Location = link.url;
+        output = {response:{status:307, headers:headers, body:''}};
+      }
+      console.log('[Telegram.Redirect] v' + VERSION + ' client=' + client + ' mode=' + mode + ' type=' + link.kind);
+    }
+  } catch (error) {
+    // Do not log the input URL, argument, invite hash, or query contents.
+    console.log('[Telegram.Redirect] v' + VERSION + ' skipped: invalid arguments or URL');
+  }
+  $done(output);
+}());
