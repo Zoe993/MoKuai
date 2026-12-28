@@ -1,5 +1,5 @@
 #!name=高德地图
-#!desc=过滤高德地图开屏广告，页面推广，精简我的页面。 融合来源：BOBO Module Hub（可莉🅥, RuCu6, kokoryh, kelv1n1n）、hub.kelee.one（可莉🅥）、Rule-Hub、son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）、son.zhiaon.top（bunizao）、son.zhiaon.top（Servant9527）。
+#!desc=过滤高德地图开屏广告，页面推广，精简我的页面。 融合来源：BOBO Module Hub（可莉🅥, RuCu6, kokoryh, kelv1n1n）、hub.kelee.one（可莉🅥）、ddgksf2013.top（ddgksf2013）、Rule-Hub、son.zhiaon.top（奶思）、qsoyq/stash（qsoyq）、son.zhiaon.top（bunizao）、son.zhiaon.top（Servant9527）。
 #!category=🐹 BOBO AD
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md], RuCu6[https://github.com/RuCu6], kokoryh[https://github.com/kokoryh], kelv1n1n[https://github.com/kelv1n1n]
 #!homepage=https://apps.apple.com/app/id461703208
@@ -11,10 +11,12 @@
 force-http-engine-hosts = %APPEND% amdc.m.taobao.com:80
 
 [Rule]
-AND, ((URL-REGEX, "^http:\/\/.+\/amdc\/mobileDispatch"), (USER-AGENT, "AMapiPhone*")), REJECT
+AND,((URL-REGEX,"^http:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"AMapiPhone*")),REJECT
 DOMAIN, amap-aos-info-nogw.amap.com, REJECT
 DOMAIN, free-aos-cdn-image.amap.com, REJECT
 DOMAIN-SUFFIX, v.smtcdns.com, REJECT
+AND, ((URL-REGEX, "^http:\/\/.+\/amdc\/mobileDispatch"), (USER-AGENT, "AMapiPhone*")), REJECT
+DOMAIN-SUFFIX,optimus-ads.amap.com,DIRECT
 AND,((DOMAIN-SUFFIX,amap.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,amap.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 AND,((URL-REGEX,^http://.+/amdc/mobileDispatch),(USER-AGENT,AMapiPhone*)),REJECT
@@ -27,7 +29,6 @@ DOMAIN,icloud-amap.com,REJECT
 DOMAIN,logs.amap.com,REJECT
 DOMAIN-SUFFIX,dualstack-logs.amap.com,REJECT
 DOMAIN-SUFFIX,logs.amap.com,REJECT
-DOMAIN-SUFFIX,optimus-ads.amap.com,REJECT
 DOMAIN-SUFFIX,page.amap.com,REJECT
 DOMAIN,optimus-ads.amap.com.w.alikunlun.com,REJECT
 DOMAIN-SUFFIX,shouji.sougou.com,REJECT
@@ -35,18 +36,19 @@ DOMAIN,u51.me,REJECT
 DOMAIN-SUFFIX,u51.me,REJECT
 
 [URL Rewrite]
+^https?:\/\/.*\.amap\.com\/ws\/asa\/ads_attribution _ reject
 ^https?:\/\/m5\.amap\.com\/ws\/valueadded\/ _ reject
 ^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt _ reject
 https://ai.amap.com/v1/ai_rec/home_qs _ reject
-^https?:\/\/.*\.amap\.com\/ws\/asa\/ads_attribution _ reject
 
 [Header Rewrite]
 http-response ^https://(?:m5|m5-zb|info|ai|render|amap-aos-info-nogw)\.amap\.com/ header-del alt-svc
 
 [Body Rewrite]
-http-response-jq ^https:\/\/m5\.amap\.com\/ws\/shield\/search_business\/process\/marketingOperationStructured\? 'del(.data.tipsOperationLocation, .obj.data.resourcePlacement)'
-http-response-jq ^https:\/\/m5\.amap\.com\/ws\/shield\/search_poi\/homepage\? 'del(.history_tags)'
-http-response-jq ^https:\/\/m5-zb\.amap\.com\/ws\/sharedtrip\/taxi\/order_detail_car_tips\? 'del(.data.carTips.data.popupInfo)'
+http-response-jq ^https:\/\/m5\.amap\.com\/ws\/shield\/search_business\/process\/marketingOperationStructured\? 'delpaths([["data","tipsOperationLocation"]])'
+http-response-jq ^https:\/\/m5\.amap\.com\/ws\/shield\/search_business\/process\/marketingOperationStructured\? 'delpaths([["obj","data","resourcePlacement"]])'
+http-response-jq ^https:\/\/m5\.amap\.com\/ws\/shield\/search_poi\/homepage\? 'delpaths([["history_tags"]])'
+http-response-jq ^https:\/\/m5-zb\.amap\.com\/ws\/sharedtrip\/taxi\/order_detail_car_tips\? 'delpaths([["data","carTips","data","popupInfo"]])'
 http-response-jq ^https:\/\/m5\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/ '.data.aiNativeV16={"status":1,"version":"","value":""}|.data.aiNative1520={"status":1,"version":"","value":""}|.data.ai_agent_enter_style_cursor={"status":1,"version":"","value":""}|.data.ai_scenes={"status":1,"version":"","value":""}|.data.aiNativeRC06={"status":1,"version":"","value":""}|.data.plan_ai={"status":1,"version":"","value":""}|.data.ai_native_smart_island={"status":1,"version":"","value":""}|.data.llm={"status":2,"version":"","value":""}'
 http-response-jq ^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? 'del(.data.adStatementConfig, .data.adCustomerRetainArchitecture, .data.adImEntryConfig, .data.adVenueConfig, .data.adPerfSwitch, .data.EndNaviC3AdCard, .data.infoCpcReport, .data.hotsaleConfig, .data.marketing_resource_config, .data.coupon_risk_asac, .data.commonCouponSceneLog, .data.sug_coupon_opt, .data.giftEntryConfig, .data.splashscreen, .data.SplashScreenControl, .data.splashview_config, .data.feedback_banner, .data.TrainOrderBanner, .data.nearby_business_popup, .data.shortcut_popup_frequency, .data.tel_retention_popup, .data.hotel_activity, .data.taxi_activity, .data.hotel_privilege, .data.sportsActivityConfig, .data.activity_qingke_contry_control, .data["920bestwishes"], .data.custom_consultdata.widget_guide, .data.free_ride, .data.homepage_resource_config, .data.home_message_guide, .data.hotel_tipsicon, .data.sur_bar, .data.nearby_map_entry_guide, .data.comment_info, .data.small_biz_index, .data.small_biz_fun, .data.setpagesearch, .data.wallet)'
 http-response-jq ^https://m5\.amap\.com/ws/shield/dsp/profile/index/nodefaasv3\? 'del(.data.tipData, .data.wallet) | .data.cardList |= map(select(.dataKey == "MineNewFootprintCard" or .dataKey == "MineNewBEntranceCardV4")) | (.data.cardList[] | select(.dataKey == "MineNewBEntranceCardV4") | .content.entranceList_1) |= map(select(.id == 7 or .id == 8 or .id == 10 or .id == 17)) | (.data.cardList[] | select(.dataKey == "MineNewBEntranceCardV4") | .content.entranceList_2) |= map(select(.id == 32 or .id == 4 or .id == 9 or .id == 16 or .id == 14))'
@@ -77,20 +79,20 @@ http-response-jq https://m5.amap.com/ws/message/notice/list '.data.noticeList=[]
 http-response-jq https://info.amap.com/ws/c3frontend/af-search/search '.data.modules.quickLink.data.list=[]'
 
 [Map Local]
-^https:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/m5\.amap\.com\/ws\/aos\/main\/page\/product\/list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/m5\.amap\.com\/ws\/shield\/search\/new_hotword\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/card-service-(?:car-end|route-plan) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/m5\.amap\.com\/ws\/shield\/search_poi\/tips_adv\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/oss\.amap\.com\/ws\/banner\/lists\/\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/(?:main-page-assets|main-page-location|ridewalk-end-fc|usr-profile-fc\/homeV2) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/m5\.amap\.com\/ws\/(?:mapapi\/hint_text\/offline_data|message\/notice\/list|shield\/search\/new_hotword) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/m5\.amap\.com\/ws\/shield\/scene\/recommend\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/m5\.amap\.com\/ws\/valueadded\/weather\/v2\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/sns\.amap\.com\/ws\/msgbox\/pull_mp\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/m5-zb\.amap\.com\/ws\/boss\/(?:order\/car\/(?:feedback\/get_card_questions|feedback\/viptips|king_toolbox_car_bubble|remark\/satisfactionConf|rights_information)|tips\/onscene_visual_optimization) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https:\/\/m5-zb\.amap\.com\/ws\/boss\/(?:pay\/web\/paySuccess\/info\/request|transportation\/diversion\/resource\/driving) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m5\.amap\.com\/ws\/aos\/main\/page\/product\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m5\.amap\.com\/ws\/shield\/search\/new_hotword\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/card-service-(?:car-end|route-plan) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m5\.amap\.com\/ws\/shield\/search_poi\/tips_adv\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/oss\.amap\.com\/ws\/banner\/lists\/\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/(?:main-page-assets|main-page-location|ridewalk-end-fc|usr-profile-fc\/homeV2) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m5\.amap\.com\/ws\/(?:mapapi\/hint_text\/offline_data|message\/notice\/list|shield\/search\/new_hotword) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m5\.amap\.com\/ws\/shield\/scene\/recommend\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m5\.amap\.com\/ws\/valueadded\/weather\/v2\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/sns\.amap\.com\/ws\/msgbox\/pull_mp\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m5-zb\.amap\.com\/ws\/boss\/(?:order\/car\/(?:feedback\/get_card_questions|feedback\/viptips|king_toolbox_car_bubble|remark\/satisfactionConf|rights_information)|tips\/onscene_visual_optimization) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m5-zb\.amap\.com\/ws\/boss\/(?:pay\/web\/paySuccess\/info\/request|transportation\/diversion\/resource\/driving) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://m5\.amap\.com/ws/valueadded/alimama/splash_screen\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://m5\.amap\.com/ws/faas/amap-navigation/main-page-assets\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://m5\.amap\.com/ws/faas/amap-navigation/main-page-aiqs\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
@@ -98,6 +100,13 @@ http-response-jq https://info.amap.com/ws/c3frontend/af-search/search '.data.mod
 ^https://m5-zb\.amap\.com/ws/promotion-web/resource(/home)?\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://m5\.amap\.com/ws/info_bff/rankingCard\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://m5\.amap\.com/ws/shield/search_business/process/marketingOperationStructured\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/.*\.amap\.com\/ws\/aos\/alimama\/splash_screen data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/.*\.amap\.com\/v\d\/ai_rec\/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/card-service-route-plan\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/.*\.amap\.com\/ws\/boss\/order_web\/\w{8}_information data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/.*\.amap\.com\/ws\/shield\/scene\/recommend data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/.*\.amap\.com\/uploadimg\/\w+\.gif data-type=tiny-gif status-code=200
+^https?:\/\/.*\.amap\.com\/ws\/valueadded\/weather data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://(?:amap-aos-info-nogw\.amap\.com/ws/aos/alimama/splash_screen_rt|render\.amap\.com/ws/render/api/data|ai\.amap\.com/v1/ai_rec/nav_start) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https://m5-zb\.amap\.com/ws/(?:promotion-web/resource/home|fluorite/resource|boss/(?:order/car/(?:remark/satisfactionConf|feedback/get_card_questions)|pay/web/paySuccess/info/request|transportation/diversion/resource/(?:driving|bus_only_refresh))) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https://m5\.amap\.com/ws/(?:info_bff/rankingCard|shield/(?:search_business/process/marketingOperationStructured|search_poi/tips_adv)|aos/activity/bus/sign/task|aos_public_travel/recommend_plan|faas/amap-navigation/main-page-assets) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
@@ -113,25 +122,44 @@ http-response-jq https://info.amap.com/ws/c3frontend/af-search/search '.data.mod
 (?i)^https:\/\/m5\.amap\.com\/ws\/shield\/search_business\/process\/marketingOperationStructured\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-Amap = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/aos\/perception\/publicTravel\/beforeNavi\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body = true, tag = [高德地图]移除路线规划推广, requires-body=true
-Amap_2 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/bus\/plan\/integrate\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body = true, tag = [高德地图]移除路线规划、导航结束页推广, requires-body=true
-Amap_3 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/c3frontend\/(?:af-(?:hotel|launch)\/page\/main|af-nearby\/nearby), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body = true, tag = [高德地图]移除导航详情页底部酒店、处理附近页, requires-body=true
-Amap_4 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/perception\/drive\/(?:routeInfo|routePlan), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body = true, tag = [高德地图]移除路线规划推广, requires-body=true
-Amap_5 = type=http-response, pattern=^https:\/\/(?:info|m5)\.amap\.com\/ws\/shield\/search\/(?:common\/coupon\/info|poi\/detail), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body = true, tag = [高德地图]移除导航详情页推广, requires-body=true
-Amap_6 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/shield\/search_bff\/hotword\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body = true, tag = [高德地图]移除搜索栏推广, requires-body=true
-Amap_7 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/shield\/search_poi\/(?:mps|search\/sp|sug|tips_operation_location), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body = true, tag = [高德地图]移除搜索详情页推广, requires-body=true
-Amap_8 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/(?:card-service-plan-home|main-page), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body = true, tag = [高德地图]移除首页推广, requires-body=true
-Amap_9 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body = true, tag = [高德地图]移除首页推广, requires-body=true
-Amap_10 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaasv3\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body = true, tag = [高德地图]移除我的页面推广, requires-body=true
-Amap_11 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/shield\/search\/nearbyrec_smart\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body = true, tag = [高德地图]移除附近页推广, requires-body=true
-Amap_12 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body = true, tag = [高德地图]移除开屏广告, requires-body=true
-Amap_13 = type=http-response, pattern=^https:\/\/m5-zb\.amap\.com\/ws\/boss\/(?:car\/order\/content_info|order_web\/friendly_information), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body = true, tag = [高德地图]移除打车页推广卡片、弹窗, requires-body=true
-Amap_14 = type=http-response, pattern=^https:\/\/m5-zb\.amap\.com\/ws\/promotion-web\/resource(\/home)?\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body = true, tag = [高德地图]移除打车页红点角标、天气图标, requires-body=true
-amap = type=http-response, pattern=^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/main-page, script-path=https://github.com/ddgksf2013/Scripts/raw/master/amap.js, requires-body=true, max-size=3145728, script-update-interval=0
-amap_2 = type=http-response, pattern=^https?:\/\/.*\.amap\.com\/ws\/valueadded\/alimama\/splash_screen, script-path=https://github.com/ddgksf2013/Scripts/raw/master/amap.js, requires-body=true, max-size=3145728, script-update-interval=0
-amap_3 = type=http-response, pattern=^https?:\/\/.*\.amap\.com\/ws\/msgbox\/pull, script-path=https://github.com/ddgksf2013/Scripts/raw/master/amap.js, requires-body=true, max-size=3145728, script-update-interval=0
-amap_4 = type=http-response, pattern=^https?:\/\/.*\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaas, script-path=https://github.com/ddgksf2013/Scripts/raw/master/amap.js, requires-body=true, max-size=3145728, script-update-interval=0
-amap_5 = type=http-response, pattern=^https?:\/\/.*\.amap\.com\/ws\/shield\/search\/new_hotword, script-path=https://github.com/ddgksf2013/Scripts/raw/master/amap.js, requires-body=true, max-size=3145728, script-update-interval=0
+[高德地图]移除路线规划推广 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/aos\/perception\/publicTravel\/beforeNavi\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+[高德地图]移除路线规划、导航结束页推广 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/bus\/plan\/integrate\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+[高德地图]移除导航详情页底部酒店、处理附近页 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/c3frontend\/(?:af-(?:hotel|launch)\/page\/main|af-nearby\/nearby), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+[高德地图]移除路线规划推广_2 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/perception\/drive\/(?:routeInfo|routePlan), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+[高德地图]移除导航详情页推广 = type=http-response, pattern=^https:\/\/(?:info|m5)\.amap\.com\/ws\/shield\/search\/(?:common\/coupon\/info|poi\/detail), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+[高德地图]移除搜索栏推广 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/shield\/search_bff\/hotword\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+[高德地图]移除搜索详情页推广 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/shield\/search_poi\/(?:mps|search\/sp|sug|tips_operation_location), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+[高德地图]移除首页推广 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/(?:card-service-plan-home|main-page), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+[高德地图]移除首页推广_2 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+[高德地图]移除我的页面推广 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaasv3\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+[高德地图]移除附近页推广 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/shield\/search\/nearbyrec_smart\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+[高德地图]移除开屏广告 = type=http-response, pattern=^https:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+[高德地图]移除打车页推广卡片、弹窗 = type=http-response, pattern=^https:\/\/m5-zb\.amap\.com\/ws\/boss\/(?:car\/order\/content_info|order_web\/friendly_information), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+[高德地图]移除打车页红点角标、天气图标 = type=http-response, pattern=^https:\/\/m5-zb\.amap\.com\/ws\/promotion-web\/resource(\/home)?\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+Amap = type=http-response, pattern=https:\/\/m5\.amap\.com\/ws\/aos\/perception\/publicTravel\/beforeNavi\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+Amap_2 = type=http-response, pattern=https:\/\/m5\.amap\.com\/ws\/bus\/plan\/integrate\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+Amap_3 = type=http-response, pattern=https:\/\/m5\.amap\.com\/ws\/c3frontend\/(?:af-(?:hotel|launch)\/page\/main|af-nearby\/nearby), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+Amap_4 = type=http-response, pattern=https:\/\/m5\.amap\.com\/ws\/perception\/drive\/(?:routeInfo|routePlan), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+Amap_5 = type=http-response, pattern=https:\/\/(?:info|m5)\.amap\.com\/ws\/shield\/search\/(?:common\/coupon\/info|poi\/detail), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+Amap_6 = type=http-response, pattern=https:\/\/m5\.amap\.com\/ws\/shield\/search_bff\/hotword\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+Amap_7 = type=http-response, pattern=https:\/\/m5\.amap\.com\/ws\/shield\/search_poi\/(?:mps|search\/sp|sug|tips_operation_location), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+Amap_8 = type=http-response, pattern=https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/(?:card-service-plan-home|main-page), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+Amap_9 = type=http-response, pattern=https:\/\/m5\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+Amap_10 = type=http-response, pattern=https:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaasv3\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+Amap_11 = type=http-response, pattern=https:\/\/m5\.amap\.com\/ws\/shield\/search\/nearbyrec_smart\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+Amap_12 = type=http-response, pattern=https:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+Amap_13 = type=http-response, pattern=https:\/\/m5-zb\.amap\.com\/ws\/boss\/(?:car\/order\/content_info|order_web\/friendly_information), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+Amap_14 = type=http-response, pattern=https:\/\/m5-zb\.amap\.com\/ws\/promotion-web\/resource(\/home)?\?, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Amap/JS/Amap.js, requires-body=true
+amdc = type=http-response, pattern=^http:\/\/amdc\.m\.taobao\.com, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js, requires-body=true
+amap = type=http-response, pattern=^https?:\/\/.*\.amap\.com\/ws\/message\/notice\/list, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true
+amap_2 = type=http-response, pattern=^https?:\/\/.*\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true
+amap_3 = type=http-response, pattern=^https?:\/\/.*\.amap\.com\/ws\/shield\/search\/nearbyrec_smart, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true
+amap_4 = type=http-response, pattern=^https?:\/\/.*\.amap\.com\/ws\/promotion-web\/resource, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true
+amap_5 = type=http-response, pattern=^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/main-page, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true
+amap_6 = type=http-response, pattern=^https?:\/\/.*\.amap\.com\/ws\/valueadded\/alimama\/splash_screen, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true
+amap_7 = type=http-response, pattern=^https?:\/\/.*\.amap\.com\/ws\/msgbox\/pull, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true
+amap_8 = type=http-response, pattern=^https?:\/\/.*\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaas, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true
+amap_9 = type=http-response, pattern=^https?:\/\/.*\.amap\.com\/ws\/shield\/search\/new_hotword, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% *.amap.com, *amap.com

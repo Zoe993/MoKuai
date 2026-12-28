@@ -1,5 +1,5 @@
 #!name=淘宝
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、son.zhiaon.top（MeChenCC）、ree.vki.im、hub.kelee.one（RuCu6）、gholts/surge（gholts）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（zhiaon）、qsoyq/stash（qsoyq）。
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、son.zhiaon.top（MeChenCC）、ree.vki.im、hub.kelee.one（RuCu6）、gholts/surge（gholts）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（zhiaon）、qsoyq/stash（qsoyq）。
 #!category=奶思的模块
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -50,6 +50,7 @@ DOMAIN, hudong.alicdn.com, REJECT
 DOMAIN, ut.taobao.com, REJECT
 DOMAIN,ifs.tanx.com,REJECT
 AND,((URL-REGEX,"^http:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"%E6%B7%98%E5%AE%9D*")),REJECT
+AND,((URL-REGEX,^http://.+[/]amdc/mobileDispatch),(USER-AGENT,%E6%B7%98%E5%AE%9D.*)),REJECT
 
 [URL Rewrite]
 ^https:\/\/g\.alicdn\.com\/mtb\/icart\/1\.255\.0\/weex\/cart\.v2[01]\.wlm(?:\?.*)?$ https://g.alicdn.com/mtb/icart/1.255.0/weex/cart.js?tb_clean=7 302
@@ -121,6 +122,8 @@ http-response ^https:\/\/(?:poplayer\.template\.alibaba\.com\/popcdn\/2\/config\
 ^https:\/\/heic\.alicdn\.com\/imgextra\/i\d\/[A-Za-z0-9_!]+-\d+-tps-\d+-\d+\.jpg_\d+x\d*q\d+\.jpg_\.heic$ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https:\/\/heic\.alicdn\.com\/imgextra\/i\d\/\d*\/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https?:\/\/gw\.alicdn\.com\/imgextra\/i\d+\/[^\/]+_!!\d+-\d+-tps-(720-1280|1080-1920|1125-1602|1242-2208)\.(jpg|png|jpeg)_[^\/]+\.webp data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://heic\.alicdn\.com/imgextra/i\d/(?:[A-Za-z0-9_!]+-\d+-tps-\d+-\d+\.(?:png|jpg)_\d+x\d+q\d+\.jpg_\.heic$|\d*/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://gw\.alicdn\.com/imgextra/i\d+/[^/]+_!!\d+-\d+-tps-(?:720-1280|1080-1920|1125-1602|1242-2208)\.(?:jpg|png|jpeg)_[^/]+\.webp data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [Script]
 淘宝 = type=http-response, pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/myBlockAds.js, requires-body=true, timeout=60,enable={{{tcbc_enable}}}

@@ -12,7 +12,7 @@ DOMAIN,ad.360in.com,REJECT
 DOMAIN,exp.360in.com,REJECT
 
 [Script]
-ProCamera = type=http-response, pattern=https:\/\/buy\.itunes\.apple\.com\/verifyReceipt, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/ProCamera/JS/JS-1/ProCamera.js, requires-body=true, timeout=60
+ProCamera = type=http-response, pattern=https:\/\/buy\.itunes\.apple\.com\/verifyReceipt, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/ProCamera/JS/JS-1/ProCamera.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% buy.itunes.apple.com

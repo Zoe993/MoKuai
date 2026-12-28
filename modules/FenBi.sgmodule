@@ -1,41 +1,20 @@
-#!name=粉笔去广告
-#!desc=移除开屏广告、弹窗广告、悬浮广告、热门搜索，移除底栏皮肤，精简我的页面。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）。
+#!name=粉笔 去广告
+#!desc=粉笔网横幅、红点提醒、热搜词、会员入口与 AI 引导等纯声明式拦截与清洗，支持开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
 #!category=去广告
-#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
-#!homepage=https://apps.apple.com/app/id584660358
-#!icon=https://hub.kelee.one/icons/app/FenBi.png
-#!date=2026-10-02 13:57:49
-#!arguments=ffbi_enable:true
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/FenBi.png
+#!arguments=clean_banner_nav:true
+#!arguments-desc=clean_banner_nav: 移除推荐轮播与底栏动态图标，true 开 / false 关。
 
 [Body Rewrite]
-http-response-jq ^https://hera-webapp\.fenbi\.com/(iphone|ipad)/recommend/info\? 'del(.data.rollingBanner)'
-http-response-jq ^https://ke\.fenbi\.com/(iphone|ipad)/v3/apps/config\? 'del(.data.bottomIconInfos.position.iconDefaultUrl, .data.bottomIconInfos.position.iconSelectedUrl, .data.bottomIconInfos.position.nightModeIconDefaultUrl, .data.bottomIconInfos.position.nightModeIconSelectedUrl)'
+http-response-jq ^https://hera-webapp\.fenbi\.com/(?:iphone|ipad)/recommend/info\? 'if ({{{clean_banner_nav}}} and type == "object" and (.data | type) == "object") then .data |= del(.rollingBanner) else . end'
+http-response-jq ^https://ke\.fenbi\.com/(?:iphone|ipad)/v3/apps/config\? 'if ({{{clean_banner_nav}}} and type == "object" and (.data | type) == "object" and (.data.bottomIconInfos | type) == "object" and (.data.bottomIconInfos.position | type) == "object") then .data.bottomIconInfos.position |= del(.iconDefaultUrl, .iconSelectedUrl, .nightModeIconDefaultUrl, .nightModeIconSelectedUrl) else . end'
 
 [Map Local]
-^https://keapi\.fenbi\.com/app/(iphone|ipad)/position_resource/get_banners\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://market-api\.fenbi\.com/(iphone|ipad)/v1/assistant/info\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://keapi\.fenbi\.com/app/(iphone|ipad)/position_resource/get_home_banners\?.*position_resource_type=1 data-type=base64 data=anNvbiIsICJ7XCJjb2RlXCI6MSxcIm1zZ1wiOlwiXCIsXCJkYXRhXCI6e1wicG9zaXRpb25SZXNvdXJjZVR5cGVcIjoxLFwicGF5bG9hZFwiOntcIml0ZW1zXCI6W3tcImlkXCI6MTc4NjgsXCJjb3Vyc2VTZXRJZFwiOjIsXCJjb250ZW50XCI6XCLlprnlrZDlm75cIixcImltYWdlVXJsXCI6XCJodHRwczovL2kuaW0uZ2UvMjAyNS8xMS8yNC80RHJWcDAubW0ucG5nXCIsXCJ1cmxcIjpcIm51bGxcIixcInJlZGlyZWN0VHlwZVwiOjEsXCJvcmRpbmFsXCI6OCxcImNyZWF0ZWRUaW1lXCI6MTc0Njc5OTE0NDM4MyxcInN0YXJ0VGltZVwiOjE3NTk4NTAxNzEwMDAsXCJlbmRUaW1lXCI6NDA3MDg4MDAwMDAwMCxcInR5cGVcIjowLFwiYml6VHlwZVwiOjR9XSxcImNvdW50XCI6MX19fSIsIDIwMA== status-code=200
-^https://keapi\.fenbi\.com/app/(iphone|ipad)/position_resource/get_home_banners\?.*position_resource_type=2 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://keapi\.fenbi\.com/app/iphone/\w+/reddot\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://ke\.fenbi\.com/(iphone|ipad)/v3/timetable/today_with_public_episodes\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://hera-webapp\.fenbi\.com/(iphone|ipad)/topic/hotquery/list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://hera-webapp\.fenbi\.com/(iphone|ipad)/explore/consts\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://hera-webapp\.fenbi\.com/(iphone|ipad)/announcement/hotquery/list\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://ke\.fenbi\.com/(iphone|ipad)/v3/user_member/entry\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://market-api\.fenbi\.com/(iphone|ipad)/v1/assistant/my\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-(?i)^https:\/\/keapi\.fenbi\.com\/app\/(iphone|ipad)\/position_resource\/get_banners\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/market-api\.fenbi\.com\/(iphone|ipad)\/v1\/assistant\/info\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/keapi\.fenbi\.com\/app\/(iphone|ipad)\/position_resource\/get_home_banners\?.*position_resource_type=2 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/keapi\.fenbi\.com\/app\/iphone\/\w+\/reddot\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/timetable\/today_with_public_episodes\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/topic\/hotquery\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/explore\/consts\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/announcement\/hotquery\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/user_member\/entry\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/market-api\.fenbi\.com\/(iphone|ipad)\/v1\/assistant\/my\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-
-[Script]
-粉笔开屏广告 = type=http-response, pattern=^https?:\/\/tiku\.fenbi\.com\/activity\/app\/launcher\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/fenbi.js, requires-body=true, timeout=60,enable={{{ffbi_enable}}}
+^https://keapi\.fenbi\.com/ai/(?:iphone|ipad)/entry\? data-type=base64 data="eyJtc2ciOiIiLCJkYXRhIjpudWxsLCJjb2RlIjo0MDR9" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://keapi\.fenbi\.com/(?:app/(?:iphone|ipad)/(?:position_resource/get_(?:tiku_)?banners|\w+/reddot)|ai/(?:iphone|ipad)/exercise_remark/get_questions_remark)\? data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://(?:market-api\.fenbi\.com/(?:iphone|ipad)/v1/assistant/(?:info|my)|ke\.fenbi\.com/(?:iphone|ipad)/v3/(?:timetable/today_with_public_episodes|user_member/entry|remind/instant)|hera-webapp\.fenbi\.com/(?:iphone|ipad)/(?:(?:topic|announcement)/hotquery/list|explore/consts))\? data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [MITM]
-hostname = %APPEND% keapi.fenbi.com, market-api.fenbi.com, ke.fenbi.com, hera-webapp.fenbi.com, tiku.fenbi.com
+hostname = %APPEND% keapi.fenbi.com, market-api.fenbi.com, ke.fenbi.com, hera-webapp.fenbi.com

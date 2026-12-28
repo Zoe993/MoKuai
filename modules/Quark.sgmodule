@@ -7,7 +7,7 @@
 #!date=2026-01-21
 
 [Script]
-Quark = type=http-response, pattern=^https?:\/\/drive.*\.quark\.cn\/.+\/clouddrive\/(member.+|distribute\/detail.+|capacity\/growth\/info), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Quark/JS/Quark.js, requires-body=true, timeout=60
+Quark = type=http-response, pattern=^https?:\/\/drive.*\.quark\.cn\/.+\/clouddrive\/(member.+|distribute\/detail.+|capacity\/growth\/info), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Quark/JS/Quark.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% drive*.quark.cn

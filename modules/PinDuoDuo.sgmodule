@@ -1,48 +1,84 @@
 #!name=拼多多去广告
-#!desc=移除开屏广告、底栏多多视频、会场入口、聊天页面精选推荐及推广，精简首页和个人中心。 融合来源：hub.kelee.one（ZenmoFeiShi, 可莉🅥）、son.zhiaon.top（Servant9527）、son.zhiaon.top（zhiaon）、son.zhiaon.top（奶思）。
+#!desc=移除开屏广告。 融合来源：ree.vki.im、hub.kelee.one（ZenmoFeiShi, 可莉🅥）、son.zhiaon.top（Servant9527）、Rule-Hub、son.zhiaon.top（zhiaon）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）。
 #!category=去广告
-#!author=ZenmoFeiShi[https://github.com/ZenmoFeiShi], 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
-#!homepage=https://apps.apple.com/app/id1044283059
-#!icon=https://hub.kelee.one/icons/app/PinDuoDuo.png
-#!date=2026-10-02 13:57:49
+#!date=2026-11-16
+#!version=2026.11.16.2
+#!arguments=domain_policy:REJECT-DROP
 
 [Rule]
-AND, ((URL-REGEX, "^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/d(\d)?"), (USER-AGENT, "*com.xunmeng.pinduoduo*")), REJECT
-AND, ((URL-REGEX, "^http:\/\/\[[0-9a-fA-F:]+\]\/d(\d)?\?"), (USER-AGENT, "*com.xunmeng.pinduoduo*")), REJECT
-AND, ((DOMAIN, api.pinduoduo.com), (PROTOCOL, QUIC)), REJECT
-DOMAIN, titan.pinduoduo.com, REJECT
-DOMAIN, xg.pinduoduo.com, REJECT
-DOMAIN, cdl-1.pddpic.com, REJECT
-DOMAIN, cdl-p2.pddpic.com, REJECT
-DOMAIN, cd-1.pddpic.com, REJECT
-DOMAIN, apm.pinduoduo.com, REJECT
-DOMAIN, th-b.pinduoduo.com, REJECT
-DOMAIN, ta.pinduoduo.com, REJECT
-DOMAIN, th.pinduoduo.com, REJECT
-DOMAIN, th-a.pinduoduo.com, REJECT
-DOMAIN, ta-a.pinduoduo.com, REJECT
-DOMAIN, meta.pinduoduo.com, REJECT
-DOMAIN, apm-a.pinduoduo.com, REJECT
+AND,((URL-REGEX,"^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/d(\d)?",extended-matching),(USER-AGENT,"*com.xunmeng.pinduoduo*")),REJECT
+AND,((URL-REGEX,"^http:\/\/\[[0-9a-fA-F:]+\]\/d(\d)?\?",extended-matching),(USER-AGENT,"*com.xunmeng.pinduoduo*")),REJECT
+AND,((DOMAIN,api.pinduoduo.com,extended-matching),(PROTOCOL,QUIC)),REJECT
+DOMAIN,titan.pinduoduo.com,REJECT,extended-matching,pre-matching
+DOMAIN,xg.pinduoduo.com,REJECT,extended-matching,pre-matching
+DOMAIN,cdl-1.pddpic.com,REJECT,extended-matching,pre-matching
+DOMAIN,cdl-p2.pddpic.com,REJECT,extended-matching,pre-matching
+DOMAIN,cd-1.pddpic.com,REJECT,extended-matching,pre-matching
+DOMAIN,apm.pinduoduo.com,REJECT,extended-matching,pre-matching
+DOMAIN,th-b.pinduoduo.com,REJECT,extended-matching,pre-matching
+DOMAIN,ta.pinduoduo.com,REJECT,extended-matching,pre-matching
+DOMAIN,th.pinduoduo.com,REJECT,extended-matching,pre-matching
+DOMAIN,th-a.pinduoduo.com,REJECT,extended-matching,pre-matching
+DOMAIN,ta-a.pinduoduo.com,REJECT,extended-matching,pre-matching
+DOMAIN,meta.pinduoduo.com,REJECT,extended-matching,pre-matching
+DOMAIN,apm-a.pinduoduo.com,REJECT,extended-matching,pre-matching
 DOMAIN,titan-mt.pinduoduo.com,REJECT-NO-DROP,extended-matching
 DOMAIN,longlink.pinduoduo.com,REJECT-NO-DROP,extended-matching
 DOMAIN,xg.pinduoduo.com,REJECT-NO-DROP,extended-matching
 URL-REGEX,^http://(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?/ngrtt/,REJECT-NO-DROP
 URL-REGEX,^http://\[[0-9a-fA-F:]+\](?::[0-9]+)?/ngrtt/,REJECT-NO-DROP
+AND, ((URL-REGEX, "^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/d(\d)?"), (USER-AGENT, "*com.xunmeng.pinduoduo*")), REJECT
+AND, ((URL-REGEX, "^http:\/\/\[[0-9a-fA-F:]+\]\/d(\d)?\?"), (USER-AGENT, "*com.xunmeng.pinduoduo*")), REJECT
+AND, ((DOMAIN, api.pinduoduo.com), (PROTOCOL, QUIC)), REJECT
+DOMAIN,sdk.1rtb.net,{{{domain_policy}}},pre-matching
+AND,((URL-REGEX,"^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/d(\d)?"),(USER-AGENT,"*com.xunmeng.pinduoduo*")),REJECT
+AND,((URL-REGEX,"^http:\/\/\[[0-9a-fA-F:]+\]\/d(\d)?\?"),(USER-AGENT,"*com.xunmeng.pinduoduo*")),REJECT
+AND,((DOMAIN,api.pinduoduo.com),(PROTOCOL,QUIC)),REJECT
 
 [URL Rewrite]
 ^https?:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash _ reject
 
 [Body Rewrite]
+http-response-jq (?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/alexa\/homepage\/hub\/?(?:\?[^#]*)?$ '(. as $original | try (delpaths([["result","dy_module","irregular_banner_dy"]])) catch $original) | (. as $original | try (delpaths([["result","icon_set"]])) catch $original) | (. as $original | try (delpaths([["result","search_bar_hot_query"]])) catch $original) | (. as $original | try (if (.result.bottom_tabs | type) == "array" then .result.bottom_tabs |= map(. as $item | try (select(.link | IN("index.html", "chat_list.html", "personal.html"))) catch $item) else . end | if (.result.buffer_bottom_tabs | type) == "array" then .result.buffer_bottom_tabs |= map(. as $item | try (select(.link | IN("index.html", "chat_list.html", "personal.html"))) catch $item) else . end | if (.result.all_top_opts | type) == "array" then .result.all_top_opts |= map(if type == "object" then del(.selected_image,.image,.height,.width) else . end) else . end) catch $original)'
+http-response-jq (?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/search\/?(?:\?[^#]*)?$ '(. as $original | try (delpaths([["expansion"]])) catch $original)'
+http-response-jq (?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/philo\/personal\/hub\/?(?:\?[^#]*)?$ '(. as $original | try (delpaths([["monthly_card_entrance"]])) catch $original) | (. as $original | try (delpaths([["personal_center_style_v2_vo"]])) catch $original) | (. as $original | try (delpaths([["icon_set","icons"]])) catch $original) | (. as $original | try (delpaths([["icon_set","top_personal_icons"]])) catch $original) | (. as $original | try (delpaths([["personal_banner"]])) catch $original)'
+http-response-jq (?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/oak\/integration\/render\/?(?:\?[^#]*)?$ '(. as $original | try (delpaths([["bottom_section_list"]])) catch $original) | (. as $original | try (delpaths([["ui","bottom_section"]])) catch $original) | (. as $original | try (delpaths([["ui","live_section","float_info"]])) catch $original)'
+http-response-jq (?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/caterham\/v3\/query\/order_detail_group\/?(?:\?[^#]*)?$ '(. as $original | try (delpaths([["data","goods_list"]])) catch $original)'
+http-response-jq (?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/order\/ '(. as $original | try (delpaths([["marketing_banner_vo"]])) catch $original) | (. as $original | try (delpaths([["shipping","banner_above_recommend"]])) catch $original)'
+http-response-jq (?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/aristotle\/order_list_v4\/?(?:\?[^#]*)?$ '(. as $original | try (if (.orders | type) == "array" then .orders |= map(. as $order | try (if (.order_buttons | type) == "array" then .order_buttons |= map(if type == "object" then del(.order_growth_tip) else . end) else . end) catch $order) else . end) catch $original)'
 http-response-jq ^https://api\.pinduoduo\.com/api/alexa/homepage/hub\? 'del(.result.dy_module.irregular_banner_dy, .result.icon_set, .result.search_bar_hot_query, .result.dy_module.irregular_banner_dy)'
-http-response-jq ^https://api\.pinduoduo\.com/api/alexa/homepage/hub\? '.result.bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.buffer_bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.all_top_opts |= map(del(.selected_image, .image, .height, .width))'
 http-response-jq ^https://api\.pinduoduo\.com/search\? 'del(.expansion)'
 http-response-jq ^https://api\.pinduoduo\.com/api/philo/personal/hub\? 'del(.monthly_card_entrance, .personal_center_style_v2_vo, .icon_set.icons, .icon_set.top_personal_icons, .personal_banner)'
 http-response-jq ^https://api\.pinduoduo\.com/api/oak/integration/render\? 'del(.bottom_section_list, .ui.bottom_section, .ui.live_section.float_info)'
 http-response-jq ^https://api\.pinduoduo\.com/api/caterham/v3/query/order_detail_group\? 'del(.data.goods_list)'
 http-response-jq ^https://api\.pinduoduo\.com/order/ 'del(.marketing_banner_vo, .shipping.banner_above_recommend)'
 http-response-jq ^https://api\.pinduoduo\.com/api/aristotle/order_list_v4\? '.orders |= map(.order_buttons |= map(del(.order_growth_tip)))'
+http-response ^https://m\.pinduoduo\.net/comment_result\.html\? </head> <style>#recommend-wrapper,#downloader-container{display:none!important;height:0!important;overflow:hidden!important}</style></head> '"has_more":true' '"has_more":false'
+http-response ^https://m\.pinduoduo\.net/mdkd/package\? </head> '<style>#goods-list-big-container,[class^="index_goods-list-big-container"],.goods-list-container{display:none!important;height:0!important;overflow:hidden!important}[class^="index_gif-container"]{display:none!important}</style></head>'
 
 [Map Local]
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/aristotle\/unrated_order_for_unreceived_tab\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/aristotle\/query_order_list_tabs_element\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/aquarius\/hungary\/global\/homepage\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/caterham\/v3\/query\/order_express_group\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/search_hotquery\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/zaire_biz\/chat\/resource\/get_list_data\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/caterham\/v3\/query\/new_chat_group\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/alexa\/goods\/back_up\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/caterham\/v3\/query\/personal\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/brand-olay\/goods_detail\/bybt_guide\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/engels\/reviews\/require\/append\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/caterham\/v3\/query\/my_order_group\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/caterham\/v3\/query\/likes\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/phantom\/gbdbpdv\/extra\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/manufacturer\/cross\/shortcut\/list\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/dunkirk\/liveactivity\/push\/create\/url\/report\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/growth\/nagato\/app\/index\/gather\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/engels\/wait\/receive\/review\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/buffon\/nasus\/recommend\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/api\.pinduoduo\.com(?::443)?\/api\/caterham\/v2\/query\/goods_detail_with_tags\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://api\.(?:pinduoduo|yangkeduo)\.com/api/(?:aquarius|flow)/hungary/(?:window/)?global/ data-type=text data="{\"result\":{\"list\":[]},\"list\":[]}" status-code=200 header="Content-Type: application/json"
+^https://m\.pinduoduo\.net/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.pinduoduo\.com/api/aristotle/unrated_order_for_unreceived_tab\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.pinduoduo\.com/api/aristotle/query_order_list_tabs_element\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.pinduoduo\.com/api/aquarius/hungary/global/homepage\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
@@ -63,8 +99,6 @@ http-response-jq ^https://api\.pinduoduo\.com/api/aristotle/order_list_v4\? '.or
 ^https://api\.pinduoduo\.com/api/engels/wait/receive/review\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.pinduoduo\.com/api/buffon/nasus/recommend\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https://api\.pinduoduo\.com/api/caterham/v2/query/goods_detail_with_tags\? data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://api\.(?:pinduoduo|yangkeduo)\.com/api/(?:aquarius|flow)/hungary/(?:window/)?global/ data-type=text data="{\"result\":{\"list\":[]},\"list\":[]}" status-code=200 header="Content-Type: application/json"
-^https://m\.pinduoduo\.net/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 (?i)^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/unrated_order_for_unreceived_tab\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/query_order_list_tabs_element\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/api\.pinduoduo\.com\/api\/aquarius\/hungary\/global\/homepage\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -85,12 +119,17 @@ http-response-jq ^https://api\.pinduoduo\.com/api/aristotle/order_list_v4\? '.or
 (?i)^https:\/\/api\.pinduoduo\.com\/api\/engels\/wait\/receive\/review\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/api\.pinduoduo\.com\/api\/buffon\/nasus\/recommend\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v2\/query\/goods_detail_with_tags\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://api\.(?:pinduoduo|yangkeduo)\.com/api/cappuccino/splash\? data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://api\.pinduoduo\.com/(?:search_hotquery\?|api/(?:aristotle/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|aquarius/hungary/global/homepage|zaire_biz/chat/resource/get_list_data|alexa/goods/back_up|brand-olay/goods_detail/bybt_guide)\?) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://api\.pinduoduo\.com/api/(?:engels/(?:reviews/require/append|wait/receive/review)\?|phantom/gbdbpdv/extra\?|manufacturer/cross/shortcut/list\?|dunkirk/liveactivity/push/create/url/report\?|growth/nagato/app/index/gather\?|buffon/nasus/recommend\?) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https://api\.pinduoduo\.com/api/(?:caterham/(?:v3/query/|v2/query/goods_detail_with_tags\?)|xrec/goods_rec/pay_after_use_v2\?|social/mall/follow/hot/recommend\?|leporis/notification/clear_tab_red_dot\?) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 ^https://api\.pinduoduo\.com/api/cappuccino/splash(?:\?|$) data-type=base64 data="eyJzaXplIjowfQ==" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/api\.pinduoduo\.com\/api\/aquarius\/hungary\/global\/homepage\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?://api\.(pinduoduo|yangkeduo)\.com/api/cappuccino/splash data-type=text data="" status-code=200 header="Content-Type: application/json"
 
 [Script]
+移除扫码取件页面商品推荐及弹窗 = type=http-response, pattern=(?i)^https:\/\/m\.pinduoduo\.net(?::443)?\/mdkd\/package\/?\?(?:[^#?&]+&)*from_app_scan(?:=[^&#]*)?(?:&[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/pinduoduo.js?v=a12d8c81199d, requires-body=true, timeout=5, max-size=2097152
 PinDuoDuo_remove_ads = type=http-response, pattern=^https://m\.pinduoduo\.net/mdkd/package\?from_app_scan, script-path=https://hub.kelee.one/js/PinDuoDuo/PinDuoDuo_remove_ads.js, requires-body=true
-移除扫码取件页面商品推荐及弹窗 = type=http-response, pattern=^https:\/\/m\.pinduoduo\.net\/mdkd\/package\?from_app_scan, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/PinDuoDuo_PinDuoDuo_remove_ads.js, requires-body=true, max-size=-1
 PDD首页推广过滤 = type=http-response, pattern=^https://api\.pinduoduo\.com/api/alexa/cells/hub/v3(?:\?|$), script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pinduoduo-clean.js, requires-body=true, timeout=10, max-size=1048576, script-update-interval=86400
 
 [MITM]

@@ -1,13 +1,26 @@
-#!name=超星学习通
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
-#!category=奶思的模块
-#!author=奶思
-#!homepage=https://github.com/fmz200/wool_scripts
-#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChaoXingXueXiTong.png
-#!date=2026-11-11 21:17:23
+#!name=超星学习通去广告
+#!desc=超星学习通去开屏广告、首页推荐与友盟推送广告，支持可选屏蔽第三方埋点。（由 Stash 覆写转换，源版本 1.0.0，2026-11-23 17:36）
+#!category=去广告
+#!author=your98k
+#!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/ChaoXingStudy.png
+#!arguments=track_action:DIRECT, umeng_log_action:DIRECT
+#!arguments-desc=track_action: 埋点与APM上报，可选 DIRECT（直连（不拦）） / REJECT-DROP（静默丢弃） / REJECT（拒绝），默认 DIRECT。填错值会报错。 umeng_log_action: 友盟统计日志，可选 DIRECT（直连（不拦）） / REJECT-DROP（静默丢弃），默认 DIRECT。填错值会报错。
 
-[URL Rewrite]
-^https?:\/\/learn\.chaoxing\.com\/apis\/service\/appConfig\? _ reject
+[Rule]
+DOMAIN-SUFFIX,ads.umeng.com,REJECT-DROP
+DOMAIN-SUFFIX,tingyun.com,{{{track_action}}}
+DOMAIN-SUFFIX,networkbench.com,{{{track_action}}}
+DOMAIN,api.growingio.com,{{{track_action}}}
+DOMAIN,sentry.chaoxing.com,{{{track_action}}}
+DOMAIN-SUFFIX,umengcloud.com,{{{umeng_log_action}}}
+DOMAIN,utoken.umeng.com,{{{umeng_log_action}}}
+
+[Map Local]
+^https?://home-yd\.chaoxing\.com/apis/data/getAdsRecommend data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://(?:cnlogs|ulogs|msg)\.umeng(?:cloud)?\.com/admsg/ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+
+[Script]
+chaoxing-appconfig-ad-strip = type=http-response,pattern=^https://learn\.chaoxing\.com/apis/service/appConfig,requires-body=true,max-size=262144,timeout=8,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/ChaoXingStudy.AdBlock.chaoxing-appconfig-ad-strip.js
 
 [MITM]
-hostname = %APPEND% learn.chaoxing.com
+hostname = %APPEND% learn.chaoxing.com, home-yd.chaoxing.com, cnlogs.umeng.com, ulogs.umeng.com, msg.umengcloud.com, cnlogs.umengcloud.com

@@ -11,6 +11,9 @@
 DOMAIN-SUFFIX,intsig.net,DIRECT
 AND,((DOMAIN-SUFFIX,intsig.net),(PROTOCOL,QUIC)),REJECT
 
+[Map Local]
+^https?://(?:api|api-cs)\.intsig\.net/purchase/cs/query_property\? data-type=base64 data="eyJkYXRhIjp7InBzbmxfdmlwX3Byb3BlcnR5Ijp7ImV4cGlyeSI6IjIwMTMwMTc2MDAifX19" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29u"
+
 [Script]
 camscanner-vip = type=http-response,pattern=^https://api(?:-cs)?\.intsig\.net/purchase/cs/query_property,requires-body=true,max-size=1048576,timeout=10,script-path=https://raw.githubusercontent.com/Zoe993/MoKuai/main/scripts/CamScanner.VIP.camscanner-vip.js,argument='{"enable":{{{enable}}},"expiry":"{{{expiry}}}","quota":"{{{quota}}}","verbose":{{{verbose}}}}'
 CamScanner = type=http-response, pattern=https:\/\/(api|api-cs)\.intsig\.net\/purchase\/cs\/query_property\?, script-path=https://raw.githubusercontent.com/funnyzak/network-rules/main/Surge/JS/CamScanner.js, requires-body=true, max-size=0

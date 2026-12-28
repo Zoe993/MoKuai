@@ -1,7 +1,18 @@
-#!name=麦当劳去广告
-#!desc=移除开屏广告，弹窗广告和首页热门活动 融合来源：son.zhiaon.top（MeChenCC）、son.zhiaon.top（奶思）。
-#!category=APP Adblock
-#!author=MeChenCC
+#!name=麦当劳
+#!desc=- 开屏广告\n- 弹窗广告\n- 首页热门活动（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、son.zhiaon.top（MeChenCC）、son.zhiaon.top（奶思）。
+#!category=ad
+#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/mcd.png
+
+[General]
+force-http-engine-hosts = %APPEND% api.mcd.cn, api2.mcd.cn
+
+[URL Rewrite]
+https://api.mcd.cn/bff/portal/home/splash _ reject
+https://api.mcd.cn/bff/portal/richpop _ reject
+https://api.mcd.cn/bff/portal/home/hotActivity _ reject
+https://api2.mcd.cn/bff/portal/home/splash _ reject
+https://api2.mcd.cn/bff/portal/richpop _ reject
+https://api2.mcd.cn/bff/portal/home/hotActivity _ reject
 
 [Map Local]
 ^https:\/\/api\.mcd\.cn\/bff\/portal\/home\/splash data-type=text data="{}" status-code=200
@@ -10,4 +21,4 @@
 ^https?:\/\/api\.mcd\.cn\/bff\/portal\/home\/splash data-type=base64 data=IA== status-code=200
 
 [MITM]
-hostname = %APPEND% api.mcd.cn
+hostname = %APPEND% api.mcd.cn, api2.mcd.cn

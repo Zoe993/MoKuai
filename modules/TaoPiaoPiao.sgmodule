@@ -1,26 +1,18 @@
-#!name=淘票票去广告
-#!desc=移除开屏广告、悬浮广告、轮播图广告和弹窗广告，移除搜索填充词和为你推荐。 融合来源：hub.kelee.one（可莉🅥）、son.zhiaon.top（Servant9527）、son.zhiaon.top（奶思）。
+#!name=淘票票 去广告
+#!desc=淘票票弹窗推广、独立广告位、首页浮窗横幅与猜你喜欢模块纯声明式净化，支持分模块开关，需 MitM。（由 Stash 覆写转换，源版本 2.0.0，2026-12-04）
 #!category=去广告
-#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
-#!homepage=https://apps.apple.com/app/id566813949
-#!icon=https://hub.kelee.one/icons/app/Taopiaopiao.png
-#!date=2026-10-02 13:57:49
-
-[URL Rewrite]
-^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.(queryadvertise|queryloadingbanner)\/ _ reject
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TaoPiaoPiao.png
+#!arguments=clean_home_config:true, clean_feed_banners:true
+#!arguments-desc=clean_home_config: 净化首页浮窗横幅与搜索底纹，true 开 / false 关。 clean_feed_banners: 过滤页面内横幅与猜你喜欢，true 开 / false 关。
 
 [Body Rewrite]
-http-response-jq ^https://acs\.m\.taobao\.com/gw/mtop\.film\.mtopintegrationapi\.homeconfig/ 'del(.data.returnValue.floatingBanner, .data.returnValue.searchShadeList)'
-http-response-jq ^https://acs\.m\.taobao\.com/gw/mtop\.film\.mtopintegrationapi\.homeconfig/ '.data.returnValue.topTab |= map(select(.activeImage | not)) | .data.returnValue.topTab |= map(del(.backgroundColor))'
-http-response-jq ^https://acs\.m\.taobao\.com/gw/mtop\.film\.life\.aristotle\.get/ 'def filter_nodes: map(if .data.componentId? and (.data.componentId | type == "string") and (.data.componentId | (contains("tpp_banner") or . == "tpp_guess_like")) then empty else .nodes |= (if . then filter_nodes else . end) end); .data.nodes |= (if . then filter_nodes else . end)'
+http-response-jq ^https://acs\.m\.taobao\.com/gw/mtop\.film\.mtopintegrationapi\.homeconfig/ 'if ({{{clean_home_config}}} and type == "object" and (.data | type) == "object" and (.data.returnValue | type) == "object") then .data.returnValue |= (del(.floatingBanner, .searchShadeList) | if (.topTab? | type) == "array" then .topTab |= map(select(type != "object" or (.activeImage | not)) | if type == "object" then del(.backgroundColor) else . end) else . end) else . end'
+http-response-jq ^https://acs\.m\.taobao\.com/gw/mtop\.film\.life\.aristotle\.get/ 'def prune_ad_nodes: if type == "array" then map(select(if (type == "object" and (.data | type) == "object" and (.data.componentId | type) == "string") then (((.data.componentId | contains("tpp_banner")) or .data.componentId == "tpp_guess_like") | not) else true end) | if (type == "object" and has("nodes")) then .nodes |= prune_ad_nodes else . end) else . end; if ({{{clean_feed_banners}}} and type == "object" and (.data | type) == "object" and (.data | has("nodes"))) then .data.nodes |= prune_ad_nodes else . end'
 
 [Map Local]
-^https://acs\.m\.taobao\.com/gw/mtop\.film\.life\.popup\.get/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://acs\.m\.taobao\.com/gw/mtop\.film\.mtopindependentadvertiseapi\.queryadvertise/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-^https://acs\.m\.taobao\.com/gw/mtop\.film\.mtopitemadvertiseapi\.queryadvertise/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.life\.popup\.get\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopindependentadvertiseapi\.queryadvertise\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopitemadvertiseapi\.queryadvertise\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://acs\.m\.taobao\.com/gw/mtop\.film\.(?:life\.popup\.get|mtop(?:independent|item)advertiseapi\.queryadvertise)/ data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [MITM]
 hostname = %APPEND% acs.m.taobao.com

@@ -7,7 +7,7 @@
 #!date=2026-01-21
 
 [Script]
-PixCake = type=http-response, pattern=^https?:\/\/api\.pixcakeai\.com\/v1\/api\/app\/user\/info, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/PixCake/JS/PixCake.js, requires-body=true, timeout=60
+PixCake = type=http-response, pattern=^https?:\/\/api\.pixcakeai\.com\/v1\/api\/app\/user\/info, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/PixCake/JS/PixCake.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% api.pixcakeai.com

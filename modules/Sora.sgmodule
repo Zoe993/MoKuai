@@ -7,7 +7,7 @@
 #!date=2026-01-21
 
 [Script]
-Sora = type=http-request, pattern=^https?:\/\/videos\.openai\.com\/vg-assets\/assets.*mp4, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Sora/JS/Sora.js, requires-body=true, timeout=60
+Sora = type=http-request, pattern=^https?:\/\/videos\.openai\.com\/vg-assets\/assets.*mp4, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Sora/JS/Sora.js
 
 [MITM]
 hostname = %APPEND% videos.openai.com

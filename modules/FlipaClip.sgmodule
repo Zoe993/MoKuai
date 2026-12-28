@@ -7,7 +7,7 @@
 #!date=2026-01-21
 
 [Script]
-FlipaClip解锁Plus = type=http-response, pattern=^https://api.purchasely.io/paab/user_purchases, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/FlipaClip/JS/FlipaClip.js, requires-body=true, timeout=60, max-size=-1
+FlipaClip = type=http-response, pattern=^https://api.purchasely.io/paab/user_purchases, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/FlipaClip/JS/FlipaClip.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% api.purchasely.io

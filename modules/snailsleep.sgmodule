@@ -14,7 +14,7 @@ DOMAIN, ad.snailsleep.net, REJECT
 ^https?:\/\/snailsleep\.net\/snail\/v\d\/screen\/qn\/get\? _ reject
 
 [Script]
-Snailsleep = type=http-response, pattern=^https?:\/\/snailsleep\.net\/snail\/v\d\/profile\/get., script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Snailsleep/JS/JS-1/Snailsleep.js, requires-body=true, timeout=60, max-size=-1
+Snailsleep = type=http-response, pattern=^https?:\/\/snailsleep\.net\/snail\/v\d\/profile\/get., script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Snailsleep/JS/JS-1/Snailsleep.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% snailsleep.net

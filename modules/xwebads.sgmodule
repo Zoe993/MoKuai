@@ -1,5 +1,5 @@
 #!name=X(Twitter)网页版去广告
-#!desc=移除网页版 X (Twitter) 广告。
+#!desc=移除网页版 X (Twitter) 广告。 融合来源：son.zhiaon.top（奶思[https://github.com/fmz200]）、BOBO Module Hub（奶思fmz200）。
 #!category=奶思的模块
 #!author=奶思[https://github.com/fmz200]
 #!homepage=https://github.com/fmz200/wool_scripts
@@ -8,6 +8,7 @@
 
 [Script]
 X网页版去广告 = type=http-response, pattern=^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/X/X_ads.js, requires-body=true
+XWebAds = type=http-response, pattern=^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|TweetDetail), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/X/JS/XWebAds.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% x.com

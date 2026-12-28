@@ -1,10 +1,11 @@
 #!name=IPA应用辅助安装器
-#!desc=该模块可在iOS端辅助安装商店版或已签名IPA(需使用快捷指令 + Shu/Jsbox/pythonista), 查看脚本注释以了解具体方法; 安装演示可查看TG频道 @NobyDa
+#!desc=该模块可在iOS端辅助安装商店版或已签名IPA(需使用快捷指令 + Shu/Jsbox/pythonista), 查看脚本注释以了解具体方法; 安装演示可查看TG频道 @NobyDa 融合来源：son.zhiaon.top（NobyDa）、BOBO Module Hub（NobyDa）。
 #!category=去广告
 #!author=NobyDa
 
 [Script]
 IPA Installer = type=http-request, pattern=^https:\/\/nobyda.app/(install|download), script-path=https://raw.githubusercontent.com/NobyDa/Script/master/IPA-Installer/IPA-Installer.js, requires-body=true
+IPA_Installer = type=http-request, pattern=^https:\/\/nobyda.app/(install|download), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/IPA_install/JS/IPA-Installer.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% nobyda.app

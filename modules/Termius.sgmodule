@@ -7,7 +7,7 @@
 #!date=2026-01-21
 
 [Script]
-Termius = type=http-response, pattern=^https?:\/\/api\.termius\.com\/api\/v\d\/bulk\/account\/, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Termius/JS/Termius.js, requires-body=true, timeout=60
+Termius = type=http-response, pattern=^https?:\/\/api\.termius\.com\/api\/v\d\/bulk\/account\/, script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/Termius/JS/Termius.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% api.termius.com

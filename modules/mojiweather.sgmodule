@@ -50,7 +50,7 @@ http-response-jq ^https?:\/\/.*api\.moji\.com\/json\/entrance\/list '.entrance_r
 ^https:\/\/tnc.*zijieapi\.com\/get_domains data-type=text data="" status-code=200 header="Content-Type: application/json"
 
 [Script]
-MoJiTianQi = type=http-response, pattern=^https?:\/\/.*\.api\.moji\.com\/(sns\/json\/profile\/get_info_.+|json\/member_new\/homepage_info.+|user\/personal\/json\/profile_.+|flycard\/novice|shortvideo\/.+), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/MoJiTianQi/JS/MoJiTianQi.js, requires-body=true, timeout=60
+MoJiTianQi = type=http-response, pattern=^https?:\/\/.*\.api\.moji\.com\/(sns\/json\/profile\/get_info_.+|json\/member_new\/homepage_info.+|user\/personal\/json\/profile_.+|flycard\/novice|shortvideo\/.+), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/MoJiTianQi/JS/MoJiTianQi.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% fcard.api.moji.com, vdo.api.moji.com, sns.api.moji.com, mme.api.moji.com, psnlz.api.moji.com, *.api.moji.com, tnc*-*.zijieapi.com
