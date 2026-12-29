@@ -1,0 +1,26 @@
+#!name=True Surge PRO
+#!desc=Crack & Enhance
+#!category=Enhancements
+#!author=@hututu0 & @bunizao
+#!arguments=R_REVENUECAT:"", H_REVENUECAT:"", R_CARROTWEATHER:"", H_CARROTWEATHER:"", S_FLIGHTRADAR24:"", H_FLIGHTRADAR24:"", S_ENDEL:"", H_ENDEL:"", S_NOTABILITY:"", H_NOTABILITY:"", S_DAILYART:"", H_DAILYART:"", S_XCURRENCY:"", H_XCURRENCY:"", S_CAMSCANNER:"", H_CAMSCANNER:"", S_RM_WECHAT_LINK_RESTRICTIONS:"", H_RM_WECHAT_LINK_RESTRICTIONS:"", S_BILIBILICC:"", H_BILIBILICC:""
+#!arguments-desc=True Surge PRO 支持自定义功能，请遵循以下说明进行设置。\n所有参数留空为启用✅（默认全启用）。\n ├ R/S 参数：填 “#” 以禁用；\n ├ H 参数：填 “-” 以禁用。\n⚠️ 若要彻底关闭某功能，请同时关闭其所有关联参数（例如关闭 Revenuecat，需在 R_REVENUECAT 填 #，H_REVENUECAT 填 -）。
+
+[URL Rewrite]
+^https?:\/\/(www.)?(g|google)\.cn https://www.google.com 302
+{{{R_REVENUECAT}}}^https://(api.revenuecat.com|api.rc-backup.com)/.+/(receipts$|subscribers/[^/]+$) https://rc-backup.lovebabyforever.workers.dev header
+{{{R_REVENUECAT}}}^https://(api.revenuecat.com|api.rc-backup.com)/.+/(receipts$|subscribers/[^/]+$) https://reven.lovebabyforever.workers.dev header
+{{{R_REVENUECAT}}}^https://rc.visionarytech.ltd/.+/(receipts$|subscribers/[^/]+$) https://rc.lovebabyforever.workers.dev header
+{{{R_CARROTWEATHER}}}^https://carrotweather.herokuapp.com/parse/functions/findSubscriptionsForUserId$ https://carrot.lovebabyforever.workers.dev header
+
+[Script]
+{{{S_FLIGHTRADAR24}}}Flighttradar = type=http-request, pattern=^https?://mobile.flightradar24.com/mobile/(user-session|\w{9}), script-path=https://github.com/bunizao/Mirrored/raw/main/Chores/js/flightradar24.js, timeout=60
+{{{S_ENDEL}}}Endel = type=http-response, pattern=^https?://api-production.endel.io/v\d/call, script-path=https://github.com/bunizao/Mirrored/raw/main/Chores/js/Endel.js, requires-body=true, max-size=0
+{{{S_NOTABILITY}}}Notability = type=http-response, pattern=^https?://notability.com/(global|subscriptions), script-path=https://github.com/bunizao/Mirrored/raw/main/Chores/js/Notability.js, requires-body=true, max-size=0
+{{{S_DAILYART}}}DailyArt = type=http-response, pattern=^https?://api.getdailyart.com/api/(subscription/verified|auth/login|check-logged), script-path=https://github.com/bunizao/Mirrored/raw/main/Chores/js/DailyArt.js, requires-body=true, timeout=60, max-size=3145728, script-update-interval=0
+{{{S_XCURRENCY}}}xCurrency = type=http-response, pattern=^https?://(xremit.xcurrency|explorer.tratao).com/api/client/xtool/vip, script-path=https://github.com/bunizao/Mirrored/raw/main/Chores/js/jijianhuilv.js, requires-body=true, timeout=60, max-size=3145728, script-update-interval=0
+{{{S_CAMSCANNER}}}CamScanner = type=http-response, pattern=^https://.*.(intsig.net|camscanner.com), script-path=https://github.com/bunizao/Mirrored/raw/main/Chores/js/CamScanner.js, requires-body=true, timeout=60, max-size=3145728, script-update-interval=0
+{{{S_RM_WECHAT_LINK_RESTRICTIONS}}}解除微信链接限制 = type=http-response, pattern=^https://(weixin110.qq|security.wechat).com/cgi-bin/mmspamsupport-bin/newredirectconfirmcgi?, script-path=https://github.com/bunizao/Mirrored/raw/main/Chores/js/UnblockURLinWeChat.js, requires-body=true, max-size=0
+{{{S_BILIBILICC}}}B站字幕繁转中 = type=http-response, pattern=^https?://i..hdslb.com/bfs/subtitle/.+.json$, script-path=https://github.com/bunizao/Mirrored/raw/main/Chores/js/bilibili_cc.js, requires-body=true, max-size=3145728, script-update-interval=0
+
+[MITM]
+hostname = %APPEND% {{{H_CARROTWEATHER}}}carrotweather.herokuapp.com, {{{H_ENDEL}}}api-production.endel.io, {{{H_FLIGHTRADAR24}}}mobile.flightradar24.com, {{{H_RM_WECHAT_LINK_RESTRICTIONS}}}security.wechat.com, {{{H_RM_WECHAT_LINK_RESTRICTIONS}}}weixin110.qq.com, {{{H_REVENUECAT}}}api.revenuecat.com, {{{H_REVENUECAT}}}api.rc-backup.com, {{{H_REVENUECAT}}}rc.visionarytech.ltd, {{{H_BILIBILICC}}}.hdslb.com, {{{H_XCURRENCY}}}xremit.xcurrency.com, {{{H_NOTABILITY}}}notability.com, {{{H_DAILYART}}}api.getdailyart.com, www.google.cn, {{{H_CAMSCANNER}}}.camscanner.com

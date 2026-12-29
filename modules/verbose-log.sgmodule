@@ -1,0 +1,7 @@
+#!name=Verbose Log
+#!desc=开启详细日志（loglevel = verbose），用于排查问题；平时请关闭。
+#!category=工具
+#!author=blankmagic
+
+[General]
+loglevel = verbose

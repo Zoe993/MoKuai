@@ -2,7 +2,7 @@
 #!desc=去除开屏与信息流广告
 #!category=去广告
 #!author=#!category=去广告
-#!date=2026-12-25
+#!date=2026-12-29
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -42,4 +42,4 @@ DOMAIN,usage.trackjs.com,REJECT
 DOMAIN,att-launches.appsflyersdk.com,REJECT
 
 [MITM]
-hostname = %APPEND% ap.dongdianqiu.com, adx-bj-req.anythinktech.com, api.dongdianqiu.com, api.xiachufang.com, pub.fotmob.com, pubads.g.doubleclick-cn.net, mdtb-cf-1.ads.aps.amazon-adsystem.com, mobile.app.autohome.com.cn, adproxy.autohome.com.cn, news.app.autohome.com.cn, a.athm.cn, ahoh.autohome.com.cn
+hostname = %APPEND% ap.dongdianqiu.com, adx-bj-req.anythinktech.com, api.dongdianqiu.com, api.xiachufang.com, pub.fotmob.com, pubads.g.doubleclick-cn.net, mdtb-cf-1.ads.aps.amazon-adsystem.com, mobile.app.autohome.com.cn, adproxy.autohome.com.cn, news.app.autohome.com.cn, a.athm.cn, ahoh.autohome.com.cn, napi.ithome.com

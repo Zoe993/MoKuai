@@ -1,9 +1,8 @@
-#!name=TUN Only
-#!desc=启用 TUN Only 模式，强制 80 端口的域名请求使用 HTTP 引擎处理并打开解密 TCP 流量
-#!category=去广告
-#!author=blankmagic
+#!name=Tun Only
+#!desc=兼容模式Tun Only，绕过部分app代理检测
+#!category=zqzess
+#!author=zqzess
 #!system=ios
 
 [General]
 compatibility-mode = 3
-force-http-engine-hosts = %APPEND% -<ip-address>, *

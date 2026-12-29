@@ -1,0 +1,7 @@
+#!name=QUIC Allow
+#!desc=临时放行 QUIC（UDP 443），用于排查不回退 TCP 导致加载失败的 App；平时请关闭。
+#!category=工具
+#!author=blankmagic
+
+[General]
+block-quic = always-allow

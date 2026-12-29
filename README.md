@@ -775,7 +775,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/colorwidgets.sgmodule`
 - **彩云天气SVIP** (`彩云天气SVIP`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/ColourfulWeatherSVIP.sgmodule`
-- **TUN Only** (`TUN Only`)
+- **Tun Only** (`Tun Only`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/compatibility-mode.sgmodule`
 - **𝗖𝗼𝗼𝗸𝗶𝗲 获取** (`𝗖𝗼𝗼𝗸𝗶𝗲 获取`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/cookie-2.sgmodule`
@@ -979,6 +979,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dns-fake-ip-gstatic.sgmodule`
 - **DNS Fake No IP** (`DNS Fake No IP`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dns-fake-no-ip.sgmodule`
+- **DNS Panel** (`DNS Panel`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dns-panel.sgmodule`
 - **Ali-DoQ** (`Ali-DoQ`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/dns-quic.sgmodule`
 - **DNSPod-DoH** (`DNSPod-DoH`)
@@ -1363,7 +1365,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/GitHub.sgmodule`
 - **GitHub Error 429** (`GitHub Error 429`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github429.sgmodule`
-- **Github Private** (`Github Private`)
+- **GitHub Private** (`GitHub Private`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github_Private-2.sgmodule`
 - **用户访问Github私有仓库** (`用户访问Github私有仓库`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Github_Private.sgmodule`
@@ -2617,6 +2619,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Network-Info-2.sgmodule`
 - **网络信息(β)** (`网络信息(β)`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Network-Info.beta.sgmodule`
+- **Network Notify** (`Network Notify`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/network-notify.sgmodule`
 - **网络诊断雷达** (`网络诊断雷达`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/network-radar.sgmodule`
 - **网络防火墙** (`网络防火墙`)
@@ -3055,6 +3059,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/quarkv2.sgmodule`
 - **去哒** (`去哒`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/quda.sgmodule`
+- **QUIC Allow** (`QUIC Allow`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/quic-allow.sgmodule`
 - **趣铃** (`趣铃`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/quling.sgmodule`
 - **去哪儿** (`去哪儿`)
@@ -3447,6 +3453,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/StormSniffer.sgmodule`
 - **面板-流媒体检测** (`面板-流媒体检测`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/stream-test.sgmodule`
+- **Streaming Check** (`Streaming Check`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/streaming-check.sgmodule`
 - **流媒体解锁** (`流媒体解锁`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/streaming.sgmodule`
 - **音流** (`音流`)
@@ -3461,6 +3469,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sub-store-2.sgmodule`
 - **Sub-Sync 订阅同步** (`Sub-Sync 订阅同步`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sub-sync.sgmodule`
+- **Sub Usage** (`Sub Usage`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sub-usage.sgmodule`
 - **苏打校园APP** (`苏打校园APP`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/sudaxiaoyuanapp.sgmodule`
 - **苏e行** (`苏e行`)
@@ -3483,6 +3493,10 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-check.sgmodule`
 - **Surge FindRule** (`Surge FindRule`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Surge-FindRule.sgmodule`
+- **Surge MCP LAN** (`Surge MCP LAN`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-mcp-lan.sgmodule`
+- **Surge MCP Local** (`Surge MCP Local`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-mcp-local.sgmodule`
 - **Surge 运行状态面板** (`Surge 运行状态面板`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-memory-panel.sgmodule`
 - **Surge 运行监控** (`Surge 运行监控`)
@@ -3507,6 +3521,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surgemonitor-2.sgmodule`
 - **内存** (`内存`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surgemonitor.sgmodule`
+- **True Surge PRO** (`True Surge PRO`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surgepro-3.sgmodule`
 - **智慧苏州去广告** (`智慧苏州去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/SuZhouCitizenCard_remove_ads.sgmodule`
 - **苏周到** (`苏周到`)
@@ -3953,6 +3969,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vcus.sgmodule`
 - **VDIT** (`VDIT`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VDIT.sgmodule`
+- **Verbose Log** (`Verbose Log`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/verbose-log.sgmodule`
 - **VFeed** (`VFeed`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VFeed.sgmodule`
 - **vgTime** (`vgTime`)
@@ -3969,7 +3987,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vif.sgmodule`
 - **唯品会** (`唯品会`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vipshop.sgmodule`
-- **vista看天下** (`vista看天下`)
+- **Vista看天下** (`Vista看天下`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule`
 - **看理想 去广告** (`Vistopia`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Vistopia.sgmodule`
