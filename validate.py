@@ -290,6 +290,15 @@ def is_placeholder(value):
     return bool(PLACEHOLDER_RE.fullmatch(value.strip()))
 
 
+def dummy_placeholders(value):
+    """Replace {{{parameter}}} placeholders with a dummy before syntax
+    checks (same approach as _icu_to_python). "0" is valid both as a
+    hostname label and as a port, so embedded forms like
+    *.{{{domain}}} and example.com:{{{port}}} check cleanly. The
+    #!arguments default itself is not validated here."""
+    return PLACEHOLDER_RE.sub("0", value)
+
+
 # ------------------------------------------------------------------ header
 
 def parse_arguments(path, lineno, value):
@@ -1089,7 +1098,8 @@ def check_mitm(path, lineno, line):
                      "MITM hostname %r has multiple wildcards (host list "
                      "wildcards are single-label; likely never matches)"
                      % host)
-            m = re.fullmatch(r"(-?)([\w.*?\-]+|<[\w-]+>)(?::(\d+))?", host)
+            m = re.fullmatch(r"(-?)([\w.*?\-]+|<[\w-]+>)(?::(\d+))?",
+                             dummy_placeholders(host))
             if not m:
                 err(path, lineno, "bad MITM hostname %r" % host)
             elif m.group(3) and int(m.group(3)) > 65535:
@@ -1134,7 +1144,7 @@ def check_host(path, lineno, line, script_types):
             continue
         except ValueError:
             pass
-        if not HOSTNAME_RE.fullmatch(item):
+        if not HOSTNAME_RE.fullmatch(dummy_placeholders(item)):
             err(path, lineno,
                 "[Host] value %r is not an IP, alias, server: or script:"
                 % item)
