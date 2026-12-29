@@ -2,8 +2,8 @@ name: Update modules from upstream
 
 on:
   schedule:
-    # Daily 03:17 UTC (11:17 Asia/Shanghai), off the hour to avoid congestion
-    - cron: "17 3 * * *"
+    # Daily 16:02 UTC (00:02 Asia/Shanghai next day)
+    - cron: "2 16 * * *"
   workflow_dispatch:
 
 permissions:
