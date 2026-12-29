@@ -497,6 +497,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliBili.Modified.sgmodule`
 - **📺 BiliBili: 🔀 Redirect** (`📺 BiliBili: 🔀 Redirect`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliBili.Redirect.sgmodule`
+- **bilibili去广告8.13(>=iOS15)** (`起点App去广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili.sgmodule`
 - **哔哩哔哩繁体CC字幕转中文简体[墨鱼版]** (`B站字幕`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Bilibili_CC.sgmodule`
 - **哔哩哔哩广告净化[残缺版]** (`哔哩哔哩Lite`)
@@ -1865,6 +1867,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-testflight-2.sgmodule`
 - ** iRingo: 📺 TVKit** (` iRingo: 📺 TVKit`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-tv.sgmodule`
+- ** iRingo: 📺 TVKit (Rewrite)** (` iRingo: 📺 TVKit (Rewrite)`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-tvkit-rewrite.sgmodule`
 - ** iRingo: 🌤 WeatherKit (Rewrite)** (` iRingo: 🌤 WeatherKit (Rewrite)`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-weatherkit-rewrite.sgmodule`
 - **天气 · 美标 AQI（iRingo）** (`天气 · 美标 AQI（iRingo）`)
@@ -2963,8 +2967,6 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qbbj.sgmodule`
 - **起点读书自动签到** (`起点读书自动签到`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/QDReader.sgmodule`
-- **bilibili去广告8.13(>=iOS15)** (`起点App去广告`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qidian-2.sgmodule`
 - **起点** (`起点`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qidian.sgmodule`
 - **起点读书去广告** (`起点读书去广告`)

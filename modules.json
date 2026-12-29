@@ -3828,6 +3828,23 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliBili.Redirect.sgmodule"
  },
  {
+  "file": "bilibili.sgmodule",
+  "name": "bilibili去广告8.13(>=iOS15)",
+  "desc": "开屏页广告,推荐页广告,动态(最常访问/推荐话题/列表广告),视频播放页面(up主推荐广告)（由 Stash 覆写转换） 融合来源：nutrepo.com（app2smile）、son.zhiaon.top（app2smile）。",
+  "category": "其他",
+  "source": "nutrepo.com（app2smile）、son.zhiaon.top（app2smile）",
+  "updated_at": "2023-08-13",
+  "popularity": 204,
+  "sites_count": 2,
+  "candidates_count": 4,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili.sgmodule",
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/bilibili.stoverride",
+   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/bilibili.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili.sgmodule"
+ },
+ {
   "file": "Bilibili_CC.sgmodule",
   "name": "哔哩哔哩繁体CC字幕转中文简体[墨鱼版]",
   "desc": "适用繁体CC字幕转简体",
@@ -7669,6 +7686,22 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/doc.sgmodule"
  },
  {
+  "file": "documents.sgmodule",
+  "name": "Documents",
+  "desc": "Documents解锁会员",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "updated_at": null,
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/documents.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/documents.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/documents.sgmodule"
+ },
+ {
   "file": "Documents.sgmodule",
   "name": "Documents文件管理器+解锁订阅",
   "desc": "Documents文件管理器+解锁订阅  软件版本：v8.5",
@@ -7684,22 +7717,6 @@
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/Documents.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Documents.sgmodule"
- },
- {
-  "file": "documents.sgmodule",
-  "name": "Documents",
-  "desc": "Documents解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "updated_at": null,
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/documents.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/documents.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/documents.sgmodule"
  },
  {
   "file": "dofm.sgmodule",
@@ -10450,7 +10467,7 @@
   "desc": "用于修正 Geocaching 的 GPS 坐标、翻译 log / describe",
   "category": "去广告",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-11-14",
+  "updated_at": "2026-12-28",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -13397,16 +13414,17 @@
  {
   "file": "HuPu.sgmodule",
   "name": "虎扑去广告",
-  "desc": "移除虎扑开屏广告、首页顶部推广、我的页面多余模块及各类横幅推广。（2026-12-16 09:48:23 更新）（2026-12-21 13:12 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（ZenmoFeiShi）、son.zhiaon.top（奶思）、son.zhiaon.top（LHC）、son.zhiaon.top（树先生, 怎么肥事）、Rule-Hub。",
+  "desc": "移除虎扑开屏广告、首页顶部推广、我的页面多余模块及各类横幅推广。（2026-12-16 09:48:23 更新）（2026-12-21 13:12 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（ZenmoFeiShi）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（LHC）、son.zhiaon.top（树先生, 怎么肥事）、Rule-Hub。",
   "category": "去广告",
-  "source": "son.zhiaon.top（Servant9527）、hub.kelee.one（ZenmoFeiShi）、son.zhiaon.top（奶思）、son.zhiaon.top（LHC）、son.zhiaon.top（树先生, 怎么肥事）、Rule-Hub",
+  "source": "son.zhiaon.top（Servant9527）、hub.kelee.one（ZenmoFeiShi）、son.zhiaon.top（奶思）、ddgksf2013.top（ddgksf2013）、son.zhiaon.top（LHC）、son.zhiaon.top（树先生, 怎么肥事）、Rule-Hub",
   "updated_at": "2026-12-21",
-  "popularity": 306,
-  "sites_count": 3,
-  "candidates_count": 6,
+  "popularity": 407,
+  "sites_count": 4,
+  "candidates_count": 7,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HuPu.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/HuPu.lpx",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/HuPu.conf",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/HuPu.stoverride"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HuPu.sgmodule"
@@ -14618,7 +14636,7 @@
   "desc": "全面自定义「TV app」功能",
   "category": "功能增强",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-29",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -14626,6 +14644,21 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-tv.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-tv.sgmodule"
+ },
+ {
+  "file": "iringo-tvkit-rewrite.sgmodule",
+  "name": " iRingo: 📺 TVKit (Rewrite)",
+  "desc": "全面自定义「TV app」功能",
+  "category": "功能增强",
+  "source": "son.zhiaon.top",
+  "updated_at": "2026-12-29",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-tvkit-rewrite.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iringo-tvkit-rewrite.sgmodule"
  },
  {
   "file": "iringo-weatherkit-rewrite.sgmodule",
@@ -14744,7 +14777,7 @@
   "desc": "iOS 18 & macOS 15 & watchOS 11\\n1.解锁全部天气功能\\n2.修改空气质量数据\\n3.修改下一小时降水数据\\n4.修改天气数据\\n5.修改天气预警数据",
   "category": "会员解锁",
   "source": "ddgksf2013.top",
-  "updated_at": "2026-08-29",
+  "updated_at": "2026-12-28",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -14757,17 +14790,17 @@
  {
   "file": "iRingo_WeatherKit.sgmodule",
   "name": " iRingo: 🌤 WeatherKit",
-  "desc": "iOS 18 & macOS 15 & watchOS 11\\n1.解锁全部天气功能\\n2.修改空气质量数据\\n3.修改下一小时降水数据\\n4.修改天气数据\\n5.修改天气预警数据 融合来源：son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM）、Rule-Hub、BOBO Module Hub（VirgilClyne, WordlessEcho, 001）。",
+  "desc": "iOS 18 & macOS 15 & watchOS 11\\n1.解锁全部天气功能\\n2.修改空气质量数据\\n3.修改下一小时降水数据\\n4.修改天气数据\\n5.修改天气预警数据 融合来源：son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM）、nutrepo.com（VirgilClyne）、Rule-Hub、BOBO Module Hub（VirgilClyne, WordlessEcho, 001）。",
   "category": "会员解锁",
-  "source": "son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM）、Rule-Hub、BOBO Module Hub（VirgilClyne, WordlessEcho, 001）",
-  "updated_at": "2026-11-14",
+  "source": "son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM）、nutrepo.com（VirgilClyne）、Rule-Hub、BOBO Module Hub（VirgilClyne, WordlessEcho, 001）",
+  "updated_at": "2026-12-28",
   "popularity": 410,
   "sites_count": 4,
   "candidates_count": 10,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/iRingo_WeatherKit.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/iRingo_WeatherKit.stoverride",
    "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/iRingo_WeatherKit.sgmodule",
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/iRingo_WeatherKit.stoverride",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/iRingo_WeatherKit.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/iRingo_WeatherKit.plugin"
   },
@@ -15073,10 +15106,10 @@
  {
   "file": "jdpure.sgmodule",
   "name": "Hey京东！",
-  "desc": "v22：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（秒送页按钮和超级补贴的开关只在这里），或模块参数。",
+  "desc": "v23：支持京东 16.2.0、京东外卖 16.1.83。优化：启动时不再干等一个不存在的地址；编辑参数全部去掉，开关统一放进 App。自定义：京东「我的 → 设置 → 去广告设置」。",
   "category": "去广告",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-28",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -23352,23 +23385,6 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/QDReader.sgmodule"
  },
  {
-  "file": "qidian-2.sgmodule",
-  "name": "bilibili去广告8.13(>=iOS15)",
-  "desc": "开屏页广告,推荐页广告,动态(最常访问/推荐话题/列表广告),视频播放页面(up主推荐广告)（由 Stash 覆写转换） 融合来源：nutrepo.com（app2smile）、son.zhiaon.top（app2smile）。",
-  "category": "其他",
-  "source": "nutrepo.com（app2smile）、son.zhiaon.top（app2smile）",
-  "updated_at": "2023-08-13",
-  "popularity": 204,
-  "sites_count": 2,
-  "candidates_count": 4,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qidian-2.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/qidian-2.stoverride",
-   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/qidian-2.sgmodule"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/qidian-2.sgmodule"
- },
- {
   "file": "qidian.sgmodule",
   "name": "起点",
   "desc": "应用净化",
@@ -30714,17 +30730,17 @@
  {
   "file": "umetrip-adblock-lite.sgmodule",
   "name": "航旅纵横 · 去广告",
-  "desc": "0.2.1 测试版。拦截统计域名与开屏接口，精简首页及我的页面推广；响应脚本锁定上游固定提交（webview 引擎）。需重写、脚本、MITM 和已信任证书；先停用其他航旅过滤模块。 融合来源：son.zhiaon.top（杏九[https://github.com/xingjiu29]）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（佚名）、ddgksf2013.top（ddgksf2013）。",
+  "desc": "0.2.1 测试版。拦截统计域名与开屏接口，精简首页及我的页面推广；响应脚本锁定上游固定提交（webview 引擎）。需重写、脚本、MITM 和已信任证书；先停用其他航旅过滤模块。 融合来源：son.zhiaon.top（杏九[https://github.com/xingjiu29]）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、ddgksf2013.top（ddgksf2013）、hub.kelee.one（佚名）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（杏九[https://github.com/xingjiu29]）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、hub.kelee.one（佚名）、ddgksf2013.top（ddgksf2013）",
+  "source": "son.zhiaon.top（杏九[https://github.com/xingjiu29]）、son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、ddgksf2013.top（ddgksf2013）、hub.kelee.one（佚名）",
   "updated_at": "2026-11-17",
   "popularity": 305,
   "sites_count": 3,
   "candidates_count": 5,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/umetrip-adblock-lite.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/umetrip-adblock-lite.lpx",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/umetrip-adblock-lite.conf"
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/umetrip-adblock-lite.conf",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/umetrip-adblock-lite.lpx"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/umetrip-adblock-lite.sgmodule"
  },
@@ -31318,6 +31334,22 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Vistopia.sgmodule"
  },
  {
+  "file": "vivacut.sgmodule",
+  "name": "Vivacut",
+  "desc": "Vivacut解锁会员",
+  "category": "去广告",
+  "source": "yfamilys.com",
+  "updated_at": null,
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vivacut.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vivacut.module"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vivacut.sgmodule"
+ },
+ {
   "file": "VivaCut.sgmodule",
   "name": "VivaCut解锁永久订阅",
   "desc": "VivaCut解锁永久订阅  软件版本：3.0.0",
@@ -31333,22 +31365,6 @@
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/VivaCut.plugin"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/VivaCut.sgmodule"
- },
- {
-  "file": "vivacut.sgmodule",
-  "name": "Vivacut",
-  "desc": "Vivacut解锁会员",
-  "category": "去广告",
-  "source": "yfamilys.com",
-  "updated_at": null,
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vivacut.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vivacut.module"
-  },
-  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vivacut.sgmodule"
  },
  {
   "file": "vivo.sgmodule",
@@ -31473,6 +31489,7 @@
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vscopro.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vscopro.module",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/vscopro.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/vscopro.plugin"
   },
