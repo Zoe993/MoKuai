@@ -4,11 +4,11 @@
 #!author=奶思[https://github.com/fmz200]
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/X.png
-#!date=2026-04-26 09:30:00
+#!date=2026-12-30 15:40:00
 
 [Script]
-X网页版去广告 = type=http-response, pattern=^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/X/X_ads.js, requires-body=true
+X网页版去广告 = type=http-response, pattern=^https?:\/\/(x|twitter)\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|UserTweets|UserTweetsAndReplies|TweetDetail|SearchTimeline|ListLatestTweetsTimeline|ExplorePage|CommunityTweetsTimeline), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/X/X_ads.js, requires-body=true
 XWebAds = type=http-response, pattern=^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|TweetDetail), script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/JS/X/JS/XWebAds.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% x.com
+hostname = %APPEND% x.com, twitter.com

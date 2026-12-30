@@ -14792,7 +14792,7 @@
   "desc": "iOS 18 & macOS 15 & watchOS 11\\n1.解锁全部天气功能\\n2.修改空气质量数据\\n3.修改下一小时降水数据\\n4.修改天气数据\\n5.修改天气预警数据",
   "category": "会员解锁",
   "source": "ddgksf2013.top",
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-30",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -14808,7 +14808,7 @@
   "desc": "iOS 18 & macOS 15 & watchOS 11\\n1.解锁全部天气功能\\n2.修改空气质量数据\\n3.修改下一小时降水数据\\n4.修改天气数据\\n5.修改天气预警数据 融合来源：son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM）、nutrepo.com（VirgilClyne）、Rule-Hub、BOBO Module Hub（VirgilClyne, WordlessEcho, 001）。",
   "category": "会员解锁",
   "source": "son.zhiaon.top（VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM）、nutrepo.com（VirgilClyne）、Rule-Hub、BOBO Module Hub（VirgilClyne, WordlessEcho, 001）",
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-30",
   "popularity": 410,
   "sites_count": 4,
   "candidates_count": 10,
@@ -19401,7 +19401,7 @@
   "desc": "去除开屏与信息流广告",
   "category": "去广告",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -31438,16 +31438,17 @@
  },
  {
   "file": "vistakantianxia.sgmodule",
-  "name": "Vista看天下",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "name": "vista看天下",
+  "desc": "Vista看天下会员解锁 融合来源：yfamilys.com、son.zhiaon.top（奶思）。",
   "category": "去广告",
-  "source": "son.zhiaon.top",
-  "updated_at": "2026-12-09",
+  "source": "yfamilys.com、son.zhiaon.top（奶思）",
+  "updated_at": null,
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vistakantianxia.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vistakantianxia.sgmodule"
  },
@@ -31623,7 +31624,6 @@
   "candidates_count": 4,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vscopro.sgmodule",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vscopro.module",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/vscopro.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/vscopro.plugin"
   },
@@ -32323,9 +32323,9 @@
  {
   "file": "WeiBo.sgmodule",
   "name": "微博去广告&净化",
-  "desc": "去除常见的广告和部分多余的模块 融合来源：son.zhiaon.top（奶思[https://github.com/fmz200]）、son.zhiaon.top（Servant9527）、BOBO Module Hub（奶思）、hub.kelee.one（RuCu6, zmqcherish）、ddgksf2013.top（ddgksf2013）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）。",
+  "desc": "去除常见的广告和部分多余的模块 融合来源：son.zhiaon.top（奶思[https://github.com/fmz200]）、son.zhiaon.top（Servant9527）、BOBO Module Hub（奶思）、hub.kelee.one（RuCu6, zmqcherish）、ddgksf2013.top（ddgksf2013）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）、yfamilys.com。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思[https://github.com/fmz200]）、son.zhiaon.top（Servant9527）、BOBO Module Hub（奶思）、hub.kelee.one（RuCu6, zmqcherish）、ddgksf2013.top（ddgksf2013）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）",
+  "source": "son.zhiaon.top（奶思[https://github.com/fmz200]）、son.zhiaon.top（Servant9527）、BOBO Module Hub（奶思）、hub.kelee.one（RuCu6, zmqcherish）、ddgksf2013.top（ddgksf2013）、Rule-Hub、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（Tartarus2014）、yfamilys.com",
   "updated_at": "2026-12-12",
   "popularity": 712,
   "sites_count": 7,
@@ -32334,7 +32334,8 @@
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/WeiBo.plugin",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/WeiBo.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/WeiBo.stoverride",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/WeiBo.module"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WeiBo.sgmodule"
  },
@@ -33177,7 +33178,7 @@
   "desc": "参数功能需要 Stash 5.0+（iOS、tvOS、macOS）\\n可在覆写详情 → 参数中调整，修改后请刷新已打开的 X 页面。桌面端若仍沿用旧设置，请完全退出浏览器后重新打开 X\\n\\n1. 屏蔽广告与推荐（默认开）：过滤首页、探索页、搜索结果、评论区和个人主页的广告、置顶/社区/创作者/关注推荐及 Premium 订阅推广，隐藏桌面右栏的推荐关注和条款页脚\\n2. 隐藏新推文提示（默认开）\\n3. 隐藏「显示 N 帖子」提示（默认开）：隐藏时间线顶部的新帖子加载条，刷新页面后可看到新帖子\\n4. 隐藏顶部导航（默认开）：包括首页「为你推荐 / 正在关注」和添加按钮，保留探索页搜索框和桌面左侧导航\\n5. 隐藏首页快捷发帖（默认开）\\n6. 隐藏聊天抽屉（默认开）\\n7. 隐藏右侧趋势（默认开）：保留右侧栏的其他内容\\n8. 隐藏导航 Grok（默认开）：隐藏移动端底栏和桌面左栏的 Grok 入口，不影响 Grok 浮窗和帖子内的按钮\\n9. 完整隐藏导航栏（默认关）：隐藏移动端底栏或桌面左栏，优先于滚动隐藏。桌面左栏内的发帖和账户入口也会隐藏\\n10. 滚动隐藏导航栏（默认开）：向下滚动时隐藏移动端底栏或桌面左栏，向上滚动或回到顶部时恢复。桌面保留左栏空间，避免阅读列跳动\\n11. 隐藏快捷发帖按钮（默认开）：隐藏移动端悬浮按钮和桌面左栏发帖按钮。首页发帖框由「隐藏首页快捷发帖」独立控制\\n12. 隐藏通知入口（默认开）：同时作用于移动端底部导航和桌面左侧导航\\n13. 隐藏对话入口（默认开）：同时作用于移动端底部导航和桌面左侧导航\\n14. 隐藏通知未读数角标（默认开）：关闭「隐藏通知入口」后可单独隐藏未读数\\n15. 隐藏左侧 Premium 入口（默认开）\\n16. 隐藏左侧 Verified Orgs 入口（默认开）\\n17. 隐藏左侧 Jobs 入口（默认开）\\n18. 隐藏账户菜单（默认开）\\n19. 隐藏 Grok 浮窗（默认开）\\n20. 隐藏回复权限提示（默认开）\\n21. 隐藏推文 Grok 操作按钮（默认开）\\n22. 隐藏推文翻译按钮（默认开）\\n23. 隐藏 Automated 内容块（默认开）\\n24. 隐藏垃圾回复展开提示（默认开）\\n25. 自定义阅读列宽度（仅桌面布局）（默认开）：桌面宽度至少 1000px 时生效\\n26. 首页阅读列宽度（仅桌面布局）（默认 65%）\\n27. 其他页面阅读列宽度（仅桌面布局）（默认 55%）\\n28. 阅读列居中（仅桌面布局）（默认开）：桌面端右侧栏收起时生效\\n29. 详情页 Esc 返回（默认开）\\n30. 详情页双击返回（默认开）：正文或非交互留白处双击返回上一页；不作用于链接、媒体、回复卡片和输入区\\n31. 页面布局诊断（默认关）：显示「复制诊断信息」按钮\\n32. CSP 策略（默认移除 CSP）：保留 CSP 可能导致页面功能失效\\n33. 视频文件（默认开）：在网页视频下方提供画质选择、打开原文件、复制地址、保存视频及调试信息；不改变账号订阅状态\\n34. 在 Safari 打开时关闭视频弹窗（仅移动端）（默认开）：仅 iPhone/iPad 主屏幕上的 X 网页应用\\n35. 分享菜单下载（实验）（默认开）：点击网页分享菜单的「下载视频」按保存方式处理最高画质 MP4；不改变账号订阅状态，作者明确禁止下载时保留原行为\\n36. 视频保存方式（默认系统分享）：作用于两个视频保存入口；系统分享由设备提供操作，iPhone 可尝试「存储视频」，不支持时提供浏览器下载\\n37. 图片文件（默认开）：在帖子图片区域下方选择全部或部分原图保存，也可复制单张原图地址；引用帖独立处理，不包含视频封面\\n38. 图片保存方式（默认系统分享）：浏览器下载多张原图时，支持的桌面浏览器可选择文件夹，其他浏览器逐张下载。桌面端也可下载 ZIP\\n39. 预加载轮播图片（仅移动端）（默认开）：多图轮播距屏幕约一屏时按顺序加载并解码整组预览图，减少左滑等待，会增加流量（由 Stash 覆写转换）",
   "category": "会员解锁",
   "source": "qsoyq/stash",
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-30",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -34336,7 +34337,7 @@
   "desc": "移除网页版 X (Twitter) 广告。 融合来源：son.zhiaon.top（奶思[https://github.com/fmz200]）、BOBO Module Hub（奶思fmz200）。",
   "category": "去广告",
   "source": "son.zhiaon.top（奶思[https://github.com/fmz200]）、BOBO Module Hub（奶思fmz200）",
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-30",
   "popularity": 204,
   "sites_count": 2,
   "candidates_count": 4,
