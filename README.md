@@ -115,7 +115,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AdBlock.Unified.sgmodule`
 - **毒奶特供(2026年12月01日更新)** (`毒奶特供(2026年12月01日更新)`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo-2.sgmodule`
-- **毒奶特供(2026年12月01日更新)** (`百度搜索`)
+- **毒奶特供(2027年01月01日更新)** (`百度搜索`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo.sgmodule`
 - **AdBlockPro** (`AdBlockPro`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AdBlockPro.sgmodule`
