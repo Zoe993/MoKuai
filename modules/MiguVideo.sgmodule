@@ -1,24 +1,54 @@
 #!name=咪咕视频 去广告
-#!desc=咪咕视频广告调度与贴片拦截，推荐、热词、底栏导航与个人中心声明式净化，并结合 VIP 脚本增强，需 MitM。（由 Stash 覆写转换，源版本 2.0.1，2026-12-06）
-#!category=去广告, 解锁会员
+#!desc=咪咕视频广告域建连前拦截、活动屏蔽及热词/底栏/个人中心净化，需 MitM；客户端断网自带 5 秒品牌兜底开屏无法由网络规则去除。（由 Stash 覆写转换，源版本 3.0.0，2027-01-01）
+#!category=去广告
 #!author=your98k
 #!homepage=https://github.com/your98k/Rule-Hub
 #!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/MiguVideo.png
-#!arguments=clean_rec_hotword:true, clean_nav_personal:true
-#!arguments-desc=clean_rec_hotword: 清空推荐流与搜索热词数据，true 开 / false 关。 clean_nav_personal: 精简底栏导航与个人中心推广，true 开 / false 关。
+#!arguments=ad_policy:REJECT-NO-DROP, clean_rec_hotword:true, clean_nav_personal:true
+#!arguments-desc=ad_policy: 开屏与广告域拦截方式，可选 REJECT-NO-DROP（明确拒绝不降级（推荐）） / REJECT（立即拒绝） / REJECT-DROP（静默丢弃），默认 REJECT-NO-DROP。填错值会报错。 clean_rec_hotword: 清空搜索热词与推荐广告数据，true 开 / false 关。 clean_nav_personal: 精简底栏导航与个人中心推广，true 开 / false 关。
+
+[Rule]
+AND,((DOMAIN-WILDCARD,display*-sc.miguvideo.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-WILDCARD,display*-sc.miguvideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+AND,((DOMAIN-WILDCARD,app*-sc.miguvideo.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-WILDCARD,app*-sc.miguvideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+AND,((DOMAIN-WILDCARD,common*-sc.miguvideo.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-WILDCARD,common*-sc.miguvideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+AND,((DOMAIN-WILDCARD,public-deliver*.miguvideo.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-WILDCARD,public-deliver*.miguvideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+AND,((DOMAIN,jadeiteapp.migu.cn),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,jadeiteapp.migu.cn),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+DOMAIN-WILDCARD,ggx*.miguvideo.com,{{{ad_policy}}},pre-matching
+DOMAIN,gginvasdk.miguvideo.com,{{{ad_policy}}},pre-matching
+DOMAIN-WILDCARD,ggic*.miguvideo.com,{{{ad_policy}}},pre-matching
+DOMAIN,ggc.miguvideo.com,{{{ad_policy}}},pre-matching
+DOMAIN,ggmk.miguvideo.com,{{{ad_policy}}},pre-matching
+DOMAIN,ggadoffline.miguvideo.com,{{{ad_policy}}},pre-matching
+DOMAIN-SUFFIX,ad.cmvideo.cn,{{{ad_policy}}},pre-matching
+DOMAIN,ggc.cmvideo.cn,{{{ad_policy}}},pre-matching
+DOMAIN,ggv.cmvideo.cn,{{{ad_policy}}},pre-matching
+DOMAIN,ggx.cmvideo.cn,{{{ad_policy}}},pre-matching
+DOMAIN-SUFFIX,migu.kssws.ks-cdn.com,{{{ad_policy}}},pre-matching
+DOMAIN,ggxt.cmvideo.cn,REJECT-DROP,pre-matching
+DOMAIN,eva.customer.10086.cn,{{{ad_policy}}},pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,{{{ad_policy}}},pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,{{{ad_policy}}},pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,{{{ad_policy}}},pre-matching
+DOMAIN,sdkquic.e.qq.com,{{{ad_policy}}},pre-matching
+
+[Header Rewrite]
+http-response ^https?://(?:(?:display|app|common)2?-sc|public-deliver\d*|recommend-dy)\.miguvideo\.com/ header-del alt-svc
+http-response ^https?://jadeiteapp\.migu\.cn/ header-del alt-svc
 
 [Body Rewrite]
-http-response-jq ^https://.*miguvideo\.com/recommend-dynamic/dataSource/v\d/recommend 'if ({{{clean_rec_hotword}}} and type == "object" and (.body | type) == "object") then .body.data = [] else . end'
-http-response-jq ^https://.*migu\.cn/search/hotword 'if ({{{clean_rec_hotword}}} and type == "object") then .body = {} else . end'
-http-response-jq ^https://.*miguvideo\.com/app-management/v\d/staticcache/navigation-list/miguvideo/ios '["首页","体育","我的"] as $keep | if ({{{clean_nav_personal}}} and type == "object" and (.body | type) == "object" and (.body.list | type) == "array") then .body.list |= map(if type == "object" then (.byVersion = 0 | if ((.bottomBar | type) == "object" and (.bottomBar.buttonConfigs | type) == "array") then .bottomBar.buttonConfigs |= map(select(type == "object" and (.defaultbar | type) == "object" and (((.defaultbar.displayText? // "") as $t | ($keep | index($t)) != null)))) else . end) else . end) else . end'
-http-response-jq ^https://.*miguvideo\.com/display/v\d/static/PERSONAL_CENTER 'if ({{{clean_nav_personal}}} and type == "object" and (.body | type) == "object" and (.body | has("data")) and .body.data != null) then .body.data = {} else . end'
+http-response-jq ^https?://recommend-dy\.miguvideo\.com/recommend-dynamic/dataSource/v\d/recommend(?:\?|$) 'if ({{{clean_rec_hotword}}} and type == "object" and (.body | type) == "object" and (.body | has("data"))) then .body.data = [] else . end'
+http-response-jq ^https?://jadeiteapp\.migu\.cn/search/hotword 'if ({{{clean_rec_hotword}}} and type == "object") then .body = {} else . end'
+http-response-jq ^https?://app2?-sc\.miguvideo\.com/app-management/v\d/staticcache/navigation-list/miguvideo/ios '["首页","体育","我的"] as $keep | if ({{{clean_nav_personal}}} and type == "object" and (.body | type) == "object" and (.body.list | type) == "array") then .body.list |= map(if type == "object" then (.byVersion = 0 | if ((.bottomBar | type) == "object" and (.bottomBar.buttonConfigs | type) == "array") then .bottomBar.buttonConfigs |= map(select(type == "object" and (.defaultbar | type) == "object" and (((.defaultbar.displayText? // "") as $t | ($keep | index($t)) != null)))) else . end) else . end) else . end'
+http-response-jq ^https?://display2?-sc\.miguvideo\.com/display/v\d/static/PERSONAL_CENTER(?:\?|$) 'if ({{{clean_nav_personal}}} and type == "object" and (.body | type) == "object") then (if (.body.groups | type) == "array" then .body.groups |= map(select((type != "object") or (((.name // "") | test("邀评|创作中心|广告banner|焦点轮播图|精彩生活|签到|VIP区域") | not) and (((.components // []) | if type == "array" then any(type == "object" and (((.compStyle // "") | test("POST_USE_EVALUATION|MY_HOME-BRILLIANT-LIFE|FOCUS_CAROUSEL_IMG|MY_HOME-RESOURCE|SIGN_IN_FLOOR")) or ((.extraData | type) == "object" and .extraData.useForUGC == "1"))) else false end) | not)))) else . end) | (if ((.body.titleBar | type) == "object" and (.body.titleBar.bars | type) == "array") then .body.titleBar.bars |= map(select(type != "object" or (.name // "") != "WELFARE")) else . end) else . end'
 
 [Map Local]
-^https://.*miguvideo\.com/(?:request/sdk|deliver/site/batchMatch/mergeSpot/miguvideo) data-type=base64 data="" status-code=404
-
-[Script]
-migu_vip = type=http-request,pattern=^https?://(play|play-pre|v|v[0-9]?-sc|vmesh|app-sc|vms-sc|display(-sc)?|common-sc|program-sc|d[0-9]-sc|fs-sc|fsdv-sc|mp-user|recommend-dy|chat|chat-wx|public-deliver[0-9]?|public-operbiz[0-9]?|public-img)\.miguvideo\.com/.+,script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/migu_vip.js,script-update-interval=86400
-migu_vip_2 = type=http-request,pattern=^https?://(passport|uem|push|jadeite|jadeiteapp|hound|feedback|rcsdk)\.migu\.cn/.+,script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/migu_vip.js,script-update-interval=86400
+^https?://public-deliver\d*\.miguvideo\.com/deliver/site/batchMatch/mergeSpot/miguvideo(?:/|\?|$) data-type=text data="{}" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
+^https?://common2?-sc\.miguvideo\.com/videoActivity/activityList/ data-type=base64 data="eyJyZXN1bHRDb2RlIjoiQUNDRVBURUQiLCJhY3Rpdml0eUxpc3QiOltdfQ==" status-code=200 header="Q29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04"
 
 [MITM]
-hostname = %APPEND% *.miguvideo.com, *.migu.cn, migu.cn, miguvideo.com
+hostname = %APPEND% display-sc.miguvideo.com, display2-sc.miguvideo.com, app-sc.miguvideo.com, app2-sc.miguvideo.com, common-sc.miguvideo.com, common2-sc.miguvideo.com, public-deliver*.miguvideo.com, recommend-dy.miguvideo.com, jadeiteapp.migu.cn

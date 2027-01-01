@@ -113,9 +113,9 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/adblock.sgmodule`
 - **广告拦截整合版** (`AdBlock.Unified`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AdBlock.Unified.sgmodule`
-- **毒奶特供(2026年12月01日更新)** (`毒奶特供(2026年12月01日更新)`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo-2.sgmodule`
 - **毒奶特供(2027年01月01日更新)** (`百度搜索`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo-2.sgmodule`
+- **毒奶特供(2027年01月01日更新)** (`毒奶特供(2027年01月01日更新)`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo.sgmodule`
 - **AdBlockPro** (`AdBlockPro`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AdBlockPro.sgmodule`
@@ -469,6 +469,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/biliad.sgmodule`
 - **哔哩哔哩合集** (`哔哩哔哩合集`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili-10.sgmodule`
+- **bilibili去广告8.13(>=iOS15)** (`起点App去广告`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili-2.sgmodule`
 - **Bilibili 我的页面去广告** (`Bilibili 我的页面去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili-3.sgmodule`
 - **哔哩哔哩增强模组** (`哔哩哔哩增强模组`)
@@ -497,8 +499,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliBili.Modified.sgmodule`
 - **📺 BiliBili: 🔀 Redirect** (`📺 BiliBili: 🔀 Redirect`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/BiliBili.Redirect.sgmodule`
-- **bilibili去广告8.13(>=iOS15)** (`起点App去广告`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili.sgmodule`
+- **Bilibili CDN 优化** (`Bilibili CDN 优化`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Bilibili.sgmodule`
 - **哔哩哔哩繁体CC字幕转中文简体[墨鱼版]** (`B站字幕`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Bilibili_CC.sgmodule`
 - **哔哩哔哩广告净化[残缺版]** (`哔哩哔哩Lite`)
@@ -1401,7 +1403,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/gongshijilu.sgmodule`
 - **GoodNotes6☆** (`GoodNotes6☆`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Goodnotes6.sgmodule`
-- **闲鱼 去广告** (`Goofish`)
+- **闲鱼去广告** (`闲鱼去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Goofish.sgmodule`
 - **Google Rewrite** (`Google Rewrite`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/google-2-2.sgmodule`
@@ -1969,7 +1971,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/jin10_splash_ad_block.sgmodule`
 - **金十数据去广告** (`金十数据去广告`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Jin10Data_remove_ads.sgmodule`
-- **京东** (`京东`)
+- **Hey京东！** (`京东`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/JingDong.sgmodule`
 - **京东外卖 去广告** (`JingdongWaimai`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/JingdongWaimai.sgmodule`
@@ -3807,6 +3809,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/TmallCampus_remove_ads.sgmodule`
 - **天猫精灵** (`天猫精灵`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tmallgenie.sgmodule`
+- **空余座位监控** (`空余座位监控`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tmwanba-seat-monitor.sgmodule`
 - **TODO清单** (`TODO清单`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/todo.sgmodule`
 - **tok cam** (`tok cam`)

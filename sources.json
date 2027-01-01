@@ -916,25 +916,8 @@
   }
  },
  {
-  "name": "毒奶特供(2026年12月01日更新)",
-  "output": "modules/Adblock4limbo-2.sgmodule",
-  "url": "https://son.zhiaon.top/m/adblock4limbo.sgmodule",
-  "site": "son.zhiaon.top",
-  "kind": "毒奶特供2026年12月01日更新",
-  "updated_at": "2026-12-01",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "son.zhiaon.top（elnfnoosm）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo-2.sgmodule"
-  }
- },
- {
   "name": "百度搜索",
-  "output": "modules/Adblock4limbo.sgmodule",
+  "output": "modules/Adblock4limbo-2.sgmodule",
   "url": "https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/Adblock4limbo.conf",
   "site": "ddgksf2013.top",
   "kind": "百度搜索",
@@ -946,8 +929,25 @@
    "ddgksf2013.top（limbopro）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Adblock4limbo.conf"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo-2.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Adblock4limbo-2.conf"
+  }
+ },
+ {
+  "name": "毒奶特供(2027年01月01日更新)",
+  "output": "modules/Adblock4limbo.sgmodule",
+  "url": "https://son.zhiaon.top/m/adblock4limbo.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "毒奶特供2027年01月01日更新",
+  "updated_at": "2027-01-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（elnfnoosm）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo.sgmodule"
   }
  },
  {
@@ -3971,7 +3971,7 @@
   "url": "https://son.zhiaon.top/m/bili-checkin.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "b站签到",
-  "updated_at": "2026-12-10",
+  "updated_at": "2027-01-01",
   "popularity": 203,
   "sites_count": 2,
   "candidates_count": 3,
@@ -4051,6 +4051,26 @@
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili-10.sgmodule"
+  }
+ },
+ {
+  "name": "起点App去广告",
+  "output": "modules/bilibili-2.sgmodule",
+  "url": "https://raw.githubusercontent.com/app2smile/rules/master/module/bilibili.stoverride",
+  "site": "nutrepo.com",
+  "kind": "起点app",
+  "updated_at": "2023-08-13",
+  "popularity": 204,
+  "sites_count": 2,
+  "candidates_count": 4,
+  "fused_sources": [
+   "nutrepo.com（app2smile）",
+   "son.zhiaon.top（app2smile）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili-2.sgmodule",
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/bilibili-2.stoverride",
+   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/bilibili-2.sgmodule"
   }
  },
  {
@@ -4310,23 +4330,20 @@
   }
  },
  {
-  "name": "起点App去广告",
-  "output": "modules/bilibili.sgmodule",
-  "url": "https://raw.githubusercontent.com/app2smile/rules/master/module/bilibili.stoverride",
-  "site": "nutrepo.com",
-  "kind": "起点app",
-  "updated_at": "2023-08-13",
-  "popularity": 204,
-  "sites_count": 2,
-  "candidates_count": 4,
+  "name": "Bilibili CDN 优化",
+  "output": "modules/Bilibili.sgmodule",
+  "url": "https://raw.githubusercontent.com/Reukix/ukix/main/Script/Bilibili.sgmodule",
+  "site": "ree.vki.im",
+  "kind": "bilibilicdn优化",
+  "updated_at": "2027-01-02",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
   "fused_sources": [
-   "nutrepo.com（app2smile）",
-   "son.zhiaon.top（app2smile）"
+   "ree.vki.im"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/bilibili.sgmodule",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/bilibili.stoverride",
-   "egern": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/egern/bilibili.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Bilibili.sgmodule"
   }
  },
  {
@@ -12330,18 +12347,18 @@
   }
  },
  {
-  "name": "Goofish",
+  "name": "闲鱼去广告",
   "output": "modules/Goofish.sgmodule",
-  "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Goofish.stoverride",
-  "site": "Rule-Hub",
+  "url": "https://raw.githubusercontent.com/Reukix/ukix/main/Script/FleaMarket.sgmodule",
+  "site": "ree.vki.im",
   "kind": "闲鱼",
-  "updated_at": "2026-12-04",
+  "updated_at": "2027-01-02",
   "popularity": 608,
   "sites_count": 6,
   "candidates_count": 8,
   "fused_sources": [
-   "Rule-Hub",
    "ree.vki.im",
+   "Rule-Hub",
    "hub.kelee.one（可莉🅥）",
    "son.zhiaon.top（奶思）",
    "ddgksf2013.top（ddgksf2013）",
@@ -14191,16 +14208,16 @@
    "son.zhiaon.top（@ClydeTime）",
    "hub.kelee.one（可莉🅥）",
    "son.zhiaon.top（奶思）",
+   "Rule-Hub",
    "ddgksf2013.top（ddgksf2013）",
    "son.zhiaon.top（Servant9527）",
-   "Rule-Hub",
    "BOBO Module Hub（伟人WeiGiegie）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/HimalayaFM.sgmodule",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/HimalayaFM.lpx",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/HimalayaFM.conf",
-   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/HimalayaFM.stoverride"
+   "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/HimalayaFM.stoverride",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/HimalayaFM.conf"
   }
  },
  {
@@ -17349,16 +17366,17 @@
  {
   "name": "京东",
   "output": "modules/JingDong.sgmodule",
-  "url": "https://raw.githubusercontent.com/qsoyq/stash/main/override/ad/jd.stoverride",
-  "site": "qsoyq/stash",
+  "url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.conf",
+  "site": "ddgksf2013.top",
   "kind": "京东",
-  "updated_at": "2026-01-04",
-  "popularity": 609,
-  "sites_count": 6,
-  "candidates_count": 9,
+  "updated_at": "2026-12-31",
+  "popularity": 710,
+  "sites_count": 7,
+  "candidates_count": 10,
   "fused_sources": [
-   "qsoyq/stash（qsoyq）",
+   "ddgksf2013.top（Hey-sayiwanna）",
    "Rule-Hub",
+   "qsoyq/stash（qsoyq）",
    "son.zhiaon.top（Kefat）",
    "son.zhiaon.top（奶思）",
    "Thelongdarkorg/loon-plugins（FFDNS）",
@@ -17370,6 +17388,7 @@
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/JingDong.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/JingDong.stoverride",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/JingDong.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/JingDong.plugin"
   }
  },
@@ -21053,7 +21072,7 @@
   "url": "https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/MiguVideo.stoverride",
   "site": "Rule-Hub",
   "kind": "miguvideo",
-  "updated_at": "2026-12-06",
+  "updated_at": "2027-01-01",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -33664,6 +33683,23 @@
   }
  },
  {
+  "name": "空余座位监控",
+  "output": "modules/tmwanba-seat-monitor.sgmodule",
+  "url": "https://son.zhiaon.top/m/tmwanba-seat-monitor.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "空余座位监控",
+  "updated_at": "2027-01-01",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（neeko8）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/tmwanba-seat-monitor.sgmodule"
+  }
+ },
+ {
   "name": "TODO清单",
   "output": "modules/todo.sgmodule",
   "url": "https://yfamilys.com/module/todo.module",
@@ -35466,6 +35502,7 @@
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/vscopro.sgmodule",
+   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/vscopro.module",
    "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/vscopro.conf",
    "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/vscopro.plugin"
   }
@@ -36120,13 +36157,11 @@
   "fused_sources": [
    "son.zhiaon.top（@RuCu6）",
    "hub.kelee.one（RuCu6）",
-   "yfamilys.com",
    "son.zhiaon.top（奶思）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wechatadblock.sgmodule",
-   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx",
-   "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wechatadblock.module"
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/wechatadblock.lpx"
   }
  },
  {
@@ -36284,7 +36319,7 @@
   "url": "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf",
   "site": "ddgksf2013.top",
   "kind": "微博助手",
-  "updated_at": "2026-10-19",
+  "updated_at": "2027-01-01",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -36521,7 +36556,9 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": null,
+  "fused_sources": [
+   "yfamilys.com"
+  ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wfw.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wfw.module"
@@ -36810,9 +36847,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wnbsq.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wnbsq.module"

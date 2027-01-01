@@ -1,19 +1,36 @@
 name: '喜马拉雅 去广告'
-desc: '喜马拉雅搜寻热词、签到推广、播单/播放页推荐与我的页模块纯声明式净化，支持分模块开关，需 MitM。'
+desc: '喜马拉雅开屏与全场景净化：建连前拦截广告与 GSLB 域名、QUIC 回落、云控关闭开屏/信息流广告，净化首页、播放页与我的页，支持开关，需 MitM。'
 author: 'your98k'
 homepage: 'https://github.com/your98k/Rule-Hub'
 openUrl: 'https://apps.apple.com/app/id738420988'
 icon: 'https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/ximalaya.png'
 category: '去广告'
-date: '2026-12-04'
-version: '2.0.0'
+date: '2027-01-01'
+version: '2.1.0'
 
 arguments-version: 1
 arguments:
+  ad_policy:
+    type: select
+    title: '开屏与自有广告域拦截方式'
+    description: '喜马拉雅开屏及广告下发域名（ad/adse/adbs 等）的建连前拦截策略；推荐明确拒绝不降级，避免高频触发时自动降级静默丢弃导致开屏卡顿。'
+    default: 'REJECT-NO-DROP'
+    options:
+      - value: 'REJECT-NO-DROP'
+        label: '明确拒绝不降级（推荐）'
+      - value: 'REJECT'
+        label: '立即拒绝'
+      - value: 'REJECT-DROP'
+        label: '静默丢弃'
+  clean_splash_switch:
+    type: switch
+    title: '关闭云控开屏与免费听广告开关'
+    description: '改写 iOS 客户端云控开关（mobile_switch_ios）与免费听广告状态，关闭开屏展示次数、开屏等待、信息流广告与 HTTPDNS 总控；关闭后原样放行。'
+    default: true
   clean_feed_tabs:
     type: switch
     title: '净化发现页信息流与频道标签'
-    description: '移除发现流场景听卡、自定义分类中含直播/123狂欢节/SVIP 条目及大赛标签；关闭后保留原发现分类。'
+    description: '移除发现流广告卡片与场景听卡、自定义分类中含直播/123狂欢节/SVIP 条目及大赛标签；关闭后保留原发现分类。'
     default: true
   clean_playpage:
     type: switch
@@ -26,55 +43,89 @@ arguments:
     description: '移除我的页免费听推广区块，服务区仅保留「全部服务」入口；关闭后恢复全部快捷图标。'
     default: true
 
+rules:
+  # 强制喜马拉雅主站回落 TCP/HTTPS，避免 QUIC 绕过 HTTP 引擎与 MitM
+  - 'AND,((DOMAIN-SUFFIX,ximalaya.com),(PROTOCOL,QUIC)),REJECT-NO-DROP,no-track'
+  - 'AND,((DOMAIN-SUFFIX,ximalaya.com),(NETWORK,UDP),(DST-PORT,443)),REJECT-NO-DROP,no-track'
+  # 拦截喜马拉雅 GSLB / HTTPDNS 调度，迫使回落系统 DNS（实测命中 gslbali 与 gslbtx，不影响音频播放）
+  - 'DOMAIN,gslbali.ximalaya.com,REJECT-NO-DROP,pre-matching'
+  - 'DOMAIN,gslbtx.ximalaya.com,REJECT-NO-DROP,pre-matching'
+  - 'DOMAIN-WILDCARD,gslb*.ximalaya.com,REJECT-NO-DROP,pre-matching'
+  # 喜马拉雅自有开屏、信息流与激励广告下发域
+  - 'DOMAIN-SUFFIX,ad.ximalaya.com,${args.ad_policy},pre-matching'
+  - 'DOMAIN-SUFFIX,adse.ximalaya.com,${args.ad_policy},pre-matching'
+  - 'DOMAIN-SUFFIX,adse.wsa.ximalaya.com,${args.ad_policy},pre-matching'
+  - 'DOMAIN-SUFFIX,adsehera.ximalaya.com,${args.ad_policy},pre-matching'
+  - 'DOMAIN-SUFFIX,adse-v2.ximalaya.com,${args.ad_policy},pre-matching'
+  - 'DOMAIN-SUFFIX,adbs.ximalaya.com,${args.ad_policy},pre-matching'
+  - 'DOMAIN-SUFFIX,adsebs.ximalaya.com,${args.ad_policy},pre-matching'
+  - 'DOMAIN-SUFFIX,adwbs.ximalaya.com,${args.ad_policy},pre-matching'
+  - 'DOMAIN-SUFFIX,adweb.ximalaya.com,${args.ad_policy},pre-matching'
+  # 喜马拉雅广告行为上报与监测域
+  - 'DOMAIN-SUFFIX,adbehavior.ximalaya.com,REJECT-DROP,pre-matching'
+  - 'DOMAIN-SUFFIX,adbehavior.wsa.ximalaya.com,REJECT-DROP,pre-matching'
+  - 'DOMAIN-SUFFIX,linkeye.ximalaya.com,REJECT-DROP,pre-matching'
+
 http:
   mitm:
-    - 'gslbali.ximalaya.com'
     - 'search.ximalaya.com'
     - 'searchwsa.ximalaya.com'
     - 'mobile.ximalaya.com'
+    - 'mobile-alt.ximalaya.com'
     - 'mobilehera.ximalaya.com'
     - 'mobwsa.ximalaya.com'
     - 'm.ximalaya.com'
+    - 'm-alt.ximalaya.com'
     - 'mwsa.ximalaya.com'
     - 'live.ximalaya.com'
     - 'livewsa.ximalaya.com'
 
+  header-rewrite:
+    - '^https?://(?:mobile|mobile-alt|mobilehera|mobwsa|m|m-alt|mwsa|search|searchwsa|live|livewsa)\.ximalaya\.com/ response-del alt-svc'
+
   mock:
-    - match: '^https://(?:search|searchwsa)\.ximalaya\.com/hub/(?:guideWord|hotWord)V\d/'
+    - match: '^https?://(?:mobile|mobile-alt|mobilehera|mobwsa)\.ximalaya\.com/(?:api/v\d+/adRealTime|ting/loading|discovery-feed/isShowUserGiftPendant)(?:/|\?|$)'
       status-code: 200
       headers:
         Content-Type: 'application/json; charset=utf-8'
       text: '{}'
-    - match: '^https://(?:m|mwsa)\.ximalaya\.com/x-web-activity/signIn/getHomePageSignInInfo/'
+    - match: '^https?://(?:search|searchwsa)\.ximalaya\.com/hub/(?:guideWord|hotWord)V\d/'
       status-code: 200
       headers:
         Content-Type: 'application/json; charset=utf-8'
       text: '{}'
-    - match: '^https://(?:live|livewsa)\.ximalaya\.com/lamia/v1/subscribe/status$'
+    - match: '^https?://(?:m|m-alt|mwsa)\.ximalaya\.com/x-web-activity/signIn/getHomePageSignInInfo/'
       status-code: 200
       headers:
         Content-Type: 'application/json; charset=utf-8'
       text: '{}'
-    - match: '^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/(?:discovery-feed/v\d/scene/listen/refresh\?|track-feed/v\d/chase/recommend/|social-web/follow-stream/category/\d+$|subscribe/v\d/subscribe/(?:tagAlbumList$|recommend\?))'
+    - match: '^https?://(?:live|livewsa)\.ximalaya\.com/lamia/v1/subscribe/status$'
       status-code: 200
       headers:
         Content-Type: 'application/json; charset=utf-8'
       text: '{}'
-    - match: '^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/(?:mobile-playpage/playpage/recommend(?:ContentV\d|/resource/allocation)/|firework-portal/v\d+/sync\?|business-sale-promotion-guide-mobile-web/popup/|app-skin-service/skin/setting/info/|mobile-user/v\d/purchased/recommend/)'
+    - match: '^https?://(?:mobile|mobile-alt|mobilehera|mobwsa)\.ximalaya\.com/(?:discovery-feed/v\d+/scene/listen/refresh\?|track-feed/v\d+/chase/recommend/|social-web/follow-stream/category/\d+$|subscribe/v\d+/subscribe/(?:tagAlbumList$|recommend\?))'
       status-code: 200
       headers:
         Content-Type: 'application/json; charset=utf-8'
       text: '{}'
-    - match: '^https://(?:m|mwsa)\.ximalaya\.com/community/square/v\d/stream\?'
+    - match: '^https?://(?:mobile|mobile-alt|mobilehera|mobwsa)\.ximalaya\.com/(?:mobile-playpage/playpage/recommend(?:ContentV\d+|/resource/allocation)/|firework-portal/v\d+/sync\?|business-sale-promotion-guide-mobile-web/popup/|app-skin-service/skin/setting/info/|mobile-user/v\d+/purchased/recommend/)'
+      status-code: 200
+      headers:
+        Content-Type: 'application/json; charset=utf-8'
+      text: '{}'
+    - match: '^https?://(?:m|m-alt|mwsa)\.ximalaya\.com/community/square/v\d+/stream\?'
       status-code: 200
       headers:
         Content-Type: 'application/json; charset=utf-8'
       text: '{"data":{"cards":[{"content":{},"type":"RECOMMENDS"}]},"ret":0}'
 
   body-rewrite:
-    - '^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/discovery-feed/v\d/mix/ response-jq if (${args.clean_feed_tabs} and type == "object" and (.heData? | type) == "array") then .heData |= map(select(type != "object" or (((.item?.list? // []) | any(type == "object" and .bizType? == "SceneListenCard")) | not))) else . end'
-    - '^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/discovery-category/customCategories/ response-jq def valid_cat: type != "object" or (((.title? // "") | tostring | test("直播|123狂欢节|SVIP"; "i")) | not); if (${args.clean_feed_tabs} and type == "object") then ((if (.categoryList? | type) == "array" then .categoryList |= map(if (type == "object" and (.itemList? | type) == "array") then .itemList |= map(select(valid_cat)) else . end) else . end) | (if (.customCategoryList? | type) == "array" then .customCategoryList |= map(select(valid_cat)) else . end)) else . end'
-    - '^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/nexus-web/v\d/tabs/customTabs\? response-jq if (${args.clean_feed_tabs} and type == "object" and (.data | type) == "object" and (.data.feedTabs | type) == "array") then .data.feedTabs |= map(select(type != "object" or .name? != "大赛")) else . end'
-    - '^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/football-portal/diff2/batch\? response-jq if (${args.clean_playpage} and type == "object" and (.json? | type) == "object") then .json |= del(.ad, .toc) else . end'
-    - '^https://mobwsa\.ximalaya\.com/mobile-playpage/playpage/tabs/v2/ response-jq if (${args.clean_playpage} and type == "object" and (.data | type) == "object" and (.data.playpage | type) == "object" and (.data.playpage.resourceMap | type) == "object") then .data.playpage.resourceMap |= del(.defaultResource, .playPageTip) else . end'
-    - '^https://(?:mobile|mobilehera|mobwsa)\.ximalaya\.com/mobile-user/v\d/homePage/ response-jq if (${args.clean_mine_page} and type == "object" and (.data? | type) == "object") then .data |= (del(.freeListenV2) | if (.serviceModule?.entrances? | type) == "array" then .serviceModule.entrances |= map(select(type == "object" and .name? == "全部服务")) else . end) else . end'
+    - '^https?://(?:mobile|mobile-alt|mobilehera|mobwsa)\.ximalaya\.com/mobile_switch_ios/ response-jq if (${args.clean_splash_switch} and type == "object") then (if has("adLoadingShowNume") then .adLoadingShowNume = 0 else . end | if has("loadingWaitTime") then .loadingWaitTime = 0 else . end | if has("iosfeedad") then .iosfeedad = false else . end | if has("thirdAd") then .thirdAd = "0" else . end | if has("enableHttpdns") then .enableHttpdns = false else . end) else . end'
+    - '^https?://(?:mobile|mobile-alt|mobilehera|mobwsa)\.ximalaya\.com/mobile-resource-position/resource/advertising/free/v\d+ response-jq if (${args.clean_splash_switch} and type == "object" and (.data? | type) == "object" and (.data | has("isAdShow"))) then .data.isAdShow = false else . end'
+    - '^https?://(?:mobile|mobile-alt|mobilehera|mobwsa)\.ximalaya\.com/discovery-feed/v\d+/mix/ response-jq if (${args.clean_feed_tabs} and type == "object") then ((if (.heData? | type) == "array" then .heData |= map(select(type != "object" or (((.item?.list? // []) | any(type == "object" and .bizType? == "SceneListenCard")) | not))) else . end) | (if (.body? | type) == "array" then .body |= map(select(type != "object" or ((.item? | type) == "object" and (.item.moduleType? == "mix_ad" or .item.isAd? == true or .item.isAd? == 1 or ((.item.adInfo? | type) == "object" and (.item.adInfo | length) > 0))) | not)) else . end)) else . end'
+    - '^https?://(?:mobile|mobile-alt|mobilehera|mobwsa)\.ximalaya\.com/discovery-category/customCategories/ response-jq def valid_cat: type != "object" or (((.title? // "") | tostring | test("直播|123狂欢节|SVIP"; "i")) | not); if (${args.clean_feed_tabs} and type == "object") then ((if (.categoryList? | type) == "array" then .categoryList |= map(if (type == "object" and (.itemList? | type) == "array") then .itemList |= map(select(valid_cat)) else . end) else . end) | (if (.customCategoryList? | type) == "array" then .customCategoryList |= map(select(valid_cat)) else . end)) else . end'
+    - '^https?://(?:mobile|mobile-alt|mobilehera|mobwsa)\.ximalaya\.com/nexus-web/v\d+/tabs/customTabs\? response-jq if (${args.clean_feed_tabs} and type == "object" and (.data | type) == "object" and (.data.feedTabs | type) == "array") then .data.feedTabs |= map(select(type != "object" or .name? != "大赛")) else . end'
+    - '^https?://(?:mobile|mobile-alt|mobilehera|mobwsa)\.ximalaya\.com/football-portal/diff2/batch\? response-jq if (${args.clean_playpage} and type == "object" and (.json? | type) == "object") then .json |= del(.ad, .toc) else . end'
+    - '^https?://(?:mobile|mobile-alt|mobilehera|mobwsa)\.ximalaya\.com/mobile-playpage/playpage/tabs/v2/ response-jq if (${args.clean_playpage} and type == "object" and (.data | type) == "object" and (.data.playpage | type) == "object" and (.data.playpage.resourceMap | type) == "object") then .data.playpage.resourceMap |= del(.defaultResource, .playPageTip) else . end'
+    - '^https?://(?:mobile|mobile-alt|mobilehera|mobwsa)\.ximalaya\.com/mobile-user/v\d+/homePage/ response-jq if (${args.clean_mine_page} and type == "object" and (.data? | type) == "object") then .data |= (del(.freeListenV2) | if (.serviceModule?.entrances? | type) == "array" then .serviceModule.entrances |= map(select(type == "object" and .name? == "全部服务")) else . end) else . end'

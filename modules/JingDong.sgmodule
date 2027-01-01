@@ -1,7 +1,9 @@
-#!name=京东
-#!desc=- 开屏广告\n- 首页｜banner\n- 首页｜活动\n- 首页｜动态icon\n- 首页｜右侧浮动icon\n- 首页｜资质与规则\n- 首页｜顶部背景图\n- 首页｜右上角促销\n- 首页｜顶部标签｜特价\n- 秒送活动弹窗（由 Stash 覆写转换） 融合来源：qsoyq/stash（qsoyq）、Rule-Hub、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、ree.vki.im、hub.kelee.one（RuCu6, Maasea）。
-#!category=ad
-#!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/jd.png
+#!name=Hey京东！
+#!desc=v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。 融合来源：ddgksf2013.top（Hey-sayiwanna）、Rule-Hub、qsoyq/stash（qsoyq）、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、ree.vki.im、hub.kelee.one（RuCu6, Maasea）。
+#!category=去广告
+#!author=Hey-sayiwanna
+#!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+#!date=2026-12-31
 #!arguments=show_inapp_panel:true, clean_jd_ads:true, top_keep_tejia:true, top_keep_new:false, keep_wallet:false, ms_keep_top_grid:false, ms_keep_subsidy:false, jd_live_layer:true, jd_live_api:(?:), jd_splash_clean:true, jd_splash_image:(?:), manmanbuy_cookie:(?:), jdprice_detail_notify:(?!), jdprice_detail_table:(?:)
 
 [General]
@@ -49,6 +51,8 @@ URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com\/diagnose\?", REJECT
 URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com(?::80)?\/diagnose\?",REJECT,extended-matching
 
 [URL Rewrite]
+^https?:\/\/(?:dns\.jd\.com|httpdns\.jdcloud\.com|101\.124\.19\.122|103\.224\.222\.208|106\.39\.206\.(?:21|25|70)|\[2402:db40:5100:1011::5\])(?::\d+)?\/ _ reject
+^https?:\/\/(?:[^\/:]+\.)?(?:jddebug\.com|jzt\.jd\.com|img-x\.jd\.com|c-nfa\.jd\.com|cm\.jd\.com|ad\.3\.cn|bdsp\.x\.jd\.com|bdsp-x\.jd\.com|dsp-x\.jd\.com|jd\.c-ptsp\.com\.cn|janapi\.jd\.com)(?::\d+)?\/ _ reject
 ^{{{jd_splash_image}}}https?://storage\.360buyimg\.com/material-video/video/ _ reject
 ^https:\/\/m15\.360buyimg\.com\/mobilecms\/jfs\/t1\/459540\/14\/ _ reject
 ^https:\/\/m15\.360buyimg\.com\/mobilecms\/jfs\/t1\/407509\/6\/ _ reject
@@ -65,23 +69,13 @@ http-request ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd
 http-response ^https://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com|color\.jddj\.com|pro\.m\.jd\.com|h5static\.m\.jd\.com)/ header-del alt-svc
 
 [Body Rewrite]
-http-response-jq https://api.m.jd.com/client.action\?functionId=start '.images=[]'
-http-response-jq https://api.m.jd.com/client.action\?functionId=welcomeHome '.floorList|=map(select(.floorId!=12826))'
-http-response-jq https://api.m.jd.com/client.action\?functionId=welcomeHome '.floorList|=map(select(.floorId!=12074))'
-http-response-jq https://api.m.jd.com/client.action\?functionId=welcomeHome '.floorList|=map(select(.floorId!=12818))'
-http-response-jq https://api.m.jd.com/client.action\?functionId=welcomeHome '.floorList|=map(select(.type!="dynamicIcon"))'
-http-response-jq https://api.m.jd.com/client.action\?functionId=welcomeHome '.floorList|=map(select(.type!="float"))'
-http-response-jq https://api.m.jd.com/client.action\?functionId=welcomeHome '.floorList|=map(select(.type!="ruleFloat"))'
-http-response-jq https://api.m.jd.com/client.action\?functionId=welcomeHome '.futureFloorList=[]'
-http-response-jq https://api.m.jd.com/client.action\?functionId=welcomeHome '.topBgImgBig=""'
-http-response-jq https://api.m.jd.com/client.action\?functionId=welcomeHome '.promotionTabs={}'
-http-response-jq https://api.m.jd.com/client.action\?functionId=welcomeHome '.multipleTabs.content.data|=map(select(.tabName!="特价"))'
-http-response-jq https://api.m.jd.com/client.action\?functionId=readCustomSurfaceList '.nodeMap.normal.navigationAll|=map(select(.cutLabelName!="逛"))'
-http-response-jq https://api.m.jd.com/client.action\?functionId=queryPagePopWindow '.activityId=""'
-http-response-jq https://api.m.jd.com/client.action\?functionId=queryPagePopWindow '.channelPoint=[]'
-http-response-jq https://api.m.jd.com/client.action\?functionId=hours_home '.result.config.startPopupFloor.data=[]'
 http-response-jq ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=lite_advertising(?:&|$) 'if ({{{clean_jd_ads}}} and (type == "object" or type == "array")) then walk(if type == "object" and has("jdLiteAdvertisingVO") then del(.jdLiteAdvertisingVO) else . end) else . end'
 http-response-jq ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com)/client\.action\?$ 'if {{{jd_splash_clean}}} then walk(if type=="object" then (del(.images?,.imagesV2?,.splashImages?,.startImages?,.adImages?,.adList?,.splashAd?) | (if has("showTimesDaily") then .showTimesDaily=0 else . end) | (if has("fixedDisplayTime") then .fixedDisplayTime=0 else . end) | (if has("countdown") then .countdown=0 else . end) | (if has("isNewCarousel") then .isNewCarousel=0 else . end) | (if has("showStartMins") then .showStartMins="999999" else . end) | (if has("requestStartMins") then .requestStartMins="999999" else . end)) else . end) else . end'
+http-response-jq https://api.m.jd.com/client.action\?functionId=start '.images=[]'
+http-response-jq https://api.m.jd.com/client.action\?functionId=welcomeHome '.floorList|=map(select(.floorId!=12826))'
+http-response-jq https://api.m.jd.com/client.action\?functionId=readCustomSurfaceList '.nodeMap.normal.navigationAll|=map(select(.cutLabelName!="逛"))'
+http-response-jq https://api.m.jd.com/client.action\?functionId=queryPagePopWindow '.activityId=""'
+http-response-jq https://api.m.jd.com/client.action\?functionId=hours_home '.result.config.startPopupFloor.data=[]'
 http-response ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=lite_advertising jdLiteAdvertisingVO sooyaaabo
 http-response-jq ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=cart 'del(.cartLocationMap.loc_emptyCartFloor2, .emptyCartRecommendFloor)'
 http-response-jq ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=start '. as $o | try ((if (.images|type)=="array" then .images=[] else . end) | (if (.showTimesDaily|type)=="number" then .showTimesDaily=0 else . end)) catch $o'
@@ -89,6 +83,13 @@ http-response-jq ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=welcome
 http-response-jq ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=deliverLayer '. as $o | try ((del(.bannerInfo)) | (if (.floors|type)=="array" then .floors |= map(select(.mId as $m | $m == null or (["banner","jdDeliveryBanner"] | index($m) | not))) else . end)) catch $o'
 
 [Map Local]
+^https?:\/\/pro\.m\.jd\.com\/mall\/active\/3LdUeBmbQLYm1FK7rnv7E2tLuNLS\/ data-type=text data="" status-code=200 header="Content-Type: application/json"
+^https?:\/\/storage\.jd\.com\/appcms\/\d+homeLabel\w*\.json data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/storage\.360buyimg\.com\/appcartsoa\/(?:client\/cart_egg_entry|datataro)\.json data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/storage\.360buyimg\.com\/jdpure\/blank\.png data-type=tiny-gif status-code=200
+^https?:\/\/sh\.jd\.com\/j\/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/ccc-x\.jd\.com\/dsp\/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/(?:mars\.jd\.com\/log\/|uranus\.jd\.com\/log\/|saturn\.jd\.com\/log\/|perf(?:-lite)?\.m\.jd\.com\/app_monitor\/|ex\.m\.jd\.com\/exception_monitor\/|cactus\.jd\.com\/behavior_report|h5speed\.m\.jd\.com\/(?:v\d+|event)\/|cltm\.jd\.com\/event\/|anti-sdk-report\.m\.jd\.com\/|dsap\.jd\.com\/api\/v\d+\/websdk\/report|mllog\.jd\.com\/|policy\.jd\.com\/m\/log\/|sgm-w\.jd\.com\/h5|talos-transfer\.jd\.com\/upload) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^{{{jd_live_api}}}https?://api\.m\.jd\.com/client\.action\?(?:[^#]*&)?functionId=(?:liveBasicDetailV12010|liveSimpleDetailV1206)(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https?://pro\.m\.jd\.com/mall/active/3LdUeBmbQLYm1FK7rnv7E2tLuNLS/ data-type=text data="" status-code=200
 ^{{{jd_splash_image}}}https?://m\.360buyimg\.com/mobilecms/s\d{3,4}x(?:1[5-9]\d{2}|[2-9]\d{3})_jfs data-type=base64 data="R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" status-code=200 header="Q29udGVudC1UeXBlOiBpbWFnZS9naWY="
@@ -114,6 +115,13 @@ http-response-jq ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=deliver
 ^https://api\.m\.jd\.com/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
+JDPure_v31 = type=http-request, pattern=^https?:\/\/pro\.m\.jd\.com\/jdpure\/save, script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js, requires-body=true
+JDPure_v31_2 = type=http-request, pattern=^https?:\/\/pro\.m\.jd\.com\/jdpure\/(?!save), script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js
+JDPure_v31_3 = type=http-request, pattern=^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*|cornerCarousel|getBubbleInfo|searchBoxWord|cfc_traces|obtainBffGrowingInfo|personInfoAsync)(?:&|$), script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js
+JDPure_v31_4 = type=http-request, pattern=^https?:\/\/color\.jddj\.com\/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$), script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js
+JDPure_v31_5 = type=http-response, pattern=^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$), script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js, requires-body=true
+JDPure_v31_6 = type=http-response, pattern=^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs|3DNQ5L4CdX3wSLa8ZdzjNM11eapj|2WUEUPEgJ6bMgeW6CatRVTViJ9xU)\/, script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js, requires-body=true
+JDPure_v31_7 = type=http-response, pattern=^https?:\/\/storage\.jd\.com\/mpaas2-public\/[^?#]+\.zip\?hey=1$, script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js, requires-body=true
 jd-pure = type=http-request,pattern=^https?://pro\.m\.jd\.com/rulehub-jd-panel(?:/|\?|$),timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/JingDongPure.js,script-update-interval=86400,argument='{"show_inapp_panel":{{{show_inapp_panel}}},"clean_jd_ads":{{{clean_jd_ads}}},"top_keep_tejia":{{{top_keep_tejia}}},"top_keep_new":{{{top_keep_new}}},"keep_wallet":{{{keep_wallet}}},"ms_keep_top_grid":{{{ms_keep_top_grid}}},"ms_keep_subsidy":{{{ms_keep_subsidy}}},"jd_live_layer":{{{jd_live_layer}}},"jd_splash_clean":{{{jd_splash_clean}}}}'
 jd-pure_2 = type=http-response,pattern=^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com|color\.jddj\.com)/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|startup|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|asyncWare|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$),requires-body=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/JingDongPure.js,script-update-interval=86400,argument='{"show_inapp_panel":{{{show_inapp_panel}}},"clean_jd_ads":{{{clean_jd_ads}}},"top_keep_tejia":{{{top_keep_tejia}}},"top_keep_new":{{{top_keep_new}}},"keep_wallet":{{{keep_wallet}}},"ms_keep_top_grid":{{{ms_keep_top_grid}}},"ms_keep_subsidy":{{{ms_keep_subsidy}}},"jd_live_layer":{{{jd_live_layer}}},"jd_splash_clean":{{{jd_splash_clean}}}}'
 jd-pure_3 = type=http-response,pattern=^https?://(?:pro\.m\.jd\.com|h5static\.m\.jd\.com)/mall/active/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)/,requires-body=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/JingDongPure.js,script-update-interval=86400,argument='{"show_inapp_panel":{{{show_inapp_panel}}},"clean_jd_ads":{{{clean_jd_ads}}},"top_keep_tejia":{{{top_keep_tejia}}},"top_keep_new":{{{top_keep_new}}},"keep_wallet":{{{keep_wallet}}},"ms_keep_top_grid":{{{ms_keep_top_grid}}},"ms_keep_subsidy":{{{ms_keep_subsidy}}},"jd_live_layer":{{{jd_live_layer}}},"jd_splash_clean":{{{jd_splash_clean}}}}'
@@ -126,4 +134,4 @@ jd-adblock = type=http-response, pattern=(?i)^https:\/\/api\.m\.jd\.com(?::443)?
 JD_remove_ads = type=http-response, pattern=^https://api\.m\.jd\.com/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://hub.kelee.one/js/JD/JD_remove_ads.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% api.m.jd.com, beta-api.m.jd.com, squnit-api.m.jd.com, color.jddj.com, pro.m.jd.com, h5static.m.jd.com, in.m.jd.com, apapia-sqk-weblogic.manmanbuy.com, m.360buyimg.com, storage.jd.com, storage.360buyimg.com, sh.jd.com, ccc-x.jd.com, mars.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com, m15.360buyimg.com, dns.jd.com
+hostname = %APPEND% api.m.jd.com, beta-api.m.jd.com, api-ai.jd.com, color.jddj.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, storage.360buyimg.com, mars.jd.com, sh.jd.com, ccc-x.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com, dns.jd.com, httpdns.jdcloud.com, jddebug.com, *.jddebug.com, jzt.jd.com, *.jzt.jd.com, img-x.jd.com, *.img-x.jd.com, c-nfa.jd.com, *.c-nfa.jd.com, cm.jd.com, *.cm.jd.com, ad.3.cn, *.ad.3.cn, bdsp.x.jd.com, *.bdsp.x.jd.com, bdsp-x.jd.com, *.bdsp-x.jd.com, dsp-x.jd.com, *.dsp-x.jd.com, jd.c-ptsp.com.cn, *.jd.c-ptsp.com.cn, janapi.jd.com, *.janapi.jd.com, squnit-api.m.jd.com, in.m.jd.com, apapia-sqk-weblogic.manmanbuy.com, m.360buyimg.com, m15.360buyimg.com
