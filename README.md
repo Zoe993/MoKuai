@@ -113,9 +113,9 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/adblock.sgmodule`
 - **广告拦截整合版** (`AdBlock.Unified`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AdBlock.Unified.sgmodule`
-- **毒奶特供(2027年01月01日更新)** (`百度搜索`)
-  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo-2.sgmodule`
 - **毒奶特供(2027年01月01日更新)** (`毒奶特供(2027年01月01日更新)`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo-2.sgmodule`
+- **毒奶特供(2027年01月01日更新)** (`百度搜索`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo.sgmodule`
 - **AdBlockPro** (`AdBlockPro`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/AdBlockPro.sgmodule`
@@ -2655,6 +2655,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/nmiserviceplatform.sgmodule`
 - **NobyDa** (`NobyDa`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/nobyda.sgmodule`
+- **节点家宽检测v2** (`node-ip-check-v2`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/node-ip-check-v2.sgmodule`
 - **节点检测工具** (`节点检测工具`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Node_detection_tool.sgmodule`
 - **代理链路检测** (`代理链路检测`)
@@ -3127,6 +3129,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/relens.sgmodule`
 - **Reloc Anti-Snapback** (`Reloc Anti-Snapback`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/reloc-antisnapback.sgmodule`
+- **Reloc (SSL By Pass)** (`Reloc (SSL By Pass)`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/reloc-revived.sgmodule`
 - **可莉广告过滤器** (`可莉广告过滤器`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Remove_ads_by_keli.sgmodule`
 - **人人视频** (`人人视频`)
@@ -3501,6 +3505,8 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-mcp-local.sgmodule`
 - **Surge 运行状态面板** (`Surge 运行状态面板`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-memory-panel.sgmodule`
+- **Reloc防回弹** (`Reloc防回弹`)
+  `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-reloc-2.sgmodule`
 - **Surge 运行监控** (`Surge 运行监控`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-runtime.sgmodule`
 - **Surge Takeover Mode: Default** (`Surge Takeover Mode: Default`)
@@ -4479,7 +4485,7 @@
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YouTube-2.sgmodule`
 - **Youtube (Music) Enhance** (`Youtube (Music) Enhance`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/youtube-3-2.sgmodule`
-- **YouTube 去广告** (`YouTube 去广告`)
+- **YouTube Enhance** (`YouTube Enhance`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YouTube-ADBlock-Enhanced.sgmodule`
 - **YouTube 首页标签调控** (`YouTube 首页标签调控`)
   `https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YouTube-ChipBar.sgmodule`

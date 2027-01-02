@@ -823,14 +823,13 @@
   "name": "毒奶特供(2027年01月01日更新)",
   "desc": "毒奶去网页广告计划用户脚本 For Quantumult X & Surge & Shadowrocket & Loon & Stash & 油猴 ；1.新增页面右下角导航；2.通过 JavaScript 移除特定网站网页广告 —— 搜索引擎（Bing/Google）广告及内容农场结果清除/低端影视/欧乐影院/iyf爱壹帆/哔滴影视/Pornhub/Javbus/Supjav/Jable(支持抓取M3U8链接)/MissAv/91porn(支持视频下载)/hitomi/紳士漫畫/禁漫天堂/等视频&ACG&小说&漫画网站上的弹窗广告&视频广告&Gif图片广告等，保持网页清爽干净无打扰！ P.S. 欢迎提交issue",
   "category": "去广告",
-  "source": "ddgksf2013.top",
-  "updated_at": "2026-12-31",
+  "source": "son.zhiaon.top",
+  "updated_at": "2027-01-01",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Adblock4limbo-2.conf"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo-2.sgmodule"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo-2.sgmodule"
  },
@@ -839,13 +838,14 @@
   "name": "毒奶特供(2027年01月01日更新)",
   "desc": "毒奶去网页广告计划用户脚本 For Quantumult X & Surge & Shadowrocket & Loon & Stash & 油猴 ；1.新增页面右下角导航；2.通过 JavaScript 移除特定网站网页广告 —— 搜索引擎（Bing/Google）广告及内容农场结果清除/低端影视/欧乐影院/iyf爱壹帆/哔滴影视/Pornhub/Javbus/Supjav/Jable(支持抓取M3U8链接)/MissAv/91porn(支持视频下载)/hitomi/紳士漫畫/禁漫天堂/等视频&ACG&小说&漫画网站上的弹窗广告&视频广告&Gif图片广告等，保持网页清爽干净无打扰！ P.S. 欢迎提交issue",
   "category": "去广告",
-  "source": "son.zhiaon.top",
-  "updated_at": "2027-01-01",
+  "source": "ddgksf2013.top",
+  "updated_at": "2026-12-31",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Adblock4limbo.conf"
   },
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo.sgmodule"
  },
@@ -3528,7 +3528,7 @@
   "desc": "打开哔哩哔哩时自动弹出带二维码的通知，扫码即可保存登录态（仅存本机）；支持直播每日签到、每日任务状态，可选分享与投币，按设定时间自动执行并通知。 融合来源：son.zhiaon.top（zhiaon）、BOBO Module Hub（波波老师, Gemini, zhiaon）。",
   "category": "功能增强",
   "source": "son.zhiaon.top（zhiaon）、BOBO Module Hub（波波老师, Gemini, zhiaon）",
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "popularity": 203,
   "sites_count": 2,
   "candidates_count": 3,
@@ -14696,7 +14696,7 @@
   "desc": "iOS 18 & macOS 15 & watchOS 11\\n1.解锁全部天气功能\\n2.修改空气质量数据\\n3.修改下一小时降水数据\\n4.修改天气数据\\n5.修改天气预警数据",
   "category": "会员解锁",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-11-14",
+  "updated_at": "2027-01-02",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -15480,9 +15480,9 @@
  {
   "file": "JingDong.sgmodule",
   "name": "Hey京东！",
-  "desc": "v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。 融合来源：ddgksf2013.top（Hey-sayiwanna）、Rule-Hub、qsoyq/stash（qsoyq）、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、ree.vki.im、hub.kelee.one（RuCu6, Maasea）。",
+  "desc": "v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。 融合来源：ddgksf2013.top（Hey-sayiwanna）、Rule-Hub、qsoyq/stash（qsoyq）、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、ree.vki.im、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6, Maasea）。",
   "category": "去广告",
-  "source": "ddgksf2013.top（Hey-sayiwanna）、Rule-Hub、qsoyq/stash（qsoyq）、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、ree.vki.im、hub.kelee.one（RuCu6, Maasea）",
+  "source": "ddgksf2013.top（Hey-sayiwanna）、Rule-Hub、qsoyq/stash（qsoyq）、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、ree.vki.im、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6, Maasea）",
   "updated_at": "2026-12-31",
   "popularity": 710,
   "sites_count": 7,
@@ -20908,6 +20908,22 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/nobyda.sgmodule"
  },
  {
+  "file": "node-ip-check-v2.sgmodule",
+  "name": "节点家宽检测v2",
+  "desc": "逐个检测策略组内节点的出口 IP 类型（Layer3 版）：真家宽/商宽/机房纯净/机房/已标记代理，附风险分",
+  "category": "去广告",
+  "source": "Thelongdarkorg/loon-plugins",
+  "updated_at": "2027-01-02",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/node-ip-check-v2.sgmodule",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/node-ip-check-v2.plugin"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/node-ip-check-v2.sgmodule"
+ },
+ {
   "file": "Node_detection_tool.sgmodule",
   "name": "节点检测工具",
   "desc": "适用于Loon的节点检测工具，可进行地理位置、节点解锁、入口落地等查询。请在所有节点页面选择一个节点长按，出现菜单后进行测试。（2026-12-10 更新）（2026-12-17 21:33 更新） 融合来源：son.zhiaon.top（Servant9527）、hub.kelee.one（xream, Keywos, KOP-XIAO, dcpengx）。",
@@ -24648,6 +24664,21 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/reloc-antisnapback.sgmodule"
  },
  {
+  "file": "reloc-revived.sgmodule",
+  "name": "Reloc (SSL By Pass)",
+  "desc": "将 Apple 网络定位的 5 个域名转发给 reloc-revived 处理，Surge 无需开启 MITM 或安装 CA。使用前请先在主配置 [Proxy] 中定义 RELOC-Revived 策略。",
+  "category": "功能增强",
+  "source": "son.zhiaon.top",
+  "updated_at": "2027-01-02",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/reloc-revived.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/reloc-revived.sgmodule"
+ },
+ {
   "file": "Remove_ads_by_keli.sgmodule",
   "name": "可莉广告过滤器",
   "desc": "可莉自用的广告过滤器",
@@ -27644,6 +27675,21 @@
   "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-memory-panel.sgmodule"
  },
  {
+  "file": "surge-reloc-2.sgmodule",
+  "name": "Reloc防回弹",
+  "desc": "定位改写成功后开启；重新定位先关，成功后再开",
+  "category": "去广告",
+  "source": "son.zhiaon.top",
+  "updated_at": "2027-01-02",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-reloc-2.sgmodule"
+  },
+  "url": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-reloc-2.sgmodule"
+ },
+ {
   "file": "surge-runtime.sgmodule",
   "name": "Surge 运行监控",
   "desc": "Surge 运行监控卡片：显示运行时长、启动时间、配置重载、物理内存、采样峰值与活动连接；20 秒内连点两次刷新才会重启引擎。需 Surge iOS 6 以上并开启 http-api-mcp。",
@@ -27736,13 +27782,13 @@
  {
   "file": "surge-wgloopback.sgmodule",
   "name": "𝒲𝒾𝓇𝑒𝒢𝓊𝒶𝓇𝒹 𝐿𝑜𝑜𝓅𝒷𝒶𝒸𝓀",
-  "desc": "在本机用两条 WireGuard 隧道（127.0.0.1 互连）把 10.7.0.1 回环到设备自身服务，无需 VPS、不额外开 VPN。装完打开面板点刷新：自动检查配置，缺隧道则生成密钥并写入当前配置的 [WireGuard local-loop-a] / [WireGuard local-loop-b] 段。",
+  "desc": "在本机用两条 WireGuard 隧道（127.0.0.1 互连）把 10.7.0.1 回环到设备自身服务，无需 VPS、不额外开 VPN。\\n\\n装完打开面板点刷新：自动检查配置，缺隧道则生成密钥并写入当前配置的 [WireGuard local-loop-a] / [WireGuard local-loop-b] 段。",
   "category": "网络隐私",
-  "source": "son.zhiaon.top",
-  "updated_at": "2026-12-20",
-  "popularity": 202,
-  "sites_count": 2,
-  "candidates_count": 2,
+  "source": "BOBO Module Hub",
+  "updated_at": "2026-12-22",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-wgloopback.sgmodule"
   },
@@ -27784,7 +27830,7 @@
   "desc": "𝒮𝓊𝓇𝑔𝑒 ℳ𝑜𝓃𝒾𝓉𝑜𝓇 / 𝒯𝒶𝒾𝓁𝓈𝒸𝒶𝓁𝑒 𝒲𝒾𝓇𝑒𝒢𝓊𝒶𝓇𝒹 合并面板",
   "category": "功能增强",
   "source": "son.zhiaon.top",
-  "updated_at": "2026-12-21",
+  "updated_at": "2027-01-02",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
@@ -28077,9 +28123,9 @@
  {
   "file": "TaoBao.sgmodule",
   "name": "淘宝",
-  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、son.zhiaon.top（MeChenCC）、ree.vki.im、hub.kelee.one（RuCu6）、gholts/surge（gholts）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（zhiaon）、qsoyq/stash（qsoyq）。",
+  "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！ 融合来源：son.zhiaon.top（奶思）、ree.vki.im、son.zhiaon.top（Servant9527）、son.zhiaon.top（MeChenCC）、hub.kelee.one（RuCu6）、gholts/surge（gholts）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（zhiaon）、qsoyq/stash（qsoyq）。",
   "category": "去广告",
-  "source": "son.zhiaon.top（奶思）、son.zhiaon.top（Servant9527）、son.zhiaon.top（MeChenCC）、ree.vki.im、hub.kelee.one（RuCu6）、gholts/surge（gholts）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（zhiaon）、qsoyq/stash（qsoyq）",
+  "source": "son.zhiaon.top（奶思）、ree.vki.im、son.zhiaon.top（Servant9527）、son.zhiaon.top（MeChenCC）、hub.kelee.one（RuCu6）、gholts/surge（gholts）、Thelongdarkorg/loon-plugins（FFDNS）、Rule-Hub、son.zhiaon.top（zhiaon）、qsoyq/stash（qsoyq）",
   "updated_at": "2026-12-09",
   "popularity": 710,
   "sites_count": 7,
@@ -30050,10 +30096,10 @@
  {
   "file": "tmwanba-seat-monitor.sgmodule",
   "name": "空余座位监控",
-  "desc": "监控 tmwanba 选座页的空余机位：Surge 面板显示各区域空位，监控范围内新增空位时通知，登录失效时提醒重新打开微信选座页。",
+  "desc": "监控 tmwanba 选座页的空余机位：Surge 面板显示各区域空位并通知，可选自动订座，登录失效时提醒重新打开微信选座页。",
   "category": "功能增强",
   "source": "son.zhiaon.top",
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -35306,14 +35352,14 @@
  },
  {
   "file": "YouTube-ADBlock-Enhanced.sgmodule",
-  "name": "YouTube 去广告",
-  "desc": "拦截 YouTube 播放与信息流接口的广告配置，提供后台播放、字幕目标语言与日志记录开关；依赖当前 YouTube 接口协议与 MITM。 融合来源：son.zhiaon.top（zhiaon）、son.zhiaon.top（Tartarus2014）、gholts/surge（gholts）、son.zhiaon.top（Maasea）、Rule-Hub、BOBO Module Hub（Maasea, ZenmoFeiShi）、BOBO Module Hub（Maasea, Aioneas）、ddgksf2013.top（Maasea）、son.zhiaon.top（Servant9527）、hub.kelee.one（Maasea, VirgilClyne, Choler, DivineEngine, app2smile）、nutrepo.com（Maasea）、son.zhiaon.top（app2smile）。",
-  "category": "去广告",
-  "source": "son.zhiaon.top（zhiaon）、son.zhiaon.top（Tartarus2014）、gholts/surge（gholts）、son.zhiaon.top（Maasea）、Rule-Hub、BOBO Module Hub（Maasea, ZenmoFeiShi）、BOBO Module Hub（Maasea, Aioneas）、ddgksf2013.top（Maasea）、son.zhiaon.top（Servant9527）、hub.kelee.one（Maasea, VirgilClyne, Choler, DivineEngine, app2smile）、nutrepo.com（Maasea）、son.zhiaon.top（app2smile）",
-  "updated_at": "2026-12-25",
-  "popularity": 820,
+  "name": "YouTube Enhance",
+  "desc": "Block ads. Enable background play, PiP, up to 4x speed, auto-translated captions (字幕翻译) and On-the-go controls.\\nBased on Maasea's code (Apache-2.0). Caption translation ported from Maasea's YouTube.Enhance. 融合来源：son.zhiaon.top（Masamisuki）、son.zhiaon.top（zhiaon）、son.zhiaon.top（Tartarus2014）、son.zhiaon.top（Maasea）、Rule-Hub、BOBO Module Hub（Maasea, ZenmoFeiShi）、BOBO Module Hub（Maasea, Aioneas）、ddgksf2013.top（Maasea）、son.zhiaon.top（Servant9527）、hub.kelee.one（Maasea, VirgilClyne, Choler, DivineEngine, app2smile）、nutrepo.com（Maasea）、son.zhiaon.top（app2smile）。",
+  "category": "功能增强",
+  "source": "son.zhiaon.top（Masamisuki）、son.zhiaon.top（zhiaon）、son.zhiaon.top（Tartarus2014）、son.zhiaon.top（Maasea）、Rule-Hub、BOBO Module Hub（Maasea, ZenmoFeiShi）、BOBO Module Hub（Maasea, Aioneas）、ddgksf2013.top（Maasea）、son.zhiaon.top（Servant9527）、hub.kelee.one（Maasea, VirgilClyne, Choler, DivineEngine, app2smile）、nutrepo.com（Maasea）、son.zhiaon.top（app2smile）",
+  "updated_at": "2027-01-02",
+  "popularity": 821,
   "sites_count": 8,
-  "candidates_count": 20,
+  "candidates_count": 21,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/YouTube-ADBlock-Enhanced.sgmodule",
    "stash": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/stash/YouTube-ADBlock-Enhanced.stoverride",

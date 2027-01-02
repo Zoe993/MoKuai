@@ -1,5 +1,5 @@
 #!name=Hey京东！
-#!desc=v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。 融合来源：ddgksf2013.top（Hey-sayiwanna）、Rule-Hub、qsoyq/stash（qsoyq）、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、ree.vki.im、hub.kelee.one（RuCu6, Maasea）。
+#!desc=v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。 融合来源：ddgksf2013.top（Hey-sayiwanna）、Rule-Hub、qsoyq/stash（qsoyq）、son.zhiaon.top（Kefat）、son.zhiaon.top（奶思）、Thelongdarkorg/loon-plugins（FFDNS）、ree.vki.im、son.zhiaon.top（@RuCu6）、son.zhiaon.top（Servant9527）、hub.kelee.one（RuCu6, Maasea）。
 #!category=去广告
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
@@ -49,6 +49,7 @@ DOMAIN-SUFFIX,keplerapi.jd.com,REJECT
 DOMAIN-SUFFIX,mapi.m.jd.com,REJECT
 URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com\/diagnose\?", REJECT
 URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com(?::80)?\/diagnose\?",REJECT,extended-matching
+AND,((DOMAIN,api.m.jd.com),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
 
 [URL Rewrite]
 ^https?:\/\/(?:dns\.jd\.com|httpdns\.jdcloud\.com|101\.124\.19\.122|103\.224\.222\.208|106\.39\.206\.(?:21|25|70)|\[2402:db40:5100:1011::5\])(?::\d+)?\/ _ reject
@@ -67,6 +68,7 @@ URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com(?::80)?\/diagnose\?",REJECT,extended-m
 [Header Rewrite]
 http-request ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com|color\.jddj\.com)/ header-del j-e-c
 http-response ^https://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com|color\.jddj\.com|pro\.m\.jd\.com|h5static\.m\.jd\.com)/ header-del alt-svc
+http-request (?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action(?:\?|$) header-replace Accept-Encoding gzip
 
 [Body Rewrite]
 http-response-jq ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|squnit-api\.m\.jd\.com)/client\.action\?(?:[^#]*&)?functionId=lite_advertising(?:&|$) 'if ({{{clean_jd_ads}}} and (type == "object" or type == "array")) then walk(if type == "object" and has("jdLiteAdvertisingVO") then del(.jdLiteAdvertisingVO) else . end) else . end'
@@ -109,9 +111,9 @@ http-response-jq ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=deliver
 ^https?:\/\/m\.360buyimg\.com\/mobilecms\/s1125x2436_jfs data-type=text data="" status-code=200 header="Content-Type: application/json"
 ^https?:\/\/api\.m\.jd\.com\/\?loginType=11 data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(?:cartCouponRecommendGoods|intelligentRecommendSku|obtainGrowingInfo|recommendShop|searchBoxWord|stationPullService|uniformRecommend) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action\?(?:[^#?&]+&)*functionId=(searchBoxWord|stationPullService|uniformRecommend[06])(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) data-type=text data="{}" status-code=200
 (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action\?(?:[^#?&]+&)*functionId=(searchBoxWord|stationPullService|uniformRecommend[06])(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https://api\.m\.jd\.com/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
@@ -129,8 +131,8 @@ jd-price-cookie = type=http-request,pattern=^{{{manmanbuy_cookie}}}https?://apap
 jd-price-detail-notify = type=http-request,pattern=^{{{jdprice_detail_notify}}}https?://in\.m\.jd\.com/product/graphext/\d+\.html,timeout=15,script-path=https://raw.githubusercontent.com/mw418/Loon/main/script/jd_price.js,script-update-interval=86400
 jd-price-detail-embed-table = type=http-response,pattern=^{{{jdprice_detail_table}}}https?://in\.m\.jd\.com/product/graphext/\d+\.html,requires-body=true,max-size=2097152,timeout=15,script-path=https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js,script-update-interval=86400
 京东 = type=http-response, pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/jingdong/jingdong.js, requires-body=true, timeout=60
+jd-adblock = type=http-response, pattern=(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action(?:\?|$), script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/jd.js?v=e906aa1f9ccd, requires-body=true, timeout=5, max-size=2097152
 移除京东广告 = type=http-response, pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://kelee.one/Resource/JavaScript/JD/JD_remove_ads.js, requires-body=true
-jd-adblock = type=http-response, pattern=(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action(?:\?|$), script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/jd.js?v=a8c2ac0c50f1, requires-body=true, timeout=5, max-size=2097152
 JD_remove_ads = type=http-response, pattern=^https://api\.m\.jd\.com/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://hub.kelee.one/js/JD/JD_remove_ads.js, requires-body=true
 
 [MITM]

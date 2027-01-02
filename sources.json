@@ -916,26 +916,8 @@
   }
  },
  {
-  "name": "百度搜索",
-  "output": "modules/Adblock4limbo-2.sgmodule",
-  "url": "https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/Adblock4limbo.conf",
-  "site": "ddgksf2013.top",
-  "kind": "百度搜索",
-  "updated_at": "2026-12-31",
-  "popularity": 101,
-  "sites_count": 1,
-  "candidates_count": 1,
-  "fused_sources": [
-   "ddgksf2013.top（limbopro）"
-  ],
-  "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo-2.sgmodule",
-   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Adblock4limbo-2.conf"
-  }
- },
- {
   "name": "毒奶特供(2027年01月01日更新)",
-  "output": "modules/Adblock4limbo.sgmodule",
+  "output": "modules/Adblock4limbo-2.sgmodule",
   "url": "https://son.zhiaon.top/m/adblock4limbo.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "毒奶特供2027年01月01日更新",
@@ -947,7 +929,25 @@
    "son.zhiaon.top（elnfnoosm）"
   ],
   "formats": {
-   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo.sgmodule"
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo-2.sgmodule"
+  }
+ },
+ {
+  "name": "百度搜索",
+  "output": "modules/Adblock4limbo.sgmodule",
+  "url": "https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/Adblock4limbo.conf",
+  "site": "ddgksf2013.top",
+  "kind": "百度搜索",
+  "updated_at": "2026-12-31",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "ddgksf2013.top（limbopro）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/Adblock4limbo.sgmodule",
+   "qx": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/qx/Adblock4limbo.conf"
   }
  },
  {
@@ -3971,7 +3971,7 @@
   "url": "https://son.zhiaon.top/m/bili-checkin.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "b站签到",
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "popularity": 203,
   "sites_count": 2,
   "candidates_count": 3,
@@ -16495,7 +16495,7 @@
   "url": "https://son.zhiaon.top/m/iringo-weatherkit-rewrite.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "iringoweatherkitrewrite",
-  "updated_at": "2026-11-14",
+  "updated_at": "2027-01-02",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -17380,9 +17380,9 @@
    "son.zhiaon.top（Kefat）",
    "son.zhiaon.top（奶思）",
    "Thelongdarkorg/loon-plugins（FFDNS）",
+   "ree.vki.im",
    "son.zhiaon.top（@RuCu6）",
    "son.zhiaon.top（Servant9527）",
-   "ree.vki.im",
    "hub.kelee.one（RuCu6, Maasea）"
   ],
   "formats": {
@@ -21779,9 +21779,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "son.zhiaon.top（Lhc）"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/module-40.sgmodule"
   }
@@ -23427,6 +23425,24 @@
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/nobyda.sgmodule"
+  }
+ },
+ {
+  "name": "node-ip-check-v2",
+  "output": "modules/node-ip-check-v2.sgmodule",
+  "url": "https://raw.githubusercontent.com/Thelongdarkorg/loon-plugins/main/node-ip-check-v2.plugin",
+  "site": "Thelongdarkorg/loon-plugins",
+  "kind": "nodeipcheckv",
+  "updated_at": "2027-01-02",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "Thelongdarkorg/loon-plugins（FFDNS）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/node-ip-check-v2.sgmodule",
+   "loon": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/loon/node-ip-check-v2.plugin"
   }
  },
  {
@@ -27641,6 +27657,23 @@
   }
  },
  {
+  "name": "Reloc (SSL By Pass)",
+  "output": "modules/reloc-revived.sgmodule",
+  "url": "https://son.zhiaon.top/m/reloc-revived.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "relocsslbypass",
+  "updated_at": "2027-01-02",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（reloc-revived）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/reloc-revived.sgmodule"
+  }
+ },
+ {
   "name": "可莉广告过滤器",
   "output": "modules/Remove_ads_by_keli.sgmodule",
   "url": "https://hub.kelee.one/plugins/Remove_ads_by_keli.lpx",
@@ -30948,6 +30981,23 @@
   }
  },
  {
+  "name": "Reloc防回弹",
+  "output": "modules/surge-reloc-2.sgmodule",
+  "url": "https://son.zhiaon.top/m/surge-reloc-2.sgmodule",
+  "site": "son.zhiaon.top",
+  "kind": "reloc防回弹",
+  "updated_at": "2027-01-02",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
+  "fused_sources": [
+   "son.zhiaon.top（Hellow2026）"
+  ],
+  "formats": {
+   "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-reloc-2.sgmodule"
+  }
+ },
+ {
   "name": "Surge 运行监控",
   "output": "modules/surge-runtime.sgmodule",
   "url": "https://son.zhiaon.top/m/surge-runtime.sgmodule",
@@ -31052,15 +31102,15 @@
  {
   "name": "𝒲𝒾𝓇𝑒𝒢𝓊𝒶𝓇𝒹 𝐿𝑜𝑜𝓅𝒷𝒶𝒸𝓀",
   "output": "modules/surge-wgloopback.sgmodule",
-  "url": "https://son.zhiaon.top/m/surge-wgloopback.sgmodule",
-  "site": "son.zhiaon.top",
+  "url": "https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Surge/Module/Surge-WGLoopback/Surge-WGLoopback.sgmodule",
+  "site": "BOBO Module Hub",
   "kind": "𝒲𝒾𝓇𝑒𝒢𝓊𝒶𝓇𝒹𝐿𝑜𝑜𝓅𝒷𝒶𝒸𝓀",
-  "updated_at": "2026-12-20",
-  "popularity": 202,
-  "sites_count": 2,
-  "candidates_count": 2,
+  "updated_at": "2026-12-22",
+  "popularity": 101,
+  "sites_count": 1,
+  "candidates_count": 1,
   "fused_sources": [
-   "son.zhiaon.top（Hellow2026）"
+   "BOBO Module Hub（Hellow2026）"
   ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/surge-wgloopback.sgmodule"
@@ -31106,7 +31156,7 @@
   "url": "https://son.zhiaon.top/m/surgemonitor-2.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "𝒮𝓊𝓇𝑔𝑒ℳ𝑜𝓃𝒾𝓉𝑜𝓇𝒯𝒶𝒾𝓁𝓈𝒸𝒶𝓁𝑒𝒲𝒢",
-  "updated_at": "2026-12-21",
+  "updated_at": "2027-01-02",
   "popularity": 202,
   "sites_count": 2,
   "candidates_count": 2,
@@ -31443,9 +31493,9 @@
   "candidates_count": 10,
   "fused_sources": [
    "son.zhiaon.top（奶思）",
+   "ree.vki.im",
    "son.zhiaon.top（Servant9527）",
    "son.zhiaon.top（MeChenCC）",
-   "ree.vki.im",
    "hub.kelee.one（RuCu6）",
    "gholts/surge（gholts）",
    "Thelongdarkorg/loon-plugins（FFDNS）",
@@ -33688,7 +33738,7 @@
   "url": "https://son.zhiaon.top/m/tmwanba-seat-monitor.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "空余座位监控",
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
@@ -35646,7 +35696,9 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": null,
+  "fused_sources": [
+   "yfamilys.com"
+  ],
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/WallCraft-2.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/WallCraft-2.module"
@@ -35905,9 +35957,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wdqd.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wdqd.module"
@@ -36556,9 +36606,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "yfamilys.com"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/wfw.sgmodule",
    "shadowrocket": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/shadowrocket/wfw.module"
@@ -39541,19 +39589,19 @@
   }
  },
  {
-  "name": "YouTube 去广告",
+  "name": "YouTube Enhance",
   "output": "modules/YouTube-ADBlock-Enhanced.sgmodule",
-  "url": "https://son.zhiaon.top/m/youtube-adblock.sgmodule",
+  "url": "https://son.zhiaon.top/m/youtube-enhance-translate.sgmodule",
   "site": "son.zhiaon.top",
   "kind": "youtube",
-  "updated_at": "2026-12-25",
-  "popularity": 820,
+  "updated_at": "2027-01-02",
+  "popularity": 821,
   "sites_count": 8,
-  "candidates_count": 20,
+  "candidates_count": 21,
   "fused_sources": [
+   "son.zhiaon.top（Masamisuki）",
    "son.zhiaon.top（zhiaon）",
    "son.zhiaon.top（Tartarus2014）",
-   "gholts/surge（gholts）",
    "son.zhiaon.top（Maasea）",
    "Rule-Hub",
    "BOBO Module Hub（Maasea, ZenmoFeiShi）",
@@ -39634,9 +39682,7 @@
   "popularity": 101,
   "sites_count": 1,
   "candidates_count": 1,
-  "fused_sources": [
-   "son.zhiaon.top（Masamisuki）"
-  ],
+  "fused_sources": null,
   "formats": {
    "surge": "https://raw.githubusercontent.com/Zoe993/MoKuai/main/modules/youtube-enhance-translate.sgmodule"
   }

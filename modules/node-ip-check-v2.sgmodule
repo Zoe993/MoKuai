@@ -1,0 +1,8 @@
+#!name=节点家宽检测v2
+#!desc=逐个检测策略组内节点的出口 IP 类型（Layer3 版）：真家宽/商宽/机房纯净/机房/已标记代理，附风险分
+#!category=去广告
+#!author=@xiaoziling
+#!arguments=group:"全球手动策略"
+
+[Script]
+node_ip_check = type=generic, script-path=https://raw.githubusercontent.com/Thelongdarkorg/loon-plugins/main/node-ip-check.js, argument=group={{{group}}}, timeout=300
